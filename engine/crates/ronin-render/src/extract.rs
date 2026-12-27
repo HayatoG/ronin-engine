@@ -1,6 +1,6 @@
 //! CPU projection of one committed world. A frame owns its draw buffers and
 //! materials independently of subsequent scene edits or camera changes.
-mod geometry;
+pub(crate) mod geometry;
 
 use super::{Batch, Camera, Frame, Geometry, Instance, Vertex};
 use anyhow::{Context, Result, ensure};

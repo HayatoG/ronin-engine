@@ -4,7 +4,7 @@ use super::*;
 use glam::{Mat3, Vec2};
 use ronin_asset::Primitive;
 
-pub(super) struct Deform<'a> {
+pub(crate) struct Deform<'a> {
     pub bundle: &'a AssetBundle,
     pub nodes: &'a [Node],
     pub matrices: &'a [[f32; 16]],
@@ -12,7 +12,7 @@ pub(super) struct Deform<'a> {
     pub primitive: usize,
 }
 
-pub(super) fn build(p: &Primitive, uv_set: u32, pose: Option<Deform<'_>>) -> Result<Geometry> {
+pub(crate) fn build(p: &Primitive, uv_set: u32, pose: Option<Deform<'_>>) -> Result<Geometry> {
     let uv = p.uv_set(uv_set);
     ensure!(
         uv.is_some() || uv_set == 0,
