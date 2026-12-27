@@ -21,7 +21,13 @@ struct Cli {
 enum Action {
     /// Report supported operations on this host.
     Capabilities,
-    EditRegion{input:std::path::PathBuf,#[arg(long)]edit:std::path::PathBuf,#[arg(long)]out:std::path::PathBuf},
+    EditRegion {
+        input: std::path::PathBuf,
+        #[arg(long)]
+        edit: std::path::PathBuf,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     Create {
         input: std::path::PathBuf,
         #[arg(long)]
@@ -162,7 +168,9 @@ fn execute(command: Action) -> Result<Value> {
         Action::Create { input, out } => {
             ronin_forge::create_recipe(ronin_forge::json_input(&input)?, &out)
         }
-        Action::EditRegion{input,edit,out}=>ronin_forge::edit_region(&input,ronin_forge::json_input(&edit)?,&out),
+        Action::EditRegion { input, edit, out } => {
+            ronin_forge::edit_region(&input, ronin_forge::json_input(&edit)?, &out)
+        }
         Action::Capabilities => {
             let mut info = ronin_forge::capabilities();
             for key in ["compiled", "available"] {

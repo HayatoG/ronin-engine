@@ -28,8 +28,11 @@ pub struct RecipeBatch {
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 #[serde(tag = "op", deny_unknown_fields)]
 pub enum RecipeOperation {
-    #[serde(rename="recipe.set_clip")]
-    SetClip {id:String,channels:Vec<ronin_document::recipe::Channel>},
+    #[serde(rename = "recipe.set_clip")]
+    SetClip {
+        id: String,
+        channels: Vec<ronin_document::recipe::Channel>,
+    },
     #[serde(rename = "recipe.set_parameter")]
     SetParameter { parameter: String, value: f32 },
     #[serde(rename = "recipe.append_modifier")]
@@ -69,9 +72,12 @@ impl RecipeBatch {
             .context("E_LIMIT: generation overflow")?;
         for op in self.operations {
             match op {
-                RecipeOperation::SetClip{id,channels}=>{
-                    ensure!(!id.trim().is_empty()&&!channels.is_empty(),"E_CONTRACT: empty clip");
-                    candidate.clips.insert(id,channels);
+                RecipeOperation::SetClip { id, channels } => {
+                    ensure!(
+                        !id.trim().is_empty() && !channels.is_empty(),
+                        "E_CONTRACT: empty clip"
+                    );
+                    candidate.clips.insert(id, channels);
                 }
                 RecipeOperation::SetParameter { parameter, value } => {
                     ensure!(value.is_finite(), "E_PARAMETER: expected finite value");
@@ -232,9 +238,11 @@ fn changes(before: &AssetBundle, after: &AssetBundle) -> Result<Vec<String>> {
             changed.push(new.id.clone());
         }
     }
-    if before.clips!=after.clips{
-        for clip in &after.clips{
-            if !before.clips.contains(clip){changed.push(format!("clip/{}",clip.id));}
+    if before.clips != after.clips {
+        for clip in &after.clips {
+            if !before.clips.contains(clip) {
+                changed.push(format!("clip/{}", clip.id));
+            }
         }
     }
     Ok(changed)

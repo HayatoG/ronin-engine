@@ -59,8 +59,8 @@ fn execute(root: &Path, tool: &str, mut args: Value) -> Result<Value> {
             Ok(out)
         }
         "forge_edit_region" => {
-            let (input,out)=(path("input")?,path("out")?);
-            forge::edit_region(&input,args["edit"].take(),&out)
+            let (input, out) = (path("input")?, path("out")?);
+            forge::edit_region(&input, args["edit"].take(), &out)
         }
         "forge_inspect" => {
             let input = path("input")?;

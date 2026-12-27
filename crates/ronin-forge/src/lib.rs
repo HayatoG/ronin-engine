@@ -1,8 +1,8 @@
 //! Shared, provider-independent Forge interface.
 mod agent;
-pub mod edit;
 pub mod animation;
 pub mod character;
+pub mod edit;
 pub use agent::*;
 pub mod recipe_edit;
 pub use recipe_edit::create_recipe;
@@ -129,12 +129,12 @@ impl SourceAsset {
     }
 }
 
-pub fn edit_region(input:&Path,edit:Value,out:&Path)->Result<Value>{
-    let source=SourceAsset::open(input)?;
-    let command=serde_json::from_value(edit).context("E_CONTRACT: invalid region")?;
-    let (bytes,mut report)=character::edit_region(&source,&command)?;
-    storage::publish(out,&bytes,false)?;
-    report["artifacts"]=json!([out]);
+pub fn edit_region(input: &Path, edit: Value, out: &Path) -> Result<Value> {
+    let source = SourceAsset::open(input)?;
+    let command = serde_json::from_value(edit).context("E_CONTRACT: invalid region")?;
+    let (bytes, mut report) = character::edit_region(&source, &command)?;
+    storage::publish(out, &bytes, false)?;
+    report["artifacts"] = json!([out]);
     Ok(report)
 }
 pub fn capabilities() -> Value {
@@ -145,7 +145,9 @@ pub fn capabilities() -> Value {
         "export.exact",
         "export.strict",
         "verify",
-        "build","recipe.set_clip","character.edit_region",
+        "build",
+        "recipe.set_clip",
+        "character.edit_region",
         "create",
         "recipe.set_parameter",
         "recipe.append_modifier",

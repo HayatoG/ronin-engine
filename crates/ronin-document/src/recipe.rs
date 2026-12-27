@@ -24,8 +24,8 @@ pub struct Recipe {
     #[serde(default)]
     pub materials: BTreeMap<String, [f32; 4]>,
     pub nodes: BTreeMap<String, Node>,
-    #[serde(default,skip_serializing_if="BTreeMap::is_empty")]
-    pub clips:BTreeMap<String,Vec<Channel>>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub clips: BTreeMap<String, Vec<Channel>>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub surfaces: BTreeMap<String, ronin_asset::pbr::Surface>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
@@ -646,25 +646,31 @@ pub enum Modifier {
     },
 }
 
-#[derive(Debug,Clone,Serialize,Deserialize,JsonSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Channel {
-    pub target:String,
-    pub times:Vec<f32>,
+    pub target: String,
+    pub times: Vec<f32>,
     #[serde(default)]
-    pub interpolation:Curve,
-    pub values:Keys,
+    pub interpolation: Curve,
+    pub values: Keys,
 }
 
-#[derive(Debug,Clone,Copy,Default,Serialize,Deserialize,JsonSchema)]
-#[serde(rename_all="SCREAMING_SNAKE_CASE")]
-pub enum Curve {Step, #[default] Linear, #[serde(rename="CUBICSPLINE")] CubicSpline}
+#[derive(Debug, Clone, Copy, Default, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum Curve {
+    Step,
+    #[default]
+    Linear,
+    #[serde(rename = "CUBICSPLINE")]
+    CubicSpline,
+}
 
-#[derive(Debug,Clone,Serialize,Deserialize,JsonSchema)]
-#[serde(rename_all="snake_case")]
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
 pub enum Keys {
-    Translation(Vec<[f32;3]>),
-    Rotation(Vec<[f32;4]>),
-    Scale(Vec<[f32;3]>),
-    Weights(Vec<Vec<f32>>)
+    Translation(Vec<[f32; 3]>),
+    Rotation(Vec<[f32; 4]>),
+    Scale(Vec<[f32; 3]>),
+    Weights(Vec<Vec<f32>>),
 }

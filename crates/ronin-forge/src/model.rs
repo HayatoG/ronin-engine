@@ -339,7 +339,7 @@ impl Builder {
             let m = materials.get(id).context("E_MATERIAL: unused surface")?;
             bundle.materials[*m].surface = surface.clone();
         }
-        crate::animation::apply_clips(&mut bundle,recipe)?;
+        crate::animation::apply_clips(&mut bundle, recipe)?;
         bundle.validate()?;
         Ok(bundle)
     }

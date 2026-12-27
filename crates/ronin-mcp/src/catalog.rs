@@ -2,7 +2,11 @@ use serde_json::{Value, json};
 
 // Static embedded resources also work in an isolated, offline installation.
 pub const RESOURCES: &[(&str, &str, &str)] = &[
-    ("ronin://schemas/region.v1.json","Bind-space vertex edits",include_str!("../../../schemas/region.v1.json")),
+    (
+        "ronin://schemas/region.v1.json",
+        "Bind-space vertex edits",
+        include_str!("../../../schemas/region.v1.json"),
+    ),
     (
         "ronin://schemas/report.v1.json",
         "Tool result envelope",
@@ -48,7 +52,12 @@ pub fn tools() -> Vec<Value> {
         })
     };
     vec![
-        spec("forge_edit_region","Edit skinned bind positions. Read ronin://schemas/region.v1.json.",json!({"input":path,"edit":obj,"out":path}), &["input","edit","out"]),
+        spec(
+            "forge_edit_region",
+            "Edit skinned bind positions. Read ronin://schemas/region.v1.json.",
+            json!({"input":path,"edit":obj,"out":path}),
+            &["input", "edit", "out"],
+        ),
         spec(
             "forge_capabilities",
             "Discover commands and limits.",
