@@ -32,6 +32,13 @@ fn clean_templates_and_stable_scene_ids() {
         } else {
             assert!(map["result"]["entities"]["player"].is_object());
         }
+        if template=="courtyard"{
+            assert!(root.join("src/main.ts").is_file());
+            assert!(root.join("scripts/game.json").is_file());
+            assert!(!root.join("src/main.rs").exists());
+            let result=run(&root,&["test","--scenario","complete_run"],true);
+            assert_eq!(result["result"]["ok"],true);
+        }else{
         let program = root.join("src/main.rs");
         let test = folder
             .path()
@@ -49,6 +56,7 @@ fn clean_templates_and_stable_scene_ids() {
                 .success()
         );
         assert!(Command::new(test).output().unwrap().status.success());
+        }
         if template == "courtyard" {
             let q = [
                 "inspect",

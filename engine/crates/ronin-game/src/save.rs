@@ -451,6 +451,7 @@ mod tests {
                 let restored = read(&root(), &slot)?;
                 let mut expected = game.state.clone();
                 expected.events.clear();
+                expected.event_data.clear();
                 assert_eq!(restored.state, expected);
                 assert_eq!(restored.world().snapshot(), game.world().snapshot());
                 assert_eq!(restored.level.anchors, game.level.anchors);

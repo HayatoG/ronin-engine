@@ -233,7 +233,7 @@ impl Model {
         Self {
             screen,
             title: TITLE.into(),
-            objective: objective.into(),
+            objective: state.objective.clone().unwrap_or_else(||objective.into()),
             prompt: prompt.map(str::to_owned),
             inventory: inventory.into(),
             status: None,
