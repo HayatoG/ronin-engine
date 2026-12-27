@@ -114,3 +114,46 @@ fn no_publication_when_cancelled_and_context_is_restored() {
     assert!(!out.exists());
     check_cancel().unwrap();
 }
+
+/// Stable keys on success and failure. Additional fields belong to the
+/// specific operation, and can evolve without changing these keys.
+#[derive(serde::Serialize,serde::Deserialize,schemars::JsonSchema)]
+pub struct Report {
+    #[schemars(range(min=1,max=1))]
+    pub schema_version:u32,
+    pub ok:bool,
+    pub revision_before:Option<String>,
+    pub revision:Option<String>,
+    #[serde(default)]
+    pub changed:Vec<String>,
+    #[serde(default)]
+    pub preserved:Vec<String>,
+    #[serde(default)]
+    pub losses:Vec<String>,
+    #[serde(default)]
+    pub unverified:Vec<String>,
+    #[serde(default)]
+    pub diagnostics:Vec<Value>,
+    #[serde(default)]
+    pub artifacts:Vec<String>,
+    #[serde(default)]
+    pub metrics:std::collections::BTreeMap<String,Value>,
+    #[serde(flatten)]
+    pub details:std::collections::BTreeMap<String,Value>,
+}
+
+pub fn envelope(mut response:Value)->Result<Value>{
+    response["schema_version"]=serde_json::json!(1);
+    let report:Report=serde_json::from_value(response).context("E_INTERNAL: report contract")?;
+    Ok(serde_json::to_value(report)?)
+}
+
+#[test]
+fn summaries_keep_details_and_ensure_common_fields()->Result<()>{
+    let payload=envelope(serde_json::json!({"ok":true,"commands":["inspect"]}))?;
+    assert_eq!(payload["commands"][0],"inspect");
+    assert!(payload["diagnostics"].is_array());
+    assert!(payload["metrics"].is_object());
+    assert!(envelope(serde_json::json!({"ok":"true"})).is_err());
+    Ok(())
+}

@@ -189,7 +189,7 @@ pub fn inspect_page(mut full: Value, query: &InspectQuery) -> Result<Value> {
     ensure!(query.offset <= total, "E_CONTRACT: offset exceeds total");
     let mut end = total.min(query.offset + limit);
     if query.offset > 0 || end < total || serde_json::to_vec(&full)?.len() > 32768 {
-        full = json!({"source_hash":full["source_hash"],"source_bytes":full["source_bytes"],
+        full = json!({"revision":full["revision"],"generation":full["generation"],"source_hash":full["source_hash"],"source_bytes":full["source_bytes"],
             "triangles":full["triangles"],"summary_only":true});
     }
     loop {
