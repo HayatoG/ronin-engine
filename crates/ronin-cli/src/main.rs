@@ -21,6 +21,17 @@ struct Cli {
 enum Action {
     /// Report supported operations on this host.
     Capabilities,
+    Create {
+        input: std::path::PathBuf,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
+    Mcp {
+        #[arg(long, required = true)]
+        stdio: bool,
+        #[arg(long)]
+        root: std::path::PathBuf,
+    },
     Preview {
         input: std::path::PathBuf,
         #[arg(long)]
@@ -109,10 +120,10 @@ fn execute(command: Action) -> Result<Value> {
             out,
         } => ronin_forge::export(&project, &policy, &out),
         Action::Plan { project, batch } => {
-            ronin_forge::plan(&project, &ronin_forge::read_batch(&batch)?)
+            ronin_forge::agent_edit(&project, ronin_forge::json_input(&batch)?, false)
         }
         Action::Apply { project, batch } => {
-            ronin_forge::apply(&project, &ronin_forge::read_batch(&batch)?)
+            ronin_forge::agent_edit(&project, ronin_forge::json_input(&batch)?, true)
         }
         Action::Undo {
             project,
@@ -146,7 +157,17 @@ fn execute(command: Action) -> Result<Value> {
             time,
             selection,
         } => ronin_forge::preview::preview(&input, &out, &views, &backend, size, time, selection),
-        Action::Capabilities => Ok(ronin_forge::capabilities()),
+        Action::Mcp { .. } => anyhow::bail!("E_INTERNAL: protocol handler"),
+        Action::Create { input, out } => {
+            ronin_forge::create_recipe(ronin_forge::json_input(&input)?, &out)
+        }
+        Action::Capabilities => {
+            let mut info = ronin_forge::capabilities();
+            for key in ["compiled", "available"] {
+                info[key].as_array_mut().unwrap().push(json!("mcp.stdio"));
+            }
+            Ok(info)
+        }
         Action::Inspect {
             input,
             offset,
@@ -177,6 +198,18 @@ fn main() -> ExitCode {
             (2, failure("E_USAGE", &e.to_string()))
         }
         Err(e) => e.exit(),
+        Ok(Cli {
+            command: Action::Mcp { root, .. },
+            ..
+        }) => {
+            return match ronin_mcp::serve(&root) {
+                Ok(()) => ExitCode::SUCCESS,
+                Err(e) => {
+                    eprintln!("{e:#}");
+                    ExitCode::from(6)
+                }
+            };
+        }
         Ok(cli) => match execute(cli.command) {
             Ok(mut value) => {
                 value["ok"] = json!(true);
@@ -184,15 +217,8 @@ fn main() -> ExitCode {
             }
             Err(e) => {
                 let message = format!("{e:#}");
-                let code = message
-                    .split([':', ' '])
-                    .find(|word| word.starts_with("E_"))
-                    .unwrap_or(if e.is::<std::io::Error>() {
-                        "E_IO"
-                    } else {
-                        "E_INVALID_SOURCE"
-                    });
-                let status = match code {
+                let code = ronin_forge::error_code(&e);
+                let status = match code.as_str() {
                     "E_USAGE" | "E_CONTRACT" => 2,
                     "E_VALIDATION" | "E_PRESERVATION" => 4,
                     "E_REVISION_CONFLICT" | "E_DESTINATION_EXISTS" => 5,
@@ -200,7 +226,7 @@ fn main() -> ExitCode {
                     "E_INTERNAL" => 7,
                     _ => 3,
                 };
-                (status, failure(code, &message))
+                (status, failure(&code, &message))
             }
         },
     };

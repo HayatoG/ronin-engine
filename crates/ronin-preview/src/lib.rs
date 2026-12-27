@@ -273,6 +273,16 @@ pub fn render(
     bounds: [[f32; 3]; 2],
     selection: Option<u32>,
 ) -> Result<Frame> {
+    render_checked(tris, view, size, bounds, selection, || Ok(()))
+}
+pub fn render_checked(
+    tris: &[Triangle],
+    view: &str,
+    size: u32,
+    bounds: [[f32; 3]; 2],
+    selection: Option<u32>,
+    check: impl Fn() -> Result<()>,
+) -> Result<Frame> {
     ensure!(
         (1..=2048).contains(&size),
         "E_LIMIT: expected preview side in 1..=2048"
@@ -284,6 +294,9 @@ pub fn render(
     let camera = Camera::view(view, bounds)?;
     let mut order = Vec::with_capacity(tris.len());
     for (i, t) in tris.iter().enumerate() {
+        if i.is_multiple_of(256) {
+            check()?;
+        }
         ensure!(
             (1..=0xff_ffff).contains(&t.id),
             "E_PREVIEW: ID must fit nonzero RGB"
@@ -310,6 +323,7 @@ pub fn render(
         }
     }
     for (i, _) in order {
+        check()?;
         let t = &tris[i];
         let (points, normal) = geometry(t)?;
         let Some(r) = Raster::new(camera.screen(points, size), size) else {

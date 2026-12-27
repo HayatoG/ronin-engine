@@ -87,6 +87,12 @@ pub fn import(input: &Path, out: &Path) -> Result<Value> {
 }
 
 pub fn export(project: &Path, policy: &str, out: &Path) -> Result<Value> {
+    if crate::is_recipe(project)? {
+        ensure!(policy == "strict", "E_CONTRACT: new assets use strict");
+        let mut result = crate::model::build(project, out)?;
+        result["policy"] = json!(policy);
+        return Ok(result);
+    }
     let project = Project::open(project)?;
     if policy == "strict" {
         let map = project.scales()?;

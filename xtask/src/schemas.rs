@@ -7,6 +7,10 @@ pub fn generate(write: bool) -> Result<()> {
     let expected = Path::new("schemas");
     let schemas = [
         (
+            "recipe-edit.v1.json",
+            schemars::schema_for!(ronin_forge::recipe_edit::RecipeBatch),
+        ),
+        (
             "recipe.v1.json",
             schemars::schema_for!(ronin_forge::model::Recipe),
         ),

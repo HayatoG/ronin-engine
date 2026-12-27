@@ -12,6 +12,7 @@ workspace = true
 gpu=["ronin-forge/gpu"]
 
 [dependencies]
+ronin-mcp={path="../ronin-mcp"}
 ronin-forge = { path = "../ronin-forge" }
 serde.workspace = true
 serde_json.workspace = true

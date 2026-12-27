@@ -22,6 +22,7 @@ fn triangles(asset: &SourceAsset, time: f32) -> Result<Vec<Triangle>> {
     let mut textures = BTreeMap::new();
     let mut tris = vec![];
     for node in gltf.nodes() {
+        crate::check_cancel()?;
         let Some(mesh) = node.mesh() else { continue };
         let mut offset = 0;
         for primitive in mesh.primitives() {
@@ -152,7 +153,14 @@ pub fn preview(
     let mut unverified = vec!["normal maps and occlusion".to_owned()];
     let mut device = String::from("cpu");
     for (i, view) in views.iter().enumerate() {
-        let mut pixels = render(&tris, view, size, frame, selection)?;
+        let mut pixels = ronin_preview::render_checked(
+            &tris,
+            view,
+            size,
+            frame,
+            selection,
+            crate::check_cancel,
+        )?;
         if backend != "cpu" {
             match gpu(&tris, view, size, frame) {
                 Ok((color, adapter)) => {

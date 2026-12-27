@@ -1,0 +1,11 @@
+name: Forge MCP
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --locked -p ronin-cli --test mcp
+      - run: cargo xtask demo chest --out target/demo/chest

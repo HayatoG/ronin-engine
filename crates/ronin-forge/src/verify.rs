@@ -49,6 +49,7 @@ pub fn strict(before: &SourceAsset, after: &[u8], allowed: &Scales) -> Result<Va
             "E_LIMIT: animation samples"
         );
         for t in times {
+            crate::check_cancel()?;
             let a = pose(source, bin, clip, t).context("E_PRESERVATION: source pose")?;
             let b = pose(&result, raw.bin, clip, t).context("E_PRESERVATION: output pose")?;
             ensure!(

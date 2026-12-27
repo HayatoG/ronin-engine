@@ -91,6 +91,7 @@ fn install(path: &Path, bytes: &[u8], replace: bool) -> Result<bool> {
 
     drop(staged);
     destination(&path, false)?;
+    crate::check_cancel()?;
     if replace {
         temp.persist(&path).map_err(|e| io_error(e.error))?;
     } else if let Err(e) = temp.persist_noclobber(&path) {

@@ -1,5 +1,9 @@
 //! Shared, provider-independent Forge interface.
+mod agent;
 pub mod edit;
+pub use agent::*;
+pub mod recipe_edit;
+pub use recipe_edit::create_recipe;
 pub mod model;
 pub mod modifiers;
 mod preservation;
@@ -132,6 +136,10 @@ pub fn capabilities() -> Value {
         "export.strict",
         "verify",
         "build",
+        "create",
+        "recipe.set_parameter",
+        "recipe.append_modifier",
+        "recipe.set_material",
         "preview.cpu",
         "select",
         "extrude_faces",

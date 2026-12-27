@@ -1,0 +1,4 @@
+[mcp_servers.ronin-forge]
+command = "/absolute/path/to/ronin-forge"
+args = ["mcp", "--stdio", "--root", "/absolute/path/to/project"]
+cwd = "/absolute/path/to/project"

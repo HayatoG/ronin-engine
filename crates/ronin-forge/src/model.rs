@@ -225,6 +225,7 @@ impl Builder {
         self.packed_reused = 0;
         self.packed_rebuilt = 0;
         for part in &parts {
+            crate::check_cancel()?;
             let parent = part
                 .parent
                 .as_deref()

@@ -147,7 +147,7 @@ fn commit(path: &Path, action: Action<'_>) -> Result<Value> {
         .create(true)
         .truncate(false)
         .open(lock_path)?;
-    lock.lock()?;
+    crate::write_lock(&lock)?;
     let project = Project::open(path)?;
     let (doc, mut result) = project.prepare(action)?;
     let candidate = serde_json::to_vec_pretty(&doc)?;
