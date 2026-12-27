@@ -1,0 +1,76 @@
+{
+  "$defs": {
+    "Entry": {
+      "additionalProperties": false,
+      "properties": {
+        "blake3": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "bytes": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "path": {
+          "description": "Portable package-relative path with forward slashes.",
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "bytes",
+        "blake3"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "arch": {
+      "type": "string"
+    },
+    "engine_version": {
+      "type": "string"
+    },
+    "files": {
+      "items": {
+        "$ref": "#/$defs/Entry"
+      },
+      "type": "array"
+    },
+    "game_version": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9+_.-]+$",
+      "type": "string"
+    },
+    "os": {
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^[a-zA-Z0-9_-]+$",
+      "type": "string"
+    },
+    "schema_version": {
+      "format": "uint32",
+      "maximum": 1,
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "project_id",
+    "game_version",
+    "engine_version",
+    "os",
+    "arch",
+    "files"
+  ],
+  "title": "Manifest",
+  "type": "object"
+}

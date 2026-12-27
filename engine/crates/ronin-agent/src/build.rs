@@ -219,13 +219,34 @@ fn destination(root: &Path, out: &Path, bound: bool) -> Result<(PathBuf, bool)> 
             "E_PATH: expected local dist/"
         );
     }
-    fs::create_dir_all(base)?;
-    let path = base.canonicalize()?.join(out.file_name().unwrap());
     let project = root.canonicalize()?;
+    let full = std::path::absolute(base)?;
+    let mut nearest = full.as_path();
+    while !nearest.try_exists()? {
+        nearest = nearest.parent().context("E_PATH: output parent")?;
+    }
+    let mut folder = nearest.canonicalize()?;
+    for ancestor in folder.ancestors() {
+        ensure!(
+            !(ancestor.join("manifest.json").is_file()
+                && (ancestor.join("checksums.blake3").is_file()
+                    || ancestor.join("Content").is_dir())),
+            "E_CONFLICT: cannot build inside an existing release"
+        );
+    }
+    for item in full.strip_prefix(nearest)?.components() {
+        ensure!(
+            matches!(item, std::path::Component::Normal(_)),
+            "E_PATH: ambiguous new folder"
+        );
+        folder.push(item);
+    }
+    let path = folder.join(out.file_name().unwrap());
     ensure!(
         !path.starts_with(&project) || path.starts_with(project.join("dist")),
         "E_PATH: use dist/ for in-project releases"
     );
+    fs::create_dir_all(&folder)?;
     let empty = empty_or_absent(&path)?;
     Ok((path, empty))
 }
@@ -341,6 +362,11 @@ mod tests {
         assert_eq!(fs::read_to_string(out.join("user.txt"))?, "keep");
         assert!(destination(path, &path.join("another/child"), true).is_err());
         assert!(destination(path, &out.join("child"), true).is_ok());
+        fs::write(out.join("manifest.json"), "{}")?;
+        fs::write(out.join("checksums.blake3"), "seal")?;
+        assert!(destination(path, &out.join("child/nested"), false).is_err());
+        assert!(destination(path, &out.join("session"), true).is_err());
+        assert!(!out.join("child").exists());
         Ok(())
     }
     #[cfg(unix)]

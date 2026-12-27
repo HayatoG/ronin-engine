@@ -13,7 +13,10 @@ mod desktop;
 mod headless;
 mod inventory;
 mod journey;
+mod kit;
 mod live_swap;
+mod package;
+mod package_smoke;
 mod profile;
 mod regression;
 mod regression_c;
@@ -26,6 +29,16 @@ mod swaps;
 
 fn execute(command: &str) -> Result<Value> {
     match command {
+        "host-tools" => Ok(package::prepare()?.1),
+        "sdk" => {
+            let _ = package::prepare()?;
+            kit::verify()
+        }
+        "test-build" => agent::package_proof(&package::prepare()?.0),
+        "package-smoke" => package::smoke(),
+        "package" => package::deliver(Path::new(
+            &env::var_os("RONIN_DIST").unwrap_or_else(|| "dist".into()),
+        )),
         "test-creation-desktop" => creation::desktop(),
         "test-creation" => creation::verify(),
         "test-guide" => creation::guide(),

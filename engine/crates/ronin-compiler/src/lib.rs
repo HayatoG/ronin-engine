@@ -32,10 +32,12 @@ fn tools() -> Result<PathBuf> {
         } else if option_env!("RONIN_DISTRIBUTION").is_some() {
             // A staging build in target/release may use the local toolchain.
             // A moved SDK never consults the developer checkout.
-            let bin=exe.parent().context("E_PATH: compiler")?;
+            let bin = exe.parent().context("E_PATH: compiler")?;
             if bin.ends_with("target/release") {
                 bin.join("../../tools/ts")
-            } else {installed}
+            } else {
+                installed
+            }
         } else {
             Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tools/ts")
         }

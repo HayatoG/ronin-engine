@@ -534,3 +534,74 @@ pub fn verify() -> Result<Value> {
         "unverified":if second["capture"].is_null(){vec!["GPU capture (set RONIN_AGENT_GPU=1)"]}else{vec![]}}),
     )
 }
+
+/// Check MCP publication and idempotency using the actual optimized host
+/// executable. The reference CLI builds into an independent destination.
+pub fn package_proof(bin: &Path) -> Result<Value> {
+    let tmp = tempfile::tempdir()?;
+    let root = tmp.path().join("shrine");
+    crate::desktop::copy_dir(Path::new("examples/courtyard"), &root)?;
+    let cli = bin.join("ronin");
+    let mut mcp = Mcp::open(&cli, &root, false, false)?;
+    let open = request(&mut mcp, "ronin_project", json!({"request_id":"open"}))?;
+    let a = args("host", json!({"expected_revision":open["revision"]}));
+    reject(
+        &mut mcp,
+        "ronin_build",
+        args("old", json!({"expected_revision":"stale"})),
+        Some("E_REVISION_CONFLICT"),
+    )?;
+    let first = request(&mut mcp, "ronin_build", a.clone())?;
+    let cached = request(&mut mcp, "ronin_build", a.clone())?;
+    ensure!(
+        first == cached
+            && first["result"]["metrics"]["omitted_assets"]
+                .as_u64()
+                .is_some_and(|n| n >= 2),
+        "E_PACKAGE: session build receipt or dependency selection"
+    );
+    let mut other = a.clone();
+    other["game_version"] = json!("1.1.1");
+    reject(&mut mcp, "ronin_build", other, Some("E_IDEMPOTENCY"))?;
+    mcp.close()?;
+    let mut ro = Mcp::open(&cli, &root, true, false)?;
+    reject(&mut ro, "ronin_build", a, Some("E_CAPABILITY"))?;
+    ro.close()?;
+    let out = std::process::Command::new(&cli)
+        .current_dir(&root)
+        .args([
+            "build",
+            "--release",
+            "--target",
+            "host",
+            "--out",
+            "dist/other",
+            "--json",
+        ])
+        .output()?;
+    let value: Value = serde_json::from_slice(&out.stdout)?;
+    ensure!(
+        out.status.success()
+            && value["result"]["manifest_blake3"] == first["result"]["manifest_blake3"]
+            && std::fs::read(root.join("dist/host/manifest.json"))?
+                == std::fs::read(root.join("dist/other/manifest.json"))?,
+        "E_PACKAGE: CLI/MCP builds diverged {value}"
+    );
+    let source = root.join("src/main.ts");
+    std::fs::write(source, "const x: number = 'wrong';")?;
+    let bad = std::process::Command::new(&cli)
+        .current_dir(&root)
+        .args(["build", "--release", "--out", "dist/bad", "--json"])
+        .output()?;
+    let failure: Value = serde_json::from_slice(&bad.stdout)?;
+    ensure!(
+        !bad.status.success()
+            && failure["code"] == "E_TYPESCRIPT"
+            && !root.join("dist/bad").try_exists()?,
+        "E_PACKAGE: invalid source compiled {failure}"
+    );
+    ronin_project::distribution::verify(&root.join("dist/host"))?;
+    Ok(
+        json!({"ok":true,"identical":true,"cached":true,"stale_rejected":true,"read_only":true,"type_error":failure["code"],"build":first["result"]}),
+    )
+}

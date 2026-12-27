@@ -649,6 +649,41 @@
       "name": "ronin_replay"
     },
     {
+      "description": "Create a host release in dist/<request_id> with just the entry scene and its dependencies.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_revision": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "game_version": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "limit": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "project_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "request_id": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "project_id",
+          "expected_revision"
+        ],
+        "type": "object"
+      },
+      "name": "ronin_build"
+    },
+    {
       "description": "Profile one scenario without devices. Use the local CLI for native window profiles.",
       "inputSchema": {
         "additionalProperties": false,
