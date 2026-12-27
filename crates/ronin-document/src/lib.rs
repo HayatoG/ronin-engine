@@ -266,3 +266,5 @@ impl ForgeDocument {
         Ok(())
     }
 }
+
+pub mod recipe;
