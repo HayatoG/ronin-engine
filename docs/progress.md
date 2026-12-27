@@ -85,3 +85,9 @@ A suíte completa e o validador passaram. A [matriz de formatos](format-matrix.m
 O [consumidor independente](integration.md) passou em 5 testes runtime e 4 authoring. Os snapshots dos quatro modelos tiveram 1.711.348 bytes por modo e [diferença máxima zero](../.ronin/evidence/M12/parity.json). T16 rejeitou revisão trocada mantendo o modelo anterior. T17 conferiu cinco poses e a orientação de 600 triângulos. O Editor 6000.7.1f1 em SSD externo executou glTFast 6.21.0 em projeto isolado. Após corrigir o oráculo da amplitude do morph e da posição de referência do corpo, houve 6/6 em [EditMode](../.ronin/evidence/M12/unity/headless.json) e 6/6 com [Metal M4](../.ronin/evidence/M12/unity/summary.json). [Captura do baú](../.ronin/evidence/M12/unity/capture.png). O adaptador corrige sinais das tangentes dessa versão e cobre os colisores de caixa e LODs protegidos do corpus. A validação nativa de Linux e Windows permanece externa.
 
 [Comandos e relatório](../.ronin/evidence/M12/run-0M8BkQ/summary.json). Próxima ação — Empacotar Forge local, provar instalação offline e executar a transferência F1–F6.
+
+## M13 · Resultado comprovado
+
+Forge local 1.0.0 aprovado na [lista de liberação](release.md). [T18](../.ronin/evidence/M13/package.json) publicou o pacote macOS arm64 com 70 arquivos. [Teste com rede e repositório bloqueados](../.ronin/evidence/M13/offline.log) passou e b3sum confirmou [arquivo e conteúdo](../.ronin/evidence/M13/checksums.log). O [consumidor 1.0](../.ronin/evidence/M13/consumer/parity.json) reproduziu os dados sem divergência. Avisos locais cobrem a build CPU, com 13 textos pendentes apenas em dependências de outras plataformas ou opcionais. A distribuição permanece sem publicação, assinatura de distribuição ou notarização. [Contrato de transferência](engine-handoff.md).
+
+[Comandos e relatório](../.ronin/evidence/M13/run-HhTn9t/summary.json). Próxima ação — Conferir F1–F6 em compilação limpa e avançar diretamente para E00.

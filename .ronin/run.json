@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "revision": 14,
+  "revision": 15,
   "phase": "forge",
   "milestone": "M13",
   "status": "in_progress",
   "forge_root": ".",
   "engine_root": "engine",
   "last_verified": {
-    "milestone": "M12",
-    "input_hash": "591bc7ac0f574bb9c2e17491a2eaf96c209f4d066932438d091cf56d227c7200",
-    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask verify-consumer",
-    "evidence": ".ronin/evidence/M12/run-0M8BkQ/summary.json",
-    "digest": "691bc378b253172e11b266a87b19a583b85b67989178905b91bee0922a338e2d"
+    "milestone": "M13",
+    "input_hash": "6f179a6208b21bb03ea44cdd05f866675f0ac85e176fe95e99b7ae1ba84fbf5e",
+    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask package-smoke",
+    "evidence": ".ronin/evidence/M13/run-HhTn9t/summary.json",
+    "digest": "81cc6386a5af4321483918e52a258e484469c17d081cdbe92f30aa26e35c95a9"
   },
   "handoff": null,
-  "next_action": "Empacotar Forge local, provar instalação offline e executar a transferência F1–F6",
+  "next_action": "Conferir F1–F6 em compilação limpa e avançar diretamente para E00",
   "blocked_checks": [
     "Execução nativa em Linux e Windows não verificada"
   ]

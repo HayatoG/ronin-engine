@@ -1,0 +1,52 @@
+{
+  "arch": "aarch64",
+  "blocked_checks": [],
+  "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask package-smoke",
+  "commands": [
+    [
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    [
+      "check",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--locked",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--no-default-features",
+      "--locked"
+    ],
+    [
+      "xtask",
+      "package-smoke"
+    ]
+  ],
+  "error": null,
+  "input_hash": "6f179a6208b21bb03ea44cdd05f866675f0ac85e176fe95e99b7ae1ba84fbf5e",
+  "lockfile_hash": "f8ff45f397494ba3d57a03fd9a0f331f9ee05296b74fee42bc85889f3a3175e5",
+  "log": ".ronin/evidence/M13/run-HhTn9t/commands.log",
+  "log_hash": "8971ce77e378eb23c6f7fdf7c5d55da184a277d8e1818d40ecf570350d7729db",
+  "milestone": "M13",
+  "ok": true,
+  "os": "macos",
+  "schema_version": 1,
+  "source": "95a2fed69fd42e12264688ab6e5064902164e2d5"
+}
