@@ -1,0 +1,70 @@
+{
+  "$defs": {
+    "AssetSpec": {
+      "additionalProperties": false,
+      "description": "Paths use slash separators and are relative to the game root.",
+      "properties": {
+        "glb": {
+          "pattern": "\\.glb$",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "type": "string"
+        },
+        "license": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "manifest": {
+          "pattern": "\\.json$",
+          "type": "string"
+        },
+        "profile": {
+          "pattern": "^(game-static|game-character)$",
+          "type": "string"
+        },
+        "source": {
+          "pattern": "\\.(forge\\.json|glb)$",
+          "type": "string"
+        },
+        "source_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "source_hash",
+        "profile",
+        "license",
+        "glb",
+        "manifest"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "assets": {
+      "items": {
+        "$ref": "#/$defs/AssetSpec"
+      },
+      "type": "array"
+    },
+    "schema_version": {
+      "format": "uint32",
+      "maximum": 1,
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "assets"
+  ],
+  "title": "AssetManifest",
+  "type": "object"
+}

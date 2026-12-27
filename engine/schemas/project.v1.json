@@ -1,0 +1,112 @@
+{
+  "$defs": {
+    "Assets": {
+      "additionalProperties": false,
+      "properties": {
+        "manifest": {
+          "pattern": "\\.json$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "manifest"
+      ],
+      "type": "object"
+    },
+    "Gameplay": {
+      "additionalProperties": false,
+      "properties": {
+        "entry": {
+          "pattern": "\\.(rs|ts)$",
+          "type": "string"
+        },
+        "language": {
+          "pattern": "^(rust|typescript)$",
+          "type": "string"
+        },
+        "sdk_major": {
+          "format": "uint32",
+          "maximum": 1,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "language",
+        "entry",
+        "sdk_major"
+      ],
+      "type": "object"
+    },
+    "Header": {
+      "additionalProperties": false,
+      "properties": {
+        "entry_scene": {
+          "pattern": "\\.scene\\.json$",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "type": "string"
+        },
+        "schema_version": {
+          "format": "uint32",
+          "maximum": 1,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "entry_scene"
+      ],
+      "type": "object"
+    },
+    "Simulation": {
+      "additionalProperties": false,
+      "properties": {
+        "seed": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "tick_hz": {
+          "format": "uint32",
+          "maximum": 60,
+          "minimum": 60,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "tick_hz",
+        "seed"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "assets": {
+      "$ref": "#/$defs/Assets"
+    },
+    "gameplay": {
+      "$ref": "#/$defs/Gameplay"
+    },
+    "project": {
+      "$ref": "#/$defs/Header"
+    },
+    "simulation": {
+      "$ref": "#/$defs/Simulation"
+    }
+  },
+  "required": [
+    "project",
+    "simulation",
+    "gameplay",
+    "assets"
+  ],
+  "title": "ProjectFile",
+  "type": "object"
+}

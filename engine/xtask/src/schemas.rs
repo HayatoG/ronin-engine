@@ -1,33 +1,49 @@
-use anyhow::{ensure,Result};
-use serde_json::{Value,json};
-use std::{fs,path::Path,collections::BTreeMap};
+use anyhow::{Result, ensure};
+use serde_json::{Value, json};
+use std::{collections::BTreeMap, fs, path::Path};
 
-fn definitions()->BTreeMap<String,Value>{
-    let mut table=ronin_project::schemas();
+fn definitions() -> BTreeMap<String, Value> {
+    let mut table = ronin_project::schemas();
     table.extend(ronin_scene::schemas());
-    table.insert("input.v1".into(),json!(schemars::schema_for!(ronin_core::InputFrame)));
+    table.insert(
+        "input.v1".into(),
+        json!(schemars::schema_for!(ronin_core::InputFrame)),
+    );
     table
 }
-pub fn run(write:bool)->Result<Value>{
-    let dir=Path::new("schemas");
-    if write {fs::create_dir_all(dir)?;}
-    let mut output=BTreeMap::new();
-    for (name,schema) in definitions(){
-        let entry=format!("{name}.json");
-        let path=dir.join(&entry);
-        ensure!(schema["$schema"].is_string(),"E_SCHEMA: unknown dialect {name}");
-        let mut bytes=serde_json::to_vec_pretty(&schema)?;
-        bytes.push(b'\n');
-        if write{fs::write(&path,&bytes)?;}
-        ensure!(fs::read(&path)?==bytes,"E_SCHEMA: stale {entry}, run cargo xtask schemas");
-        output.insert(entry,blake3::hash(&bytes).to_hex().to_string());
+pub fn run(write: bool) -> Result<Value> {
+    let dir = Path::new("schemas");
+    if write {
+        fs::create_dir_all(dir)?;
     }
-    if !write{
-        for file in fs::read_dir(dir)?{
-            let name=file?.file_name().to_string_lossy().into_owned();
-            ensure!(!name.ends_with(".json")||output.contains_key(&name),"E_SCHEMA: unexpected {name}");
+    let mut output = BTreeMap::new();
+    for (name, schema) in definitions() {
+        let entry = format!("{name}.json");
+        let path = dir.join(&entry);
+        ensure!(
+            schema["$schema"].is_string(),
+            "E_SCHEMA: unknown dialect {name}"
+        );
+        let mut bytes = serde_json::to_vec_pretty(&schema)?;
+        bytes.push(b'\n');
+        if write {
+            fs::write(&path, &bytes)?;
         }
-        crate::cargo::integration("ronin-cli","projects")?;
+        ensure!(
+            fs::read(&path)? == bytes,
+            "E_SCHEMA: stale {entry}, run cargo xtask schemas"
+        );
+        output.insert(entry, blake3::hash(&bytes).to_hex().to_string());
+    }
+    if !write {
+        for file in fs::read_dir(dir)? {
+            let name = file?.file_name().to_string_lossy().into_owned();
+            ensure!(
+                !name.ends_with(".json") || output.contains_key(&name),
+                "E_SCHEMA: unexpected {name}"
+            );
+        }
+        crate::cargo::integration("ronin-cli", "projects")?;
     }
     Ok(json!({"ok":true,"schemas":output}))
 }

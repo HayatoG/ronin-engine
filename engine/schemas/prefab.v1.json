@@ -1,0 +1,461 @@
+{
+  "$defs": {
+    "Entity": {
+      "additionalProperties": false,
+      "properties": {
+        "children": {
+          "items": {
+            "$ref": "#/$defs/Entity"
+          },
+          "type": "array"
+        },
+        "components": {
+          "additionalProperties": false,
+          "default": {},
+          "properties": {
+            "Animator": {
+              "additionalProperties": false,
+              "properties": {
+                "autoplay": {
+                  "type": "boolean"
+                },
+                "clip": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "Camera": {
+              "additionalProperties": false,
+              "properties": {
+                "far_m": {
+                  "maximum": 100000000.0,
+                  "minimum": 0.00001,
+                  "type": "number"
+                },
+                "follow": {
+                  "minLength": 1,
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "fov_deg": {
+                  "maximum": 179,
+                  "minimum": 1,
+                  "type": "number"
+                },
+                "near_m": {
+                  "maximum": 100000000.0,
+                  "minimum": 0.00001,
+                  "type": "number"
+                }
+              },
+              "type": "object"
+            },
+            "Collider": {
+              "additionalProperties": false,
+              "properties": {
+                "source": {
+                  "enum": [
+                    "asset",
+                    "box",
+                    "sphere",
+                    "capsule",
+                    "convex"
+                  ],
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "Interaction": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "range_m": {
+                  "maximum": 1000000.0,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "target": {
+                  "minLength": 1,
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "type": "object"
+            },
+            "Light": {
+              "additionalProperties": false,
+              "properties": {
+                "color": {
+                  "items": {
+                    "maximum": 1,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                "intensity": {
+                  "maximum": 1000000000.0,
+                  "minimum": 0,
+                  "type": "number"
+                }
+              },
+              "type": "object"
+            },
+            "Parent": {
+              "additionalProperties": false,
+              "properties": {
+                "entity": {
+                  "minLength": 1,
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "type": "object"
+            },
+            "Renderable": {
+              "additionalProperties": false,
+              "properties": {
+                "asset": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "RigidBody": {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "static",
+                    "dynamic",
+                    "kinematic"
+                  ],
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "mass_kg": {
+                  "maximum": 1000000000000.0,
+                  "minimum": 1e-6,
+                  "type": "number"
+                }
+              },
+              "type": "object"
+            },
+            "Script": {
+              "additionalProperties": false,
+              "properties": {
+                "module": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "Tag": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "Transform": {
+              "additionalProperties": false,
+              "properties": {
+                "rotation_xyzw": {
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "type": "array"
+                },
+                "scale": {
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                "translation": {
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                }
+              },
+              "type": "object"
+            }
+          },
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "prefab": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "children": {
+      "items": {
+        "$ref": "#/$defs/Entity"
+      },
+      "type": "array"
+    },
+    "components": {
+      "additionalProperties": false,
+      "default": {},
+      "properties": {
+        "Animator": {
+          "additionalProperties": false,
+          "properties": {
+            "autoplay": {
+              "type": "boolean"
+            },
+            "clip": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "Camera": {
+          "additionalProperties": false,
+          "properties": {
+            "far_m": {
+              "maximum": 100000000.0,
+              "minimum": 0.00001,
+              "type": "number"
+            },
+            "follow": {
+              "minLength": 1,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fov_deg": {
+              "maximum": 179,
+              "minimum": 1,
+              "type": "number"
+            },
+            "near_m": {
+              "maximum": 100000000.0,
+              "minimum": 0.00001,
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "Collider": {
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "enum": [
+                "asset",
+                "box",
+                "sphere",
+                "capsule",
+                "convex"
+              ],
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "Interaction": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "range_m": {
+              "maximum": 1000000.0,
+              "minimum": 0,
+              "type": "number"
+            },
+            "target": {
+              "minLength": 1,
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "Light": {
+          "additionalProperties": false,
+          "properties": {
+            "color": {
+              "items": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "intensity": {
+              "maximum": 1000000000.0,
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "Parent": {
+          "additionalProperties": false,
+          "properties": {
+            "entity": {
+              "minLength": 1,
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "Renderable": {
+          "additionalProperties": false,
+          "properties": {
+            "asset": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "RigidBody": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "static",
+                "dynamic",
+                "kinematic"
+              ],
+              "minLength": 1,
+              "type": "string"
+            },
+            "mass_kg": {
+              "maximum": 1000000000000.0,
+              "minimum": 1e-6,
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "Script": {
+          "additionalProperties": false,
+          "properties": {
+            "module": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "Tag": {
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "Transform": {
+          "additionalProperties": false,
+          "properties": {
+            "rotation_xyzw": {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "type": "array"
+            },
+            "scale": {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "translation": {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "extends": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "prefab_id": {
+      "type": "string"
+    },
+    "schema_version": {
+      "format": "uint32",
+      "maximum": 1,
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "prefab_id"
+  ],
+  "title": "Prefab",
+  "type": "object"
+}

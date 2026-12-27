@@ -12,20 +12,25 @@ struct Cli {
     json: bool,
     #[command(subcommand)]
     action: Action,
-    #[arg(long,global=true,default_value=".")]
-    root:PathBuf,
+    #[arg(long, global = true, default_value = ".")]
+    root: PathBuf,
 }
 #[derive(Subcommand)]
 enum Action {
     /// List available operations, profiles and limits
     Capabilities,
     /// Generate a project inside a fresh directory
-    New { path:PathBuf, #[arg(long,default_value="empty")]template:String },
+    New {
+        path: PathBuf,
+        #[arg(long, default_value = "empty")]
+        template: String,
+    },
     /// Check a project, its sources, all scenes and runtime references
     Check,
     /// Query the initial world or one persistent entity
     Inspect {
-        #[arg(long,conflicts_with="component")]scene:Option<String>,
+        #[arg(long, conflicts_with = "component")]
+        scene: Option<String>,
         #[arg(long)]
         entity: Option<String>,
         /// Describe a registered component and its editable fields
@@ -47,18 +52,21 @@ enum Action {
     },
 }
 
-fn run(root:&std::path::Path,action: Action) -> Result<Value> {
+fn run(root: &std::path::Path, action: Action) -> Result<Value> {
     match action {
-        Action::New{path,template}=>agent::project::create(&root.join(path),&template),
-        Action::Check=>agent::project::check(root),
+        Action::New { path, template } => agent::project::create(&root.join(path), &template),
+        Action::Check => agent::project::check(root),
         Action::Capabilities => Ok(agent::capabilities()),
         Action::Inspect {
-            entity,scene,
+            entity,
+            scene,
             seed,
             component,
         } => match component {
             Some(name) => agent::component(&name),
-            None if scene.is_some()||root.join("ronin.toml").exists()=>agent::project::inspect(root,scene.as_deref(),entity.as_deref()),
+            None if scene.is_some() || root.join("ronin.toml").exists() => {
+                agent::project::inspect(root, scene.as_deref(), entity.as_deref())
+            }
             None => agent::inspect(seed, entity.as_deref()),
         },
         Action::Simulate {
@@ -68,7 +76,7 @@ fn run(root:&std::path::Path,action: Action) -> Result<Value> {
 }
 fn main() -> ExitCode {
     let (compact, result) = match Cli::try_parse() {
-        Ok(args) => (args.json, run(&args.root,args.action)),
+        Ok(args) => (args.json, run(&args.root, args.action)),
         Err(error) if !error.use_stderr() => {
             print!("{error}");
             return ExitCode::SUCCESS;
