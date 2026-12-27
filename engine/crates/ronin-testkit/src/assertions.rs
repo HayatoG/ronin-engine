@@ -34,6 +34,16 @@ pub enum Assertion {
         name: String,
         equals: u32,
     },
+    /// A script-defined item has zero units until first granted.
+    ItemAtEnd {
+        name: String,
+        equals: u32,
+    },
+    /// A script-defined flag is false until set.
+    CustomFlagAtEnd {
+        name: String,
+        equals: bool,
+    },
     ContactSeen {
         /// Choose one exact part name or one entity ID.
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -55,6 +65,10 @@ struct Snapshot<'a> {
     #[serde(borrow)]
     flags: BTreeMap<&'a str, bool>,
     inventory: BTreeMap<&'a str, u32>,
+    #[serde(default)]
+    items: BTreeMap<&'a str, u32>,
+    #[serde(default)]
+    custom_flags: BTreeMap<&'a str, bool>,
     events: Vec<&'a str>,
     position: [f32; 3],
     contacts: Vec<&'a str>,
@@ -71,7 +85,10 @@ impl Assertion {
             } => (from_tick.unwrap_or(1), to_tick.unwrap_or(last)),
             Self::FlagThroughout { .. } => (1, last),
             Self::FlagAtTick { tick, .. } => (*tick, *tick),
-            Self::FlagAtEnd { .. } | Self::InventoryAtEnd { .. } => (last, last),
+            Self::FlagAtEnd { .. }
+            | Self::InventoryAtEnd { .. }
+            | Self::ItemAtEnd { .. }
+            | Self::CustomFlagAtEnd { .. } => (last, last),
         }
     }
 
@@ -87,6 +104,15 @@ impl Assertion {
             | Self::FlagAtEnd { name, .. }
             | Self::FlagAtTick { name, .. }
             | Self::InventoryAtEnd { name, .. } => Some(name),
+            Self::ItemAtEnd { name, .. } | Self::CustomFlagAtEnd { name, .. } => {
+                ensure!(
+                    super::valid_id(name)
+                        && name.len() <= 64
+                        && !matches!(name.as_str(), "__proto__" | "constructor" | "prototype"),
+                    "E_ASSERTION_NAME: invalid script identifier {name:?}"
+                );
+                Some(name)
+            }
             Self::ContactSeen { name, entity, .. } => {
                 ensure!(
                     name.is_some() != entity.is_some(),
@@ -162,6 +188,18 @@ impl Assertion {
                     .get(name.as_str())
                     .with_context(|| format!("E_SNAPSHOT: missing flag {name} at tick {start}"))?;
                 json!(flag)
+            }
+            Self::ItemAtEnd { name, .. } => {
+                json!(range[0].items.get(name.as_str()).copied().unwrap_or(0))
+            }
+            Self::CustomFlagAtEnd { name, .. } => {
+                json!(
+                    range[0]
+                        .custom_flags
+                        .get(name.as_str())
+                        .copied()
+                        .unwrap_or(false)
+                )
             }
             Self::InventoryAtEnd { name, .. } => {
                 let count = range[0].inventory.get(name.as_str()).with_context(|| {

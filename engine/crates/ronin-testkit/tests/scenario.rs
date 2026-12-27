@@ -212,3 +212,67 @@ fn temporary_open_and_early_denial_must_fail() -> Result<()> {
     assert!(gate.evaluate(&trace).is_err());
     Ok(())
 }
+
+#[test]
+fn script_assertions_use_only_final_custom_values_and_default_missing_entries() -> Result<()> {
+    let mut doc = scenario();
+    doc["assertions"] = json!([
+        {"kind":"item_at_end","name":"gem","equals":3},
+        {"kind":"custom_flag_at_end","name":"lit","equals":true},
+        {"kind":"item_at_end","name":"coin","equals":0},
+        {"kind":"custom_flag_at_end","name":"alarm","equals":false}
+    ]);
+    let run: Scenario = serde_json::from_value(doc.clone())?;
+    assert_eq!(serde_json::to_value(&run)?["assertions"], doc["assertions"]);
+    let mut trace = samples(run.max_ticks);
+    trace[4]["items"] = json!({"coin":5});
+    trace[4]["custom_flags"] = json!({"alarm":true});
+    let report = run.evaluate(&trace)?;
+    assert_eq!(report["code"], "E_ASSERTION");
+    assert_eq!(report["assertions"][0]["actual"], 0);
+    assert_eq!(report["assertions"][1]["actual"], false);
+    trace[5]["items"] = json!({"gem":3});
+    trace[5]["custom_flags"] = json!({"lit":true});
+    let report = run.evaluate(&trace)?;
+    assert_eq!(report["code"], "OK");
+    for row in report["assertions"].as_array().unwrap() {
+        assert_eq!(row["from_tick"], run.max_ticks);
+        assert_eq!(row["to_tick"], run.max_ticks);
+        assert_eq!(row["actual"], row["equals"]);
+    }
+    Ok(())
+}
+
+#[test]
+fn defaults_do_not_hide_bad_observations_or_typos_in_fixed_fields() -> Result<()> {
+    let mut doc = scenario();
+    doc["assertions"] = json!([
+        {"kind":"item_at_end","name":"coin","equals":0},
+        {"kind":"custom_flag_at_end","name":"alarm","equals":false}
+    ]);
+    let run: Scenario = serde_json::from_value(doc.clone())?;
+    for (field, bad) in [
+        ("items", json!({"coin":-1})),
+        ("items", json!({"coin":4294967296_u64})),
+        ("custom_flags", json!({"alarm":0})),
+        ("custom_flags", Value::Null),
+    ] {
+        let mut trace = samples(run.max_ticks);
+        trace[0][field] = bad;
+        let err = run.evaluate(&trace).unwrap_err();
+        assert!(err.to_string().contains("E_SNAPSHOT"));
+    }
+    for assertion in [
+        json!({"kind":"inventory_at_end","name":"seel","equals":0}),
+        json!({"kind":"flag_at_end","name":"gate_opne","equals":false}),
+    ] {
+        doc["assertions"] = json!([assertion]);
+        let fixed: Scenario = serde_json::from_value(doc.clone())?;
+        let mut trace = samples(fixed.max_ticks);
+        trace[5]["items"] = json!({"seel":0});
+        trace[5]["custom_flags"] = json!({"gate_opne":false});
+        let err = fixed.evaluate(&trace).unwrap_err();
+        assert!(err.to_string().contains("E_SNAPSHOT"));
+    }
+    Ok(())
+}
