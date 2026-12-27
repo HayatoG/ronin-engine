@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "project_id": "courtyard",
+  "request_id": "codex-widen-narrow-01",
+  "expected_revision": "a5e97f7991f27d034271de43c99cd4cc90c634ecb84d641ac695eb0c372cd368",
+  "operations": [
+    {
+      "op": "forge.set_parameter",
+      "asset_id": "narrow",
+      "expected_asset_revision": "rev_6beff39573daaf155e43d9565737c8e4b12215e98017287218fa9109a5e11e46",
+      "parameter": "clear_width_m",
+      "value": 0.9
+    },
+    {
+      "op": "asset.rebuild_and_bind",
+      "asset_id": "narrow",
+      "scope": "all_instances"
+    }
+  ]
+}

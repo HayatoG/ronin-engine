@@ -1,5 +1,5 @@
 use anyhow::{Context, Result, ensure};
-pub use ronin_authoring::{Batch, Mode, Operation, inspect, schema};
+pub use ronin_authoring::{Batch, Mode, Operation, inspect, schema,journal::Journal,reconcile::reconcile};
 use serde_json::{Value, json};
 use std::{io::Read, path::Path};
 

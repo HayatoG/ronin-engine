@@ -1,4 +1,5 @@
 mod ipc;
+mod qa;
 mod mcp;
 mod replay;
 mod view;
@@ -59,6 +60,8 @@ enum Action {
     Plan(BatchPath),
     /// Apply a batch with an expected revision
     Apply(BatchPath),
+    /// Plan two edits on a private copy and report overlapping values
+    Reconcile{#[arg(long)] left:PathBuf,#[arg(long)]right:PathBuf,#[arg(long)]request_id:String},
     /// Restore the previous authored documents
     Undo(History),
     /// Reapply the last undone batch
@@ -143,15 +146,10 @@ enum Action {
         #[arg(long)]
         entity: Option<String>,
     },
-    /// Evaluate an input-only scenario from tests/
-    Test {
-        #[arg(long)]
-        scenario: String,
-        #[arg(long)]
-        seed: Option<u64>,
-        #[arg(long)]
-        headless: bool,
-    },
+    /// Evaluate a scenario or run the regression suite across a range of seeds
+    Test(qa::Test),
+    #[command(hide=true)]
+    QaCase(qa::Case),
     /// Step a game or the reference world without opening devices
     Simulate {
         #[arg(long,conflicts_with_all=["ticks","input"])]
@@ -302,8 +300,10 @@ fn run(root: &std::path::Path, action: Action) -> Result<Value> {
             }
             None => agent::inspect(seed, entity.as_deref()),
         },
-        Action::Test { scenario, seed, .. }
-        | Action::Simulate {
+        Action::Test(test)=>test.run(root),
+        Action::QaCase(case)=>case.run(root),
+        Action::Reconcile{left,right,request_id}=>author::reconcile(root,&author::parse(author::read(&left)?,false)?,&author::parse(author::read(&right)?,false)?,&request_id),
+        Action::Simulate {
             scenario: Some(scenario),
             seed,
             ..

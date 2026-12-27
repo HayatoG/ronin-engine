@@ -21,7 +21,7 @@ pub const SEED: u64 = 48291;
 
 pub fn capabilities() -> Value {
     json!({"name":"ronin","version":env!("CARGO_PKG_VERSION"),"profiles":["sim","capture","desktop"],
-        "commands":["capabilities","new","check","inspect","simulate","test","capture","observe","sheet","diff","play","compile","sandbox","forge","plan","apply","undo","redo","mcp","rpc","schema","completions","codex-config","example","preview","record","replay"],"templates":["empty","third-person","courtyard"],"tick_hz":60,"max_ticks":MAX_TICKS,
+        "commands":["capabilities","new","check","inspect","simulate","test","capture","observe","sheet","diff","play","compile","sandbox","forge","plan","apply","reconcile","undo","redo","mcp","rpc","schema","completions","codex-config","example","preview","record","replay"],"templates":["empty","third-person","courtyard"],"tick_hz":60,"max_ticks":MAX_TICKS,
         "components":ronin_world::registry().as_object().unwrap().keys().collect::<Vec<_>>(),"max_input_bytes":MAX_INPUT_BYTES,"input_ticks":"one_based","headless":true})
 }
 
@@ -122,7 +122,7 @@ pub fn reply(result: Result<Value>) -> (u8, Value) {
                     json!([{"code":value["code"],"details":value["measurements"]}]);
             }
             response["result"] = value;
-            if pass { 0 } else { 4 }
+            if pass { 0 } else if matches!(response["code"].as_str(),Some("E_RECONCILE_CONFLICT"|"E_REVISION_CONFLICT")){5}else{ 4 }
         }
         Err(e) => {
             let message = format!("{e:#}");
@@ -152,7 +152,7 @@ pub fn reply(result: Result<Value>) -> (u8, Value) {
                 | "E_REVISION"
                 | "E_REVISION_CONFLICT"
                 | "E_STALE_SESSION"
-                | "E_IDEMPOTENCY" => 5,
+                | "E_RECONCILE_CONFLICT" | "E_IDEMPOTENCY" => 5,
                 "E_CANCELLED" | "E_LIMIT" | "E_IO" | "E_TIMEOUT" => 6,
                 "E_INTERNAL" => 7,
                 _ => 4,

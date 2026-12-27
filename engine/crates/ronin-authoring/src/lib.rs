@@ -1,6 +1,7 @@
 //! Single editing entry point for CLI, IPC and MCP. A journal holds a private
 //! project until the entire requested revision has been validated.
 pub mod journal;
+pub mod reconcile;
 pub mod scene;
 mod validate;
 

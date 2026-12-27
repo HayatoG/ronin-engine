@@ -3,6 +3,7 @@
 
 mod assertions;
 mod run;
+pub mod qa;
 pub use run::Run;
 
 use anyhow::{Context, Result, ensure};
