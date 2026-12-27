@@ -71,6 +71,8 @@ ronin-compiler = { path = "crates/ronin-compiler" }
 rquickjs="0.15"
 sourcemap="9"
 
+ronin-authoring = { path = "crates/ronin-authoring" }
+
 [profile.dev]
 debug = 1
 

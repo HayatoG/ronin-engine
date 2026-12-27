@@ -2680,6 +2680,7 @@ dependencies = [
  "blake3",
  "glam 0.30.10",
  "ronin-assets",
+ "ronin-authoring",
  "ronin-compiler",
  "ronin-core",
  "ronin-forge-bridge",
@@ -2754,6 +2755,28 @@ dependencies = [
  "ronin-sim",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "ronin-authoring"
+version = "1.0.0-rc.1"
+dependencies = [
+ "anyhow",
+ "blake3",
+ "glam 0.30.10",
+ "ronin-asset",
+ "ronin-assets",
+ "ronin-core",
+ "ronin-forge-bridge",
+ "ronin-game",
+ "ronin-project",
+ "ronin-scene",
+ "ronin-sim",
+ "ronin-world",
+ "schemars",
+ "serde",
+ "serde_json",
+ "tempfile",
 ]
 
 [[package]]
@@ -2862,6 +2885,7 @@ name = "ronin-forge-bridge"
 version = "1.0.0-rc.1"
 dependencies = [
  "anyhow",
+ "blake3",
  "glam 0.30.10",
  "ronin-asset",
  "ronin-asset-io",
@@ -2869,6 +2893,8 @@ dependencies = [
  "ronin-fixtures",
  "ronin-forge",
  "ronin-gltf",
+ "schemars",
+ "serde",
  "serde_json",
  "tempfile",
 ]
@@ -4588,6 +4614,7 @@ dependencies = [
  "ronin-animation",
  "ronin-asset",
  "ronin-assets",
+ "ronin-authoring",
  "ronin-compiler",
  "ronin-core",
  "ronin-forge-bridge",
