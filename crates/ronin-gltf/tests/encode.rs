@@ -12,6 +12,7 @@ fn scene() -> AssetBundle {
         indices: vec![0, 1, 2],
         extra_uvs: vec![],
         material: Some(0),
+        ..Default::default()
     };
     AssetBundle {
         revision: "r001".into(),
@@ -171,5 +172,143 @@ fn embedded_surface_is_lossless_and_validates_uv_bindings() -> Result<()> {
     let start = view["byteOffset"].as_u64().unwrap() as usize;
     let len = view["byteLength"].as_u64().unwrap() as usize;
     assert_eq!(raw.bin[start..start + len], png);
+    Ok(())
+}
+
+fn rigged() -> AssetBundle {
+    use ronin_asset::{Clip, Influences, Interpolation, Morph, Skin, Track, TrackValues};
+    let mut nodes = Vec::new();
+    for i in 0usize..8 {
+        nodes.push(Node {
+            id: format!("joint_{i}"),
+            parent: i.checked_sub(1),
+            translation: if i == 4 { [0., 0., 2.] } else { [0.; 3] },
+            ..Default::default()
+        });
+    }
+    nodes.push(Node {
+        id: "character".into(),
+        mesh: Some(0),
+        skin: Some(0),
+        weights: vec![0.],
+        ..Default::default()
+    });
+    let mut inverse_bind_matrices = vec![glam::Mat4::IDENTITY.to_cols_array(); 8];
+    inverse_bind_matrices[7][14] = 1.;
+    let skin = Skin {
+        id: "rig".into(),
+        skeleton: Some(0),
+        joints: (0..8).collect(),
+        inverse_bind_matrices,
+    };
+    let primitive = Primitive {
+        positions: vec![[1., 0., 0.], [0., 1., 0.], [0., 0., 0.]],
+        morphs: vec![Morph {
+            positions: vec![[1., 0., 0.], [0.; 3], [0.; 3]],
+            ..Default::default()
+        }],
+        influences: vec![
+            Influences {
+                joints: vec![[0, 1, 2, 3]; 3],
+                weights: vec![[0.125; 4]; 3],
+            },
+            Influences {
+                joints: vec![[4, 5, 6, 7]; 3],
+                weights: vec![[0.125; 4]; 3],
+            },
+        ],
+        ..Default::default()
+    };
+    let c = std::f32::consts::FRAC_1_SQRT_2;
+    let mut clip = Clip::rotation(
+        "turn",
+        0,
+        vec![0., 2.],
+        vec![[0., 0., 0., 1.], [0., 0., c, c]],
+    );
+    clip.tracks.push(Track {
+        node: 8,
+        times: vec![0., 2.],
+        interpolation: Interpolation::CubicSpline,
+        values: TrackValues::Weights(vec![
+            vec![0.],
+            vec![0.],
+            vec![1.],
+            vec![0.],
+            vec![1.],
+            vec![0.],
+        ]),
+    });
+    AssetBundle {
+        nodes,
+        clips: vec![clip],
+        skins: vec![skin],
+        meshes: vec![Mesh {
+            id: "body".into(),
+            primitives: vec![primitive.clone(), primitive],
+        }],
+        ..Default::default()
+    }
+}
+
+#[test]
+fn rig_and_cubic_morph_export_every_influence_set() -> Result<()> {
+    let b = rigged();
+    let glb = encode(&b)?;
+    let (doc, raw) = borrowed(&glb)?;
+    let typed: gltf_json::Root = serde_json::from_slice(raw.json)?;
+    assert_eq!(typed.animations.len(), 1);
+    assert_eq!(typed.skins[0].joints.len(), 8);
+    let keys = doc["animations"][0]["samplers"][1]["input"]
+        .as_u64()
+        .unwrap() as usize;
+    assert_eq!(doc["accessors"][keys]["min"], json!([0.0]));
+    assert_eq!(doc["accessors"][keys]["max"], json!([2.0]));
+    assert_eq!(
+        doc["animations"][0]["samplers"][1]["interpolation"],
+        "CUBICSPLINE"
+    );
+    assert_eq!(doc["nodes"][8]["skin"], 0);
+    let pose = b.sample(0, 1.)?;
+    for index in 0..2 {
+        let attrs = &doc["meshes"][0]["primitives"][index]["attributes"];
+        let j = attrs["JOINTS_1"].as_u64().unwrap() as usize;
+        let w = attrs["WEIGHTS_1"].as_u64().unwrap() as usize;
+        assert_eq!(
+            accessor(&doc, raw.bin, j)?.rows().next().unwrap(),
+            [4, 0, 5, 0, 6, 0, 7, 0]
+        );
+        assert_eq!(accessor(&doc, raw.bin, w)?.count, 3);
+        let [x, y, z] = b.deformed_positions(&pose, 8, index)?[0];
+        // The cubic weight is 0.75, before a 45° rotation about +Z.
+        // Four joints add 2 m and the last inverse bind contributes 1/8 m.
+        let expected = 1.75 * std::f32::consts::FRAC_1_SQRT_2;
+        assert!(
+            (x - expected).abs() < 1e-5 && (y - expected).abs() < 1e-5 && (z - 1.125).abs() < 1e-5
+        );
+    }
+    Ok(())
+}
+
+#[test]
+fn rejects_dropped_or_invalid_influences_and_morphs() -> Result<()> {
+    for mutate in [
+        |b: &mut AssetBundle| b.meshes[0].primitives[0].influences.truncate(1),
+        |b: &mut AssetBundle| b.meshes[0].primitives[0].influences[1].joints[0][2] = 8,
+        |b: &mut AssetBundle| b.meshes[0].primitives[0].morphs.clear(),
+        |b: &mut AssetBundle| b.meshes[0].primitives[0].morphs[0].positions.clear(),
+        |b: &mut AssetBundle| b.skins[0].inverse_bind_matrices.truncate(1),
+        |b: &mut AssetBundle| b.skins[0].joints[0] = 1,
+        |b: &mut AssetBundle| b.skins[0].skeleton = Some(7),
+        |b: &mut AssetBundle| b.nodes[8].weights.push(0.),
+    ] {
+        let mut b = rigged();
+        mutate(&mut b);
+        assert!(encode(&b).is_err());
+    }
+    let mut b = rigged();
+    b.skins[0].inverse_bind_matrices.clear();
+    let pose = b.sample(0, 1.)?;
+    assert!((b.deformed_positions(&pose, 8, 0)?[0][2] - 1.).abs() < 1e-5);
     Ok(())
 }
