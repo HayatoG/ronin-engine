@@ -32,12 +32,31 @@ fn clean_templates_and_stable_scene_ids() {
         } else {
             assert!(map["result"]["entities"]["player"].is_object());
         }
-        if template == "courtyard" {
+        if template != "empty" {
             assert!(root.join("src/main.ts").is_file());
             assert!(root.join("scripts/game.json").is_file());
             assert!(!root.join("src/main.rs").exists());
-            let result = run(&root, &["test", "--scenario", "complete_run"], true);
+            let scenario = if template == "courtyard" {
+                "complete_run"
+            } else {
+                "walk"
+            };
+            let result = run(&root, &["test", "--scenario", scenario], true);
             assert_eq!(result["result"]["ok"], true);
+            if template == "third-person" {
+                assert_eq!(checked["result"]["assets"], 3);
+                assert_eq!(map["result"]["entities"]["player"]["asset"], "ronin");
+                assert_eq!(map["result"]["entities"]["ground"]["asset"], "floor");
+                let state = &result["result"]["final"];
+                assert_eq!(state["objective"], "Explore o jardim");
+                assert_eq!(state["grounded"], true);
+                assert!(
+                    state["position"][2].as_f64().unwrap().abs() < 0.01,
+                    "{state}"
+                );
+                assert_eq!(state["walking"], false);
+                assert_eq!(result["result"]["events"], json!([]));
+            }
         } else {
             let program = root.join("src/main.rs");
             let test = folder

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "walk",
+  "fixture": "main",
+  "seed": 48291,
+  "max_ticks": 65,
+  "inputs": [
+    { "tick": 1, "action": "move_y", "value": 1 },
+    { "tick": 61, "action": "move_y", "value": 0 }
+  ],
+  "assertions": [
+    { "kind": "contact_seen", "entity": "ground", "equals": true },
+    { "kind": "contact_seen", "entity": "boundary", "equals": false }
+  ]
+}

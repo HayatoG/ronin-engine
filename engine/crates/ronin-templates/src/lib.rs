@@ -68,7 +68,7 @@ pub fn create(root: &Path, template: &str) -> Result<()> {
         let config = include_str!("../templates/ronin.toml")
             .replace("@id@", &id)
             .replace("@scene@", entry);
-        let config = if template == "courtyard" {
+        let config = if template != "empty" {
             config
                 .replace("src/main.rs", "src/main.ts")
                 .replace(r#""rust""#, r#""typescript""#)
@@ -81,32 +81,50 @@ pub fn create(root: &Path, template: &str) -> Result<()> {
             include_str!("../templates/AGENTS.md"),
         )?;
         fs::write(dir.join(".gitignore"), "/.ronin/\n/dist/\n/target/\n")?;
-        let (rules, actions) = if template == "empty" {
-            (
-                include_str!("../templates/empty.rs"),
-                "{\"schema_version\":1,\"actions\":{}}\n",
-            )
-        } else {
-            (
-                include_str!("../templates/controller.rs"),
-                include_str!("../templates/actions.json"),
-            )
-        };
-        if template == "courtyard" {
-            fs::create_dir_all(dir.join("scripts"))?;
-            fs::write(dir.join("src/main.ts"), ronin_sdk::COURTYARD)?;
-            fs::write(
-                dir.join("scripts/game.json"),
-                include_bytes!("../../../examples/courtyard/scripts/game.json"),
-            )?;
-        } else {
+        if template == "empty" {
             fs::write(
                 dir.join("Cargo.toml"),
                 include_str!("../templates/Cargo.toml.in"),
             )?;
-            fs::write(dir.join("src/main.rs"), rules)?;
+            fs::write(
+                dir.join("src/main.rs"),
+                include_str!("../templates/empty.rs"),
+            )?;
+            write_json(
+                dir,
+                "input/actions.json",
+                &json!({"schema_version":1,"actions":{}}),
+            )?;
+        } else {
+            fs::create_dir(dir.join("scripts"))?;
+            fs::write(
+                dir.join("input/actions.json"),
+                include_str!("../templates/actions.json"),
+            )?;
+            if template == "courtyard" {
+                fs::write(dir.join("src/main.ts"), ronin_sdk::COURTYARD)?;
+                fs::write(
+                    dir.join("scripts/game.json"),
+                    include_bytes!("../../../examples/courtyard/scripts/game.json"),
+                )?;
+            } else {
+                // The editor sees the same public declarations as the SDK.
+                // ronin check builds the bundle using its own isolated config.
+                fs::write(
+                    dir.join("src/main.ts"),
+                    include_str!("../templates/third-person.ts"),
+                )?;
+                fs::write(dir.join("sdk.d.ts"), ronin_sdk::DECLARATIONS)?;
+                fs::write(
+                    dir.join("tsconfig.json"),
+                    include_str!("../../../tools/ts/tsconfig.json").replace("sdk.ts", "sdk.d.ts"),
+                )?;
+                fs::write(
+                    dir.join("tests/walk.json"),
+                    include_str!("../templates/walk.json"),
+                )?;
+            }
         }
-        fs::write(dir.join("input/actions.json"), actions)?;
         let mut assets = Vec::new();
         if template == "courtyard" {
             assets = assets::install(dir)?;
@@ -124,6 +142,10 @@ pub fn create(root: &Path, template: &str) -> Result<()> {
                 include_str!("../templates/locked_gate.json"),
             )?;
         } else {
+            if template == "third-person" {
+                assets = ronin_forge_bridge::props::install_environment(dir)?;
+                assets.push(ronin_forge_bridge::avatar::install(dir)?);
+            }
             scene::generic(dir, template == "third-person")?;
         }
         write_json(
