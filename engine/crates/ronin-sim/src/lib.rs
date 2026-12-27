@@ -8,7 +8,7 @@ use ronin_core::{
     EntityId, FixedClock, FrameAdvance, InputEdges, InputFrame, SeededRng, Tick, digest,
 };
 use ronin_world::{Command, Spawn, Transform, World};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::{collections::BTreeMap, sync::Arc, time::Duration};
 
@@ -55,15 +55,16 @@ impl Event {
     }
 }
 
-#[derive(Clone, Debug, Serialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Work {
     Transaction { commands: Vec<Command> },
     External { name: String, data: Value },
     Timer { name: String, data: Value },
 }
 
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 struct Scheduled {
     tick: Tick,
     priority: i32,
@@ -78,7 +79,8 @@ impl Scheduled {
     }
 }
 
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 struct State {
     seed: u64,
     rng: BTreeMap<String, SeededRng>,
@@ -264,6 +266,24 @@ impl TickContext<'_> {
     }
 }
 
+/// Logical state for portable saves. The ECS is rebuilt by stable IDs.
+/// Presentation events, profiler counters and wall-clock debt are transient.
+#[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct LogicalState {
+    tick: Tick,
+    paused: bool,
+    state: State,
+    digest: String,
+}
+
+impl LogicalState {
+    /// Authoritative gameplay payload at the instant of the save.
+    pub fn scripts(&self) -> &Value {
+        &self.state.scripts
+    }
+}
+
 pub struct Simulation {
     clock: FixedClock,
     world: World,
@@ -319,6 +339,66 @@ impl Simulation {
             counters: Default::default(),
             published_events: vec![],
         })
+    }
+
+    pub fn logical_state(&self) -> LogicalState {
+        LogicalState {
+            tick: self.tick(),
+            paused: self.paused(),
+            state: self.state.clone(),
+            digest: self.digest.clone(),
+        }
+    }
+
+    /// Restore a validated logical save. This is separate from replay seeking
+    /// and makes no assertion about internal physics solver checkpoints.
+    pub fn from_logical(seed: u64, world: World, logical: LogicalState) -> Result<Self> {
+        let LogicalState {
+            tick,
+            paused,
+            state,
+            digest,
+        } = logical;
+        ensure!(
+            tick < u64::MAX && state.seed == seed,
+            "E_SAVE: tick or seed"
+        );
+        state.previous_input.validate()?;
+        ensure!(
+            state.future.len() <= QUEUE_LIMIT && state.sequence < u64::MAX,
+            "E_SAVE: queue bounds"
+        );
+        ensure!(
+            state
+                .future
+                .windows(2)
+                .all(|pair| pair[0].order() < pair[1].order()),
+            "E_SAVE: unordered simulation queue"
+        );
+        let mut seen = std::collections::BTreeSet::new();
+        for item in &*state.future {
+            ensure!(
+                item.tick > tick
+                    && item.sequence > 0
+                    && item.sequence <= state.sequence
+                    && seen.insert(item.sequence)
+                    && !item.entity.0.trim().is_empty(),
+                "E_SAVE: invalid scheduled event"
+            );
+            let valid = match &item.work {
+                Work::Transaction { commands } => (1..=QUEUE_LIMIT).contains(&commands.len()),
+                Work::External { name, .. } | Work::Timer { name, .. } => !name.trim().is_empty(),
+            };
+            ensure!(valid, "E_SAVE: invalid scheduled work");
+        }
+        let mut sim = Self::from_world(seed, world)?;
+        sim.clock.step(tick)?;
+        sim.set_paused(paused);
+        let actual = state_digest(sim.world(), &payload_digest(tick, &state)?)?;
+        ensure!(digest == actual, "E_SAVE: inconsistent logical state");
+        sim.state = state;
+        sim.digest = actual;
+        Ok(sim)
     }
 
     /// Prepare a candidate at the same committed tick without sharing mutable state.

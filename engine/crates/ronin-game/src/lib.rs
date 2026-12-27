@@ -3,6 +3,7 @@
 pub mod level;
 pub mod live;
 mod rules;
+pub mod save;
 
 use anyhow::{Context, Result, ensure};
 use glam::{Quat, Vec2, Vec3};
