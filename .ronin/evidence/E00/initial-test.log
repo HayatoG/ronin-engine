@@ -1,0 +1,12 @@
+error[E0432]: unresolved import `ronin_forge_bridge`
+ --> crates/ronin-forge-bridge/tests/boundary.rs:2:5
+  |
+2 | use ronin_forge_bridge::{native,pair,runtime};
+  |     ^^^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `ronin_forge_bridge`
+  |
+  = help: if you wanted to use a crate named `ronin_forge_bridge`, use `cargo add ronin_forge_bridge` to add it to your `Cargo.toml`
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `ronin-forge-bridge` (test "boundary") due to 1 previous error
+real 36.78
+user 93.90
