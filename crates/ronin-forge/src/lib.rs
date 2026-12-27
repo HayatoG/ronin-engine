@@ -2,7 +2,7 @@
 pub mod edit;
 mod preservation;
 mod verify;
-pub use verify::{strict,verify};
+pub use verify::{strict, verify};
 mod transaction;
 pub use transaction::*;
 mod project;
@@ -125,7 +125,9 @@ pub fn capabilities() -> Value {
         "capabilities",
         "inspect",
         "import",
-        "export.exact","export.strict","verify",
+        "export.exact",
+        "export.strict",
+        "verify",
         "plan",
         "apply",
         "undo",

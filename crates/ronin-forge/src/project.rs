@@ -81,15 +81,18 @@ pub fn import(input: &Path, out: &Path) -> Result<Value> {
 
 pub fn export(project: &Path, policy: &str, out: &Path) -> Result<Value> {
     let project = Project::open(project)?;
-    if policy=="strict" {
-        let map=project.scales()?;
-        ensure!(!map.is_empty(),"E_PRESERVATION: use exact for an unchanged source");
-        let bytes=project.edited_bytes()?;
-        let mut report=crate::strict(&project.source,&bytes,&map)?;
-        storage::publish(out,&bytes,false)?;
-        report["artifacts"]=json!([out]);
-        report["revision_before"]=json!(project.document.parent_revision);
-        report["revision"]=json!(project.document.revision);
+    if policy == "strict" {
+        let map = project.scales()?;
+        ensure!(
+            !map.is_empty(),
+            "E_PRESERVATION: use exact for an unchanged source"
+        );
+        let bytes = project.edited_bytes()?;
+        let mut report = crate::strict(&project.source, &bytes, &map)?;
+        storage::publish(out, &bytes, false)?;
+        report["artifacts"] = json!([out]);
+        report["revision_before"] = json!(project.document.parent_revision);
+        report["revision"] = json!(project.document.revision);
         return Ok(report);
     }
     ensure!(policy == "exact", "E_CONTRACT: expected exact or strict");

@@ -21,7 +21,12 @@ struct Cli {
 enum Action {
     /// Report supported operations on this host.
     Capabilities,
-    Verify {before:std::path::PathBuf,after:std::path::PathBuf,#[arg(long)]batch:std::path::PathBuf},
+    Verify {
+        before: std::path::PathBuf,
+        after: std::path::PathBuf,
+        #[arg(long)]
+        batch: std::path::PathBuf,
+    },
     Plan {
         project: std::path::PathBuf,
         #[arg(long)]
@@ -90,7 +95,11 @@ fn execute(command: Action) -> Result<Value> {
             project,
             expected_revision,
         } => ronin_forge::history(&project, &expected_revision, true),
-        Action::Verify{before,after,batch}=>ronin_forge::verify(&before,&after,&ronin_forge::read_batch(&batch)?),
+        Action::Verify {
+            before,
+            after,
+            batch,
+        } => ronin_forge::verify(&before, &after, &ronin_forge::read_batch(&batch)?),
         Action::Capabilities => Ok(ronin_forge::capabilities()),
         Action::Inspect {
             input,
