@@ -42,6 +42,11 @@ ronin-scene = { path = "crates/ronin-scene" }
 ronin-templates = { path = "crates/ronin-templates" }
 toml = "1"
 
+ronin-physics = { path = "crates/ronin-physics" }
+ronin-game = { path = "crates/ronin-game" }
+ronin-testkit = { path = "crates/ronin-testkit" }
+rapier3d = { version = "0.36", features = ["enhanced-determinism"] }
+
 [profile.dev]
 debug = 1
 

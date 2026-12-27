@@ -1,0 +1,22 @@
+[package]
+name="ronin-testkit"
+version.workspace=true
+edition.workspace=true
+rust-version.workspace=true
+publish.workspace=true
+
+[lints]
+workspace=true
+
+[dependencies]
+ronin-core.workspace = true
+ronin-game.workspace = true
+ronin-project.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+blake3.workspace = true
+schemars.workspace = true
+anyhow.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
