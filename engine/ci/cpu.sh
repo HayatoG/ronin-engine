@@ -13,3 +13,5 @@ cargo xtask verify-forge
 cargo xtask verify-swap
 cargo xtask test-headless
 cargo xtask verify-schemas
+cargo xtask test-spatial
+cargo xtask test-qa

@@ -201,3 +201,12 @@ fn budgets_cover_startup_and_error_formatting_without_partial_effects() -> Resul
     );
     Ok(())
 }
+#[cfg(any(target_os = "macos", target_os = "linux"))]
+#[test]
+fn scheduled_wait_and_runaway_script_have_separate_limits() {
+    let mut deadline = Deadline::new(CALL);
+    std::thread::sleep(CALL + Duration::from_millis(5));
+    assert!(!deadline.expired());
+    deadline.wall = Instant::now();
+    assert!(deadline.expired());
+}

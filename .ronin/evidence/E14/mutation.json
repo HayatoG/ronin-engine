@@ -1,0 +1,5061 @@
+{
+ "cases": 72,
+ "code": "OK",
+ "counts": {
+  "legitimate_loss": 12,
+  "pass": 38,
+  "suspected_block": 22
+ },
+ "incidents": [
+  {
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "index": 48,
+   "reproduced": true,
+   "scenario": "narrow_gate",
+   "seed": 48291
+  },
+  {
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "index": 49,
+   "reproduced": true,
+   "scenario": "narrow_gate",
+   "seed": 48292
+  },
+  {
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "index": 50,
+   "reproduced": true,
+   "scenario": "narrow_gate",
+   "seed": 48293
+  },
+  {
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "index": 52,
+   "reproduced": true,
+   "scenario": "narrow_gate",
+   "seed": 48295
+  },
+  {
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "index": 53,
+   "reproduced": true,
+   "scenario": "narrow_gate",
+   "seed": 48296
+  },
+  {
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "index": 54,
+   "reproduced": true,
+   "scenario": "narrow_gate",
+   "seed": 48297
+  },
+  {
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "index": 55,
+   "reproduced": true,
+   "scenario": "narrow_gate",
+   "seed": 48298
+  },
+  {
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "index": 56,
+   "reproduced": true,
+   "scenario": "narrow_gate",
+   "seed": 48299
+  },
+  {
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "index": 57,
+   "reproduced": true,
+   "scenario": "narrow_gate",
+   "seed": 48300
+  },
+  {
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "index": 58,
+   "reproduced": true,
+   "scenario": "narrow_gate",
+   "seed": 48301
+  },
+  {
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "index": 59,
+   "reproduced": true,
+   "scenario": "narrow_gate",
+   "seed": 48302
+  },
+  {
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "index": 60,
+   "reproduced": true,
+   "scenario": "narrow_gate",
+   "seed": 48303
+  }
+ ],
+ "metrics": {
+  "budget_mib": 2048,
+  "estimated_mib_per_worker": 280,
+  "timeout_ms": 30000,
+  "workers": 4
+ },
+ "mutate": true,
+ "ok": true,
+ "reproduced": 22,
+ "results": [
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": true,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 322,
+    "loop": {
+     "from_tick": 22,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 1,
+     "to_tick": 22
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     2.9995124340057373,
+     5.960464477539063e-08,
+     -4.89641809463501
+    ],
+    "required_width_m": 0.74,
+    "victory": true
+   },
+   "digest": "9e6795bebfe74bd26b2b1ede5a209ca6e7e89b2981d77549bcaf8077ce3abc84",
+   "fixture": "courtyard",
+   "index": 0,
+   "input_hash": "6813fec074547ab5b3dafe9936e566dd691a7e2eebf42510cd4df2756af68d9a",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": 0.9900000095367432,
+     "before": 1.0,
+     "tick": 190
+    },
+    {
+     "action": "move_y",
+     "after": 0.9900000095367432,
+     "before": 1.0,
+     "tick": 191
+    },
+    {
+     "action": "move_y",
+     "after": 0.9900000095367432,
+     "before": 1.0,
+     "tick": 192
+    },
+    {
+     "action": "move_y",
+     "after": 0.9900000095367432,
+     "before": 1.0,
+     "tick": 193
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+   "scenario": "complete_run",
+   "seed": 48291,
+   "ticks": 360,
+   "victory": true
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": true,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 322,
+    "loop": {
+     "from_tick": 22,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 1,
+     "to_tick": 22
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     2.9576563835144043,
+     0.0,
+     -4.9490838050842285
+    ],
+    "required_width_m": 0.74,
+    "victory": true
+   },
+   "digest": "9384ef44eabecf8604cfbb82d489b546e70a273c28fd9b86c2e3b733e4bf985d",
+   "fixture": "courtyard",
+   "index": 1,
+   "input_hash": "0a956cbca50c797ae8a9b1c31c6976d052e2ea0a84850734986e64a43d65e7ba",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_x",
+     "after": -0.009999999776482582,
+     "before": 0.0,
+     "tick": 171
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+   "scenario": "complete_run",
+   "seed": 48292,
+   "ticks": 360,
+   "victory": true
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": true,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 322,
+    "loop": {
+     "from_tick": 22,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 1,
+     "to_tick": 22
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     2.9502243995666504,
+     0.0,
+     -4.949314117431641
+    ],
+    "required_width_m": 0.74,
+    "victory": true
+   },
+   "digest": "95d04271ef5417343a6b0f6e0cf80af7e9e6b1ad596ca21cd7023924641e396e",
+   "fixture": "courtyard",
+   "index": 2,
+   "input_hash": "c5e20e2b1fc9533c3e41e2c24b30ca4aed6424c4b67cfc0eb47449b5ddc4a46d",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": 0.029999999329447746,
+     "before": 0.0,
+     "tick": 360
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+   "scenario": "complete_run",
+   "seed": 48293,
+   "ticks": 360,
+   "victory": true
+  },
+  {
+   "assertion": null,
+   "classification": "legitimate_loss",
+   "code": "LEGITIMATE_LOSS",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": false,
+    "first_failed": {
+     "actual": 0,
+     "equals": 1,
+     "from_tick": 1,
+     "kind": "event_count",
+     "name": "gate_crossed",
+     "ok": false,
+     "to_tick": 360
+    },
+    "first_gate_contact": null,
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 308,
+    "loop": {
+     "from_tick": 186,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 60,
+     "to_tick": 245
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     -0.05186508595943451,
+     0.0,
+     -0.4642722010612488
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "14cd1a2bbe613bdc232f8b2b189781e91656111f0993166736234894bf7717df",
+   "fixture": "courtyard",
+   "index": 3,
+   "input_hash": "24d5b6d269fc85a34432bbbc378969976ae3d79b83707945cf09676925118877",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "interact",
+     "after": 0,
+     "before": 1,
+     "tick": 24
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+   "scenario": "complete_run",
+   "seed": 48294,
+   "ticks": 360,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "legitimate_loss",
+   "code": "LEGITIMATE_LOSS",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": true,
+    "first_failed": {
+     "actual": 0,
+     "equals": 1,
+     "from_tick": 1,
+     "kind": "event_count",
+     "name": "seal_collected",
+     "ok": false,
+     "to_tick": 360
+    },
+    "first_gate_contact": null,
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 157,
+    "loop": {
+     "from_tick": 22,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 1,
+     "to_tick": 22
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     2.9502243995666504,
+     0.0,
+     -4.947813987731934
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "68b7c816948a392dc65cdad7b9d06cfe58fd4157a4f04bcdfc6b3f436ab22c82",
+   "fixture": "courtyard",
+   "index": 4,
+   "input_hash": "aa98a18b855b1ec1398ad8a190abd859c3920f15f6ce845e169ea55e5d73956e",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "interact",
+     "after": 0,
+     "before": 1,
+     "tick": 248
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+   "scenario": "complete_run",
+   "seed": 48295,
+   "ticks": 360,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": true,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 322,
+    "loop": {
+     "from_tick": 22,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 1,
+     "to_tick": 22
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     2.9502243995666504,
+     5.960464477539063e-08,
+     -4.950314521789551
+    ],
+    "required_width_m": 0.74,
+    "victory": true
+   },
+   "digest": "666407b3921bc74f409cf30bbcf97f3abeba60d6c4ec3cb53e7dd8dad96e27a5",
+   "fixture": "courtyard",
+   "index": 5,
+   "input_hash": "31b735da8692bcb51ed4f8668927af1329d554b5d6866493d70d5caa48f9bc8d",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 322
+    },
+    {
+     "action": "move_y",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 323
+    },
+    {
+     "action": "move_y",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 324
+    },
+    {
+     "action": "move_y",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 325
+    },
+    {
+     "action": "move_y",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 326
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+   "scenario": "complete_run",
+   "seed": 48296,
+   "ticks": 360,
+   "victory": true
+  },
+  {
+   "assertion": null,
+   "classification": "legitimate_loss",
+   "code": "LEGITIMATE_LOSS",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": true,
+    "first_failed": {
+     "actual": 0,
+     "equals": 1,
+     "from_tick": 1,
+     "kind": "event_count",
+     "name": "seal_collected",
+     "ok": false,
+     "to_tick": 360
+    },
+    "first_gate_contact": null,
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 157,
+    "loop": {
+     "from_tick": 22,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 1,
+     "to_tick": 22
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     2.9502243995666504,
+     0.0,
+     -4.947813987731934
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "53fca6f4b8640187b4d153a383a377186ef159feb0076ccc576a894c2b07077f",
+   "fixture": "courtyard",
+   "index": 6,
+   "input_hash": "aa98a18b855b1ec1398ad8a190abd859c3920f15f6ce845e169ea55e5d73956e",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "interact",
+     "after": 0,
+     "before": 1,
+     "tick": 248
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+   "scenario": "complete_run",
+   "seed": 48297,
+   "ticks": 360,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": true,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 322,
+    "loop": {
+     "from_tick": 22,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 1,
+     "to_tick": 22
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     2.9560964107513428,
+     0.0,
+     -4.948797225952148
+    ],
+    "required_width_m": 0.74,
+    "victory": true
+   },
+   "digest": "a472d19c1cb5fa0add4f65983681346fa862f6cb05dfc546053aac19b475f81e",
+   "fixture": "courtyard",
+   "index": 7,
+   "input_hash": "22d0c662b637f86247527a5033055e959569b0252d4facf2c10a4c276f795929",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_x",
+     "after": 0.019999999552965164,
+     "before": 0.0,
+     "tick": 156
+    },
+    {
+     "action": "move_x",
+     "after": 0.019999999552965164,
+     "before": 0.0,
+     "tick": 157
+    },
+    {
+     "action": "move_x",
+     "after": 0.019999999552965164,
+     "before": 0.0,
+     "tick": 158
+    },
+    {
+     "action": "move_x",
+     "after": 0.019999999552965164,
+     "before": 0.0,
+     "tick": 159
+    },
+    {
+     "action": "move_x",
+     "after": 0.019999999552965164,
+     "before": 0.0,
+     "tick": 160
+    },
+    {
+     "action": "move_x",
+     "after": 0.019999999552965164,
+     "before": 0.0,
+     "tick": 161
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+   "scenario": "complete_run",
+   "seed": 48298,
+   "ticks": 360,
+   "victory": true
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": true,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 322,
+    "loop": {
+     "from_tick": 22,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 1,
+     "to_tick": 22
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     3.0067155361175537,
+     5.960464477539063e-08,
+     -4.899298191070557
+    ],
+    "required_width_m": 0.74,
+    "victory": true
+   },
+   "digest": "6060c3ef2638792d935340f044d2b03bb738a8071fba99d8aeba042a828b8808",
+   "fixture": "courtyard",
+   "index": 8,
+   "input_hash": "b2c45772bd3b38c26294f6af1f30311af07ea6349059185383e3875259fb1511",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_x",
+     "after": 0.07000000029802322,
+     "before": 0.0,
+     "tick": 32
+    },
+    {
+     "action": "move_x",
+     "after": 0.07000000029802322,
+     "before": 0.0,
+     "tick": 33
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+   "scenario": "complete_run",
+   "seed": 48299,
+   "ticks": 360,
+   "victory": true
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": true,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 322,
+    "loop": {
+     "from_tick": 22,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 1,
+     "to_tick": 22
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     2.9502358436584473,
+     5.960464477539063e-08,
+     -4.965813636779785
+    ],
+    "required_width_m": 0.74,
+    "victory": true
+   },
+   "digest": "b66e67cd051ddc9a806c0ba246e3f5c143995cc7d7944fdd4cf1be62be9b5a39",
+   "fixture": "courtyard",
+   "index": 9,
+   "input_hash": "43cb3177ff724b5854f78f6deebd24c361ffa7cd09a1337c7e8f3d6c0d8b1ce8",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": 0.05999999865889549,
+     "before": 0.0,
+     "tick": 320
+    },
+    {
+     "action": "move_y",
+     "after": 0.05999999865889549,
+     "before": 0.0,
+     "tick": 321
+    },
+    {
+     "action": "move_y",
+     "after": 0.05999999865889549,
+     "before": 0.0,
+     "tick": 322
+    },
+    {
+     "action": "move_y",
+     "after": 0.05999999865889549,
+     "before": 0.0,
+     "tick": 323
+    },
+    {
+     "action": "move_y",
+     "after": 0.05999999865889549,
+     "before": 0.0,
+     "tick": 324
+    },
+    {
+     "action": "move_y",
+     "after": 0.05999999865889549,
+     "before": 0.0,
+     "tick": 325
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+   "scenario": "complete_run",
+   "seed": 48300,
+   "ticks": 360,
+   "victory": true
+  },
+  {
+   "assertion": null,
+   "classification": "legitimate_loss",
+   "code": "LEGITIMATE_LOSS",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": true,
+    "first_failed": {
+     "actual": 0,
+     "equals": 1,
+     "from_tick": 1,
+     "kind": "event_count",
+     "name": "seal_collected",
+     "ok": false,
+     "to_tick": 360
+    },
+    "first_gate_contact": null,
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 157,
+    "loop": {
+     "from_tick": 22,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 1,
+     "to_tick": 22
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     2.9502243995666504,
+     0.0,
+     -4.947813987731934
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "2a2efdfeae7f3c46bec6009a63b9f310ea4240f1c6c4529a2efb2faa60926450",
+   "fixture": "courtyard",
+   "index": 10,
+   "input_hash": "aa98a18b855b1ec1398ad8a190abd859c3920f15f6ce845e169ea55e5d73956e",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "interact",
+     "after": 0,
+     "before": 1,
+     "tick": 248
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+   "scenario": "complete_run",
+   "seed": 48301,
+   "ticks": 360,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": true,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 322,
+    "loop": {
+     "from_tick": 22,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 1,
+     "to_tick": 22
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     3.0000104904174805,
+     5.960464477539063e-08,
+     -4.897304058074951
+    ],
+    "required_width_m": 0.74,
+    "victory": true
+   },
+   "digest": "07e52191668693672ea848634fab0feae7bf4ef11794dd10903d5b9235a3cbb7",
+   "fixture": "courtyard",
+   "index": 11,
+   "input_hash": "90e799c74c1cc2090b009757140ea93920544f634c9d9f5b52c90b37da159764",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": 0.9800000190734863,
+     "before": 1.0,
+     "tick": 176
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+   "scenario": "complete_run",
+   "seed": 48302,
+   "ticks": 360,
+   "victory": true
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": true,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 322,
+    "loop": {
+     "from_tick": 22,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 1,
+     "to_tick": 22
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     2.9502108097076416,
+     5.960464477539063e-08,
+     -4.949520111083984
+    ],
+    "required_width_m": 0.74,
+    "victory": true
+   },
+   "digest": "3b88a9ae40bedaa2eecd2e3be3c1725fb5c8773147c3a6e63c645a0efb73ec82",
+   "fixture": "courtyard",
+   "index": 12,
+   "input_hash": "385f3e7a59c2527260628db57c2fec5be49a1797441ff5c4f69a6dad822b33a3",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": 0.029999999329447746,
+     "before": 0.0,
+     "tick": 263
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+   "scenario": "complete_run",
+   "seed": 48303,
+   "ticks": 360,
+   "victory": true
+  },
+  {
+   "assertion": null,
+   "classification": "legitimate_loss",
+   "code": "LEGITIMATE_LOSS",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": false,
+    "first_failed": {
+     "actual": 0,
+     "equals": 1,
+     "from_tick": 1,
+     "kind": "event_count",
+     "name": "gate_crossed",
+     "ok": false,
+     "to_tick": 360
+    },
+    "first_gate_contact": null,
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 308,
+    "loop": {
+     "from_tick": 186,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 60,
+     "to_tick": 245
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     -0.05186508595943451,
+     0.0,
+     -0.4642722010612488
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "d5d47af83f40383f861c5f5860ba5dd2ce7df47a208e61534cf83cf1f7b50a59",
+   "fixture": "courtyard",
+   "index": 13,
+   "input_hash": "24d5b6d269fc85a34432bbbc378969976ae3d79b83707945cf09676925118877",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "interact",
+     "after": 0,
+     "before": 1,
+     "tick": 24
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+   "scenario": "complete_run",
+   "seed": 48304,
+   "ticks": 360,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "legitimate_loss",
+   "code": "LEGITIMATE_LOSS",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": true,
+    "first_failed": {
+     "actual": 0,
+     "equals": 1,
+     "from_tick": 1,
+     "kind": "event_count",
+     "name": "seal_collected",
+     "ok": false,
+     "to_tick": 360
+    },
+    "first_gate_contact": null,
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 157,
+    "loop": {
+     "from_tick": 22,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 1,
+     "to_tick": 22
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     2.9502243995666504,
+     0.0,
+     -4.947813987731934
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "8385046870f189488e626643f7b7f832227f28f0a6b216d77eed7e9f41cb51a0",
+   "fixture": "courtyard",
+   "index": 14,
+   "input_hash": "aa98a18b855b1ec1398ad8a190abd859c3920f15f6ce845e169ea55e5d73956e",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "interact",
+     "after": 0,
+     "before": 1,
+     "tick": 248
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+   "scenario": "complete_run",
+   "seed": 48305,
+   "ticks": 360,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": true,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 322,
+    "loop": {
+     "from_tick": 22,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 1,
+     "to_tick": 22
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     2.9990053176879883,
+     0.0,
+     -4.9527363777160645
+    ],
+    "required_width_m": 0.74,
+    "victory": true
+   },
+   "digest": "49150ccd21ceaa27478701004c514f82f70f4da4e755b71295c715e965c78bef",
+   "fixture": "courtyard",
+   "index": 15,
+   "input_hash": "58e5f099a554eca9686d577309d032a70e89744aa3d0291092bfc20830edaf91",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": 0.029999999329447746,
+     "before": 0.0,
+     "tick": 77
+    },
+    {
+     "action": "move_y",
+     "after": 0.029999999329447746,
+     "before": 0.0,
+     "tick": 78
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+   "scenario": "complete_run",
+   "seed": 48306,
+   "ticks": 360,
+   "victory": true
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": true,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 322,
+    "loop": {
+     "from_tick": 22,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 1,
+     "to_tick": 22
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     2.9959170818328857,
+     0.0,
+     -4.748433589935303
+    ],
+    "required_width_m": 0.74,
+    "victory": true
+   },
+   "digest": "197883909da0836fb9a6b3be30741a8efb40dee677ababf6f025e49eff49ca10",
+   "fixture": "courtyard",
+   "index": 16,
+   "input_hash": "8fc4d7f123f1b36e467622f144358e70a5899e2a48b3546eb66ed270bc5abdea",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_x",
+     "after": -0.019999999552965164,
+     "before": 0.0,
+     "tick": 27
+    },
+    {
+     "action": "move_x",
+     "after": -0.019999999552965164,
+     "before": 0.0,
+     "tick": 28
+    },
+    {
+     "action": "move_x",
+     "after": -0.019999999552965164,
+     "before": 0.0,
+     "tick": 29
+    },
+    {
+     "action": "move_x",
+     "after": -0.019999999552965164,
+     "before": 0.0,
+     "tick": 30
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+   "scenario": "complete_run",
+   "seed": 48307,
+   "ticks": 360,
+   "victory": true
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": true,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 322,
+    "loop": {
+     "from_tick": 22,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 1,
+     "to_tick": 22
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     3.011937141418457,
+     0.0,
+     -4.9476494789123535
+    ],
+    "required_width_m": 0.74,
+    "victory": true
+   },
+   "digest": "ce3239a0d14cf6e09508a670369d5edf9f4cd0b13eab485fd629c6272efb296a",
+   "fixture": "courtyard",
+   "index": 17,
+   "input_hash": "39e3172549f4341e05e4d133c62bb2768d19fe3c8f5dec69f375dcd5520314a9",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_x",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 230
+    },
+    {
+     "action": "move_x",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 231
+    },
+    {
+     "action": "move_x",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 232
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+   "scenario": "complete_run",
+   "seed": 48308,
+   "ticks": 360,
+   "victory": true
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": true,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 322,
+    "loop": {
+     "from_tick": 22,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 1,
+     "to_tick": 22
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     2.999807119369507,
+     0.0,
+     -4.939841270446777
+    ],
+    "required_width_m": 0.74,
+    "victory": true
+   },
+   "digest": "13c5a6cd33ff0f1a71d3b63bcc0668e511da476d291a9f54f4a2bf4d66f1134b",
+   "fixture": "courtyard",
+   "index": 18,
+   "input_hash": "af437bed8dad106d26e103edeade73d7b05c79f6b56a062476cfe9fe1f06259d",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": -0.07999999821186066,
+     "before": 0.0,
+     "tick": 283
+    },
+    {
+     "action": "move_y",
+     "after": -0.07999999821186066,
+     "before": 0.0,
+     "tick": 284
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+   "scenario": "complete_run",
+   "seed": 48309,
+   "ticks": 360,
+   "victory": true
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": true,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 322,
+    "loop": {
+     "from_tick": 22,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 1,
+     "to_tick": 22
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     3.000037908554077,
+     5.960464477539063e-08,
+     -4.883622169494629
+    ],
+    "required_width_m": 0.74,
+    "victory": true
+   },
+   "digest": "f7624bf1e0b70c3570fde3c2d60cfd1d9507a8d294da9cd80f987e07b5b53032",
+   "fixture": "courtyard",
+   "index": 19,
+   "input_hash": "8e19d16f96821aa6702246bd40d4b73815ac3dd672b31c216c0a6eded835530e",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": 0.9200000166893005,
+     "before": 1.0,
+     "tick": 175
+    },
+    {
+     "action": "move_y",
+     "after": 0.9200000166893005,
+     "before": 1.0,
+     "tick": 176
+    },
+    {
+     "action": "move_y",
+     "after": 0.9200000166893005,
+     "before": 1.0,
+     "tick": 177
+    },
+    {
+     "action": "move_y",
+     "after": 0.9200000166893005,
+     "before": 1.0,
+     "tick": 178
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+   "scenario": "complete_run",
+   "seed": 48310,
+   "ticks": 360,
+   "victory": true
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": true,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 322,
+    "loop": {
+     "from_tick": 22,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 1,
+     "to_tick": 22
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     2.950800895690918,
+     5.960464477539063e-08,
+     -4.916327476501465
+    ],
+    "required_width_m": 0.74,
+    "victory": true
+   },
+   "digest": "7f5dbf09e249d34d4ffd2c13685b72c7966f497ff195513464dea5f03a7d3536",
+   "fixture": "courtyard",
+   "index": 20,
+   "input_hash": "4344e7ec399833063ebfdfd7e7d69cbc68e4bae037e3ffbc7231398defc81ddb",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 82
+    },
+    {
+     "action": "move_y",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 83
+    },
+    {
+     "action": "move_y",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 84
+    },
+    {
+     "action": "move_y",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 85
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+   "scenario": "complete_run",
+   "seed": 48311,
+   "ticks": 360,
+   "victory": true
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": true,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 322,
+    "loop": {
+     "from_tick": 22,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 1,
+     "to_tick": 22
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     2.996483564376831,
+     5.960464477539063e-08,
+     -4.801489353179932
+    ],
+    "required_width_m": 0.74,
+    "victory": true
+   },
+   "digest": "5bb9f18de938acd455f57738d80d7d92e843b4cbb485f2141cb6470df29ca058",
+   "fixture": "courtyard",
+   "index": 21,
+   "input_hash": "e8738fd56e61a21732a8a9ef37aad5c8c642155c4f51167eaa51b4d45e473863",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_x",
+     "after": -0.07000000029802322,
+     "before": 0.0,
+     "tick": 87
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+   "scenario": "complete_run",
+   "seed": 48312,
+   "ticks": 360,
+   "victory": true
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": true,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 322,
+    "loop": {
+     "from_tick": 180,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 2,
+     "to_tick": 181
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     3.012763261795044,
+     0.0,
+     -4.800837993621826
+    ],
+    "required_width_m": 0.74,
+    "victory": true
+   },
+   "digest": "19669b2a375db3ebc40438254a4d2fae37dd4bcd55eebe84a1e8af78a3413929",
+   "fixture": "courtyard",
+   "index": 22,
+   "input_hash": "b6ce7fa19601203d98a0dfb951fcf6a2efff94426310975cacb35e59de51a410",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_x",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 27
+    },
+    {
+     "action": "move_x",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 28
+    },
+    {
+     "action": "move_x",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 29
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+   "scenario": "complete_run",
+   "seed": 48313,
+   "ticks": 360,
+   "victory": true
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": true,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 322,
+    "loop": {
+     "from_tick": 22,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 1,
+     "to_tick": 22
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     3.0026073455810547,
+     5.960464477539063e-08,
+     -4.948920726776123
+    ],
+    "required_width_m": 0.74,
+    "victory": true
+   },
+   "digest": "b0e63eb80422d07de97dc0ee9041c8af88d1e23156f17819150e3b5167dbe6bd",
+   "fixture": "courtyard",
+   "index": 23,
+   "input_hash": "fbe8a17f9567cf5f6508adca3a5c0615ed0dca064aa09c02087ab4c8de60ab1d",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_x",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 204
+    },
+    {
+     "action": "move_x",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 205
+    },
+    {
+     "action": "move_x",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 206
+    },
+    {
+     "action": "move_x",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 207
+    },
+    {
+     "action": "move_x",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 208
+    },
+    {
+     "action": "move_x",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 209
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+   "scenario": "complete_run",
+   "seed": 48314,
+   "ticks": 360,
+   "victory": true
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": false,
+    "gate_ticks": 0,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 0,
+    "loop": {
+     "from_tick": null,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 0,
+     "to_tick": 0
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     -6.534954621884026e-08,
+     0.0,
+     1.0019999742507935
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "6fc4935dc79d5b439bb6f13af2f093ee7e107cbb6250dc2ad06105658c6c1996",
+   "fixture": "locked_gate",
+   "index": 24,
+   "input_hash": "53ec67f7c931ae6a72ce8a647f2e053353736f48777b39daa4184f386a9a70c3",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": -0.009999999776482582,
+     "before": 0.0,
+     "tick": 70
+    },
+    {
+     "action": "move_y",
+     "after": -0.009999999776482582,
+     "before": 0.0,
+     "tick": 71
+    },
+    {
+     "action": "move_y",
+     "after": -0.009999999776482582,
+     "before": 0.0,
+     "tick": 72
+    },
+    {
+     "action": "move_y",
+     "after": -0.009999999776482582,
+     "before": 0.0,
+     "tick": 73
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "4b74bc325ae187618a423faa008444f9f50fc25040864b2eb3a09b3e1b49902d",
+   "scenario": "locked_gate",
+   "seed": 48291,
+   "ticks": 120,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": false,
+    "gate_ticks": 0,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 0,
+    "loop": {
+     "from_tick": null,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 0,
+     "to_tick": 0
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     -0.0004999245866201818,
+     5.960464477539063e-08,
+     0.9999999403953552
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "482f6414705728c3d02bc01700cd443f78f7e196391b9f02423d05034b2147c6",
+   "fixture": "locked_gate",
+   "index": 25,
+   "input_hash": "d0de41ca71fdbb71cedba1770f8e91ed508b2c84fbc2d1e59607d28ff9febea8",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_x",
+     "after": -0.009999999776482582,
+     "before": 0.0,
+     "tick": 51
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "4b74bc325ae187618a423faa008444f9f50fc25040864b2eb3a09b3e1b49902d",
+   "scenario": "locked_gate",
+   "seed": 48292,
+   "ticks": 120,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": false,
+    "gate_ticks": 0,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 0,
+    "loop": {
+     "from_tick": null,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 0,
+     "to_tick": 0
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     3.285666849706104e-08,
+     0.0,
+     0.9984999299049377
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "7d08c9f135cbad4d01b103162686d8662a2b794afda652a950363b4f26e72775",
+   "fixture": "locked_gate",
+   "index": 26,
+   "input_hash": "e4d7e7c995db0e63840ad83e7aaecd56e0e18d710188752bb5832e9fd4b738c6",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": 0.029999999329447746,
+     "before": 0.0,
+     "tick": 120
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "4b74bc325ae187618a423faa008444f9f50fc25040864b2eb3a09b3e1b49902d",
+   "scenario": "locked_gate",
+   "seed": 48293,
+   "ticks": 120,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "legitimate_loss",
+   "code": "LEGITIMATE_LOSS",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": false,
+    "first_failed": {
+     "actual": 0,
+     "equals": 1,
+     "from_tick": 1,
+     "kind": "event_count",
+     "name": "gate_denied",
+     "ok": false,
+     "to_tick": 120
+    },
+    "first_gate_contact": null,
+    "gate_open": false,
+    "gate_ticks": 0,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 0,
+    "loop": {
+     "from_tick": null,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 0,
+     "to_tick": 0
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "039f30201b6f24143f43f4d5dd55489abacb45014be3d3b820173850828b5830",
+   "fixture": "locked_gate",
+   "index": 27,
+   "input_hash": "49d7af1638d31f7145d2cc26601ce47038ff1b31349751c041f7931823f9d261",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "interact",
+     "after": 0,
+     "before": 1,
+     "tick": 10
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "4b74bc325ae187618a423faa008444f9f50fc25040864b2eb3a09b3e1b49902d",
+   "scenario": "locked_gate",
+   "seed": 48294,
+   "ticks": 120,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "legitimate_loss",
+   "code": "LEGITIMATE_LOSS",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": false,
+    "first_failed": {
+     "actual": 0,
+     "equals": 1,
+     "from_tick": 1,
+     "kind": "event_count",
+     "name": "gate_denied",
+     "ok": false,
+     "to_tick": 120
+    },
+    "first_gate_contact": null,
+    "gate_open": false,
+    "gate_ticks": 0,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 0,
+    "loop": {
+     "from_tick": null,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 0,
+     "to_tick": 0
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "0030194273a4886d410755f640fe174497eb6a0b0868dc146a90ad1ae0b79a45",
+   "fixture": "locked_gate",
+   "index": 28,
+   "input_hash": "49d7af1638d31f7145d2cc26601ce47038ff1b31349751c041f7931823f9d261",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "interact",
+     "after": 0,
+     "before": 1,
+     "tick": 10
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "4b74bc325ae187618a423faa008444f9f50fc25040864b2eb3a09b3e1b49902d",
+   "scenario": "locked_gate",
+   "seed": 48295,
+   "ticks": 120,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": false,
+    "gate_ticks": 0,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 0,
+    "loop": {
+     "from_tick": null,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 0,
+     "to_tick": 0
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     -3.260715075725784e-08,
+     0.0,
+     0.997499942779541
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "aad3026587295469063df330c911ec1ac7be3a1072fb386c187635682f66a23f",
+   "fixture": "locked_gate",
+   "index": 29,
+   "input_hash": "45e0789500576677fc0633ead7fda537ef658cbbb0241e86ba034f773339633d",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 82
+    },
+    {
+     "action": "move_y",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 83
+    },
+    {
+     "action": "move_y",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 84
+    },
+    {
+     "action": "move_y",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 85
+    },
+    {
+     "action": "move_y",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 86
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "4b74bc325ae187618a423faa008444f9f50fc25040864b2eb3a09b3e1b49902d",
+   "scenario": "locked_gate",
+   "seed": 48296,
+   "ticks": 120,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "legitimate_loss",
+   "code": "LEGITIMATE_LOSS",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": false,
+    "first_failed": {
+     "actual": 0,
+     "equals": 1,
+     "from_tick": 1,
+     "kind": "event_count",
+     "name": "gate_denied",
+     "ok": false,
+     "to_tick": 120
+    },
+    "first_gate_contact": null,
+    "gate_open": false,
+    "gate_ticks": 0,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 0,
+    "loop": {
+     "from_tick": null,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 0,
+     "to_tick": 0
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "0d00b7c4e3c754490325a311048455044deec9f2c3ba242fff5f819dd084f693",
+   "fixture": "locked_gate",
+   "index": 30,
+   "input_hash": "49d7af1638d31f7145d2cc26601ce47038ff1b31349751c041f7931823f9d261",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "interact",
+     "after": 0,
+     "before": 1,
+     "tick": 10
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "4b74bc325ae187618a423faa008444f9f50fc25040864b2eb3a09b3e1b49902d",
+   "scenario": "locked_gate",
+   "seed": 48297,
+   "ticks": 120,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": false,
+    "gate_ticks": 0,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 0,
+    "loop": {
+     "from_tick": null,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 0,
+     "to_tick": 0
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     0.005999949295073748,
+     0.0,
+     0.9999998807907104
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "a2425ba7a3b5dc001c1df392c58b72540ed7b180febe97074d4bd535ebd051d1",
+   "fixture": "locked_gate",
+   "index": 31,
+   "input_hash": "cc655f47d4f86572371952cd9c1eb05807c1014dc765863c30bd76d19630db7b",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_x",
+     "after": 0.019999999552965164,
+     "before": 0.0,
+     "tick": 36
+    },
+    {
+     "action": "move_x",
+     "after": 0.019999999552965164,
+     "before": 0.0,
+     "tick": 37
+    },
+    {
+     "action": "move_x",
+     "after": 0.019999999552965164,
+     "before": 0.0,
+     "tick": 38
+    },
+    {
+     "action": "move_x",
+     "after": 0.019999999552965164,
+     "before": 0.0,
+     "tick": 39
+    },
+    {
+     "action": "move_x",
+     "after": 0.019999999552965164,
+     "before": 0.0,
+     "tick": 40
+    },
+    {
+     "action": "move_x",
+     "after": 0.019999999552965164,
+     "before": 0.0,
+     "tick": 41
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "4b74bc325ae187618a423faa008444f9f50fc25040864b2eb3a09b3e1b49902d",
+   "scenario": "locked_gate",
+   "seed": 48298,
+   "ticks": 120,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": false,
+    "gate_ticks": 0,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 0,
+    "loop": {
+     "from_tick": null,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 0,
+     "to_tick": 0
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     0.00700006727129221,
+     5.960464477539063e-08,
+     0.9999998211860657
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "585cfb6bd386447d55d783eaf3d25bfead2ea23eb408b4362f77fc17dc0c248e",
+   "fixture": "locked_gate",
+   "index": 32,
+   "input_hash": "d47ccf8fe06b5de09357affa94ada3b14212bd0dfe6903a6ed2faa988171d2a4",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_x",
+     "after": 0.07000000029802322,
+     "before": 0.0,
+     "tick": 32
+    },
+    {
+     "action": "move_x",
+     "after": 0.07000000029802322,
+     "before": 0.0,
+     "tick": 33
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "4b74bc325ae187618a423faa008444f9f50fc25040864b2eb3a09b3e1b49902d",
+   "scenario": "locked_gate",
+   "seed": 48299,
+   "ticks": 120,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": false,
+    "gate_ticks": 0,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 0,
+    "loop": {
+     "from_tick": null,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 0,
+     "to_tick": 0
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     -3.105713464179871e-10,
+     0.0,
+     0.9819998741149902
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "c1719865ed0508077b4abfaa415bee3a3fc90c06c2a1744cceebcf1183273432",
+   "fixture": "locked_gate",
+   "index": 33,
+   "input_hash": "15eef7b9eec28210ca76c94397b99aa6a87cf3eebed1a655f3b884adea5efe70",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": 0.05999999865889549,
+     "before": 0.0,
+     "tick": 80
+    },
+    {
+     "action": "move_y",
+     "after": 0.05999999865889549,
+     "before": 0.0,
+     "tick": 81
+    },
+    {
+     "action": "move_y",
+     "after": 0.05999999865889549,
+     "before": 0.0,
+     "tick": 82
+    },
+    {
+     "action": "move_y",
+     "after": 0.05999999865889549,
+     "before": 0.0,
+     "tick": 83
+    },
+    {
+     "action": "move_y",
+     "after": 0.05999999865889549,
+     "before": 0.0,
+     "tick": 84
+    },
+    {
+     "action": "move_y",
+     "after": 0.05999999865889549,
+     "before": 0.0,
+     "tick": 85
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "4b74bc325ae187618a423faa008444f9f50fc25040864b2eb3a09b3e1b49902d",
+   "scenario": "locked_gate",
+   "seed": 48300,
+   "ticks": 120,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "legitimate_loss",
+   "code": "LEGITIMATE_LOSS",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": false,
+    "first_failed": {
+     "actual": 0,
+     "equals": 1,
+     "from_tick": 1,
+     "kind": "event_count",
+     "name": "gate_denied",
+     "ok": false,
+     "to_tick": 120
+    },
+    "first_gate_contact": null,
+    "gate_open": false,
+    "gate_ticks": 0,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 0,
+    "loop": {
+     "from_tick": null,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 0,
+     "to_tick": 0
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "2f29f1b84db984d3514335cb1c61d9e59f4ed61f18eed4c1c16ad4a8e5cbb20c",
+   "fixture": "locked_gate",
+   "index": 34,
+   "input_hash": "49d7af1638d31f7145d2cc26601ce47038ff1b31349751c041f7931823f9d261",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "interact",
+     "after": 0,
+     "before": 1,
+     "tick": 10
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "4b74bc325ae187618a423faa008444f9f50fc25040864b2eb3a09b3e1b49902d",
+   "scenario": "locked_gate",
+   "seed": 48301,
+   "ticks": 120,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": false,
+    "gate_ticks": 0,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 0,
+    "loop": {
+     "from_tick": null,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 0,
+     "to_tick": 0
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     -2.383392967431064e-07,
+     5.960464477539063e-08,
+     1.0009994506835938
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "7215d1810ee1f84340f5d789d001c61c686c7429f58edb699370af72d47362ea",
+   "fixture": "locked_gate",
+   "index": 35,
+   "input_hash": "f94f9058fa721d6f99498db092f2d51cdfb64352224cea4ccbed8a31267813a8",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": -0.019999999552965164,
+     "before": 0.0,
+     "tick": 56
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "4b74bc325ae187618a423faa008444f9f50fc25040864b2eb3a09b3e1b49902d",
+   "scenario": "locked_gate",
+   "seed": 48302,
+   "ticks": 120,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": false,
+    "gate_ticks": 0,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 0,
+    "loop": {
+     "from_tick": null,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 0,
+     "to_tick": 0
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     -6.793676732286258e-08,
+     0.0,
+     0.9984998106956482
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "34526a9cde59131130b3d816eef911e39fd2a37edefadb92f6e216af5a5eb345",
+   "fixture": "locked_gate",
+   "index": 36,
+   "input_hash": "66558a204c73d20cbbda09c34fc60d5676c85ed2452c12c0eb093a43d6d8086f",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": 0.029999999329447746,
+     "before": 0.0,
+     "tick": 23
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "4b74bc325ae187618a423faa008444f9f50fc25040864b2eb3a09b3e1b49902d",
+   "scenario": "locked_gate",
+   "seed": 48303,
+   "ticks": 120,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "legitimate_loss",
+   "code": "LEGITIMATE_LOSS",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": false,
+    "first_failed": {
+     "actual": 0,
+     "equals": 1,
+     "from_tick": 1,
+     "kind": "event_count",
+     "name": "gate_denied",
+     "ok": false,
+     "to_tick": 120
+    },
+    "first_gate_contact": null,
+    "gate_open": false,
+    "gate_ticks": 0,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 0,
+    "loop": {
+     "from_tick": null,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 0,
+     "to_tick": 0
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "fe72d6906894e4c281c17dab23b4e03f828c4abb10f4265393dec6ad85ac63fe",
+   "fixture": "locked_gate",
+   "index": 37,
+   "input_hash": "49d7af1638d31f7145d2cc26601ce47038ff1b31349751c041f7931823f9d261",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "interact",
+     "after": 0,
+     "before": 1,
+     "tick": 10
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "4b74bc325ae187618a423faa008444f9f50fc25040864b2eb3a09b3e1b49902d",
+   "scenario": "locked_gate",
+   "seed": 48304,
+   "ticks": 120,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "legitimate_loss",
+   "code": "LEGITIMATE_LOSS",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": false,
+    "first_failed": {
+     "actual": 0,
+     "equals": 1,
+     "from_tick": 1,
+     "kind": "event_count",
+     "name": "gate_denied",
+     "ok": false,
+     "to_tick": 120
+    },
+    "first_gate_contact": null,
+    "gate_open": false,
+    "gate_ticks": 0,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 0,
+    "loop": {
+     "from_tick": null,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 0,
+     "to_tick": 0
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "716b81537ca6c5bfca490767e1df39faff0c1295f865268b52e40e09f1ccb40d",
+   "fixture": "locked_gate",
+   "index": 38,
+   "input_hash": "49d7af1638d31f7145d2cc26601ce47038ff1b31349751c041f7931823f9d261",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "interact",
+     "after": 0,
+     "before": 1,
+     "tick": 10
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "4b74bc325ae187618a423faa008444f9f50fc25040864b2eb3a09b3e1b49902d",
+   "scenario": "locked_gate",
+   "seed": 48305,
+   "ticks": 120,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": false,
+    "gate_ticks": 0,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 0,
+    "loop": {
+     "from_tick": null,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 0,
+     "to_tick": 0
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     -3.4075732457949925e-08,
+     0.0,
+     0.9969998598098755
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "9ec36b554d3ea7f4895176eb5ef196bc13c138521334748279385cc3363c9b78",
+   "fixture": "locked_gate",
+   "index": 39,
+   "input_hash": "7e9300f0603d9042ec470a7687e60331ceec77bfcc8085f3359f5a5b4426db77",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": 0.029999999329447746,
+     "before": 0.0,
+     "tick": 77
+    },
+    {
+     "action": "move_y",
+     "after": 0.029999999329447746,
+     "before": 0.0,
+     "tick": 78
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "4b74bc325ae187618a423faa008444f9f50fc25040864b2eb3a09b3e1b49902d",
+   "scenario": "locked_gate",
+   "seed": 48306,
+   "ticks": 120,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": false,
+    "gate_ticks": 0,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 0,
+    "loop": {
+     "from_tick": null,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 0,
+     "to_tick": 0
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     -0.003999967128038406,
+     0.0,
+     0.9999998211860657
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "f5084973025864423eb0a72bd74857650bec06c94c3ec5543acde4e5302704e6",
+   "fixture": "locked_gate",
+   "index": 40,
+   "input_hash": "839af25b2fca95086c55a8e6faa2150ecd7a7f350c9825202a984a9baafc0cd5",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_x",
+     "after": -0.019999999552965164,
+     "before": 0.0,
+     "tick": 27
+    },
+    {
+     "action": "move_x",
+     "after": -0.019999999552965164,
+     "before": 0.0,
+     "tick": 28
+    },
+    {
+     "action": "move_x",
+     "after": -0.019999999552965164,
+     "before": 0.0,
+     "tick": 29
+    },
+    {
+     "action": "move_x",
+     "after": -0.019999999552965164,
+     "before": 0.0,
+     "tick": 30
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "4b74bc325ae187618a423faa008444f9f50fc25040864b2eb3a09b3e1b49902d",
+   "scenario": "locked_gate",
+   "seed": 48307,
+   "ticks": 120,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": false,
+    "gate_ticks": 0,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 0,
+    "loop": {
+     "from_tick": null,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 0,
+     "to_tick": 0
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     0.011999966576695442,
+     0.0,
+     0.9999998211860657
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "dd3c9ea39a37eaa5b49f0a0471ce63b4e89c4d88dcb6d56acb621f35cae1cfbc",
+   "fixture": "locked_gate",
+   "index": 41,
+   "input_hash": "41301d9b4a66c429a2b02d6e45034b872ee6b38e5a18fbe94b472eec79bee99b",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_x",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 110
+    },
+    {
+     "action": "move_x",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 111
+    },
+    {
+     "action": "move_x",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 112
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "4b74bc325ae187618a423faa008444f9f50fc25040864b2eb3a09b3e1b49902d",
+   "scenario": "locked_gate",
+   "seed": 48308,
+   "ticks": 120,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": false,
+    "gate_ticks": 0,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 0,
+    "loop": {
+     "from_tick": null,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 0,
+     "to_tick": 0
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     1.518456826943293e-07,
+     5.960464477539063e-08,
+     1.0079998970031738
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "c2283fa617aef3b6e0fa24b80f9aa1aeac82fc31543e77d32a47f00beef63310",
+   "fixture": "locked_gate",
+   "index": 42,
+   "input_hash": "0721a512fb4c7ff8cafd6b72d69bddf834532d7372a93f54127ff977bfba7221",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": -0.07999999821186066,
+     "before": 0.0,
+     "tick": 43
+    },
+    {
+     "action": "move_y",
+     "after": -0.07999999821186066,
+     "before": 0.0,
+     "tick": 44
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "4b74bc325ae187618a423faa008444f9f50fc25040864b2eb3a09b3e1b49902d",
+   "scenario": "locked_gate",
+   "seed": 48309,
+   "ticks": 120,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": false,
+    "gate_ticks": 0,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 0,
+    "loop": {
+     "from_tick": null,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 0,
+     "to_tick": 0
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     2.4991496871962227e-08,
+     0.0,
+     1.0159999132156372
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "2c353da8802eb1c50d1b28fe4a79bdc10114967167a84a53f4048cc237778cc7",
+   "fixture": "locked_gate",
+   "index": 43,
+   "input_hash": "426f686064d7ffaf47e73a26cb56d2434a8ff76f3b7ca4f58dd0093f66512ce0",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": -0.07999999821186066,
+     "before": 0.0,
+     "tick": 55
+    },
+    {
+     "action": "move_y",
+     "after": -0.07999999821186066,
+     "before": 0.0,
+     "tick": 56
+    },
+    {
+     "action": "move_y",
+     "after": -0.07999999821186066,
+     "before": 0.0,
+     "tick": 57
+    },
+    {
+     "action": "move_y",
+     "after": -0.07999999821186066,
+     "before": 0.0,
+     "tick": 58
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "4b74bc325ae187618a423faa008444f9f50fc25040864b2eb3a09b3e1b49902d",
+   "scenario": "locked_gate",
+   "seed": 48310,
+   "ticks": 120,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": false,
+    "gate_ticks": 0,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 0,
+    "loop": {
+     "from_tick": null,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 0,
+     "to_tick": 0
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     -6.569180754922854e-08,
+     0.0,
+     0.9839997887611389
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "10d6f7baff658d3fc5ad4527efbc6526dfb9a0d065e22cef1364f0f19e30156c",
+   "fixture": "locked_gate",
+   "index": 44,
+   "input_hash": "dd64e93454f64054a7d5498bfd55b267de9a2dd58927681eff44290c768011d4",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 82
+    },
+    {
+     "action": "move_y",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 83
+    },
+    {
+     "action": "move_y",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 84
+    },
+    {
+     "action": "move_y",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 85
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "4b74bc325ae187618a423faa008444f9f50fc25040864b2eb3a09b3e1b49902d",
+   "scenario": "locked_gate",
+   "seed": 48311,
+   "ticks": 120,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": false,
+    "gate_ticks": 0,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 0,
+    "loop": {
+     "from_tick": null,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 0,
+     "to_tick": 0
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     -0.0035002429503947496,
+     0.0,
+     0.9999999403953552
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "8beb6e09d5f3837f7f0d6679bb29709260cf794dbe286458ee5cc58a426bb446",
+   "fixture": "locked_gate",
+   "index": 45,
+   "input_hash": "79d5070f9d2dfabc639d37b4557b7b54ef06c8fc3efc8dce4c1212960446c23d",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_x",
+     "after": -0.07000000029802322,
+     "before": 0.0,
+     "tick": 87
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "4b74bc325ae187618a423faa008444f9f50fc25040864b2eb3a09b3e1b49902d",
+   "scenario": "locked_gate",
+   "seed": 48312,
+   "ticks": 120,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": false,
+    "gate_ticks": 0,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 0,
+    "loop": {
+     "from_tick": null,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 0,
+     "to_tick": 0
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     0.011999966576695442,
+     0.0,
+     0.9999998211860657
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "3082c0190d0f413dfb1178b1309cac9f9f29f4a2757eaf6dd6eca04e6fcd7717",
+   "fixture": "locked_gate",
+   "index": 46,
+   "input_hash": "e57ff474538636ff2279e7dc68a1ae61c9c10584ecbe3e1b48f04e94661216c4",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_x",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 27
+    },
+    {
+     "action": "move_x",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 28
+    },
+    {
+     "action": "move_x",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 29
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "4b74bc325ae187618a423faa008444f9f50fc25040864b2eb3a09b3e1b49902d",
+   "scenario": "locked_gate",
+   "seed": 48313,
+   "ticks": 120,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": false,
+    "gate_ticks": 0,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 0,
+    "loop": {
+     "from_tick": null,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 0,
+     "to_tick": 0
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     0.0025080491323024035,
+     5.960464477539063e-08,
+     0.9999998211860657
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "c535a4590b9384ce837ee24c69c19699ffae766dc3575b95715fee6b8875f3f0",
+   "fixture": "locked_gate",
+   "index": 47,
+   "input_hash": "0f387aeb285d2550a52fae676966f8f603070e9fa4e321e49d9c4ad04ff11f97",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_x",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 84
+    },
+    {
+     "action": "move_x",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 85
+    },
+    {
+     "action": "move_x",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 86
+    },
+    {
+     "action": "move_x",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 87
+    },
+    {
+     "action": "move_x",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 88
+    },
+    {
+     "action": "move_x",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 89
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "4b74bc325ae187618a423faa008444f9f50fc25040864b2eb3a09b3e1b49902d",
+   "scenario": "locked_gate",
+   "seed": 48314,
+   "ticks": 120,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.6499999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": {
+     "part": "gate_frame/pillar_left",
+     "position": [
+      -5.742875509895384e-05,
+      5.960464477539063e-08,
+      0.45693302154541016
+     ],
+     "tick": 137
+    },
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 122,
+    "loop": {
+     "from_tick": 138,
+     "suspected": true,
+     "threshold": 30,
+     "ticks": 108,
+     "to_tick": 245
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": true,
+    "position": [
+     2.651721954345703,
+     5.960464477539063e-08,
+     0.7795385718345642
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "081a41b4f672962ed8265e8f57aa7c61096d7c760fd4e8c8ac43de8f1ed7d2d2",
+   "fixture": "narrow_gate",
+   "index": 48,
+   "input_hash": "6813fec074547ab5b3dafe9936e566dd691a7e2eebf42510cd4df2756af68d9a",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": 0.9900000095367432,
+     "before": 1.0,
+     "tick": 190
+    },
+    {
+     "action": "move_y",
+     "after": 0.9900000095367432,
+     "before": 1.0,
+     "tick": 191
+    },
+    {
+     "action": "move_y",
+     "after": 0.9900000095367432,
+     "before": 1.0,
+     "tick": 192
+    },
+    {
+     "action": "move_y",
+     "after": 0.9900000095367432,
+     "before": 1.0,
+     "tick": 193
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "reproduced": true,
+   "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+   "scenario": "narrow_gate",
+   "seed": 48291,
+   "ticks": 360,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.6499999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": {
+     "part": "gate_frame/pillar_left",
+     "position": [
+      -5.742875509895384e-05,
+      5.960464477539063e-08,
+      0.45693302154541016
+     ],
+     "tick": 137
+    },
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 122,
+    "loop": {
+     "from_tick": 138,
+     "suspected": true,
+     "threshold": 30,
+     "ticks": 108,
+     "to_tick": 245
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": true,
+    "position": [
+     2.5796337127685547,
+     5.960464477539063e-08,
+     0.7772845029830933
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "6322ea2d670367a85ce4b593f635211b3c44dc0305d1048ff176bf39e6d408d5",
+   "fixture": "narrow_gate",
+   "index": 49,
+   "input_hash": "0a956cbca50c797ae8a9b1c31c6976d052e2ea0a84850734986e64a43d65e7ba",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_x",
+     "after": -0.009999999776482582,
+     "before": 0.0,
+     "tick": 171
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "reproduced": true,
+   "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+   "scenario": "narrow_gate",
+   "seed": 48292,
+   "ticks": 360,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.6499999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": {
+     "part": "gate_frame/pillar_left",
+     "position": [
+      -5.742875509895384e-05,
+      5.960464477539063e-08,
+      0.45693302154541016
+     ],
+     "tick": 137
+    },
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 122,
+    "loop": {
+     "from_tick": 138,
+     "suspected": true,
+     "threshold": 30,
+     "ticks": 108,
+     "to_tick": 245
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": true,
+    "position": [
+     2.5972506999969482,
+     0.0,
+     0.7763570547103882
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "0789db01dc252aeb96ad676e3f901bc744c6c290180e0cb3e685b50036d4d548",
+   "fixture": "narrow_gate",
+   "index": 50,
+   "input_hash": "c5e20e2b1fc9533c3e41e2c24b30ca4aed6424c4b67cfc0eb47449b5ddc4a46d",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": 0.029999999329447746,
+     "before": 0.0,
+     "tick": 360
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "reproduced": true,
+   "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+   "scenario": "narrow_gate",
+   "seed": 48293,
+   "ticks": 360,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.6499999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 308,
+    "loop": {
+     "from_tick": 138,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 108,
+     "to_tick": 245
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     2.5972506999969482,
+     5.960464477539063e-08,
+     0.7778570652008057
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "9bd21f67c78ec4f400146a8e616f632b4334f1e4e5c02b594d1bd7f92f8a61c6",
+   "fixture": "narrow_gate",
+   "index": 51,
+   "input_hash": "24d5b6d269fc85a34432bbbc378969976ae3d79b83707945cf09676925118877",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "interact",
+     "after": 0,
+     "before": 1,
+     "tick": 24
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+   "scenario": "narrow_gate",
+   "seed": 48294,
+   "ticks": 360,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.6499999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": {
+     "part": "gate_frame/pillar_left",
+     "position": [
+      -5.742875509895384e-05,
+      5.960464477539063e-08,
+      0.45693302154541016
+     ],
+     "tick": 137
+    },
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 122,
+    "loop": {
+     "from_tick": 138,
+     "suspected": true,
+     "threshold": 30,
+     "ticks": 108,
+     "to_tick": 245
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": true,
+    "position": [
+     2.5972506999969482,
+     5.960464477539063e-08,
+     0.7778570652008057
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "364efdf9a5b2cda7d467b8c63baecef97d16294290945cd4475f5bda0df4ebbd",
+   "fixture": "narrow_gate",
+   "index": 52,
+   "input_hash": "aa98a18b855b1ec1398ad8a190abd859c3920f15f6ce845e169ea55e5d73956e",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "interact",
+     "after": 0,
+     "before": 1,
+     "tick": 248
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "reproduced": true,
+   "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+   "scenario": "narrow_gate",
+   "seed": 48295,
+   "ticks": 360,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.6499999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": {
+     "part": "gate_frame/pillar_left",
+     "position": [
+      -5.742875509895384e-05,
+      5.960464477539063e-08,
+      0.45693302154541016
+     ],
+     "tick": 137
+    },
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 122,
+    "loop": {
+     "from_tick": 138,
+     "suspected": true,
+     "threshold": 30,
+     "ticks": 108,
+     "to_tick": 245
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": true,
+    "position": [
+     2.597242832183838,
+     5.960464477539063e-08,
+     0.7753645777702332
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "4f053fbe79d0884974c9fe0e6fc6e8e62208e19299f54b3aafe0a509ed693274",
+   "fixture": "narrow_gate",
+   "index": 53,
+   "input_hash": "31b735da8692bcb51ed4f8668927af1329d554b5d6866493d70d5caa48f9bc8d",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 322
+    },
+    {
+     "action": "move_y",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 323
+    },
+    {
+     "action": "move_y",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 324
+    },
+    {
+     "action": "move_y",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 325
+    },
+    {
+     "action": "move_y",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 326
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "reproduced": true,
+   "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+   "scenario": "narrow_gate",
+   "seed": 48296,
+   "ticks": 360,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.6499999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": {
+     "part": "gate_frame/pillar_left",
+     "position": [
+      -5.742875509895384e-05,
+      5.960464477539063e-08,
+      0.45693302154541016
+     ],
+     "tick": 137
+    },
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 122,
+    "loop": {
+     "from_tick": 138,
+     "suspected": true,
+     "threshold": 30,
+     "ticks": 108,
+     "to_tick": 245
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": true,
+    "position": [
+     2.5972506999969482,
+     5.960464477539063e-08,
+     0.7778570652008057
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "aea52cc89a91d781588f1075704b1fc7712ae1d171c711d26cb3b67ac40591e9",
+   "fixture": "narrow_gate",
+   "index": 54,
+   "input_hash": "aa98a18b855b1ec1398ad8a190abd859c3920f15f6ce845e169ea55e5d73956e",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "interact",
+     "after": 0,
+     "before": 1,
+     "tick": 248
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "reproduced": true,
+   "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+   "scenario": "narrow_gate",
+   "seed": 48297,
+   "ticks": 360,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.6499999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": {
+     "part": "gate_frame/pillar_left",
+     "position": [
+      -5.742875509895384e-05,
+      5.960464477539063e-08,
+      0.45693302154541016
+     ],
+     "tick": 137
+    },
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 122,
+    "loop": {
+     "from_tick": 138,
+     "suspected": true,
+     "threshold": 30,
+     "ticks": 108,
+     "to_tick": 245
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": true,
+    "position": [
+     2.6477339267730713,
+     5.960464477539063e-08,
+     0.7774518132209778
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "094e5eaeda737c91045d0c7a9d681a4e7f6b83e12fb8b0a1a8be97df18ed0d9d",
+   "fixture": "narrow_gate",
+   "index": 55,
+   "input_hash": "22d0c662b637f86247527a5033055e959569b0252d4facf2c10a4c276f795929",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_x",
+     "after": 0.019999999552965164,
+     "before": 0.0,
+     "tick": 156
+    },
+    {
+     "action": "move_x",
+     "after": 0.019999999552965164,
+     "before": 0.0,
+     "tick": 157
+    },
+    {
+     "action": "move_x",
+     "after": 0.019999999552965164,
+     "before": 0.0,
+     "tick": 158
+    },
+    {
+     "action": "move_x",
+     "after": 0.019999999552965164,
+     "before": 0.0,
+     "tick": 159
+    },
+    {
+     "action": "move_x",
+     "after": 0.019999999552965164,
+     "before": 0.0,
+     "tick": 160
+    },
+    {
+     "action": "move_x",
+     "after": 0.019999999552965164,
+     "before": 0.0,
+     "tick": 161
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "reproduced": true,
+   "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+   "scenario": "narrow_gate",
+   "seed": 48298,
+   "ticks": 360,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.6499999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": {
+     "part": "gate_frame/pillar_left",
+     "position": [
+      3.71783971786499e-05,
+      5.960464477539063e-08,
+      0.45698484778404236
+     ],
+     "tick": 137
+    },
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 122,
+    "loop": {
+     "from_tick": 138,
+     "suspected": true,
+     "threshold": 30,
+     "ticks": 108,
+     "to_tick": 245
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": true,
+    "position": [
+     2.5496256351470947,
+     5.960464477539063e-08,
+     0.777052104473114
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "28cf281c8ce498156d78418ade782ab6f4577143e6fc2a983edbc0219556ab0f",
+   "fixture": "narrow_gate",
+   "index": 56,
+   "input_hash": "b2c45772bd3b38c26294f6af1f30311af07ea6349059185383e3875259fb1511",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_x",
+     "after": 0.07000000029802322,
+     "before": 0.0,
+     "tick": 32
+    },
+    {
+     "action": "move_x",
+     "after": 0.07000000029802322,
+     "before": 0.0,
+     "tick": 33
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "reproduced": true,
+   "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+   "scenario": "narrow_gate",
+   "seed": 48299,
+   "ticks": 360,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.6499999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": {
+     "part": "gate_frame/pillar_left",
+     "position": [
+      -5.742875509895384e-05,
+      5.960464477539063e-08,
+      0.45693302154541016
+     ],
+     "tick": 137
+    },
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 122,
+    "loop": {
+     "from_tick": 138,
+     "suspected": true,
+     "threshold": 30,
+     "ticks": 108,
+     "to_tick": 245
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": true,
+    "position": [
+     2.5972423553466797,
+     5.960464477539063e-08,
+     0.7598406672477722
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "42d6cb575752d7896f7898bf498977a05470873678a75643b81835786c11861a",
+   "fixture": "narrow_gate",
+   "index": 57,
+   "input_hash": "43cb3177ff724b5854f78f6deebd24c361ffa7cd09a1337c7e8f3d6c0d8b1ce8",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": 0.05999999865889549,
+     "before": 0.0,
+     "tick": 320
+    },
+    {
+     "action": "move_y",
+     "after": 0.05999999865889549,
+     "before": 0.0,
+     "tick": 321
+    },
+    {
+     "action": "move_y",
+     "after": 0.05999999865889549,
+     "before": 0.0,
+     "tick": 322
+    },
+    {
+     "action": "move_y",
+     "after": 0.05999999865889549,
+     "before": 0.0,
+     "tick": 323
+    },
+    {
+     "action": "move_y",
+     "after": 0.05999999865889549,
+     "before": 0.0,
+     "tick": 324
+    },
+    {
+     "action": "move_y",
+     "after": 0.05999999865889549,
+     "before": 0.0,
+     "tick": 325
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "reproduced": true,
+   "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+   "scenario": "narrow_gate",
+   "seed": 48300,
+   "ticks": 360,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.6499999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": {
+     "part": "gate_frame/pillar_left",
+     "position": [
+      -5.742875509895384e-05,
+      5.960464477539063e-08,
+      0.45693302154541016
+     ],
+     "tick": 137
+    },
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 122,
+    "loop": {
+     "from_tick": 138,
+     "suspected": true,
+     "threshold": 30,
+     "ticks": 108,
+     "to_tick": 245
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": true,
+    "position": [
+     2.5972506999969482,
+     5.960464477539063e-08,
+     0.7778570652008057
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "fb65f66039c27c46682b7fa9f2b31623a4f1737c1bcef1b0244a6a001413b67f",
+   "fixture": "narrow_gate",
+   "index": 58,
+   "input_hash": "aa98a18b855b1ec1398ad8a190abd859c3920f15f6ce845e169ea55e5d73956e",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "interact",
+     "after": 0,
+     "before": 1,
+     "tick": 248
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "reproduced": true,
+   "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+   "scenario": "narrow_gate",
+   "seed": 48301,
+   "ticks": 360,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.6499999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": {
+     "part": "gate_frame/pillar_left",
+     "position": [
+      -5.742875509895384e-05,
+      5.960464477539063e-08,
+      0.45693302154541016
+     ],
+     "tick": 137
+    },
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 122,
+    "loop": {
+     "from_tick": 138,
+     "suspected": true,
+     "threshold": 30,
+     "ticks": 108,
+     "to_tick": 245
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": true,
+    "position": [
+     2.6487181186676025,
+     0.0,
+     0.7767049670219421
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "74f777bb34197914a17b7985926cd48d07adbaee3715fa3a2c2ae462d0f354e6",
+   "fixture": "narrow_gate",
+   "index": 59,
+   "input_hash": "90e799c74c1cc2090b009757140ea93920544f634c9d9f5b52c90b37da159764",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": 0.9800000190734863,
+     "before": 1.0,
+     "tick": 176
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "reproduced": true,
+   "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+   "scenario": "narrow_gate",
+   "seed": 48302,
+   "ticks": 360,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.6499999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": {
+     "part": "gate_frame/pillar_left",
+     "position": [
+      -5.742875509895384e-05,
+      5.960464477539063e-08,
+      0.45693302154541016
+     ],
+     "tick": 137
+    },
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 122,
+    "loop": {
+     "from_tick": 138,
+     "suspected": true,
+     "threshold": 30,
+     "ticks": 108,
+     "to_tick": 245
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": true,
+    "position": [
+     2.544938564300537,
+     0.0,
+     0.7765284776687622
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "e569d64692ce58d781423893eec6dcf3d27e787c9236528a08492e5a6bf5da68",
+   "fixture": "narrow_gate",
+   "index": 60,
+   "input_hash": "385f3e7a59c2527260628db57c2fec5be49a1797441ff5c4f69a6dad822b33a3",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": 0.029999999329447746,
+     "before": 0.0,
+     "tick": 263
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "reproduced": true,
+   "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+   "scenario": "narrow_gate",
+   "seed": 48303,
+   "ticks": 360,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "pass",
+   "code": "OK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.6499999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": null,
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 308,
+    "loop": {
+     "from_tick": 138,
+     "suspected": false,
+     "threshold": 30,
+     "ticks": 108,
+     "to_tick": 245
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "position": [
+     2.5972506999969482,
+     5.960464477539063e-08,
+     0.7778570652008057
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "ac78065d80785d9beb5aff50d546ffe9f7b319d66ecbdcbfa912eaddebee9748",
+   "fixture": "narrow_gate",
+   "index": 61,
+   "input_hash": "24d5b6d269fc85a34432bbbc378969976ae3d79b83707945cf09676925118877",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "interact",
+     "after": 0,
+     "before": 1,
+     "tick": 24
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+   "scenario": "narrow_gate",
+   "seed": 48304,
+   "ticks": 360,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.6499999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": {
+     "part": "gate_frame/pillar_left",
+     "position": [
+      -5.742875509895384e-05,
+      5.960464477539063e-08,
+      0.45693302154541016
+     ],
+     "tick": 137
+    },
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 122,
+    "loop": {
+     "from_tick": 138,
+     "suspected": true,
+     "threshold": 30,
+     "ticks": 108,
+     "to_tick": 245
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": true,
+    "position": [
+     2.5972506999969482,
+     5.960464477539063e-08,
+     0.7778570652008057
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "6a58a2e52ac399201e263c476cdbbaa5025e7ef5899ee3d250170d1d8d823c59",
+   "fixture": "narrow_gate",
+   "index": 62,
+   "input_hash": "aa98a18b855b1ec1398ad8a190abd859c3920f15f6ce845e169ea55e5d73956e",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "interact",
+     "after": 0,
+     "before": 1,
+     "tick": 248
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "reproduced": true,
+   "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+   "scenario": "narrow_gate",
+   "seed": 48305,
+   "ticks": 360,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.6499999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": {
+     "part": "gate_frame/pillar_left",
+     "position": [
+      -4.020650521852076e-05,
+      0.0,
+      0.45688968896865845
+     ],
+     "tick": 137
+    },
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 122,
+    "loop": {
+     "from_tick": 138,
+     "suspected": true,
+     "threshold": 30,
+     "ticks": 108,
+     "to_tick": 245
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": true,
+    "position": [
+     2.526578187942505,
+     0.0,
+     0.7776440978050232
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "6c07951fdf4f4207df9b5fb831f0dc68a04868054d66f129eb918392486cc4ab",
+   "fixture": "narrow_gate",
+   "index": 63,
+   "input_hash": "58e5f099a554eca9686d577309d032a70e89744aa3d0291092bfc20830edaf91",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": 0.029999999329447746,
+     "before": 0.0,
+     "tick": 77
+    },
+    {
+     "action": "move_y",
+     "after": 0.029999999329447746,
+     "before": 0.0,
+     "tick": 78
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "reproduced": true,
+   "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+   "scenario": "narrow_gate",
+   "seed": 48306,
+   "ticks": 360,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.6499999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": {
+     "part": "gate_frame/pillar_left",
+     "position": [
+      5.564210005104542e-05,
+      5.960464477539063e-08,
+      0.45689573884010315
+     ],
+     "tick": 138
+    },
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 122,
+    "loop": {
+     "from_tick": 139,
+     "suspected": true,
+     "threshold": 30,
+     "ticks": 107,
+     "to_tick": 245
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": true,
+    "position": [
+     2.6281018257141113,
+     5.960464477539063e-08,
+     0.77823406457901
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "16cb940277277b1ed4fa8bd6d74993b82b6432111cf7307aaf3b8a87a3035649",
+   "fixture": "narrow_gate",
+   "index": 64,
+   "input_hash": "8fc4d7f123f1b36e467622f144358e70a5899e2a48b3546eb66ed270bc5abdea",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_x",
+     "after": -0.019999999552965164,
+     "before": 0.0,
+     "tick": 27
+    },
+    {
+     "action": "move_x",
+     "after": -0.019999999552965164,
+     "before": 0.0,
+     "tick": 28
+    },
+    {
+     "action": "move_x",
+     "after": -0.019999999552965164,
+     "before": 0.0,
+     "tick": 29
+    },
+    {
+     "action": "move_x",
+     "after": -0.019999999552965164,
+     "before": 0.0,
+     "tick": 30
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "reproduced": true,
+   "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+   "scenario": "narrow_gate",
+   "seed": 48307,
+   "ticks": 360,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.6499999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": {
+     "part": "gate_frame/pillar_left",
+     "position": [
+      -5.742875509895384e-05,
+      5.960464477539063e-08,
+      0.45693302154541016
+     ],
+     "tick": 137
+    },
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 122,
+    "loop": {
+     "from_tick": 138,
+     "suspected": true,
+     "threshold": 30,
+     "ticks": 108,
+     "to_tick": 245
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": true,
+    "position": [
+     2.5014171600341797,
+     5.960464477539063e-08,
+     0.7770007848739624
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "47413cdeb4c2a4959f63ce6cda49947c9af7336b25eb005cfa5d5f7c2388be2b",
+   "fixture": "narrow_gate",
+   "index": 65,
+   "input_hash": "39e3172549f4341e05e4d133c62bb2768d19fe3c8f5dec69f375dcd5520314a9",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_x",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 230
+    },
+    {
+     "action": "move_x",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 231
+    },
+    {
+     "action": "move_x",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 232
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "reproduced": true,
+   "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+   "scenario": "narrow_gate",
+   "seed": 48308,
+   "ticks": 360,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.6499999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": {
+     "part": "gate_frame/pillar_left",
+     "position": [
+      -5.742875509895384e-05,
+      5.960464477539063e-08,
+      0.45693302154541016
+     ],
+     "tick": 137
+    },
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 122,
+    "loop": {
+     "from_tick": 138,
+     "suspected": true,
+     "threshold": 30,
+     "ticks": 108,
+     "to_tick": 245
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": true,
+    "position": [
+     2.592564582824707,
+     5.960464477539063e-08,
+     0.7769431471824646
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "55db98e8cd9b4aa561707cc82309764e9a0f9de9e6b9cec59ce3d14914d5f7e7",
+   "fixture": "narrow_gate",
+   "index": 66,
+   "input_hash": "af437bed8dad106d26e103edeade73d7b05c79f6b56a062476cfe9fe1f06259d",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": -0.07999999821186066,
+     "before": 0.0,
+     "tick": 283
+    },
+    {
+     "action": "move_y",
+     "after": -0.07999999821186066,
+     "before": 0.0,
+     "tick": 284
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "reproduced": true,
+   "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+   "scenario": "narrow_gate",
+   "seed": 48309,
+   "ticks": 360,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.6499999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": {
+     "part": "gate_frame/pillar_left",
+     "position": [
+      -5.742875509895384e-05,
+      5.960464477539063e-08,
+      0.45693302154541016
+     ],
+     "tick": 137
+    },
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 122,
+    "loop": {
+     "from_tick": 138,
+     "suspected": true,
+     "threshold": 30,
+     "ticks": 108,
+     "to_tick": 245
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": true,
+    "position": [
+     2.5808346271514893,
+     0.0,
+     0.7771943211555481
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "f11b4cf5e59af56c093c55534e7ae4ee0bde3f4e13b2cb6ecbc7ed0275716a4a",
+   "fixture": "narrow_gate",
+   "index": 67,
+   "input_hash": "8e19d16f96821aa6702246bd40d4b73815ac3dd672b31c216c0a6eded835530e",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": 0.9200000166893005,
+     "before": 1.0,
+     "tick": 175
+    },
+    {
+     "action": "move_y",
+     "after": 0.9200000166893005,
+     "before": 1.0,
+     "tick": 176
+    },
+    {
+     "action": "move_y",
+     "after": 0.9200000166893005,
+     "before": 1.0,
+     "tick": 177
+    },
+    {
+     "action": "move_y",
+     "after": 0.9200000166893005,
+     "before": 1.0,
+     "tick": 178
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "reproduced": true,
+   "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+   "scenario": "narrow_gate",
+   "seed": 48310,
+   "ticks": 360,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.6499999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": {
+     "part": "gate_frame/pillar_left",
+     "position": [
+      1.299136783927679e-06,
+      0.0,
+      0.45681312680244446
+     ],
+     "tick": 137
+    },
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 122,
+    "loop": {
+     "from_tick": 138,
+     "suspected": true,
+     "threshold": 30,
+     "ticks": 108,
+     "to_tick": 245
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": true,
+    "position": [
+     2.635720729827881,
+     0.0,
+     0.7776369452476501
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "1aa129f87cb82cde54eed06ad6f51b4021585dbde618f25a672ae83337a65a49",
+   "fixture": "narrow_gate",
+   "index": 68,
+   "input_hash": "4344e7ec399833063ebfdfd7e7d69cbc68e4bae037e3ffbc7231398defc81ddb",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_y",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 82
+    },
+    {
+     "action": "move_y",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 83
+    },
+    {
+     "action": "move_y",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 84
+    },
+    {
+     "action": "move_y",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 85
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "reproduced": true,
+   "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+   "scenario": "narrow_gate",
+   "seed": 48311,
+   "ticks": 360,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.6499999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": {
+     "part": "gate_frame/pillar_left",
+     "position": [
+      4.1861552745103836e-05,
+      5.960464477539063e-08,
+      0.45693713426589966
+     ],
+     "tick": 137
+    },
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 122,
+    "loop": {
+     "from_tick": 138,
+     "suspected": true,
+     "threshold": 30,
+     "ticks": 108,
+     "to_tick": 245
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": true,
+    "position": [
+     2.6406936645507812,
+     5.960464477539063e-08,
+     0.7768188714981079
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "a9d916a2be4b2a39318e8f1572c319afc66c7cebc054142782ee2ec8760c3e54",
+   "fixture": "narrow_gate",
+   "index": 69,
+   "input_hash": "e8738fd56e61a21732a8a9ef37aad5c8c642155c4f51167eaa51b4d45e473863",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_x",
+     "after": -0.07000000029802322,
+     "before": 0.0,
+     "tick": 87
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "reproduced": true,
+   "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+   "scenario": "narrow_gate",
+   "seed": 48312,
+   "ticks": 360,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.6499999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": {
+     "part": "gate_frame/pillar_left",
+     "position": [
+      -5.0215981900691986e-05,
+      0.0,
+      0.45697641372680664
+     ],
+     "tick": 137
+    },
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 122,
+    "loop": {
+     "from_tick": 138,
+     "suspected": true,
+     "threshold": 30,
+     "ticks": 108,
+     "to_tick": 245
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": true,
+    "position": [
+     2.501783847808838,
+     5.960464477539063e-08,
+     0.7774754166603088
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "bd7fcce393718613dc28624723baa52a939c2ff7d0ab3df468b0d27c2ced218f",
+   "fixture": "narrow_gate",
+   "index": 70,
+   "input_hash": "b6ce7fa19601203d98a0dfb951fcf6a2efff94426310975cacb35e59de51a410",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_x",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 27
+    },
+    {
+     "action": "move_x",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 28
+    },
+    {
+     "action": "move_x",
+     "after": 0.07999999821186066,
+     "before": 0.0,
+     "tick": 29
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "reproduced": true,
+   "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+   "scenario": "narrow_gate",
+   "seed": 48313,
+   "ticks": 360,
+   "victory": false
+  },
+  {
+   "assertion": null,
+   "classification": "suspected_block",
+   "code": "E_SUSPECTED_BLOCK",
+   "diagnosis": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.6499999761581421,
+    "crossed": false,
+    "first_failed": null,
+    "first_gate_contact": {
+     "part": "gate_frame/pillar_left",
+     "position": [
+      -5.742875509895384e-05,
+      5.960464477539063e-08,
+      0.45693302154541016
+     ],
+     "tick": 137
+    },
+    "gate_open": true,
+    "gate_ticks": 60,
+    "invariant": null,
+    "inventory": {
+     "key": 0,
+     "seal": 0
+    },
+    "last_progress_tick": 122,
+    "loop": {
+     "from_tick": 138,
+     "suspected": true,
+     "threshold": 30,
+     "ticks": 108,
+     "to_tick": 245
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": true,
+    "position": [
+     1.316981554031372,
+     5.960464477539063e-08,
+     0.7399469614028931
+    ],
+    "required_width_m": 0.74,
+    "victory": false
+   },
+   "digest": "89e2817e78f38f8b56fec9f20bf71dff748c0be9c2d425c2ee8517832492d10c",
+   "fixture": "narrow_gate",
+   "index": 71,
+   "input_hash": "fbe8a17f9567cf5f6508adca3a5c0615ed0dca064aa09c02087ab4c8de60ab1d",
+   "mutate": true,
+   "mutations": [
+    {
+     "action": "move_x",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 204
+    },
+    {
+     "action": "move_x",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 205
+    },
+    {
+     "action": "move_x",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 206
+    },
+    {
+     "action": "move_x",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 207
+    },
+    {
+     "action": "move_x",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 208
+    },
+    {
+     "action": "move_x",
+     "after": 0.009999999776482582,
+     "before": 0.0,
+     "tick": 209
+    }
+   ],
+   "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+   "reproduced": true,
+   "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+   "scenario": "narrow_gate",
+   "seed": 48314,
+   "ticks": 360,
+   "victory": false
+  }
+ ],
+ "revision": "a5e97f7991f27d034271de43c99cd4cc90c634ecb84d641ac695eb0c372cd368",
+ "scenarios": 3,
+ "schema_version": 1,
+ "seeds": 24,
+ "suite": "regression"
+}
