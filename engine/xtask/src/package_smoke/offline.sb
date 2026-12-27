@@ -1,0 +1,15 @@
+(version 1)
+; WindowServer, AppKit and Metal need the desktop's normal system services.
+; Restrict only this process. No child tools, network, developer files or
+; writes next to the game are needed for playback and save migration.
+(allow default)
+(deny network*)
+(deny process-fork)
+(deny process-exec)
+(allow process-exec (literal (param "EXECUTABLE")))
+(deny file-read* file-write*
+    (subpath (param "REPOSITORY"))
+    (subpath (param "PROJECT"))
+    (subpath (param "TOOLS"))
+    (subpath (param "ORIGINAL_HOME")))
+(deny file-write* (subpath (param "PACKAGE")))
