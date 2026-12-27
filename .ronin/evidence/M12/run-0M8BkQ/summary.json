@@ -1,0 +1,54 @@
+{
+  "arch": "aarch64",
+  "blocked_checks": [
+    "Execução nativa em Linux e Windows não verificada"
+  ],
+  "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask verify-consumer",
+  "commands": [
+    [
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    [
+      "check",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--locked",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--no-default-features",
+      "--locked"
+    ],
+    [
+      "xtask",
+      "verify-consumer"
+    ]
+  ],
+  "error": null,
+  "input_hash": "591bc7ac0f574bb9c2e17491a2eaf96c209f4d066932438d091cf56d227c7200",
+  "lockfile_hash": "a24d2208154c0112529c5ac06965902a18cea4202585e28f4185c56c79d4b370",
+  "log": ".ronin/evidence/M12/run-0M8BkQ/commands.log",
+  "log_hash": "3f1b837fd24d8ba04a7fe2f68d0a5f9cd6c4b7f908073307a97de8334767a3ff",
+  "milestone": "M12",
+  "ok": true,
+  "os": "macos",
+  "schema_version": 1,
+  "source": "4bb4c51e845cf6b7e90ab2a88f2d691906e54041"
+}

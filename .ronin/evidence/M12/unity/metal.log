@@ -1,0 +1,9 @@
+Initialize engine version: 6000.7.1f1 (d6f3d73be958)
+Metal devices available: 1
+Initializing Metal device caps: Apple M4
+chest nodes=29, LOD groups=29, corrected tangent count=768
+door nodes=25, LOD groups=25, corrected tangent count=264
+hero nodes=5, LOD groups=3, corrected tangent count=0
+narrow nodes=25, LOD groups=25, corrected tangent count=264
+chest nodes=29, LOD groups=29, corrected tangent count=768
+Test run completed. Exiting with code 0 (Ok). Run completed.

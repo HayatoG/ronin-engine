@@ -1,0 +1,36 @@
+{
+  "arch": "aarch64",
+  "capture": {
+    "blake3": "d3e704c6d044e70a5ff2acfe718474c52d1bdee24275129e8f2f7f75da7bdb66",
+    "height": 920,
+    "width": 1280
+  },
+  "checksums_blake3": "adcc28bd8eeccde8d0502911dc13133a7135063ae9dcf267f377b20989dc1d10",
+  "duration_s": 17.686253042,
+  "filter": "Ronin.Forge.EditorTests.ForgeImportTests",
+  "graphics": true,
+  "inputs": "f580402b53926fe274dc2fb917c4706a69356c58e03e99728552d25b80686683",
+  "log_blake3": "b44cccae285d5718e3abec027d062007d7ad3c4bace8fbaacf32b48bc184b1ef",
+  "mode": "EditMode",
+  "ok": true,
+  "os": "macos",
+  "packages": {
+    "com.unity.cloud.gltfast": "6.21.0",
+    "com.unity.modules.animation": "1.0.0",
+    "com.unity.modules.imageconversion": "1.0.0",
+    "com.unity.modules.physics": "1.0.0",
+    "com.unity.nuget.newtonsoft-json": "3.2.2",
+    "com.unity.test-framework": "1.9.0"
+  },
+  "passed": 6,
+  "results_blake3": "7c895e7af888437bb154e4435a22900c5ec0038403b2ce6d5acfe88f5fa43831",
+  "tests": [
+    "Ronin.Forge.EditorTests.ForgeImportTests.ChestPivotsDimensionsMaterialAndClip",
+    "Ronin.Forge.EditorTests.ForgeImportTests.DoorOpen",
+    "Ronin.Forge.EditorTests.ForgeImportTests.HeroJointsMorphTextureAndInstances",
+    "Ronin.Forge.EditorTests.ForgeImportTests.NarrowOpen",
+    "Ronin.Forge.EditorTests.ForgeImportTests.T16_RejectsMixedRevisionsAndWrongReferences",
+    "Ronin.Forge.EditorTests.ForgeImportTests.T17_AsymmetricHandednessWindingNormalsAndTangent"
+  ],
+  "version": "m_EditorVersion: 6000.7.1f1\nm_EditorVersionWithRevision: 6000.7.1f1 (d6f3d73be958)"
+}

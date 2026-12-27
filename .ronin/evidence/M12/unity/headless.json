@@ -1,0 +1,31 @@
+{
+  "arch": "aarch64",
+  "checksums_blake3": "adcc28bd8eeccde8d0502911dc13133a7135063ae9dcf267f377b20989dc1d10",
+  "duration_s": 11.737691,
+  "filter": "Ronin.Forge.EditorTests.ForgeImportTests",
+  "graphics": false,
+  "inputs": "f580402b53926fe274dc2fb917c4706a69356c58e03e99728552d25b80686683",
+  "log_blake3": "5ffa42ab03fa82f41615efcb1a498f0382cf2effca6ef13ae4400c25d9364cf5",
+  "mode": "EditMode",
+  "ok": true,
+  "os": "macos",
+  "packages": {
+    "com.unity.cloud.gltfast": "6.21.0",
+    "com.unity.modules.animation": "1.0.0",
+    "com.unity.modules.imageconversion": "1.0.0",
+    "com.unity.modules.physics": "1.0.0",
+    "com.unity.nuget.newtonsoft-json": "3.2.2",
+    "com.unity.test-framework": "1.9.0"
+  },
+  "passed": 6,
+  "results_blake3": "164d2a9f3d5ea61e6927ee36e98ede2afebc2a0d3781054e660f1a2609772574",
+  "tests": [
+    "Ronin.Forge.EditorTests.ForgeImportTests.ChestPivotsDimensionsMaterialAndClip",
+    "Ronin.Forge.EditorTests.ForgeImportTests.DoorOpen",
+    "Ronin.Forge.EditorTests.ForgeImportTests.HeroJointsMorphTextureAndInstances",
+    "Ronin.Forge.EditorTests.ForgeImportTests.NarrowOpen",
+    "Ronin.Forge.EditorTests.ForgeImportTests.T16_RejectsMixedRevisionsAndWrongReferences",
+    "Ronin.Forge.EditorTests.ForgeImportTests.T17_AsymmetricHandednessWindingNormalsAndTangent"
+  ],
+  "version": "m_EditorVersion: 6000.7.1f1\nm_EditorVersionWithRevision: 6000.7.1f1 (d6f3d73be958)"
+}

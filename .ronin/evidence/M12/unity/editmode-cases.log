@@ -1,0 +1,6 @@
+Passed Ronin.Forge.EditorTests.ForgeImportTests.ChestPivotsDimensionsMaterialAndClip 0.215949s
+Passed Ronin.Forge.EditorTests.ForgeImportTests.DoorOpen 0.009045s
+Passed Ronin.Forge.EditorTests.ForgeImportTests.HeroJointsMorphTextureAndInstances 0.056081s
+Passed Ronin.Forge.EditorTests.ForgeImportTests.NarrowOpen 0.041575s
+Passed Ronin.Forge.EditorTests.ForgeImportTests.T16_RejectsMixedRevisionsAndWrongReferences 0.011814s
+Passed Ronin.Forge.EditorTests.ForgeImportTests.T17_AsymmetricHandednessWindingNormalsAndTangent 0.039913s
