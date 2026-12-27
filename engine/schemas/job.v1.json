@@ -1,0 +1,190 @@
+{
+  "$defs": {
+    "Action": {
+      "enum": [
+        "scenario.run"
+      ],
+      "type": "string"
+    },
+    "Hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "Hashes": {
+      "additionalProperties": false,
+      "properties": {
+        "assets": {
+          "$ref": "#/$defs/Hash"
+        },
+        "executable": {
+          "$ref": "#/$defs/Hash"
+        },
+        "inputs": {
+          "$ref": "#/$defs/Hash"
+        },
+        "project": {
+          "$ref": "#/$defs/Hash"
+        },
+        "scenario": {
+          "$ref": "#/$defs/Hash"
+        },
+        "script": {
+          "$ref": "#/$defs/Hash"
+        }
+      },
+      "required": [
+        "executable",
+        "project",
+        "scenario",
+        "inputs",
+        "assets",
+        "script"
+      ],
+      "type": "object"
+    },
+    "Host": {
+      "additionalProperties": false,
+      "properties": {
+        "arch": {
+          "type": "string"
+        },
+        "backend": {
+          "pattern": "^sandbox-exec$",
+          "type": "string"
+        },
+        "engine_version": {
+          "type": "string"
+        },
+        "os": {
+          "pattern": "^macos$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "os",
+        "arch",
+        "engine_version",
+        "backend"
+      ],
+      "type": "object"
+    },
+    "Limits": {
+      "additionalProperties": false,
+      "properties": {
+        "gpu": {
+          "const": false
+        },
+        "max_files": {
+          "format": "uint",
+          "maximum": 4096,
+          "minimum": 4096,
+          "type": "integer"
+        },
+        "max_snapshot_bytes": {
+          "format": "uint64",
+          "maximum": 268435456,
+          "minimum": 268435456,
+          "type": "integer"
+        },
+        "max_stdout_bytes": {
+          "format": "uint64",
+          "maximum": 65536,
+          "minimum": 65536,
+          "type": "integer"
+        },
+        "max_ticks": {
+          "format": "uint64",
+          "maximum": 1800,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "network": {
+          "const": false
+        },
+        "workers": {
+          "format": "uint32",
+          "maximum": 1,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "workers",
+        "max_ticks",
+        "max_snapshot_bytes",
+        "max_files",
+        "max_stdout_bytes",
+        "network",
+        "gpu"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "$ref": "#/$defs/Action"
+    },
+    "expected_artifacts": {
+      "const": [
+        "job.json",
+        "report.json",
+        "receipt.json"
+      ]
+    },
+    "hashes": {
+      "$ref": "#/$defs/Hashes"
+    },
+    "job_id": {
+      "$ref": "#/$defs/Hash"
+    },
+    "platform": {
+      "$ref": "#/$defs/Host"
+    },
+    "resources": {
+      "$ref": "#/$defs/Limits"
+    },
+    "scenario": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_-]+$",
+      "type": "string"
+    },
+    "scene": {
+      "type": "string"
+    },
+    "schema_version": {
+      "format": "uint32",
+      "maximum": 1,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "seed": {
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "timeout_ms": {
+      "format": "uint64",
+      "maximum": 120000,
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "job_id",
+    "action",
+    "scenario",
+    "scene",
+    "seed",
+    "platform",
+    "hashes",
+    "resources",
+    "timeout_ms",
+    "expected_artifacts"
+  ],
+  "title": "Job",
+  "type": "object"
+}

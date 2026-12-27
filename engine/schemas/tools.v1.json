@@ -649,6 +649,42 @@
       "name": "ronin_replay"
     },
     {
+      "description": "Profile one scenario without devices. Use the local CLI for native window profiles.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "project_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "repetitions": {
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "request_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "scenario": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "project_id",
+          "scenario"
+        ],
+        "type": "object"
+      },
+      "name": "ronin_profile"
+    },
+    {
       "description": "Execute a named input-only scenario and evaluate assertions.",
       "inputSchema": {
         "additionalProperties": false,
