@@ -98,6 +98,12 @@ pub fn binary(name: &str) -> PathBuf {
 
 fn prepare(root: &Path, folder: &Path) -> Result<PathBuf> {
     crate::cargo::run(&["build", "--locked", "--offline", "-p", "ronin-player"])?;
+    fs::create_dir_all(folder)?;
+    fs::copy("notices/Ubuntu-Font.txt", folder.join("Ubuntu-Font.txt"))?;
+    fs::write(
+        folder.join("LEIA-ME.txt"),
+        include_str!("../../docs/desktop.md"),
+    )?;
     let dest = folder.join("Content");
     for path in ["scenes", "prefabs", "src", "input", "assets/runtime"] {
         copy_dir(&root.join(path), &dest.join(path))?;
