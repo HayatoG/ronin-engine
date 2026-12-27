@@ -3,6 +3,7 @@ pub mod edit;
 pub mod model;
 pub mod modifiers;
 mod preservation;
+pub mod preview;
 mod verify;
 pub use verify::{strict, verify};
 mod transaction;
@@ -131,6 +132,7 @@ pub fn capabilities() -> Value {
         "export.strict",
         "verify",
         "build",
+        "preview.cpu",
         "select",
         "extrude_faces",
         "inset",
@@ -143,7 +145,7 @@ pub fn capabilities() -> Value {
         "redo",
         "node.scale_local",
     ];
-    json!({"version":env!("CARGO_PKG_VERSION"),"compiled":commands,
+    json!({"gpu_compiled":cfg!(feature="gpu"), "version":env!("CARGO_PKG_VERSION"),"compiled":commands,
         "available":commands, "requires_display":false,
         "limits":{"file_bytes":ronin_gltf::MAX_BYTES,"depth":256,"nodes":100000}})
 }

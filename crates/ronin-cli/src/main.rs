@@ -21,6 +21,21 @@ struct Cli {
 enum Action {
     /// Report supported operations on this host.
     Capabilities,
+    Preview {
+        input: std::path::PathBuf,
+        #[arg(long)]
+        out: std::path::PathBuf,
+        #[arg(long, default_value = "cpu")]
+        backend: String,
+        #[arg(long, value_delimiter = ',', default_value = "front,side,top,iso")]
+        views: Vec<String>,
+        #[arg(long, default_value_t = 512)]
+        size: u32,
+        #[arg(long, default_value_t = 0.)]
+        time: f32,
+        #[arg(long)]
+        selection: Option<u32>,
+    },
     Select {
         input: std::path::PathBuf,
         #[arg(long)]
@@ -122,6 +137,15 @@ fn execute(command: Action) -> Result<Value> {
             let query = serde_json::from_slice(&ronin_forge::read_limited(&selection)?)?;
             ronin_forge::model::select(&source, &part, &query)
         }
+        Action::Preview {
+            input,
+            out,
+            backend,
+            views,
+            size,
+            time,
+            selection,
+        } => ronin_forge::preview::preview(&input, &out, &views, &backend, size, time, selection),
         Action::Capabilities => Ok(ronin_forge::capabilities()),
         Action::Inspect {
             input,

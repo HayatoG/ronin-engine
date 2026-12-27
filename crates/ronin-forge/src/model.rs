@@ -249,6 +249,7 @@ impl Builder {
                         base_color: part.color,
                         metallic: if metal { 0.9 } else { 0. },
                         roughness: if metal { 0.35 } else { 0.72 },
+                        ..Default::default()
                     });
                     i
                 });
@@ -288,6 +289,7 @@ impl Builder {
                                     base_color: color,
                                     metallic: 0.,
                                     roughness: 0.72,
+                                    ..Default::default()
                                 });
                                 index
                             })

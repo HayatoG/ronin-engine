@@ -8,7 +8,13 @@ publish.workspace=true
 [lints]
 workspace=true
 
+[features]
+gpu=["dep:ronin-preview-gpu","ronin-preview-gpu/gpu"]
+
 [dependencies]
+image.workspace=true
+ronin-preview={path="../ronin-preview"}
+ronin-preview-gpu={path="../ronin-preview-gpu",optional=true}
 glam.workspace=true
 ronin-geometry={path="../ronin-geometry"}
 ronin-asset={path="../ronin-asset"}

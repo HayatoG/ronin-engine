@@ -188,6 +188,11 @@ pub fn demo(out: &Path) -> Result<()> {
         0,
     )?;
     client.save("verify.json", &verify)?;
+    ronin_forge::preview::compare_poses(
+        &client.dir.join("before.glb"),
+        &client.dir.join("after.glb"),
+        &client.dir.join("comparison.png"),
+    )?;
     let after = fs::read(client.dir.join("after.glb"))?;
     ensure!(
         ronin_forge::hash(&after) == applied["hash"],

@@ -602,6 +602,12 @@ pub enum Selection {
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 #[serde(tag = "op", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Modifier {
+    ProjectUv {
+        mode: String,
+        expected: usize,
+        #[serde(default)]
+        exclusive: bool,
+    },
     ExtrudeFaces {
         selection: Selection,
         expected: usize,

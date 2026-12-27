@@ -8,6 +8,9 @@ publish.workspace = true
 [lints]
 workspace = true
 
+[features]
+gpu=["ronin-forge/gpu"]
+
 [dependencies]
 ronin-forge = { path = "../ronin-forge" }
 serde.workspace = true

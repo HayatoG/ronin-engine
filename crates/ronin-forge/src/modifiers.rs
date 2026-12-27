@@ -121,6 +121,25 @@ pub fn apply(mut mesh: Mesh, steps: &[Modifier]) -> Result<(Mesh, Map)> {
             Ok(f)
         };
         let (candidate, links) = match step {
+            Modifier::ProjectUv {
+                mode,
+                expected,
+                exclusive,
+            } => {
+                ensure!(
+                    *expected == mesh.faces.len(),
+                    "E_SELECTION: face count changed"
+                );
+                ronin_geometry::uv::project(&mut mesh, mode)?;
+                ronin_geometry::uv::tangents(&mut mesh)?;
+                let report = ronin_geometry::uv::diagnose(&mesh)?;
+                ensure!(
+                    report.degenerate_faces.is_empty()
+                        && (!*exclusive || report.overlapping_faces.is_empty()),
+                    "E_UV: invalid or overlapping islands"
+                );
+                continue;
+            }
             Modifier::ExtrudeFaces {
                 selection,
                 expected,
