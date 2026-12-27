@@ -341,9 +341,12 @@ fn lock(root: &Path) -> Result<File> {
 
 pub fn run(args: &[String]) -> Result<()> {
     let cli = Cli::parse_from(std::iter::once("ronin").chain(args.iter().map(String::as_str)));
-    let root = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .parent()
-        .context("missing project root")?;
+    let cwd = std::env::current_dir()?;
+    let root = cwd
+        .ancestors()
+        .find(|p| p.join("xtask/src/continuity.rs").is_file() && p.join("Cargo.toml").is_file())
+        .context("missing Forge workspace")?;
+    ensure!(cwd == root, "run from the Forge workspace root");
     let _lock = if matches!(cli.action, Action::Status) {
         None
     } else {
