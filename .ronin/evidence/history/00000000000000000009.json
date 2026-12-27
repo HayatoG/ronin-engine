@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "revision": 9,
+  "phase": "forge",
+  "milestone": "M08",
+  "status": "in_progress",
+  "forge_root": ".",
+  "engine_root": "engine",
+  "last_verified": {
+    "milestone": "M07",
+    "input_hash": "16b7eed7990ede7e7c67ffb6f14f35213bd1a1fa1ccb95bc0edb21d364e6581f",
+    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo test --locked -p ronin-preview-gpu --features gpu -- --nocapture",
+    "evidence": ".ronin/evidence/M07/run-mv3BHf/summary.json",
+    "digest": "0f93d45cc4d42c4ce0fa5b30093497f26ad6c5757d28beed62a8eea957fe7f3b"
+  },
+  "handoff": null,
+  "next_action": "Executar o fluxo do baú por MCP e CLI",
+  "blocked_checks": [
+    "Unity sem editor instalado"
+  ]
+}

@@ -49,3 +49,9 @@ T09, igualdade incremental e completa, reaproveitamento de malha, mudanças de p
 T08, mapas topológicos, edição de instância, costuras e erros sem publicação passaram. [Seleção da placa](../.ronin/evidence/M06/top.json), [validação](../.ronin/evidence/M06/plate.json). O teste inicial de corte perdeu o vínculo da tampa, corrigido no mapeamento. Booleanas experimentais testadas com caixas, inclusive volume e faces coplanares.
 
 [Comandos e relatório](../.ronin/evidence/M06/run-JsbzH7/summary.json). Próxima ação — Renderizar o baú e as três poses com materiais e UVs.
+
+## M07 · Resultado comprovado
+
+T10 e matrizes CPU e Metal no Apple M4 passaram, incluindo oclusão, material, mapas e poses. Conferidas a [folha do baú](../.ronin/evidence/M07/cpu/sheet.png), [ampliação](../.ronin/evidence/M07/helmet-detail.png) e [captura Metal](../.ronin/evidence/M07/metal/iso.png). Limites de texturas e transparência em docs/preview.md.
+
+[Comandos e relatório](../.ronin/evidence/M07/run-mv3BHf/summary.json). Próxima ação — Executar o fluxo do baú por MCP e CLI.
