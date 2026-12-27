@@ -1,0 +1,15 @@
+   Compiling ronin-core v1.0.0-rc.1 (./engine/crates/ronin-core)
+   Compiling ronin-assets v1.0.0-rc.1 (./engine/crates/ronin-assets)
+   Compiling ronin-project v1.0.0-rc.1 (./engine/crates/ronin-project)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.80s
+     Running tests/distribution.rs (target/debug/deps/distribution-1f021af8dfa618b5)
+
+running 5 tests
+test links_are_rejected_even_if_content_matches ... ok
+test resealed_invalid_inventory_cannot_redirect_verification ... ok
+test sealed_install_is_relocatable_and_dev_rejects_raw_js ... ok
+test missing_and_tampered_files_are_distinct_and_complete ... ok
+test standalone_clean_home_save_survives_a_compatible_update ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.33s
+

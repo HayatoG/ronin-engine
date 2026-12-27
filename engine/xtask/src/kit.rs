@@ -314,6 +314,7 @@ impl Kit<'_> {
                 &format!("schemas/forge/{name}.v1.json"),
             )?;
         }
+        self.include("xtask/src/package_smoke/offline.sb")?;
         self.compiler()?;
         self.example(
             "courtyard",

@@ -1,0 +1,157 @@
+{
+  "archives": {
+    "Lanternas": {
+      "blake3": "93b1732dcba96c93a5e5cb48cdec437ffb1b50f9613215db2fc204a620e2db3c",
+      "bytes": 6454712,
+      "file": "Lanternas-1.0.0-rc.1-macos-aarch64.tar.gz",
+      "verified_after_extraction": true
+    },
+    "RoninSDK": {
+      "blake3": "95d1c7480816a6e26e29e590e8db14294483ea356d2afe59b5629e354224cd04",
+      "bytes": 24994638,
+      "file": "RoninSDK-1.0.0-rc.1-macos-aarch64.tar.gz",
+      "verified_after_extraction": true
+    },
+    "Santuario": {
+      "blake3": "f239761b87c32702a756876756bcd69494062e444e6e76369248a4ff31f1a84a",
+      "bytes": 6365791,
+      "file": "Santuario-1.0.0-rc.1-macos-aarch64.tar.gz",
+      "verified_after_extraction": true
+    }
+  },
+  "games": {
+    "Lanternas": {
+      "arch": "aarch64",
+      "assets": [
+        "arandela",
+        "canteiro",
+        "floor",
+        "garden",
+        "lanterna_de_seda",
+        "loto",
+        "petalas",
+        "poente",
+        "portico",
+        "ronin",
+        "tampa"
+      ],
+      "distribution": "local",
+      "game_version": "1.0.0",
+      "manifest_blake3": "485a7835e80ca450233b20d7f7e7c6f0ae71c9cfc7053664d53505732bdf9526",
+      "metrics": {
+        "assets": 11,
+        "entities": 34,
+        "files": 31,
+        "omitted_assets": 0,
+        "payload_bytes": 16459626
+      },
+      "os": "macos",
+      "project_id": "lanterns",
+      "revision": "145e0f20776151bcb4c32fefc88bc08fe99cb686e52a8f48e891235b398a9997",
+      "runtime_revision": "c9cd8085999879de244fd402f4a980580ecf767e439d40e3154935826de6ea7d",
+      "scene": "main",
+      "script_blake3": "bf4836915a8530983c8a710bd85c3c76d354fef9335df7acd873aa739a3bd233",
+      "signed_for_distribution": false
+    },
+    "Santuario": {
+      "arch": "aarch64",
+      "assets": [
+        "altar",
+        "chest_oak",
+        "floor",
+        "garden",
+        "gate_frame",
+        "key",
+        "ronin",
+        "wall"
+      ],
+      "distribution": "local",
+      "game_version": "1.0.0",
+      "manifest_blake3": "d9b024b8d44d90df98653fc5191a9492bc2e7cc9f5e5911f904675632cff7842",
+      "metrics": {
+        "assets": 8,
+        "entities": 11,
+        "files": 25,
+        "omitted_assets": 2,
+        "payload_bytes": 15865761
+      },
+      "os": "macos",
+      "project_id": "courtyard",
+      "revision": "a5e97f7991f27d034271de43c99cd4cc90c634ecb84d641ac695eb0c372cd368",
+      "runtime_revision": "6197a71ebfb16dde09975c785a2c36af5a11e90f3868902759e05bc64a47a783",
+      "scene": "courtyard",
+      "script_blake3": "a01648f91674fa0d9e21e20a52f6f9432c66ab9526fadc835d00c25ef38dea8d",
+      "signed_for_distribution": false
+    }
+  },
+  "inventory": {
+    "arch": "aarch64",
+    "notices": {
+      "player": {
+        "count": 226,
+        "missing_text": [],
+        "supplemental_review": [
+          "block2 0.6.2",
+          "dispatch 0.2.0",
+          "dispatch2 0.3.1",
+          "gilrs 0.11.2",
+          "gilrs-core 0.6.8",
+          "objc2 0.6.5",
+          "objc2-audio-toolbox 0.3.2",
+          "objc2-core-audio 0.3.2",
+          "objc2-core-audio-types 0.3.2",
+          "objc2-core-foundation 0.3.2",
+          "objc2-core-graphics 0.3.2",
+          "objc2-encode 4.1.0",
+          "objc2-foundation 0.3.2",
+          "objc2-io-kit 0.3.2",
+          "objc2-metal 0.3.2",
+          "objc2-quartz-core 0.3.2"
+        ]
+      },
+      "sdk": {
+        "count": 245,
+        "missing_text": [],
+        "supplemental_review": [
+          "block2 0.6.2",
+          "dispatch 0.2.0",
+          "dispatch2 0.3.1",
+          "gilrs 0.11.2",
+          "gilrs-core 0.6.8",
+          "objc2 0.6.5",
+          "objc2-audio-toolbox 0.3.2",
+          "objc2-core-audio 0.3.2",
+          "objc2-core-audio-types 0.3.2",
+          "objc2-core-foundation 0.3.2",
+          "objc2-core-graphics 0.3.2",
+          "objc2-encode 4.1.0",
+          "objc2-foundation 0.3.2",
+          "objc2-io-kit 0.3.2",
+          "objc2-metal 0.3.2",
+          "objc2-quartz-core 0.3.2"
+        ]
+      }
+    },
+    "os": "macos",
+    "ronin": {
+      "blake3": "86b8a6cf8c03661ef02c426fff121f091112c09d0cae79ddbcc6e54951ac3490",
+      "bytes": 25554608
+    },
+    "ronin-player": {
+      "blake3": "29f6aaf996d822920539b2d267e644adda7c7e172e4d061109687c455eff3b19",
+      "bytes": 13910400
+    },
+    "version": "1.0.0-rc.1"
+  },
+  "local": true,
+  "ok": true,
+  "published": false,
+  "schema_version": 1,
+  "sdk": {
+    "files": 205,
+    "manifest_blake3": "5972bd1633c428222fdf429e7accd622e346000ce59abf7d68c51fee810df83d",
+    "ok": true,
+    "target": "aarch64-apple-darwin",
+    "version": "1.0.0-rc.1"
+  }
+}

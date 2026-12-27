@@ -1,0 +1,42 @@
+{
+  "build": {
+    "arch": "aarch64",
+    "artifacts": [
+      "dist/host/manifest.json"
+    ],
+    "assets": [
+      "altar",
+      "chest_oak",
+      "floor",
+      "garden",
+      "gate_frame",
+      "key",
+      "ronin",
+      "wall"
+    ],
+    "distribution": "local",
+    "game_version": "1.0.0",
+    "manifest_blake3": "d9b024b8d44d90df98653fc5191a9492bc2e7cc9f5e5911f904675632cff7842",
+    "metrics": {
+      "assets": 8,
+      "entities": 11,
+      "files": 25,
+      "omitted_assets": 2,
+      "payload_bytes": 15865761
+    },
+    "os": "macos",
+    "project_id": "courtyard",
+    "request_id": "host",
+    "revision": "a5e97f7991f27d034271de43c99cd4cc90c634ecb84d641ac695eb0c372cd368",
+    "runtime_revision": "6197a71ebfb16dde09975c785a2c36af5a11e90f3868902759e05bc64a47a783",
+    "scene": "courtyard",
+    "script_blake3": "a01648f91674fa0d9e21e20a52f6f9432c66ab9526fadc835d00c25ef38dea8d",
+    "signed_for_distribution": false
+  },
+  "cached": true,
+  "identical": true,
+  "ok": true,
+  "read_only": true,
+  "stale_rejected": true,
+  "type_error": "E_TYPESCRIPT"
+}

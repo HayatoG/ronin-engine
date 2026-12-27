@@ -1,0 +1,59 @@
+{
+  "arch": "aarch64",
+  "notices": {
+    "player": {
+      "count": 226,
+      "missing_text": [],
+      "supplemental_review": [
+        "block2 0.6.2",
+        "dispatch 0.2.0",
+        "dispatch2 0.3.1",
+        "gilrs 0.11.2",
+        "gilrs-core 0.6.8",
+        "objc2 0.6.5",
+        "objc2-audio-toolbox 0.3.2",
+        "objc2-core-audio 0.3.2",
+        "objc2-core-audio-types 0.3.2",
+        "objc2-core-foundation 0.3.2",
+        "objc2-core-graphics 0.3.2",
+        "objc2-encode 4.1.0",
+        "objc2-foundation 0.3.2",
+        "objc2-io-kit 0.3.2",
+        "objc2-metal 0.3.2",
+        "objc2-quartz-core 0.3.2"
+      ]
+    },
+    "sdk": {
+      "count": 245,
+      "missing_text": [],
+      "supplemental_review": [
+        "block2 0.6.2",
+        "dispatch 0.2.0",
+        "dispatch2 0.3.1",
+        "gilrs 0.11.2",
+        "gilrs-core 0.6.8",
+        "objc2 0.6.5",
+        "objc2-audio-toolbox 0.3.2",
+        "objc2-core-audio 0.3.2",
+        "objc2-core-audio-types 0.3.2",
+        "objc2-core-foundation 0.3.2",
+        "objc2-core-graphics 0.3.2",
+        "objc2-encode 4.1.0",
+        "objc2-foundation 0.3.2",
+        "objc2-io-kit 0.3.2",
+        "objc2-metal 0.3.2",
+        "objc2-quartz-core 0.3.2"
+      ]
+    }
+  },
+  "os": "macos",
+  "ronin": {
+    "blake3": "86b8a6cf8c03661ef02c426fff121f091112c09d0cae79ddbcc6e54951ac3490",
+    "bytes": 25554608
+  },
+  "ronin-player": {
+    "blake3": "29f6aaf996d822920539b2d267e644adda7c7e172e4d061109687c455eff3b19",
+    "bytes": 13910400
+  },
+  "version": "1.0.0-rc.1"
+}
