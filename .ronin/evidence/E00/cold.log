@@ -1,0 +1,113 @@
+   Compiling proc-macro2 v1.0.112
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.230
+   Compiling cfg-if v1.0.5
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling itoa v1.0.19
+   Compiling simd-adler32 v0.3.10
+   Compiling memchr v2.8.4
+   Compiling anyhow v1.0.105
+   Compiling autocfg v1.5.2
+   Compiling adler2 v2.0.1
+   Compiling crc32fast v1.5.6
+   Compiling num-traits v0.2.19
+   Compiling bitflags v2.13.2
+   Compiling ref-cast v1.0.27
+   Compiling miniz_oxide v0.9.1
+   Compiling glam v0.30.10
+   Compiling rustversion v1.0.23
+   Compiling miniz_oxide v0.8.9
+   Compiling fdeflate v0.3.7
+   Compiling pxfm v0.2.4
+   Compiling syn v3.0.11
+   Compiling dyn-clone v1.0.20
+   Compiling zune-core v0.5.6
+   Compiling byteorder-lite v0.1.0
+   Compiling bytemuck v1.25.2
+   Compiling zune-jpeg v0.5.19
+   Compiling find-msvc-tools v0.1.18
+   Compiling libc v0.2.192
+   Compiling flate2 v1.1.11
+   Compiling shlex v2.0.1
+   Compiling syn v2.0.119
+   Compiling constant_time_eq v0.6.2
+   Compiling cc v1.16.0
+   Compiling png v0.18.1
+   Compiling moxcms v0.8.2
+   Compiling serde_derive_internals v0.30.0
+   Compiling inflections v1.1.1
+   Compiling serde_derive v1.0.230
+   Compiling ref-cast-impl v1.0.27
+   Compiling schemars_derive v1.2.3
+   Compiling rustix v1.1.7
+   Compiling blake3 v1.8.9
+   Compiling getrandom v0.4.4
+   Compiling gltf-derive v1.4.1
+   Compiling arrayvec v0.7.9
+   Compiling errno v0.3.15
+   Compiling lazy_static v1.5.1
+   Compiling byteorder v1.5.1
+   Compiling imagesize v0.13.0
+   Compiling once_cell v1.21.4
+   Compiling fastrand v2.5.0
+   Compiling tempfile v3.27.0
+   Compiling image v0.25.10
+   Compiling schemars v1.2.3
+   Compiling gltf-json v1.4.1
+   Compiling ronin-geometry v1.0.0 (./crates/ronin-geometry)
+   Compiling ronin-asset v1.0.0 (./crates/ronin-asset)
+   Compiling ronin-preview v1.0.0 (./crates/ronin-preview)
+   Compiling ronin-fixtures v1.0.0 (./crates/ronin-fixtures)
+   Compiling gltf v1.4.1
+   Compiling ronin-gltf v1.0.0 (./crates/ronin-gltf)
+   Compiling ronin-document v1.0.0 (./crates/ronin-document)
+   Compiling ronin-bake v1.0.0 (./crates/ronin-bake)
+   Compiling ronin-asset-io v1.0.0 (./crates/ronin-asset-io)
+   Compiling ronin-verify v1.0.0 (./crates/ronin-verify)
+   Compiling ronin-forge v1.0.0 (./crates/ronin-forge)
+   Compiling ronin-forge-bridge v1.0.0-rc.1 (./engine/crates/ronin-forge-bridge)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 17.54s
+     Running unittests src/lib.rs (target/e00-cost-CxvvfM/debug/deps/ronin_forge_bridge-b8092c303eff2155)
+
+running 1 test
+test tests::verifies_all_m12_pairs_and_all_three_samples ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/boundary.rs (target/e00-cost-CxvvfM/debug/deps/boundary-43930004aa816262)
+
+running 2 tests
+test swapped_manifest_is_rejected ... ok
+test same_hinges_and_motion ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+   Doc-tests ronin_forge_bridge
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+real 18.40
+user 84.91
+sys 8.33
+           598507520  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1606030  page reclaims
+                3210  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                  92  signals received
+                1557  voluntary context switches
+              138004  involuntary context switches
+          2024588587  instructions retired
+          1125087628  cycles elapsed
+            27427464  peak memory footprint
