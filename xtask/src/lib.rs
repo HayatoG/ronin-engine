@@ -31,3 +31,33 @@ pub fn inventory() -> Result<Value> {
         json!({"lock":blake3::hash(&std::fs::read("Cargo.lock")?).to_hex().to_string(),"packages":packages}),
     )
 }
+
+/// Reserve an output folder without taking ownership of existing files.
+pub fn output_dir(path: &std::path::Path) -> Result<std::path::PathBuf> {
+    use std::fs;
+    fs::create_dir_all(path.parent().unwrap_or(std::path::Path::new(".")))?;
+    match fs::create_dir(path) {
+        Ok(()) => Ok(path.to_owned()),
+        Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists && path.is_dir() => {
+            Ok(tempfile::Builder::new()
+                .prefix("run-")
+                .tempdir_in(path)?
+                .keep())
+        }
+        Err(e) => Err(e.into()),
+    }
+}
+
+#[test]
+fn isolated_outputs() {
+    let parent = tempfile::tempdir().unwrap();
+    let first = output_dir(&parent.path().join("demo")).unwrap();
+    std::fs::write(first.join("keep"), "unrelated").unwrap();
+    let next = output_dir(&first).unwrap();
+    let third = output_dir(&first).unwrap();
+    assert!(next.starts_with(&first) && next != first && third != next);
+    assert_eq!(
+        std::fs::read_to_string(first.join("keep")).unwrap(),
+        "unrelated"
+    );
+}
