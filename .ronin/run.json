@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "revision": 17,
+  "revision": 18,
   "phase": "engine",
-  "milestone": "E00",
+  "milestone": "E01",
   "status": "in_progress",
   "forge_root": ".",
   "engine_root": "engine",
   "last_verified": {
-    "milestone": "M13",
-    "input_hash": "6f179a6208b21bb03ea44cdd05f866675f0ac85e176fe95e99b7ae1ba84fbf5e",
-    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask package-smoke",
-    "evidence": ".ronin/evidence/M13/run-HhTn9t/summary.json",
-    "digest": "81cc6386a5af4321483918e52a258e484469c17d081cdbe92f30aa26e35c95a9"
+    "milestone": "E00",
+    "input_hash": "b2b2e0dd7f6868124a5d8f10d670f13fe986d5b89010efb283c895b29203abdf",
+    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask verify-forge",
+    "evidence": ".ronin/evidence/E00/run-ql4iTo/summary.json",
+    "digest": "ca9aaedf8244fd509c60a1239aabbbfe8c4aebf76bf4cdbe2858348c4d139438"
   },
   "handoff": {
     "milestone": "F1-F6",
@@ -20,7 +20,7 @@
     "evidence": ".ronin/evidence/forge-handoff.json",
     "digest": "8e65d2015e759eaa10b7d34a56e4e1879cd9ae549b29afaebd73e1b1ad1081d3"
   },
-  "next_action": "Conferir o consumidor M12 e testar baú e porta por memória e manifesto",
+  "next_action": "Registrar assets por geração e trocar as duas instâncias de baú no limite do tick",
   "blocked_checks": [
     "Execução nativa em Linux e Windows não verificada"
   ]

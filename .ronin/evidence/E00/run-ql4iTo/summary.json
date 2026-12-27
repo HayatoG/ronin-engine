@@ -1,0 +1,52 @@
+{
+  "arch": "aarch64",
+  "blocked_checks": [],
+  "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask verify-forge",
+  "commands": [
+    [
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    [
+      "check",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--locked",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--no-default-features",
+      "--locked"
+    ],
+    [
+      "xtask",
+      "verify-forge"
+    ]
+  ],
+  "error": null,
+  "input_hash": "b2b2e0dd7f6868124a5d8f10d670f13fe986d5b89010efb283c895b29203abdf",
+  "lockfile_hash": "27e713a2413a95d2689a5e63fdb0215269468b55ba87793ca719d0decb47e50d",
+  "log": ".ronin/evidence/E00/run-ql4iTo/commands.log",
+  "log_hash": "d6b6e883a51e49123dea1d8ca428b51a38cb04f8d6f0b30cba8a38b9f460fade",
+  "milestone": "E00",
+  "ok": true,
+  "os": "macos",
+  "schema_version": 1,
+  "source": "a583ffbddd53775333da92d970db79d32f8dfacf"
+}
