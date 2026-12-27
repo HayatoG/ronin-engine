@@ -9,6 +9,12 @@ publish.workspace=true
 workspace=true
 
 [dependencies]
+blake3.workspace=true
+tempfile.workspace=true
+clap_complete="4"
+rmcp={version="=3.17.0",default-features=false,features=["server","transport-io"]}
+tokio={version="1",features=["rt-multi-thread","macros","io-std","time","sync"]}
+
 ronin-player.workspace=true
 ronin-ui.workspace=true
 ronin-project.workspace=true
@@ -23,8 +29,7 @@ serde_json.workspace = true
 anyhow.workspace = true
 clap.workspace = true
 
-[dev-dependencies]
-tempfile.workspace = true
+
 
 [[bin]]
 name="ronin"
