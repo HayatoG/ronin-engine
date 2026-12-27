@@ -2833,6 +2833,7 @@ dependencies = [
  "ronin-forge-bridge",
  "ronin-game",
  "ronin-project",
+ "ronin-replay",
  "ronin-scene",
  "ronin-sdk",
  "ronin-sim",
@@ -2956,6 +2957,7 @@ dependencies = [
  "ronin-player",
  "ronin-project",
  "ronin-render",
+ "ronin-replay",
  "ronin-testkit",
  "ronin-ui",
  "serde",
@@ -3136,6 +3138,7 @@ dependencies = [
  "ronin-platform",
  "ronin-project",
  "ronin-render",
+ "ronin-replay",
  "ronin-sim",
  "ronin-testkit",
  "ronin-ui",
@@ -3188,6 +3191,21 @@ dependencies = [
  "serde_json",
  "tempfile",
  "wgpu",
+]
+
+[[package]]
+name = "ronin-replay"
+version = "1.0.0-rc.1"
+dependencies = [
+ "anyhow",
+ "blake3",
+ "ronin-core",
+ "ronin-game",
+ "ronin-project",
+ "schemars",
+ "serde",
+ "serde_json",
+ "tempfile",
 ]
 
 [[package]]
@@ -4855,6 +4873,7 @@ dependencies = [
  "ronin-player",
  "ronin-project",
  "ronin-render",
+ "ronin-replay",
  "ronin-scene",
  "ronin-script",
  "ronin-sdk",

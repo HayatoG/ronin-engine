@@ -9,6 +9,7 @@ publish.workspace=true
 workspace=true
 
 [dependencies]
+ronin-replay.workspace=true
 ronin-authoring.workspace=true
 ronin-sdk.workspace=true
 ronin-compiler.workspace=true

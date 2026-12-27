@@ -73,6 +73,8 @@ sourcemap="9"
 
 ronin-authoring = { path = "crates/ronin-authoring" }
 
+ronin-replay = { path = "crates/ronin-replay" }
+
 [profile.dev]
 debug = 1
 
