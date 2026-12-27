@@ -2,6 +2,7 @@
 //! publication. Nested part IDs are qualified as instance/child/grandchild.
 pub mod bindings;
 mod resolve;
+pub use resolve::validate_prefabs;
 mod schema;
 use anyhow::{Context, Result, ensure};
 use ronin_world::{EntityId, World, registry};
