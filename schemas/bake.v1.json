@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BakeProfile",
+  "type": "object",
+  "properties": {
+    "collider": {
+      "type": "string"
+    },
+    "max_error_m": {
+      "type": "number",
+      "format": "float"
+    },
+    "max_image_dimension": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "max_influences": {
+      "type": "integer",
+      "format": "uint",
+      "minimum": 0
+    },
+    "max_materials": {
+      "type": "integer",
+      "format": "uint",
+      "minimum": 0
+    },
+    "max_silhouette": {
+      "type": "number",
+      "format": "float"
+    },
+    "max_triangles": {
+      "type": "integer",
+      "format": "uint",
+      "minimum": 0
+    },
+    "name": {
+      "type": "string"
+    },
+    "protected_edges": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "integer",
+              "format": "uint",
+              "minimum": 0
+            },
+            {
+              "type": "integer",
+              "format": "uint32",
+              "minimum": 0
+            },
+            {
+              "type": "integer",
+              "format": "uint32",
+              "minimum": 0
+            }
+          ]
+        }
+      },
+      "default": {}
+    },
+    "ratios": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "format": "float"
+      }
+    },
+    "supports_clips": {
+      "type": "boolean"
+    },
+    "supports_morphs": {
+      "type": "boolean"
+    },
+    "supports_skins": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "max_triangles",
+    "max_materials",
+    "max_image_dimension",
+    "max_influences",
+    "max_error_m",
+    "max_silhouette",
+    "supports_clips",
+    "supports_morphs",
+    "supports_skins",
+    "ratios",
+    "collider"
+  ]
+}

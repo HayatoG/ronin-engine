@@ -1,0 +1,18 @@
+{
+  "algorithm": "blake3",
+  "attribution": "Original Ronin analytic fixtures and procedural recipes. Source in crates/ronin-fixtures, examples/chest and examples/door.",
+  "files": {
+    "chest/model.glb": "5e2a7bccf4b4783c6096854f254bbf92cf5a3ed20a4c145e8c96190520e78a87",
+    "chest/model.ronin.json": "146ef73c03f1a5f29cdbf80f65140a1bdb3693b5e51aa07092969b29d851197a",
+    "chest/report.json": "6442d188d969cd8fc8bb9ee51f43360905a37a619b36fb097908de2be067f394",
+    "door/model.glb": "6ee7ec898a13515fe21c3e1d1a371e108ae3b3cb1c227a2bfc23068ca1a674ed",
+    "door/model.ronin.json": "66d8a7b2c9164ff0a85d5d6a43429b6ed53d42b1ace3581c418e8c39f5ac731d",
+    "door/report.json": "21b157093bf1340bb12db6454d025266412026356829ea4eaf8d1c078ce5aac6",
+    "hero/model.glb": "b03679e003fe46103f9b4b0434a474f7d5ea63ccef7a9831e67311dc1074812f",
+    "hero/model.ronin.json": "6439ce1d864d10b50f6b38b30d5d8166de9dbaebb8d7b390b51508d1cdb61dbb",
+    "hero/report.json": "d1b467a5e321128bea623447d04938816316a534dd9ba646619818c4fd6d3831",
+    "narrow/model.glb": "3a5536af0188af15e30b6af235a5c7506fab25460259fad0119d373be26bedf0",
+    "narrow/model.ronin.json": "f401c69f7f7a48d9a03b29f50b18ccdac657c189187426355713d29f1f3ff85e",
+    "narrow/report.json": "4661b701ef63f366dddac7afb0fd8dca5cefbb81dcd04c1dadb9e9ef340e5aac"
+  }
+}

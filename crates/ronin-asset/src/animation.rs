@@ -16,6 +16,7 @@ pub struct Skin {
 }
 
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Influences {
     /// Four indices into the bound skin per vertex, in skin-local order.
     pub joints: Vec<[u16; 4]>,
@@ -23,6 +24,7 @@ pub struct Influences {
 }
 
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Morph {
     pub positions: Vec<[f32; 3]>,
     pub normals: Vec<[f32; 3]>,

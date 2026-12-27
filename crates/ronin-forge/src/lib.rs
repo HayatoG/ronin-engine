@@ -1,6 +1,7 @@
 //! Shared, provider-independent Forge interface.
 mod agent;
 pub mod animation;
+pub mod bake;
 pub mod character;
 pub mod edit;
 pub use agent::*;
@@ -145,6 +146,7 @@ pub fn capabilities() -> Value {
         "export.exact",
         "export.strict",
         "verify",
+        "bake",
         "build",
         "recipe.set_clip",
         "character.edit_region",

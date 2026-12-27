@@ -1,6 +1,9 @@
 //! Portable, unposed scene data. Metres, right-handed, +Y up, column vectors,
 //! local T * R * S, rotations in xyzw order. No editor or file format API.
 mod animation;
+pub mod collision;
+mod distribution;
+pub use distribution::*;
 pub mod pbr;
 pub use animation::*;
 
@@ -22,6 +25,12 @@ pub struct AssetBundle {
     pub clips: Vec<Clip>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub skins: Vec<Skin>,
+    #[serde(default)]
+    pub lods: Vec<Level>,
+    #[serde(default)]
+    pub colliders: Vec<collision::Collider>,
+    #[serde(default)]
+    pub diagnostics: Vec<String>,
 }
 
 impl Default for AssetBundle {
@@ -34,6 +43,9 @@ impl Default for AssetBundle {
             materials: vec![],
             clips: vec![],
             skins: vec![],
+            lods: vec![],
+            colliders: vec![],
+            diagnostics: vec![],
         }
     }
 }
@@ -69,12 +81,14 @@ impl Default for Node {
 }
 
 #[derive(Default, Clone, Debug, Serialize, Deserialize, PartialEq)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Mesh {
     pub id: String,
     pub primitives: Vec<Primitive>,
 }
 
 #[derive(Default, Clone, Debug, Serialize, Deserialize, PartialEq)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Primitive {
     pub positions: Vec<[f32; 3]>,
     pub normals: Vec<[f32; 3]>,
@@ -292,6 +306,7 @@ impl AssetBundle {
             .collect::<Result<Vec<_>>>()?;
         let world = self.pose_matrices(&self.nodes)?;
         self.validate_motion()?;
+        self.validate_distribution()?;
         let mut result = vec![None; self.nodes.len()];
         for (i, node) in self.nodes.iter().enumerate() {
             let Some(mesh) = node.mesh else { continue };

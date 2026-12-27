@@ -1,0 +1,501 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Manifest",
+  "type": "object",
+  "properties": {
+    "blake3": {
+      "type": "string"
+    },
+    "clips": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "format": "uint",
+        "minimum": 0
+      }
+    },
+    "colliders": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Collider"
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "file": {
+      "type": "string"
+    },
+    "integrity": {
+      "type": "string"
+    },
+    "lods": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Level"
+      }
+    },
+    "materials": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "format": "uint",
+        "minimum": 0
+      }
+    },
+    "meshes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "format": "uint",
+        "minimum": 0
+      }
+    },
+    "nodes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "format": "uint",
+        "minimum": 0
+      }
+    },
+    "profile": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "string"
+    },
+    "skins": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "format": "uint",
+        "minimum": 0
+      }
+    },
+    "version": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "revision",
+    "profile",
+    "file",
+    "blake3",
+    "nodes",
+    "meshes",
+    "materials",
+    "clips",
+    "skins",
+    "lods",
+    "colliders",
+    "diagnostics",
+    "dependencies",
+    "integrity"
+  ],
+  "$defs": {
+    "Collider": {
+      "type": "object",
+      "properties": {
+        "node": {
+          "type": "integer",
+          "format": "uint",
+          "minimum": 0
+        },
+        "shape": {
+          "$ref": "#/$defs/Shape"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "node",
+        "shape"
+      ]
+    },
+    "Influences": {
+      "type": "object",
+      "properties": {
+        "joints": {
+          "description": "Four indices into the bound skin per vertex, in skin-local order.",
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "uint16",
+              "maximum": 65535,
+              "minimum": 0
+            },
+            "maxItems": 4,
+            "minItems": 4
+          }
+        },
+        "weights": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "float"
+            },
+            "maxItems": 4,
+            "minItems": 4
+          }
+        }
+      },
+      "required": [
+        "joints",
+        "weights"
+      ]
+    },
+    "Level": {
+      "type": "object",
+      "properties": {
+        "geometry": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Mesh"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "level": {
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "mesh": {
+          "type": "integer",
+          "format": "uint",
+          "minimum": 0
+        },
+        "ratio": {
+          "type": "number",
+          "format": "float"
+        },
+        "triangles": {
+          "type": "integer",
+          "format": "uint",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "mesh",
+        "level",
+        "ratio",
+        "triangles"
+      ]
+    },
+    "Mesh": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "primitives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Primitive"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "primitives"
+      ]
+    },
+    "Morph": {
+      "type": "object",
+      "properties": {
+        "normals": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "float"
+            },
+            "maxItems": 3,
+            "minItems": 3
+          }
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "float"
+            },
+            "maxItems": 3,
+            "minItems": 3
+          }
+        },
+        "tangents": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "float"
+            },
+            "maxItems": 3,
+            "minItems": 3
+          }
+        }
+      },
+      "required": [
+        "positions",
+        "normals",
+        "tangents"
+      ]
+    },
+    "Primitive": {
+      "type": "object",
+      "properties": {
+        "extra_uvs": {
+          "description": "Additional contiguous texture coordinate sets starting at TEXCOORD_1.",
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "format": "float"
+              },
+              "maxItems": 2,
+              "minItems": 2
+            }
+          }
+        },
+        "indices": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "uint32",
+            "minimum": 0
+          }
+        },
+        "influences": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Influences"
+          }
+        },
+        "material": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint",
+          "minimum": 0
+        },
+        "morphs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Morph"
+          }
+        },
+        "normals": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "float"
+            },
+            "maxItems": 3,
+            "minItems": 3
+          }
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "float"
+            },
+            "maxItems": 3,
+            "minItems": 3
+          }
+        },
+        "tangents": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "float"
+            },
+            "maxItems": 4,
+            "minItems": 4
+          }
+        },
+        "uvs": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "float"
+            },
+            "maxItems": 2,
+            "minItems": 2
+          }
+        }
+      },
+      "required": [
+        "positions",
+        "normals",
+        "uvs",
+        "tangents",
+        "indices"
+      ]
+    },
+    "Shape": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "center": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "format": "float"
+              },
+              "maxItems": 3,
+              "minItems": 3
+            },
+            "half_extents": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "format": "float"
+              },
+              "maxItems": 3,
+              "minItems": 3
+            },
+            "kind": {
+              "type": "string",
+              "const": "box"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "center",
+            "half_extents"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "center": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "format": "float"
+              },
+              "maxItems": 3,
+              "minItems": 3
+            },
+            "kind": {
+              "type": "string",
+              "const": "sphere"
+            },
+            "radius": {
+              "type": "number",
+              "format": "float"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "center",
+            "radius"
+          ]
+        },
+        {
+          "description": "Segment along local Y, capped with two hemispheres. Overall height is\n2 * (half_height + radius). Zero half_height is a sphere.",
+          "type": "object",
+          "properties": {
+            "center": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "format": "float"
+              },
+              "maxItems": 3,
+              "minItems": 3
+            },
+            "half_height": {
+              "type": "number",
+              "format": "float"
+            },
+            "kind": {
+              "type": "string",
+              "const": "capsule"
+            },
+            "radius": {
+              "type": "number",
+              "format": "float"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "center",
+            "half_height",
+            "radius"
+          ]
+        },
+        {
+          "description": "Closed convex hull of these points. Point order carries no topology.",
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "convex"
+            },
+            "points": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "format": "float"
+                },
+                "maxItems": 3,
+                "minItems": 3
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "points"
+          ]
+        }
+      ]
+    }
+  }
+}

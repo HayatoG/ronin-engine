@@ -3,6 +3,16 @@ use serde_json::{Value, json};
 // Static embedded resources also work in an isolated, offline installation.
 pub const RESOURCES: &[(&str, &str, &str)] = &[
     (
+        "ronin://schemas/manifest.v1.json",
+        "Runtime manifest",
+        include_str!("../../../schemas/manifest.v1.json"),
+    ),
+    (
+        "ronin://schemas/bake.v1.json",
+        "Game bake profile",
+        include_str!("../../../schemas/bake.v1.json"),
+    ),
+    (
         "ronin://schemas/region.v1.json",
         "Bind-space vertex edits",
         include_str!("../../../schemas/region.v1.json"),
@@ -52,6 +62,12 @@ pub fn tools() -> Vec<Value> {
         })
     };
     vec![
+        spec(
+            "forge_bake",
+            "Publish a runtime GLB, manifest and report under a new directory.",
+            json!({"input":path,"profile":{"type":"string","enum":["game-static","game-character"]},"out":path}),
+            &["input", "profile", "out"],
+        ),
         spec(
             "forge_edit_region",
             "Edit skinned bind positions. Read ronin://schemas/region.v1.json.",

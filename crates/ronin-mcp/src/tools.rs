@@ -58,6 +58,11 @@ fn execute(root: &Path, tool: &str, mut args: Value) -> Result<Value> {
             out["limits"]["job_seconds"] = json!(crate::SECONDS);
             Ok(out)
         }
+        "forge_bake" => forge::bake::publish(
+            &path("input")?,
+            &forge::bake::BakeProfile::named(args["profile"].as_str().context("E_PROFILE: name")?)?,
+            &path("out")?,
+        ),
         "forge_edit_region" => {
             let (input, out) = (path("input")?, path("out")?);
             forge::edit_region(&input, args["edit"].take(), &out)

@@ -1,0 +1,1500 @@
+{
+  "diagnostics": [],
+  "estimate": true,
+  "hash": "3a5536af0188af15e30b6af235a5c7506fab25460259fad0119d373be26bedf0",
+  "levels": [
+    {
+      "level": 0,
+      "mesh": "mesh_e3a6cd6092c644060203fbb682376053bb1aeb2b23de4fd2a2ba04c2216b1024_0",
+      "metrics": {
+        "actual_triangles": 12,
+        "stop_reason": "base"
+      },
+      "requested_ratio": 1.0
+    },
+    {
+      "level": 1,
+      "mesh": "mesh_e3a6cd6092c644060203fbb682376053bb1aeb2b23de4fd2a2ba04c2216b1024_0",
+      "metrics": {
+        "aabb_after": {
+          "max": [
+            0.6649999618530273,
+            0.026000000536441803,
+            0.1899999976158142
+          ],
+          "min": [
+            -0.6649999618530273,
+            -0.026000000536441803,
+            -0.1899999976158142
+          ]
+        },
+        "aabb_before": {
+          "max": [
+            0.6649999618530273,
+            0.026000000536441803,
+            0.1899999976158142
+          ],
+          "min": [
+            -0.6649999618530273,
+            -0.026000000536441803,
+            -0.1899999976158142
+          ]
+        },
+        "aabb_delta_m": 0.0,
+        "actual_ratio": 1.0,
+        "actual_triangles": 12,
+        "estimate": false,
+        "forward_error_m": 0.0,
+        "forward_samples": 0,
+        "limits": {
+          "degree": 24,
+          "max_error_m": 0.0020000000949949026,
+          "max_silhouette": 0.029999999329447746,
+          "passes": 8,
+          "pixel_tests": 4000000,
+          "triangles": 4096,
+          "vertices": 12288
+        },
+        "locked_edges": 0,
+        "max_error_m": 0.0,
+        "method": "identical",
+        "rejected_candidate": null,
+        "resolution": 0,
+        "reverse_error_m": 0.0,
+        "reverse_samples": 0,
+        "samples": 0,
+        "silhouette_error": 0.0,
+        "source_triangles": 12,
+        "stop_reason": "protected_topology",
+        "target_ratio": 0.5,
+        "target_triangles": 6,
+        "views": 0
+      },
+      "requested_ratio": 0.5
+    },
+    {
+      "level": 2,
+      "mesh": "mesh_e3a6cd6092c644060203fbb682376053bb1aeb2b23de4fd2a2ba04c2216b1024_0",
+      "metrics": {
+        "aabb_after": {
+          "max": [
+            0.6649999618530273,
+            0.026000000536441803,
+            0.1899999976158142
+          ],
+          "min": [
+            -0.6649999618530273,
+            -0.026000000536441803,
+            -0.1899999976158142
+          ]
+        },
+        "aabb_before": {
+          "max": [
+            0.6649999618530273,
+            0.026000000536441803,
+            0.1899999976158142
+          ],
+          "min": [
+            -0.6649999618530273,
+            -0.026000000536441803,
+            -0.1899999976158142
+          ]
+        },
+        "aabb_delta_m": 0.0,
+        "actual_ratio": 1.0,
+        "actual_triangles": 12,
+        "estimate": false,
+        "forward_error_m": 0.0,
+        "forward_samples": 0,
+        "limits": {
+          "degree": 24,
+          "max_error_m": 0.0020000000949949026,
+          "max_silhouette": 0.029999999329447746,
+          "passes": 8,
+          "pixel_tests": 4000000,
+          "triangles": 4096,
+          "vertices": 12288
+        },
+        "locked_edges": 0,
+        "max_error_m": 0.0,
+        "method": "identical",
+        "rejected_candidate": null,
+        "resolution": 0,
+        "reverse_error_m": 0.0,
+        "reverse_samples": 0,
+        "samples": 0,
+        "silhouette_error": 0.0,
+        "source_triangles": 12,
+        "stop_reason": "protected_topology",
+        "target_ratio": 0.25,
+        "target_triangles": 3,
+        "views": 0
+      },
+      "requested_ratio": 0.25
+    },
+    {
+      "level": 0,
+      "mesh": "mesh_f241b1a4afa75622a9fd90a3e9ba127c7ab9c230e4ac67fe009180cf18a99599_1",
+      "metrics": {
+        "actual_triangles": 12,
+        "stop_reason": "base"
+      },
+      "requested_ratio": 1.0
+    },
+    {
+      "level": 1,
+      "mesh": "mesh_f241b1a4afa75622a9fd90a3e9ba127c7ab9c230e4ac67fe009180cf18a99599_1",
+      "metrics": {
+        "aabb_after": {
+          "max": [
+            0.6499999761581421,
+            2.2849998474121094,
+            -0.012000001966953278
+          ],
+          "min": [
+            0.0,
+            0.014999985694885254,
+            -0.052000001072883606
+          ]
+        },
+        "aabb_before": {
+          "max": [
+            0.6499999761581421,
+            2.2849998474121094,
+            -0.012000001966953278
+          ],
+          "min": [
+            0.0,
+            0.014999985694885254,
+            -0.052000001072883606
+          ]
+        },
+        "aabb_delta_m": 0.0,
+        "actual_ratio": 1.0,
+        "actual_triangles": 12,
+        "estimate": false,
+        "forward_error_m": 0.0,
+        "forward_samples": 0,
+        "limits": {
+          "degree": 24,
+          "max_error_m": 0.0020000000949949026,
+          "max_silhouette": 0.029999999329447746,
+          "passes": 8,
+          "pixel_tests": 4000000,
+          "triangles": 4096,
+          "vertices": 12288
+        },
+        "locked_edges": 0,
+        "max_error_m": 0.0,
+        "method": "identical",
+        "rejected_candidate": null,
+        "resolution": 0,
+        "reverse_error_m": 0.0,
+        "reverse_samples": 0,
+        "samples": 0,
+        "silhouette_error": 0.0,
+        "source_triangles": 12,
+        "stop_reason": "protected_topology",
+        "target_ratio": 0.5,
+        "target_triangles": 6,
+        "views": 0
+      },
+      "requested_ratio": 0.5
+    },
+    {
+      "level": 2,
+      "mesh": "mesh_f241b1a4afa75622a9fd90a3e9ba127c7ab9c230e4ac67fe009180cf18a99599_1",
+      "metrics": {
+        "aabb_after": {
+          "max": [
+            0.6499999761581421,
+            2.2849998474121094,
+            -0.012000001966953278
+          ],
+          "min": [
+            0.0,
+            0.014999985694885254,
+            -0.052000001072883606
+          ]
+        },
+        "aabb_before": {
+          "max": [
+            0.6499999761581421,
+            2.2849998474121094,
+            -0.012000001966953278
+          ],
+          "min": [
+            0.0,
+            0.014999985694885254,
+            -0.052000001072883606
+          ]
+        },
+        "aabb_delta_m": 0.0,
+        "actual_ratio": 1.0,
+        "actual_triangles": 12,
+        "estimate": false,
+        "forward_error_m": 0.0,
+        "forward_samples": 0,
+        "limits": {
+          "degree": 24,
+          "max_error_m": 0.0020000000949949026,
+          "max_silhouette": 0.029999999329447746,
+          "passes": 8,
+          "pixel_tests": 4000000,
+          "triangles": 4096,
+          "vertices": 12288
+        },
+        "locked_edges": 0,
+        "max_error_m": 0.0,
+        "method": "identical",
+        "rejected_candidate": null,
+        "resolution": 0,
+        "reverse_error_m": 0.0,
+        "reverse_samples": 0,
+        "samples": 0,
+        "silhouette_error": 0.0,
+        "source_triangles": 12,
+        "stop_reason": "protected_topology",
+        "target_ratio": 0.25,
+        "target_triangles": 3,
+        "views": 0
+      },
+      "requested_ratio": 0.25
+    },
+    {
+      "level": 0,
+      "mesh": "mesh_ac3bf71a4f9df4ebb89fcd745c7468845b4fec7b88b7c291c5a4d914e0c4724e_2",
+      "metrics": {
+        "actual_triangles": 12,
+        "stop_reason": "base"
+      },
+      "requested_ratio": 1.0
+    },
+    {
+      "level": 1,
+      "mesh": "mesh_ac3bf71a4f9df4ebb89fcd745c7468845b4fec7b88b7c291c5a4d914e0c4724e_2",
+      "metrics": {
+        "aabb_after": {
+          "max": [
+            0.057999998331069946,
+            1.1200000047683716,
+            0.003000000026077032
+          ],
+          "min": [
+            -0.057999998331069946,
+            -1.1200000047683716,
+            -0.003000000026077032
+          ]
+        },
+        "aabb_before": {
+          "max": [
+            0.057999998331069946,
+            1.1200000047683716,
+            0.003000000026077032
+          ],
+          "min": [
+            -0.057999998331069946,
+            -1.1200000047683716,
+            -0.003000000026077032
+          ]
+        },
+        "aabb_delta_m": 0.0,
+        "actual_ratio": 1.0,
+        "actual_triangles": 12,
+        "estimate": false,
+        "forward_error_m": 0.0,
+        "forward_samples": 0,
+        "limits": {
+          "degree": 24,
+          "max_error_m": 0.0020000000949949026,
+          "max_silhouette": 0.029999999329447746,
+          "passes": 8,
+          "pixel_tests": 4000000,
+          "triangles": 4096,
+          "vertices": 12288
+        },
+        "locked_edges": 0,
+        "max_error_m": 0.0,
+        "method": "identical",
+        "rejected_candidate": null,
+        "resolution": 0,
+        "reverse_error_m": 0.0,
+        "reverse_samples": 0,
+        "samples": 0,
+        "silhouette_error": 0.0,
+        "source_triangles": 12,
+        "stop_reason": "protected_topology",
+        "target_ratio": 0.5,
+        "target_triangles": 6,
+        "views": 0
+      },
+      "requested_ratio": 0.5
+    },
+    {
+      "level": 2,
+      "mesh": "mesh_ac3bf71a4f9df4ebb89fcd745c7468845b4fec7b88b7c291c5a4d914e0c4724e_2",
+      "metrics": {
+        "aabb_after": {
+          "max": [
+            0.057999998331069946,
+            1.1200000047683716,
+            0.003000000026077032
+          ],
+          "min": [
+            -0.057999998331069946,
+            -1.1200000047683716,
+            -0.003000000026077032
+          ]
+        },
+        "aabb_before": {
+          "max": [
+            0.057999998331069946,
+            1.1200000047683716,
+            0.003000000026077032
+          ],
+          "min": [
+            -0.057999998331069946,
+            -1.1200000047683716,
+            -0.003000000026077032
+          ]
+        },
+        "aabb_delta_m": 0.0,
+        "actual_ratio": 1.0,
+        "actual_triangles": 12,
+        "estimate": false,
+        "forward_error_m": 0.0,
+        "forward_samples": 0,
+        "limits": {
+          "degree": 24,
+          "max_error_m": 0.0020000000949949026,
+          "max_silhouette": 0.029999999329447746,
+          "passes": 8,
+          "pixel_tests": 4000000,
+          "triangles": 4096,
+          "vertices": 12288
+        },
+        "locked_edges": 0,
+        "max_error_m": 0.0,
+        "method": "identical",
+        "rejected_candidate": null,
+        "resolution": 0,
+        "reverse_error_m": 0.0,
+        "reverse_samples": 0,
+        "samples": 0,
+        "silhouette_error": 0.0,
+        "source_triangles": 12,
+        "stop_reason": "protected_topology",
+        "target_ratio": 0.25,
+        "target_triangles": 3,
+        "views": 0
+      },
+      "requested_ratio": 0.25
+    },
+    {
+      "level": 0,
+      "mesh": "mesh_96cece1b0b0d3597b4a02b06ef71e3feb6e8ed34513e16416772187f0481d79d_0",
+      "metrics": {
+        "actual_triangles": 12,
+        "stop_reason": "base"
+      },
+      "requested_ratio": 1.0
+    },
+    {
+      "level": 1,
+      "mesh": "mesh_96cece1b0b0d3597b4a02b06ef71e3feb6e8ed34513e16416772187f0481d79d_0",
+      "metrics": {
+        "aabb_after": {
+          "max": [
+            0.3149999976158142,
+            0.06350000202655792,
+            0.003000000026077032
+          ],
+          "min": [
+            -0.3149999976158142,
+            -0.06350000202655792,
+            -0.003000000026077032
+          ]
+        },
+        "aabb_before": {
+          "max": [
+            0.3149999976158142,
+            0.06350000202655792,
+            0.003000000026077032
+          ],
+          "min": [
+            -0.3149999976158142,
+            -0.06350000202655792,
+            -0.003000000026077032
+          ]
+        },
+        "aabb_delta_m": 0.0,
+        "actual_ratio": 1.0,
+        "actual_triangles": 12,
+        "estimate": false,
+        "forward_error_m": 0.0,
+        "forward_samples": 0,
+        "limits": {
+          "degree": 24,
+          "max_error_m": 0.0020000000949949026,
+          "max_silhouette": 0.029999999329447746,
+          "passes": 8,
+          "pixel_tests": 4000000,
+          "triangles": 4096,
+          "vertices": 12288
+        },
+        "locked_edges": 0,
+        "max_error_m": 0.0,
+        "method": "identical",
+        "rejected_candidate": null,
+        "resolution": 0,
+        "reverse_error_m": 0.0,
+        "reverse_samples": 0,
+        "samples": 0,
+        "silhouette_error": 0.0,
+        "source_triangles": 12,
+        "stop_reason": "protected_topology",
+        "target_ratio": 0.5,
+        "target_triangles": 6,
+        "views": 0
+      },
+      "requested_ratio": 0.5
+    },
+    {
+      "level": 2,
+      "mesh": "mesh_96cece1b0b0d3597b4a02b06ef71e3feb6e8ed34513e16416772187f0481d79d_0",
+      "metrics": {
+        "aabb_after": {
+          "max": [
+            0.3149999976158142,
+            0.06350000202655792,
+            0.003000000026077032
+          ],
+          "min": [
+            -0.3149999976158142,
+            -0.06350000202655792,
+            -0.003000000026077032
+          ]
+        },
+        "aabb_before": {
+          "max": [
+            0.3149999976158142,
+            0.06350000202655792,
+            0.003000000026077032
+          ],
+          "min": [
+            -0.3149999976158142,
+            -0.06350000202655792,
+            -0.003000000026077032
+          ]
+        },
+        "aabb_delta_m": 0.0,
+        "actual_ratio": 1.0,
+        "actual_triangles": 12,
+        "estimate": false,
+        "forward_error_m": 0.0,
+        "forward_samples": 0,
+        "limits": {
+          "degree": 24,
+          "max_error_m": 0.0020000000949949026,
+          "max_silhouette": 0.029999999329447746,
+          "passes": 8,
+          "pixel_tests": 4000000,
+          "triangles": 4096,
+          "vertices": 12288
+        },
+        "locked_edges": 0,
+        "max_error_m": 0.0,
+        "method": "identical",
+        "rejected_candidate": null,
+        "resolution": 0,
+        "reverse_error_m": 0.0,
+        "reverse_samples": 0,
+        "samples": 0,
+        "silhouette_error": 0.0,
+        "source_triangles": 12,
+        "stop_reason": "protected_topology",
+        "target_ratio": 0.25,
+        "target_triangles": 3,
+        "views": 0
+      },
+      "requested_ratio": 0.25
+    },
+    {
+      "level": 0,
+      "mesh": "mesh_74c315c541af5b47b06945f36b503a7adcef5df98bdb0a8146561ca6989b5d1f_0",
+      "metrics": {
+        "actual_triangles": 12,
+        "stop_reason": "base"
+      },
+      "requested_ratio": 1.0
+    },
+    {
+      "level": 1,
+      "mesh": "mesh_74c315c541af5b47b06945f36b503a7adcef5df98bdb0a8146561ca6989b5d1f_0",
+      "metrics": {
+        "aabb_after": {
+          "max": [
+            0.024000000208616257,
+            0.08500000089406967,
+            0.014999999664723873
+          ],
+          "min": [
+            -0.024000000208616257,
+            -0.08500000089406967,
+            -0.014999999664723873
+          ]
+        },
+        "aabb_before": {
+          "max": [
+            0.024000000208616257,
+            0.08500000089406967,
+            0.014999999664723873
+          ],
+          "min": [
+            -0.024000000208616257,
+            -0.08500000089406967,
+            -0.014999999664723873
+          ]
+        },
+        "aabb_delta_m": 0.0,
+        "actual_ratio": 1.0,
+        "actual_triangles": 12,
+        "estimate": false,
+        "forward_error_m": 0.0,
+        "forward_samples": 0,
+        "limits": {
+          "degree": 24,
+          "max_error_m": 0.0020000000949949026,
+          "max_silhouette": 0.029999999329447746,
+          "passes": 8,
+          "pixel_tests": 4000000,
+          "triangles": 4096,
+          "vertices": 12288
+        },
+        "locked_edges": 0,
+        "max_error_m": 0.0,
+        "method": "identical",
+        "rejected_candidate": null,
+        "resolution": 0,
+        "reverse_error_m": 0.0,
+        "reverse_samples": 0,
+        "samples": 0,
+        "silhouette_error": 0.0,
+        "source_triangles": 12,
+        "stop_reason": "protected_topology",
+        "target_ratio": 0.5,
+        "target_triangles": 6,
+        "views": 0
+      },
+      "requested_ratio": 0.5
+    },
+    {
+      "level": 2,
+      "mesh": "mesh_74c315c541af5b47b06945f36b503a7adcef5df98bdb0a8146561ca6989b5d1f_0",
+      "metrics": {
+        "aabb_after": {
+          "max": [
+            0.024000000208616257,
+            0.08500000089406967,
+            0.014999999664723873
+          ],
+          "min": [
+            -0.024000000208616257,
+            -0.08500000089406967,
+            -0.014999999664723873
+          ]
+        },
+        "aabb_before": {
+          "max": [
+            0.024000000208616257,
+            0.08500000089406967,
+            0.014999999664723873
+          ],
+          "min": [
+            -0.024000000208616257,
+            -0.08500000089406967,
+            -0.014999999664723873
+          ]
+        },
+        "aabb_delta_m": 0.0,
+        "actual_ratio": 1.0,
+        "actual_triangles": 12,
+        "estimate": false,
+        "forward_error_m": 0.0,
+        "forward_samples": 0,
+        "limits": {
+          "degree": 24,
+          "max_error_m": 0.0020000000949949026,
+          "max_silhouette": 0.029999999329447746,
+          "passes": 8,
+          "pixel_tests": 4000000,
+          "triangles": 4096,
+          "vertices": 12288
+        },
+        "locked_edges": 0,
+        "max_error_m": 0.0,
+        "method": "identical",
+        "rejected_candidate": null,
+        "resolution": 0,
+        "reverse_error_m": 0.0,
+        "reverse_samples": 0,
+        "samples": 0,
+        "silhouette_error": 0.0,
+        "source_triangles": 12,
+        "stop_reason": "protected_topology",
+        "target_ratio": 0.25,
+        "target_triangles": 3,
+        "views": 0
+      },
+      "requested_ratio": 0.25
+    },
+    {
+      "level": 0,
+      "mesh": "mesh_958a56d9dde86b84cb94854a431236ffee16d888cc82501756d3dca98a2ce603_3",
+      "metrics": {
+        "actual_triangles": 12,
+        "stop_reason": "base"
+      },
+      "requested_ratio": 1.0
+    },
+    {
+      "level": 1,
+      "mesh": "mesh_958a56d9dde86b84cb94854a431236ffee16d888cc82501756d3dca98a2ce603_3",
+      "metrics": {
+        "aabb_after": {
+          "max": [
+            0.05900000035762787,
+            0.03099999949336052,
+            0.007499999832361937
+          ],
+          "min": [
+            -0.05900000035762787,
+            -0.03099999949336052,
+            -0.007499999832361937
+          ]
+        },
+        "aabb_before": {
+          "max": [
+            0.05900000035762787,
+            0.03099999949336052,
+            0.007499999832361937
+          ],
+          "min": [
+            -0.05900000035762787,
+            -0.03099999949336052,
+            -0.007499999832361937
+          ]
+        },
+        "aabb_delta_m": 0.0,
+        "actual_ratio": 1.0,
+        "actual_triangles": 12,
+        "estimate": false,
+        "forward_error_m": 0.0,
+        "forward_samples": 0,
+        "limits": {
+          "degree": 24,
+          "max_error_m": 0.0020000000949949026,
+          "max_silhouette": 0.029999999329447746,
+          "passes": 8,
+          "pixel_tests": 4000000,
+          "triangles": 4096,
+          "vertices": 12288
+        },
+        "locked_edges": 0,
+        "max_error_m": 0.0,
+        "method": "identical",
+        "rejected_candidate": null,
+        "resolution": 0,
+        "reverse_error_m": 0.0,
+        "reverse_samples": 0,
+        "samples": 0,
+        "silhouette_error": 0.0,
+        "source_triangles": 12,
+        "stop_reason": "protected_topology",
+        "target_ratio": 0.5,
+        "target_triangles": 6,
+        "views": 0
+      },
+      "requested_ratio": 0.5
+    },
+    {
+      "level": 2,
+      "mesh": "mesh_958a56d9dde86b84cb94854a431236ffee16d888cc82501756d3dca98a2ce603_3",
+      "metrics": {
+        "aabb_after": {
+          "max": [
+            0.05900000035762787,
+            0.03099999949336052,
+            0.007499999832361937
+          ],
+          "min": [
+            -0.05900000035762787,
+            -0.03099999949336052,
+            -0.007499999832361937
+          ]
+        },
+        "aabb_before": {
+          "max": [
+            0.05900000035762787,
+            0.03099999949336052,
+            0.007499999832361937
+          ],
+          "min": [
+            -0.05900000035762787,
+            -0.03099999949336052,
+            -0.007499999832361937
+          ]
+        },
+        "aabb_delta_m": 0.0,
+        "actual_ratio": 1.0,
+        "actual_triangles": 12,
+        "estimate": false,
+        "forward_error_m": 0.0,
+        "forward_samples": 0,
+        "limits": {
+          "degree": 24,
+          "max_error_m": 0.0020000000949949026,
+          "max_silhouette": 0.029999999329447746,
+          "passes": 8,
+          "pixel_tests": 4000000,
+          "triangles": 4096,
+          "vertices": 12288
+        },
+        "locked_edges": 0,
+        "max_error_m": 0.0,
+        "method": "identical",
+        "rejected_candidate": null,
+        "resolution": 0,
+        "reverse_error_m": 0.0,
+        "reverse_samples": 0,
+        "samples": 0,
+        "silhouette_error": 0.0,
+        "source_triangles": 12,
+        "stop_reason": "protected_topology",
+        "target_ratio": 0.25,
+        "target_triangles": 3,
+        "views": 0
+      },
+      "requested_ratio": 0.25
+    },
+    {
+      "level": 0,
+      "mesh": "mesh_6b41b9a6387a32c818709f5255fc0c6aea12ec1f2d3a20fc598bd3b8bc8e854e_2",
+      "metrics": {
+        "actual_triangles": 12,
+        "stop_reason": "base"
+      },
+      "requested_ratio": 1.0
+    },
+    {
+      "level": 1,
+      "mesh": "mesh_6b41b9a6387a32c818709f5255fc0c6aea12ec1f2d3a20fc598bd3b8bc8e854e_2",
+      "metrics": {
+        "aabb_after": {
+          "max": [
+            0.625,
+            0.10999999940395355,
+            0.17000000178813934
+          ],
+          "min": [
+            -0.625,
+            -0.10999999940395355,
+            -0.17000000178813934
+          ]
+        },
+        "aabb_before": {
+          "max": [
+            0.625,
+            0.10999999940395355,
+            0.17000000178813934
+          ],
+          "min": [
+            -0.625,
+            -0.10999999940395355,
+            -0.17000000178813934
+          ]
+        },
+        "aabb_delta_m": 0.0,
+        "actual_ratio": 1.0,
+        "actual_triangles": 12,
+        "estimate": false,
+        "forward_error_m": 0.0,
+        "forward_samples": 0,
+        "limits": {
+          "degree": 24,
+          "max_error_m": 0.0020000000949949026,
+          "max_silhouette": 0.029999999329447746,
+          "passes": 8,
+          "pixel_tests": 4000000,
+          "triangles": 4096,
+          "vertices": 12288
+        },
+        "locked_edges": 0,
+        "max_error_m": 0.0,
+        "method": "identical",
+        "rejected_candidate": null,
+        "resolution": 0,
+        "reverse_error_m": 0.0,
+        "reverse_samples": 0,
+        "samples": 0,
+        "silhouette_error": 0.0,
+        "source_triangles": 12,
+        "stop_reason": "protected_topology",
+        "target_ratio": 0.5,
+        "target_triangles": 6,
+        "views": 0
+      },
+      "requested_ratio": 0.5
+    },
+    {
+      "level": 2,
+      "mesh": "mesh_6b41b9a6387a32c818709f5255fc0c6aea12ec1f2d3a20fc598bd3b8bc8e854e_2",
+      "metrics": {
+        "aabb_after": {
+          "max": [
+            0.625,
+            0.10999999940395355,
+            0.17000000178813934
+          ],
+          "min": [
+            -0.625,
+            -0.10999999940395355,
+            -0.17000000178813934
+          ]
+        },
+        "aabb_before": {
+          "max": [
+            0.625,
+            0.10999999940395355,
+            0.17000000178813934
+          ],
+          "min": [
+            -0.625,
+            -0.10999999940395355,
+            -0.17000000178813934
+          ]
+        },
+        "aabb_delta_m": 0.0,
+        "actual_ratio": 1.0,
+        "actual_triangles": 12,
+        "estimate": false,
+        "forward_error_m": 0.0,
+        "forward_samples": 0,
+        "limits": {
+          "degree": 24,
+          "max_error_m": 0.0020000000949949026,
+          "max_silhouette": 0.029999999329447746,
+          "passes": 8,
+          "pixel_tests": 4000000,
+          "triangles": 4096,
+          "vertices": 12288
+        },
+        "locked_edges": 0,
+        "max_error_m": 0.0,
+        "method": "identical",
+        "rejected_candidate": null,
+        "resolution": 0,
+        "reverse_error_m": 0.0,
+        "reverse_samples": 0,
+        "samples": 0,
+        "silhouette_error": 0.0,
+        "source_triangles": 12,
+        "stop_reason": "protected_topology",
+        "target_ratio": 0.25,
+        "target_triangles": 3,
+        "views": 0
+      },
+      "requested_ratio": 0.25
+    },
+    {
+      "level": 0,
+      "mesh": "mesh_22a8e631f833c9f63356b74e7750f4a3cae598c766130f3e1df230e59cc65852_3",
+      "metrics": {
+        "actual_triangles": 12,
+        "stop_reason": "base"
+      },
+      "requested_ratio": 1.0
+    },
+    {
+      "level": 1,
+      "mesh": "mesh_22a8e631f833c9f63356b74e7750f4a3cae598c766130f3e1df230e59cc65852_3",
+      "metrics": {
+        "aabb_after": {
+          "max": [
+            0.06199999898672104,
+            0.06199999898672104,
+            0.008999999612569809
+          ],
+          "min": [
+            -0.06199999898672104,
+            -0.06199999898672104,
+            -0.008999999612569809
+          ]
+        },
+        "aabb_before": {
+          "max": [
+            0.06199999898672104,
+            0.06199999898672104,
+            0.008999999612569809
+          ],
+          "min": [
+            -0.06199999898672104,
+            -0.06199999898672104,
+            -0.008999999612569809
+          ]
+        },
+        "aabb_delta_m": 0.0,
+        "actual_ratio": 1.0,
+        "actual_triangles": 12,
+        "estimate": false,
+        "forward_error_m": 0.0,
+        "forward_samples": 0,
+        "limits": {
+          "degree": 24,
+          "max_error_m": 0.0020000000949949026,
+          "max_silhouette": 0.029999999329447746,
+          "passes": 8,
+          "pixel_tests": 4000000,
+          "triangles": 4096,
+          "vertices": 12288
+        },
+        "locked_edges": 0,
+        "max_error_m": 0.0,
+        "method": "identical",
+        "rejected_candidate": null,
+        "resolution": 0,
+        "reverse_error_m": 0.0,
+        "reverse_samples": 0,
+        "samples": 0,
+        "silhouette_error": 0.0,
+        "source_triangles": 12,
+        "stop_reason": "protected_topology",
+        "target_ratio": 0.5,
+        "target_triangles": 6,
+        "views": 0
+      },
+      "requested_ratio": 0.5
+    },
+    {
+      "level": 2,
+      "mesh": "mesh_22a8e631f833c9f63356b74e7750f4a3cae598c766130f3e1df230e59cc65852_3",
+      "metrics": {
+        "aabb_after": {
+          "max": [
+            0.06199999898672104,
+            0.06199999898672104,
+            0.008999999612569809
+          ],
+          "min": [
+            -0.06199999898672104,
+            -0.06199999898672104,
+            -0.008999999612569809
+          ]
+        },
+        "aabb_before": {
+          "max": [
+            0.06199999898672104,
+            0.06199999898672104,
+            0.008999999612569809
+          ],
+          "min": [
+            -0.06199999898672104,
+            -0.06199999898672104,
+            -0.008999999612569809
+          ]
+        },
+        "aabb_delta_m": 0.0,
+        "actual_ratio": 1.0,
+        "actual_triangles": 12,
+        "estimate": false,
+        "forward_error_m": 0.0,
+        "forward_samples": 0,
+        "limits": {
+          "degree": 24,
+          "max_error_m": 0.0020000000949949026,
+          "max_silhouette": 0.029999999329447746,
+          "passes": 8,
+          "pixel_tests": 4000000,
+          "triangles": 4096,
+          "vertices": 12288
+        },
+        "locked_edges": 0,
+        "max_error_m": 0.0,
+        "method": "identical",
+        "rejected_candidate": null,
+        "resolution": 0,
+        "reverse_error_m": 0.0,
+        "reverse_samples": 0,
+        "samples": 0,
+        "silhouette_error": 0.0,
+        "source_triangles": 12,
+        "stop_reason": "protected_topology",
+        "target_ratio": 0.25,
+        "target_triangles": 3,
+        "views": 0
+      },
+      "requested_ratio": 0.25
+    },
+    {
+      "level": 0,
+      "mesh": "mesh_e6b83ac591bfd47ea06078f43ac324ac98c35b32d89eeeb3bb49cf1c5d222bb4_4",
+      "metrics": {
+        "actual_triangles": 12,
+        "stop_reason": "base"
+      },
+      "requested_ratio": 1.0
+    },
+    {
+      "level": 1,
+      "mesh": "mesh_e6b83ac591bfd47ea06078f43ac324ac98c35b32d89eeeb3bb49cf1c5d222bb4_4",
+      "metrics": {
+        "aabb_after": {
+          "max": [
+            0.10999999940395355,
+            1.149999976158142,
+            0.14000000059604645
+          ],
+          "min": [
+            -0.10999999940395355,
+            -1.149999976158142,
+            -0.14000000059604645
+          ]
+        },
+        "aabb_before": {
+          "max": [
+            0.10999999940395355,
+            1.149999976158142,
+            0.14000000059604645
+          ],
+          "min": [
+            -0.10999999940395355,
+            -1.149999976158142,
+            -0.14000000059604645
+          ]
+        },
+        "aabb_delta_m": 0.0,
+        "actual_ratio": 1.0,
+        "actual_triangles": 12,
+        "estimate": false,
+        "forward_error_m": 0.0,
+        "forward_samples": 0,
+        "limits": {
+          "degree": 24,
+          "max_error_m": 0.0020000000949949026,
+          "max_silhouette": 0.029999999329447746,
+          "passes": 8,
+          "pixel_tests": 4000000,
+          "triangles": 4096,
+          "vertices": 12288
+        },
+        "locked_edges": 0,
+        "max_error_m": 0.0,
+        "method": "identical",
+        "rejected_candidate": null,
+        "resolution": 0,
+        "reverse_error_m": 0.0,
+        "reverse_samples": 0,
+        "samples": 0,
+        "silhouette_error": 0.0,
+        "source_triangles": 12,
+        "stop_reason": "protected_topology",
+        "target_ratio": 0.5,
+        "target_triangles": 6,
+        "views": 0
+      },
+      "requested_ratio": 0.5
+    },
+    {
+      "level": 2,
+      "mesh": "mesh_e6b83ac591bfd47ea06078f43ac324ac98c35b32d89eeeb3bb49cf1c5d222bb4_4",
+      "metrics": {
+        "aabb_after": {
+          "max": [
+            0.10999999940395355,
+            1.149999976158142,
+            0.14000000059604645
+          ],
+          "min": [
+            -0.10999999940395355,
+            -1.149999976158142,
+            -0.14000000059604645
+          ]
+        },
+        "aabb_before": {
+          "max": [
+            0.10999999940395355,
+            1.149999976158142,
+            0.14000000059604645
+          ],
+          "min": [
+            -0.10999999940395355,
+            -1.149999976158142,
+            -0.14000000059604645
+          ]
+        },
+        "aabb_delta_m": 0.0,
+        "actual_ratio": 1.0,
+        "actual_triangles": 12,
+        "estimate": false,
+        "forward_error_m": 0.0,
+        "forward_samples": 0,
+        "limits": {
+          "degree": 24,
+          "max_error_m": 0.0020000000949949026,
+          "max_silhouette": 0.029999999329447746,
+          "passes": 8,
+          "pixel_tests": 4000000,
+          "triangles": 4096,
+          "vertices": 12288
+        },
+        "locked_edges": 0,
+        "max_error_m": 0.0,
+        "method": "identical",
+        "rejected_candidate": null,
+        "resolution": 0,
+        "reverse_error_m": 0.0,
+        "reverse_samples": 0,
+        "samples": 0,
+        "silhouette_error": 0.0,
+        "source_triangles": 12,
+        "stop_reason": "protected_topology",
+        "target_ratio": 0.25,
+        "target_triangles": 3,
+        "views": 0
+      },
+      "requested_ratio": 0.25
+    },
+    {
+      "level": 0,
+      "mesh": "mesh_9e0e5203dbaa7836d53644fbd7cf32764c81dc343381369b2501e71ee452dfae_3",
+      "metrics": {
+        "actual_triangles": 12,
+        "stop_reason": "base"
+      },
+      "requested_ratio": 1.0
+    },
+    {
+      "level": 1,
+      "mesh": "mesh_9e0e5203dbaa7836d53644fbd7cf32764c81dc343381369b2501e71ee452dfae_3",
+      "metrics": {
+        "aabb_after": {
+          "max": [
+            0.054999999701976776,
+            0.10300000011920929,
+            0.003000000026077032
+          ],
+          "min": [
+            -0.054999999701976776,
+            -0.10300000011920929,
+            -0.003000000026077032
+          ]
+        },
+        "aabb_before": {
+          "max": [
+            0.054999999701976776,
+            0.10300000011920929,
+            0.003000000026077032
+          ],
+          "min": [
+            -0.054999999701976776,
+            -0.10300000011920929,
+            -0.003000000026077032
+          ]
+        },
+        "aabb_delta_m": 0.0,
+        "actual_ratio": 1.0,
+        "actual_triangles": 12,
+        "estimate": false,
+        "forward_error_m": 0.0,
+        "forward_samples": 0,
+        "limits": {
+          "degree": 24,
+          "max_error_m": 0.0020000000949949026,
+          "max_silhouette": 0.029999999329447746,
+          "passes": 8,
+          "pixel_tests": 4000000,
+          "triangles": 4096,
+          "vertices": 12288
+        },
+        "locked_edges": 0,
+        "max_error_m": 0.0,
+        "method": "identical",
+        "rejected_candidate": null,
+        "resolution": 0,
+        "reverse_error_m": 0.0,
+        "reverse_samples": 0,
+        "samples": 0,
+        "silhouette_error": 0.0,
+        "source_triangles": 12,
+        "stop_reason": "protected_topology",
+        "target_ratio": 0.5,
+        "target_triangles": 6,
+        "views": 0
+      },
+      "requested_ratio": 0.5
+    },
+    {
+      "level": 2,
+      "mesh": "mesh_9e0e5203dbaa7836d53644fbd7cf32764c81dc343381369b2501e71ee452dfae_3",
+      "metrics": {
+        "aabb_after": {
+          "max": [
+            0.054999999701976776,
+            0.10300000011920929,
+            0.003000000026077032
+          ],
+          "min": [
+            -0.054999999701976776,
+            -0.10300000011920929,
+            -0.003000000026077032
+          ]
+        },
+        "aabb_before": {
+          "max": [
+            0.054999999701976776,
+            0.10300000011920929,
+            0.003000000026077032
+          ],
+          "min": [
+            -0.054999999701976776,
+            -0.10300000011920929,
+            -0.003000000026077032
+          ]
+        },
+        "aabb_delta_m": 0.0,
+        "actual_ratio": 1.0,
+        "actual_triangles": 12,
+        "estimate": false,
+        "forward_error_m": 0.0,
+        "forward_samples": 0,
+        "limits": {
+          "degree": 24,
+          "max_error_m": 0.0020000000949949026,
+          "max_silhouette": 0.029999999329447746,
+          "passes": 8,
+          "pixel_tests": 4000000,
+          "triangles": 4096,
+          "vertices": 12288
+        },
+        "locked_edges": 0,
+        "max_error_m": 0.0,
+        "method": "identical",
+        "rejected_candidate": null,
+        "resolution": 0,
+        "reverse_error_m": 0.0,
+        "reverse_samples": 0,
+        "samples": 0,
+        "silhouette_error": 0.0,
+        "source_triangles": 12,
+        "stop_reason": "protected_topology",
+        "target_ratio": 0.25,
+        "target_triangles": 3,
+        "views": 0
+      },
+      "requested_ratio": 0.25
+    },
+    {
+      "level": 0,
+      "mesh": "mesh_a5e0b7173cffcc68e9f2fba066a940dbcb19bc5b2bf6d2a4cc3150072d125479_0",
+      "metrics": {
+        "actual_triangles": 12,
+        "stop_reason": "base"
+      },
+      "requested_ratio": 1.0
+    },
+    {
+      "level": 1,
+      "mesh": "mesh_a5e0b7173cffcc68e9f2fba066a940dbcb19bc5b2bf6d2a4cc3150072d125479_0",
+      "metrics": {
+        "aabb_after": {
+          "max": [
+            0.12999999523162842,
+            0.10999999940395355,
+            0.17499999701976776
+          ],
+          "min": [
+            -0.12999999523162842,
+            -0.10999999940395355,
+            -0.17499999701976776
+          ]
+        },
+        "aabb_before": {
+          "max": [
+            0.12999999523162842,
+            0.10999999940395355,
+            0.17499999701976776
+          ],
+          "min": [
+            -0.12999999523162842,
+            -0.10999999940395355,
+            -0.17499999701976776
+          ]
+        },
+        "aabb_delta_m": 0.0,
+        "actual_ratio": 1.0,
+        "actual_triangles": 12,
+        "estimate": false,
+        "forward_error_m": 0.0,
+        "forward_samples": 0,
+        "limits": {
+          "degree": 24,
+          "max_error_m": 0.0020000000949949026,
+          "max_silhouette": 0.029999999329447746,
+          "passes": 8,
+          "pixel_tests": 4000000,
+          "triangles": 4096,
+          "vertices": 12288
+        },
+        "locked_edges": 0,
+        "max_error_m": 0.0,
+        "method": "identical",
+        "rejected_candidate": null,
+        "resolution": 0,
+        "reverse_error_m": 0.0,
+        "reverse_samples": 0,
+        "samples": 0,
+        "silhouette_error": 0.0,
+        "source_triangles": 12,
+        "stop_reason": "protected_topology",
+        "target_ratio": 0.5,
+        "target_triangles": 6,
+        "views": 0
+      },
+      "requested_ratio": 0.5
+    },
+    {
+      "level": 2,
+      "mesh": "mesh_a5e0b7173cffcc68e9f2fba066a940dbcb19bc5b2bf6d2a4cc3150072d125479_0",
+      "metrics": {
+        "aabb_after": {
+          "max": [
+            0.12999999523162842,
+            0.10999999940395355,
+            0.17499999701976776
+          ],
+          "min": [
+            -0.12999999523162842,
+            -0.10999999940395355,
+            -0.17499999701976776
+          ]
+        },
+        "aabb_before": {
+          "max": [
+            0.12999999523162842,
+            0.10999999940395355,
+            0.17499999701976776
+          ],
+          "min": [
+            -0.12999999523162842,
+            -0.10999999940395355,
+            -0.17499999701976776
+          ]
+        },
+        "aabb_delta_m": 0.0,
+        "actual_ratio": 1.0,
+        "actual_triangles": 12,
+        "estimate": false,
+        "forward_error_m": 0.0,
+        "forward_samples": 0,
+        "limits": {
+          "degree": 24,
+          "max_error_m": 0.0020000000949949026,
+          "max_silhouette": 0.029999999329447746,
+          "passes": 8,
+          "pixel_tests": 4000000,
+          "triangles": 4096,
+          "vertices": 12288
+        },
+        "locked_edges": 0,
+        "max_error_m": 0.0,
+        "method": "identical",
+        "rejected_candidate": null,
+        "resolution": 0,
+        "reverse_error_m": 0.0,
+        "reverse_samples": 0,
+        "samples": 0,
+        "silhouette_error": 0.0,
+        "source_triangles": 12,
+        "stop_reason": "protected_topology",
+        "target_ratio": 0.25,
+        "target_triangles": 3,
+        "views": 0
+      },
+      "requested_ratio": 0.25
+    }
+  ],
+  "metrics": {
+    "clips": 1,
+    "colliders": 25,
+    "corridor": {
+      "blocking_nodes": [
+        "gate",
+        "gate_board",
+        "gate_board#1",
+        "gate_board#2",
+        "gate_board#3",
+        "gate_board#4",
+        "gate_strap",
+        "gate_strap#1",
+        "hinge_lower",
+        "pillar_left",
+        "pillar_right",
+        "plate",
+        "plinth_left",
+        "plinth_right"
+      ],
+      "capsule_height_m": 1.7999999523162842,
+      "capsule_radius_m": 0.3499999940395355,
+      "clear_height_m": 2.300000086426735,
+      "clear_width_m": 0.6499999673105776,
+      "clip": "open",
+      "collider_count": 25,
+      "margin_per_side_m": 0.019999999552965164,
+      "min_clearance_m": -0.045000014360994156,
+      "passes": false,
+      "path_m": [
+        [
+          0.0,
+          0.0,
+          1.0099999701976776
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0099999701976776
+        ]
+      ],
+      "projection_error_bound_m": 0.0,
+      "required_width_m": 0.7399999871850014,
+      "time_s": 1.0,
+      "tolerance_m": 1e-6
+    },
+    "glb_bytes": 30552,
+    "instances": 25,
+    "manifest_bytes": 5622,
+    "meshes": 11,
+    "triangles": 132
+  },
+  "profile": {
+    "collider": "box",
+    "max_error_m": 0.0020000000949949026,
+    "max_image_dimension": 8192,
+    "max_influences": 8,
+    "max_materials": 256,
+    "max_silhouette": 0.029999999329447746,
+    "max_triangles": 5000000,
+    "name": "game-static",
+    "protected_edges": {},
+    "ratios": [
+      1.0,
+      0.5,
+      0.25
+    ],
+    "supports_clips": true,
+    "supports_morphs": false,
+    "supports_skins": false
+  },
+  "revision": "rev_6beff39573daaf155e43d9565737c8e4b12215e98017287218fa9109a5e11e46",
+  "schema_version": 1,
+  "space": "right-handed, +Y up, metres, local TRS"
+}

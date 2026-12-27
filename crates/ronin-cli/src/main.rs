@@ -21,6 +21,16 @@ struct Cli {
 enum Action {
     /// Report supported operations on this host.
     Capabilities,
+    /// Prepare an atomic GLB, game manifest and coverage report.
+    Bake {
+        input: std::path::PathBuf,
+        #[arg(long, default_value = "game-static")]
+        profile: String,
+        #[arg(long)]
+        settings: Option<std::path::PathBuf>,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     EditRegion {
         input: std::path::PathBuf,
         #[arg(long)]
@@ -167,6 +177,19 @@ fn execute(command: Action) -> Result<Value> {
         Action::Mcp { .. } => anyhow::bail!("E_INTERNAL: protocol handler"),
         Action::Create { input, out } => {
             ronin_forge::create_recipe(ronin_forge::json_input(&input)?, &out)
+        }
+        Action::Bake {
+            input,
+            profile,
+            settings,
+            out,
+        } => {
+            let options = if let Some(path) = settings {
+                serde_json::from_value(ronin_forge::json_input(&path)?)?
+            } else {
+                ronin_forge::bake::BakeProfile::named(&profile)?
+            };
+            ronin_forge::bake::publish(&input, &options, &out)
         }
         Action::EditRegion { input, edit, out } => {
             ronin_forge::edit_region(&input, ronin_forge::json_input(&edit)?, &out)

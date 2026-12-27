@@ -60,6 +60,11 @@ pub fn verify(extra: &[String]) -> Result<()> {
         )?;
         files.push(target.to_string_lossy().into_owned());
     }
+    files.extend(
+        crate::game::verify(dir.path())?
+            .iter()
+            .map(|p| p.to_string_lossy().into_owned()),
+    );
     files.extend_from_slice(extra);
     let status = Command::new("node")
         .arg("tools/validator/validate.cjs")

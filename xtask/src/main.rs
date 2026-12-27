@@ -2,12 +2,16 @@ mod chest;
 mod continuity;
 mod example;
 mod fixtures;
+mod game;
 mod helmet;
 mod schemas;
 
 fn main() -> anyhow::Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
+        Some("bake-examples") => game::create(std::path::Path::new(
+            args.get(1).map_or("target/game", String::as_str),
+        )),
         Some("check-schemas") => schemas::generate(false),
         Some("demo") if args.get(1).is_some_and(|n| n == "chest") => {
             chest::demo(std::path::Path::new(

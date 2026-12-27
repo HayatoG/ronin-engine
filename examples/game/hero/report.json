@@ -1,0 +1,197 @@
+{
+  "diagnostics": [
+    "Face and torso: base retained for all LODs and rest-space collision only"
+  ],
+  "estimate": true,
+  "hash": "b03679e003fe46103f9b4b0434a474f7d5ea63ccef7a9831e67311dc1074812f",
+  "levels": [
+    {
+      "level": 0,
+      "mesh": "Face and torso",
+      "metrics": {
+        "actual_triangles": 4,
+        "stop_reason": "base"
+      },
+      "requested_ratio": 1.0
+    },
+    {
+      "level": 1,
+      "mesh": "Face and torso",
+      "metrics": {
+        "actual_triangles": 4,
+        "stop_reason": "protected_deformation"
+      },
+      "requested_ratio": 0.5
+    },
+    {
+      "level": 2,
+      "mesh": "Face and torso",
+      "metrics": {
+        "actual_triangles": 4,
+        "stop_reason": "protected_deformation"
+      },
+      "requested_ratio": 0.25
+    },
+    {
+      "level": 0,
+      "mesh": "Shell",
+      "metrics": {
+        "actual_triangles": 6,
+        "stop_reason": "base"
+      },
+      "requested_ratio": 1.0
+    },
+    {
+      "level": 1,
+      "mesh": "Shell",
+      "metrics": {
+        "aabb_after": {
+          "max": [
+            0.10000000149011612,
+            0.11999999731779099,
+            0.019999999552965164
+          ],
+          "min": [
+            -0.11999999731779099,
+            0.0,
+            -0.10000000149011612
+          ]
+        },
+        "aabb_before": {
+          "max": [
+            0.10000000149011612,
+            0.11999999731779099,
+            0.019999999552965164
+          ],
+          "min": [
+            -0.11999999731779099,
+            0.0,
+            -0.10000000149011612
+          ]
+        },
+        "aabb_delta_m": 0.0,
+        "actual_ratio": 1.0,
+        "actual_triangles": 6,
+        "estimate": false,
+        "forward_error_m": 0.0,
+        "forward_samples": 0,
+        "limits": {
+          "degree": 24,
+          "max_error_m": 0.0020000000949949026,
+          "max_silhouette": 0.029999999329447746,
+          "passes": 8,
+          "pixel_tests": 4000000,
+          "triangles": 4096,
+          "vertices": 12288
+        },
+        "locked_edges": 0,
+        "max_error_m": 0.0,
+        "method": "identical",
+        "rejected_candidate": null,
+        "resolution": 0,
+        "reverse_error_m": 0.0,
+        "reverse_samples": 0,
+        "samples": 0,
+        "silhouette_error": 0.0,
+        "source_triangles": 6,
+        "stop_reason": "protected_topology",
+        "target_ratio": 0.5,
+        "target_triangles": 3,
+        "views": 0
+      },
+      "requested_ratio": 0.5
+    },
+    {
+      "level": 2,
+      "mesh": "Shell",
+      "metrics": {
+        "aabb_after": {
+          "max": [
+            0.10000000149011612,
+            0.11999999731779099,
+            0.019999999552965164
+          ],
+          "min": [
+            -0.11999999731779099,
+            0.0,
+            -0.10000000149011612
+          ]
+        },
+        "aabb_before": {
+          "max": [
+            0.10000000149011612,
+            0.11999999731779099,
+            0.019999999552965164
+          ],
+          "min": [
+            -0.11999999731779099,
+            0.0,
+            -0.10000000149011612
+          ]
+        },
+        "aabb_delta_m": 0.0,
+        "actual_ratio": 1.0,
+        "actual_triangles": 6,
+        "estimate": false,
+        "forward_error_m": 0.0,
+        "forward_samples": 0,
+        "limits": {
+          "degree": 24,
+          "max_error_m": 0.0020000000949949026,
+          "max_silhouette": 0.029999999329447746,
+          "passes": 8,
+          "pixel_tests": 4000000,
+          "triangles": 4096,
+          "vertices": 12288
+        },
+        "locked_edges": 0,
+        "max_error_m": 0.0,
+        "method": "identical",
+        "rejected_candidate": null,
+        "resolution": 0,
+        "reverse_error_m": 0.0,
+        "reverse_samples": 0,
+        "samples": 0,
+        "silhouette_error": 0.0,
+        "source_triangles": 6,
+        "stop_reason": "protected_topology",
+        "target_ratio": 0.25,
+        "target_triangles": 2,
+        "views": 0
+      },
+      "requested_ratio": 0.25
+    }
+  ],
+  "metrics": {
+    "clips": 1,
+    "colliders": 3,
+    "corridor": null,
+    "glb_bytes": 4744,
+    "instances": 3,
+    "manifest_bytes": 1191,
+    "meshes": 2,
+    "triangles": 10
+  },
+  "profile": {
+    "collider": "box",
+    "max_error_m": 0.0020000000949949026,
+    "max_image_dimension": 8192,
+    "max_influences": 8,
+    "max_materials": 256,
+    "max_silhouette": 0.029999999329447746,
+    "max_triangles": 5000000,
+    "name": "game-character",
+    "protected_edges": {},
+    "ratios": [
+      1.0,
+      0.5,
+      0.25
+    ],
+    "supports_clips": true,
+    "supports_morphs": true,
+    "supports_skins": true
+  },
+  "revision": "c043dcf468a2a538cf8a21be5cec050869c9240068677c46be5b504a41fb7b47",
+  "schema_version": 1,
+  "space": "right-handed, +Y up, metres, local TRS"
+}

@@ -7,6 +7,14 @@ pub fn generate(write: bool) -> Result<()> {
     let expected = Path::new("schemas");
     let schemas = [
         (
+            "manifest.v1.json",
+            schemars::schema_for!(ronin_forge::bake::Manifest),
+        ),
+        (
+            "bake.v1.json",
+            schemars::schema_for!(ronin_forge::bake::BakeProfile),
+        ),
+        (
             "region.v1.json",
             schemars::schema_for!(ronin_forge::character::RegionEdit),
         ),

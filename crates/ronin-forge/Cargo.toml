@@ -12,6 +12,8 @@ workspace=true
 gpu=["dep:ronin-preview-gpu","ronin-preview-gpu/gpu"]
 
 [dependencies]
+ronin-bake = {path="../ronin-bake"}
+ronin-asset-io = {path="../ronin-asset-io"}
 image.workspace=true
 ronin-preview={path="../ronin-preview"}
 ronin-preview-gpu={path="../ronin-preview-gpu",optional=true}
