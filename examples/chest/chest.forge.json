@@ -8,6 +8,7 @@
     "iron": [0.078,0.09,0.115,1],
     "brass": [0.84,0.49,0.1,1]
   },
+  "clips": {"open": [{"target": "lid", "times": [0, 1], "values": {"rotation": [[0, 0, 0, 1], [-0.766044443118978, 0, 0, 0.6427876096865394]]}}]},
   "nodes": {
     "base": {"kind":"box","material":"walnut","size":["width_m",0.06,0.68],"pivot":[0,0,0],"offset":[0,0.03,0]},
     "side_left": {"kind":"box","material":"oak","size":[0.055,0.46,0.68],"pivot":[{"parameter":"width_m","factor":-0.5,"add":0.0275},0.29,0]},

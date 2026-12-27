@@ -339,6 +339,7 @@ impl Builder {
             let m = materials.get(id).context("E_MATERIAL: unused surface")?;
             bundle.materials[*m].surface = surface.clone();
         }
+        crate::animation::apply_clips(&mut bundle,recipe)?;
         bundle.validate()?;
         Ok(bundle)
     }
@@ -365,7 +366,7 @@ pub fn inspect_recipe(recipe: &Recipe) -> Result<Value> {
         .sum();
     Ok(
         json!({"revision":bundle.revision,"nodes":nodes,"parameters":recipe.parameters,
-        "materials":bundle.materials,"triangles":triangles}),
+        "materials":bundle.materials,"triangles":triangles,"clips":bundle.clips.iter().map(|c|json!({"id":c.id,"duration":c.duration(),"tracks":c.tracks.len()})).collect::<Vec<_>>()}),
     )
 }
 

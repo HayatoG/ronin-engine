@@ -58,6 +58,10 @@ fn execute(root: &Path, tool: &str, mut args: Value) -> Result<Value> {
             out["limits"]["job_seconds"] = json!(crate::SECONDS);
             Ok(out)
         }
+        "forge_edit_region" => {
+            let (input,out)=(path("input")?,path("out")?);
+            forge::edit_region(&input,args["edit"].take(),&out)
+        }
         "forge_inspect" => {
             let input = path("input")?;
             args.as_object_mut()
