@@ -7,17 +7,28 @@ pub const NEAR: f32 = 0.045;
 pub const FAR: f32 = 100.0;
 impl Camera {
     pub fn look(eye: Vec3, target: Vec3, aspect: f32, ortho: bool) -> Result<Self> {
+        Self::oriented(eye, target, Vec3::Y, aspect, ortho.then_some(7.))
+    }
+
+    fn oriented(
+        eye: Vec3,
+        target: Vec3,
+        up: Vec3,
+        aspect: f32,
+        radius: Option<f32>,
+    ) -> Result<Self> {
+        let direction = target - eye;
         ensure!(
             aspect.is_finite()
                 && aspect > 0.
                 && eye.is_finite()
                 && target.is_finite()
-                && (target - eye).cross(Vec3::Y).length_squared() > 1e-8,
+                && direction.length_squared().is_finite()
+                && direction.cross(up).length_squared() > 1e-8,
             "E_CAMERA: degenerate view"
         );
-        let view = Mat4::look_at_rh(eye, target, Vec3::Y);
-        let projection = if ortho {
-            let radius = 7.;
+        let view = Mat4::look_at_rh(eye, target, up);
+        let projection = if let Some(radius) = radius {
             Mat4::orthographic_rh(
                 -aspect * radius,
                 aspect * radius,
@@ -29,16 +40,80 @@ impl Camera {
         } else {
             Mat4::perspective_rh(52f32.to_radians(), aspect, NEAR, FAR)
         };
+        let view_proj = projection * view;
+        ensure!(
+            view_proj.is_finite()
+                && view_proj.determinant() != 0.
+                && view_proj.inverse().is_finite(),
+            "E_CAMERA: invalid projection"
+        );
         Ok(Self {
             eye,
             target,
-            view_proj: projection * view,
-            orthographic: ortho,
+            view_proj,
+            orthographic: radius.is_some(),
         })
     }
+
+    /// The free perspective camera requires both endpoints in world metres.
+    /// A named preset never silently discards explicit framing arguments.
+    pub fn named(
+        game: &Game,
+        name: &str,
+        width: u32,
+        height: u32,
+        eye: Option<[f32; 3]>,
+        target: Option<[f32; 3]>,
+    ) -> Result<Self> {
+        if name == "free" {
+            let (Some(eye), Some(target)) = (eye, target) else {
+                bail!("E_CAMERA: free requires eye and target")
+            };
+            return Self::look(
+                eye.into(),
+                target.into(),
+                width as f32 / height as f32,
+                false,
+            );
+        }
+        ensure!(
+            eye.is_none() && target.is_none(),
+            "E_CAMERA: eye and target require free"
+        );
+        Self::game(game, name, width, height)
+    }
+
     pub fn game(game: &Game, name: &str, width: u32, height: u32) -> Result<Self> {
+        ensure!(width > 0 && height > 0, "E_CAMERA: empty image");
+        let aspect = width as f32 / height as f32;
         let p = Vec3::from_array(game.state.position);
         let (eye, target, ortho) = match name {
+            // Fixed world-space framing of the 12 × 18 m floor. Moving an
+            // occluder must not change the view used for an A/B measurement.
+            "top" => {
+                let target = Vec3::new(0., 0., -1.);
+                let radius = 9.75_f32.max(6.75 / aspect);
+                return Self::oriented(
+                    target + Vec3::Y * 24.,
+                    target,
+                    Vec3::NEG_Z,
+                    aspect,
+                    Some(radius),
+                );
+            }
+            "isometric" => {
+                // A body diagonal and parallel projection give equal screen
+                // lengths to the three positive unit axes at 120° intervals.
+                let target = Vec3::new(0., 0.8, -1.);
+                let radius = 8.5_f32.max(11.5 / aspect);
+                return Self::oriented(
+                    target + Vec3::splat(14.),
+                    target,
+                    Vec3::Y,
+                    aspect,
+                    Some(radius),
+                );
+            }
             "player" | "player_camera" => {
                 let (eye, target) = chase(game, p)?;
                 (eye, target, false)
@@ -47,7 +122,7 @@ impl Camera {
             "orthographic" => (Vec3::new(7.8, 14., 9.), Vec3::new(0., 0., -1.), true),
             _ => bail!("E_CAMERA: unknown camera {name}"),
         };
-        Self::look(eye, target, width as f32 / height as f32, ortho)
+        Self::look(eye, target, aspect, ortho)
     }
     /// Top-left pixel coordinates and device depth, both in capture convention.
     pub fn project(self, point: Vec3, width: u32, height: u32) -> Option<[f32; 3]> {
@@ -136,4 +211,90 @@ fn projection_has_expected_handedness_and_depth() -> Result<()> {
     }
     assert!(Camera::look(Vec3::ZERO, Vec3::Y, 1., true).is_err());
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use glam::Vec2;
+    use std::path::Path;
+
+    fn scene() -> Result<Game> {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../examples/courtyard");
+        Game::open(&root, "courtyard", 48291)
+    }
+
+    #[test]
+    fn map_is_vertical_and_isometric_axes_are_equally_foreshortened() -> Result<()> {
+        let game = scene()?;
+        for (width, height) in [(1280, 720), (720, 1280), (601, 601)] {
+            let top = Camera::game(&game, "top", width, height)?;
+            let iso = Camera::game(&game, "isometric", width, height)?;
+            for camera in [top, iso] {
+                assert!(camera.orthographic);
+                for x in [-6., 6.] {
+                    for z in [-10., 8.] {
+                        let [u, v, d] = camera.project(Vec3::new(x, 0., z), width, height).unwrap();
+                        assert!(u > 0. && u < width as f32 && v > 0. && v < height as f32);
+                        assert!((0.0..=1.).contains(&d));
+                    }
+                }
+            }
+            let axis = |cam: Camera, offset: Vec3| {
+                let [x, y, _] = cam.project(cam.target + offset, width, height).unwrap();
+                Vec2::new(x - width as f32 / 2., y - height as f32 / 2.)
+            };
+            assert_eq!(top.eye - top.target, Vec3::Y * 24.);
+            assert!(axis(top, Vec3::Y).length() < 1e-4);
+            assert!(axis(top, Vec3::NEG_Z).y < 0.);
+            assert!(axis(top, Vec3::X).x > 0.);
+            let axes = [Vec3::X, Vec3::Y, Vec3::Z].map(|v| axis(iso, v));
+            for i in 0..3 {
+                let (a, b) = (axes[i], axes[(i + 1) % 3]);
+                assert!((a.length() - b.length()).abs() < 0.0002);
+                assert!((a.normalize().dot(b.normalize()) + 0.5).abs() < 1e-5);
+            }
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn named_requires_unambiguous_finite_framing() -> Result<()> {
+        let game = scene()?;
+        let eye = [1., 3., 5.];
+        let target = [0., 1., 0.];
+        let free = Camera::named(&game, "free", 800, 400, Some(eye), Some(target))?;
+        assert_eq!(
+            free.view_proj,
+            Camera::look(eye.into(), target.into(), 2., false)?.view_proj
+        );
+        for name in [
+            "player",
+            "player_camera",
+            "overview",
+            "orthographic",
+            "isometric",
+            "top",
+        ] {
+            let camera = Camera::named(&game, name, 800, 400, None, None)?;
+            assert_eq!(
+                camera.view_proj,
+                Camera::game(&game, name, 800, 400)?.view_proj
+            );
+            assert!(Camera::named(&game, name, 800, 400, Some(eye), Some(target)).is_err());
+        }
+        for (from, to) in [
+            (None, Some(target)),
+            (Some(eye), None),
+            (Some(eye), Some(eye)),
+            (Some([f32::NAN; 3]), Some(target)),
+            (Some([f32::MAX; 3]), Some(target)),
+        ] {
+            assert!(Camera::named(&game, "free", 800, 400, from, to).is_err());
+        }
+        assert!(Camera::named(&game, "free", 800, 0, Some(eye), Some(target)).is_err());
+        assert!(Camera::named(&game, "top", 0, 400, None, None).is_err());
+        assert!(Camera::named(&game, "other", 800, 400, None, None).is_err());
+        Ok(())
+    }
 }
