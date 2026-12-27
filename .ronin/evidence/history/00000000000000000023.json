@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "revision": 23,
+  "phase": "engine",
+  "milestone": "E06",
+  "status": "in_progress",
+  "forge_root": ".",
+  "engine_root": "engine",
+  "last_verified": {
+    "milestone": "E05",
+    "input_hash": "c2846b3751cb3639d349ae6c0329827f20753e13abeb2ff98365192759fbb8ed",
+    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask test-render",
+    "evidence": ".ronin/evidence/E05/run-venMdJ/summary.json",
+    "digest": "9f6d37c5cc0abbeac33d20e16b62ceca6b95ad51adc1d8002ed6157acf24d87d"
+  },
+  "handoff": {
+    "milestone": "F1-F6",
+    "input_hash": "6f179a6208b21bb03ea44cdd05f866675f0ac85e176fe95e99b7ae1ba84fbf5e",
+    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo build --locked --workspace && cargo xtask fixtures && cargo xtask check-schemas && cargo xtask demo helmet && cargo xtask demo chest && cargo xtask verify-assets && cargo xtask verify-consumer && cargo xtask package-smoke && cargo test --locked --manifest-path integrations/consumer-rust/Cargo.toml --no-default-features --features runtime && cargo test --locked --manifest-path integrations/consumer-rust/Cargo.toml --no-default-features --features authoring && cargo tree --locked --manifest-path integrations/consumer-rust/Cargo.toml --no-default-features --features runtime -e normal",
+    "evidence": ".ronin/evidence/forge-handoff.json",
+    "digest": "8e65d2015e759eaa10b7d34a56e4e1879cd9ae549b29afaebd73e1b1ad1081d3"
+  },
+  "next_action": "Integrar animação, câmera e troca atômica da cena",
+  "blocked_checks": [
+    "Execução nativa em Linux e Windows não verificada"
+  ]
+}

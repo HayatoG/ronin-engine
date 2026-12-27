@@ -31,3 +31,9 @@ Três templates gerados em diretórios novos, comandos new, check e inspect vali
 Rapier 0.36.1, cápsula e ações reais a 60 Hz. A chave foi negada na fixture trancada, o primeiro contato da porta estreita ocorreu no tick 137 e a vitória no tick 322 tanto na larga quanto na corrigida. [Comparativo](../../.ronin/evidence/E04/journey.json) e [ensaio reproduzível](adr/0003-physics.md). A regressão de apoio no piso e os testes temporais apontados na revisão foram corrigidos.
 
 [Comandos e relatório](../../.ronin/evidence/E04/run-y1DKQh/summary.json). Próxima ação — Extrair quadro 3D, renderizar em Metal e implementar janela e captura com IDs e profundidade.
+
+## E05 · Resultado comprovado
+
+Renderização wgpu 30 no Metal (Apple M4) e janela winit com 8 apresentações e resize real. O passe de IDs excluiu o alvo escondido, recuperou-o ao retirar a parede e acertou o quadrante e a profundidade na imagem assimétrica de 257 × 193. Cor e IDs iguais após recriar o dispositivo. Janela e captura usam os mesmos alvos, sem readback na apresentação. Testado erro de backend vazio. [Captura inicial](../../.ronin/evidence/E05/player.png), [relatório](../../.ronin/evidence/E05/render.json) e [formatos](render.md). Herói de calibração ainda simples e câmera ocluída ao cruzar o portal no tick 184, a integrar em E06.
+
+[Comandos e relatório](../../.ronin/evidence/E05/run-venMdJ/summary.json). Próxima ação — Integrar animação, câmera e troca atômica da cena.

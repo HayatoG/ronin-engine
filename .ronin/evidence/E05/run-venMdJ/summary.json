@@ -1,0 +1,52 @@
+{
+  "arch": "aarch64",
+  "blocked_checks": [],
+  "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask test-render",
+  "commands": [
+    [
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    [
+      "check",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--locked",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--no-default-features",
+      "--locked"
+    ],
+    [
+      "xtask",
+      "test-render"
+    ]
+  ],
+  "error": null,
+  "input_hash": "c2846b3751cb3639d349ae6c0329827f20753e13abeb2ff98365192759fbb8ed",
+  "lockfile_hash": "7cbd99d267ab12bc964400f6e1fbf8f1f0669111310df4df6b5fdafd21fc9f7f",
+  "log": ".ronin/evidence/E05/run-venMdJ/commands.log",
+  "log_hash": "bd61d9b4a293d0e161fdfa453e8ff45c33e3b79225fab4ae809f80fb5837ad9a",
+  "milestone": "E05",
+  "ok": true,
+  "os": "macos",
+  "schema_version": 1,
+  "source": "40cf09711c97c67d86dfaacefff78a91323ff4f2"
+}
