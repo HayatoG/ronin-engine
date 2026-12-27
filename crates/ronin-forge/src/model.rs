@@ -334,6 +334,10 @@ impl Builder {
             }
             bundle.nodes.push(node);
         }
+        for (id, surface) in &recipe.surfaces {
+            let m = materials.get(id).context("E_MATERIAL: unused surface")?;
+            bundle.materials[*m].surface = surface.clone();
+        }
         bundle.validate()?;
         Ok(bundle)
     }

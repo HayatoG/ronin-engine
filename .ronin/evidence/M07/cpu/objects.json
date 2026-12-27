@@ -1,0 +1,147 @@
+[
+  {
+    "name": "band_left",
+    "node": "node_f5b38ed53a7319ede2c9011fd0d275600ff65e3750723ffbcd59383eaeffc29d_0",
+    "rgb_id": 1
+  },
+  {
+    "name": "band_right",
+    "node": "node_f5b38ed53a7319ede2c9011fd0d275600ff65e3750723ffbcd59383eaeffc29d_1",
+    "rgb_id": 2
+  },
+  {
+    "name": "base",
+    "node": "node_f5b38ed53a7319ede2c9011fd0d275600ff65e3750723ffbcd59383eaeffc29d_2",
+    "rgb_id": 3
+  },
+  {
+    "name": "face_panel",
+    "node": "node_f5b38ed53a7319ede2c9011fd0d275600ff65e3750723ffbcd59383eaeffc29d_3",
+    "rgb_id": 4
+  },
+  {
+    "name": "face_panel#1",
+    "node": "node_f5b38ed53a7319ede2c9011fd0d275600ff65e3750723ffbcd59383eaeffc29d_4",
+    "rgb_id": 5
+  },
+  {
+    "name": "face_panel#2",
+    "node": "node_f5b38ed53a7319ede2c9011fd0d275600ff65e3750723ffbcd59383eaeffc29d_5",
+    "rgb_id": 6
+  },
+  {
+    "name": "foot_left",
+    "node": "node_f5b38ed53a7319ede2c9011fd0d275600ff65e3750723ffbcd59383eaeffc29d_6",
+    "rgb_id": 7
+  },
+  {
+    "name": "foot_right",
+    "node": "node_f5b38ed53a7319ede2c9011fd0d275600ff65e3750723ffbcd59383eaeffc29d_7",
+    "rgb_id": 8
+  },
+  {
+    "name": "front",
+    "node": "node_f5b38ed53a7319ede2c9011fd0d275600ff65e3750723ffbcd59383eaeffc29d_8",
+    "rgb_id": 9
+  },
+  {
+    "name": "back",
+    "node": "node_f5b38ed53a7319ede2c9011fd0d275600ff65e3750723ffbcd59383eaeffc29d_9",
+    "rgb_id": 10
+  },
+  {
+    "name": "keyhole",
+    "node": "node_f5b38ed53a7319ede2c9011fd0d275600ff65e3750723ffbcd59383eaeffc29d_10",
+    "rgb_id": 11
+  },
+  {
+    "name": "latch",
+    "node": "node_f5b38ed53a7319ede2c9011fd0d275600ff65e3750723ffbcd59383eaeffc29d_11",
+    "rgb_id": 12
+  },
+  {
+    "name": "lid",
+    "node": "node_f5b38ed53a7319ede2c9011fd0d275600ff65e3750723ffbcd59383eaeffc29d_12",
+    "rgb_id": 13
+  },
+  {
+    "name": "catch",
+    "node": "node_f5b38ed53a7319ede2c9011fd0d275600ff65e3750723ffbcd59383eaeffc29d_13",
+    "rgb_id": 14
+  },
+  {
+    "name": "hinge_left",
+    "node": "node_f5b38ed53a7319ede2c9011fd0d275600ff65e3750723ffbcd59383eaeffc29d_14",
+    "rgb_id": 15
+  },
+  {
+    "name": "hinge_right",
+    "node": "node_f5b38ed53a7319ede2c9011fd0d275600ff65e3750723ffbcd59383eaeffc29d_15",
+    "rgb_id": 16
+  },
+  {
+    "name": "lid_band_left",
+    "node": "node_f5b38ed53a7319ede2c9011fd0d275600ff65e3750723ffbcd59383eaeffc29d_16",
+    "rgb_id": 17
+  },
+  {
+    "name": "lid_band_right",
+    "node": "node_f5b38ed53a7319ede2c9011fd0d275600ff65e3750723ffbcd59383eaeffc29d_17",
+    "rgb_id": 18
+  },
+  {
+    "name": "side_left",
+    "node": "node_f5b38ed53a7319ede2c9011fd0d275600ff65e3750723ffbcd59383eaeffc29d_18",
+    "rgb_id": 19
+  },
+  {
+    "name": "side_right",
+    "node": "node_f5b38ed53a7319ede2c9011fd0d275600ff65e3750723ffbcd59383eaeffc29d_19",
+    "rgb_id": 20
+  },
+  {
+    "name": "stud_left",
+    "node": "node_f5b38ed53a7319ede2c9011fd0d275600ff65e3750723ffbcd59383eaeffc29d_20",
+    "rgb_id": 21
+  },
+  {
+    "name": "stud_left#1",
+    "node": "node_f5b38ed53a7319ede2c9011fd0d275600ff65e3750723ffbcd59383eaeffc29d_21",
+    "rgb_id": 22
+  },
+  {
+    "name": "stud_left#2",
+    "node": "node_f5b38ed53a7319ede2c9011fd0d275600ff65e3750723ffbcd59383eaeffc29d_22",
+    "rgb_id": 23
+  },
+  {
+    "name": "stud_right",
+    "node": "node_f5b38ed53a7319ede2c9011fd0d275600ff65e3750723ffbcd59383eaeffc29d_23",
+    "rgb_id": 24
+  },
+  {
+    "name": "stud_right#1",
+    "node": "node_f5b38ed53a7319ede2c9011fd0d275600ff65e3750723ffbcd59383eaeffc29d_24",
+    "rgb_id": 25
+  },
+  {
+    "name": "stud_right#2",
+    "node": "node_f5b38ed53a7319ede2c9011fd0d275600ff65e3750723ffbcd59383eaeffc29d_25",
+    "rgb_id": 26
+  },
+  {
+    "name": "top_panel",
+    "node": "node_f5b38ed53a7319ede2c9011fd0d275600ff65e3750723ffbcd59383eaeffc29d_26",
+    "rgb_id": 27
+  },
+  {
+    "name": "top_strap_left",
+    "node": "node_f5b38ed53a7319ede2c9011fd0d275600ff65e3750723ffbcd59383eaeffc29d_27",
+    "rgb_id": 28
+  },
+  {
+    "name": "top_strap_right",
+    "node": "node_f5b38ed53a7319ede2c9011fd0d275600ff65e3750723ffbcd59383eaeffc29d_28",
+    "rgb_id": 29
+  }
+]

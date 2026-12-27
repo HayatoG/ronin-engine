@@ -1,0 +1,11 @@
+name: Preview GPU build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  graphics:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo check --locked -p ronin-cli --features gpu
+      - run: cargo clippy --locked -p ronin-preview-gpu --all-targets --features gpu -- -D warnings

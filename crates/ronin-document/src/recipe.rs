@@ -22,6 +22,8 @@ pub struct Recipe {
     pub materials: BTreeMap<String, [f32; 4]>,
     pub nodes: BTreeMap<String, Node>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub surfaces: BTreeMap<String, ronin_asset::pbr::Surface>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub modifiers: BTreeMap<String, Vec<Modifier>>,
 }
 

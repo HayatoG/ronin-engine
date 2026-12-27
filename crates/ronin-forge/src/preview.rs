@@ -231,5 +231,34 @@ pub fn compare_poses(before: &Path, after: &Path, output: &Path) -> Result<()> {
             (i / 3) as i64 * 512,
         );
     }
+    let inspected = SourceAsset::open(before)?.inspect()?;
+    if let Some(index) = inspected["nodes"].as_array().and_then(|nodes| {
+        nodes
+            .iter()
+            .position(|n| n["name"] == "Helmet" && n["eligible"] == true)
+    }) {
+        let only: Vec<_> = scenes
+            .iter()
+            .map(|ts| {
+                ts.iter()
+                    .filter(|t| t.id == index as u32 + 1)
+                    .cloned()
+                    .collect::<Vec<_>>()
+            })
+            .collect();
+        let all: Vec<_> = only.iter().flatten().cloned().collect();
+        let limits = bounds(&all)?;
+        let mut detail = RgbaImage::new(3 * 256, 2 * 256);
+        for (i, tris) in only.iter().enumerate() {
+            let f = render(tris, "iso", 256, limits, None)?;
+            imageops::replace(
+                &mut detail,
+                &f.color,
+                (i % 3) as i64 * 256,
+                (i / 3) as i64 * 256,
+            );
+        }
+        save(&detail, &output.with_file_name("helmet-detail.png"))?;
+    }
     save(&sheet, output)
 }

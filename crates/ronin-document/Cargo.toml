@@ -9,6 +9,7 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
+ronin-asset={path="../ronin-asset",features=["schema"]}
 anyhow.workspace = true
 blake3.workspace = true
 schemars.workspace = true
