@@ -178,3 +178,6 @@ pub use validate::{Accessor, accessor, validate};
 
 mod rewrite;
 pub use rewrite::rewrite_scales;
+
+mod encode;
+pub use encode::encode;
