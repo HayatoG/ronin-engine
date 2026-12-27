@@ -1,6 +1,7 @@
 //! Native desktop presentation. The caller owns gameplay and extraction. The
 //! event loop owns input sampling, the fixed clock and all window resources.
 mod display;
+pub mod gamepad;
 mod input;
 
 use anyhow::{Context, Result, ensure};
