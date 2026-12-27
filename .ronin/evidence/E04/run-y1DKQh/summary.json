@@ -1,0 +1,52 @@
+{
+  "arch": "aarch64",
+  "blocked_checks": [],
+  "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask test-headless",
+  "commands": [
+    [
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    [
+      "check",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--locked",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--no-default-features",
+      "--locked"
+    ],
+    [
+      "xtask",
+      "test-headless"
+    ]
+  ],
+  "error": null,
+  "input_hash": "ad925f8a8d7cd3b5f70e3eb8bd880f38d4dcafffdd19ecaf89986a9ec2ba0585",
+  "lockfile_hash": "758ee7d2455be8a4d4d737549fedb607202818db2702f40478787109c9353437",
+  "log": ".ronin/evidence/E04/run-y1DKQh/commands.log",
+  "log_hash": "ce774a56ce617e8afd7f5f02d1041d7c60f7df04d8cf4746c39d8bd404e77782",
+  "milestone": "E04",
+  "ok": true,
+  "os": "macos",
+  "schema_version": 1,
+  "source": "8d4cc835a289e73cb702caa9e257c705d21e80e5"
+}

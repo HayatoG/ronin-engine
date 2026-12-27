@@ -25,3 +25,9 @@ ECS sem GPU e agendamento a 60 Hz. As dez trajetórias de 3.600 ticks coincidira
 Três templates gerados em diretórios novos, comandos new, check e inspect validados em processos independentes. O pátio tem oito assets e três cenas. Migração em cópia, herança, recarga, duplicação, reparentamento e undo verificados. [Mapa](../../.ronin/evidence/E03/map.json) e [schemas](../../.ronin/evidence/E03/schemas.json).
 
 [Comandos e relatório](../../.ronin/evidence/E03/run-FTbVaF/summary.json). Próxima ação — Integrar Rapier, executar as três jornadas com inputs congelados e verificar os vãos.
+
+## E04 · Resultado comprovado
+
+Rapier 0.36.1, cápsula e ações reais a 60 Hz. A chave foi negada na fixture trancada, o primeiro contato da porta estreita ocorreu no tick 137 e a vitória no tick 322 tanto na larga quanto na corrigida. [Comparativo](../../.ronin/evidence/E04/journey.json) e [ensaio reproduzível](adr/0003-physics.md). A regressão de apoio no piso e os testes temporais apontados na revisão foram corrigidos.
+
+[Comandos e relatório](../../.ronin/evidence/E04/run-y1DKQh/summary.json). Próxima ação — Extrair quadro 3D, renderizar em Metal e implementar janela e captura com IDs e profundidade.

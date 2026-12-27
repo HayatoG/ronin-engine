@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "revision": 21,
+  "revision": 22,
   "phase": "engine",
-  "milestone": "E04",
+  "milestone": "E05",
   "status": "in_progress",
   "forge_root": ".",
   "engine_root": "engine",
   "last_verified": {
-    "milestone": "E03",
-    "input_hash": "44fd4152184df17056e24d2cfe8f4dd9346b6ea35e5882d0bf23f4abd83efda8",
-    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask verify-schemas",
-    "evidence": ".ronin/evidence/E03/run-FTbVaF/summary.json",
-    "digest": "57a27ba87c8fcba39e8a29d4ccd65c55bfb655a0355217dcc5457cedd40ac38c"
+    "milestone": "E04",
+    "input_hash": "ad925f8a8d7cd3b5f70e3eb8bd880f38d4dcafffdd19ecaf89986a9ec2ba0585",
+    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask test-headless",
+    "evidence": ".ronin/evidence/E04/run-y1DKQh/summary.json",
+    "digest": "d95d26804efb011e7a6e06bdac5d7dea7a47b79ccf14de509c4305eaad3c11b3"
   },
   "handoff": {
     "milestone": "F1-F6",
@@ -20,7 +20,7 @@
     "evidence": ".ronin/evidence/forge-handoff.json",
     "digest": "8e65d2015e759eaa10b7d34a56e4e1879cd9ae549b29afaebd73e1b1ad1081d3"
   },
-  "next_action": "Integrar Rapier, executar as três jornadas com inputs congelados e verificar os vãos",
+  "next_action": "Extrair quadro 3D, renderizar em Metal e implementar janela e captura com IDs e profundidade",
   "blocked_checks": [
     "Execução nativa em Linux e Windows não verificada"
   ]
