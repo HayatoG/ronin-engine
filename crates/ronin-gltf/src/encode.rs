@@ -3,7 +3,7 @@
 use crate::{MAX_BYTES, borrowed, validate};
 use anyhow::{Context, Result, ensure};
 use ronin_asset::{
-    AssetBundle, Primitive,
+    AssetBundle, Primitive, TrackValues,
     pbr::{AlphaMode, Filter, Sampler, Wrap},
 };
 use serde_json::{Value, json};
@@ -22,7 +22,8 @@ impl Output {
         data: impl ExactSizeIterator<Item = [u8; 4]>,
         count: usize,
         kind: &str,
-        indices: bool,
+        component: u32,
+        target: Option<u32>,
     ) -> Result<usize> {
         let offset = self.bin.len();
         let size = data
@@ -31,11 +32,12 @@ impl Output {
             .context("E_LIMIT: attribute byte length")?;
         ensure!(size <= MAX_BYTES - offset, "E_LIMIT: binary geometry");
         self.bin.extend(data.flatten());
-        let target = if indices { 34963 } else { 34962 };
-        let component = if indices { 5125 } else { 5126 };
         let view = self.views.len();
-        self.views
-            .push(json!({"buffer":0,"byteOffset":offset,"byteLength":size,"target":target}));
+        let mut entry = json!({"buffer":0,"byteOffset":offset,"byteLength":size});
+        if let Some(target) = target {
+            entry["target"] = json!(target);
+        }
+        self.views.push(entry);
         self.accessors
             .push(json!({"bufferView":view,"count":count,"type":kind,"componentType":component}));
         Ok(self.accessors.len() - 1)
@@ -52,7 +54,8 @@ impl Output {
             values.as_flattened().iter().copied().map(f32::to_le_bytes),
             values.len(),
             kind,
-            false,
+            5126,
+            Some(34962),
         )
     }
 
@@ -75,12 +78,61 @@ impl Output {
         if !p.tangents.is_empty() {
             attrs["TANGENT"] = json!(self.attribute(&p.tangents)?);
         }
+        for (set, influences) in p.influences.iter().enumerate() {
+            // Two little-endian u16 joints per four-byte word.
+            let words = influences
+                .joints
+                .as_flattened()
+                .as_chunks::<2>()
+                .0
+                .iter()
+                .map(|&[a, b]| {
+                    let [lo, hi] = a.to_le_bytes();
+                    let [x, y] = b.to_le_bytes();
+                    [lo, hi, x, y]
+                });
+            let joints = self.push(words, influences.joints.len(), "VEC4", 5123, Some(34962))?;
+            attrs[format!("JOINTS_{set}")] = json!(joints);
+            attrs[format!("WEIGHTS_{set}")] = json!(self.attribute(&influences.weights)?);
+        }
+        if !p.morphs.is_empty() {
+            let mut morphs = Vec::with_capacity(p.morphs.len());
+            for morph in &p.morphs {
+                let mut target = json!({});
+                for (key, values) in [
+                    ("POSITION", &morph.positions),
+                    ("NORMAL", &morph.normals),
+                    ("TANGENT", &morph.tangents),
+                ] {
+                    if values.is_empty() {
+                        continue;
+                    }
+                    let id = self.attribute(values)?;
+                    target[key] = json!(id);
+                    if key == "POSITION" {
+                        let mut min = values[0];
+                        let mut max = min;
+                        for row in values {
+                            for i in 0..3 {
+                                min[i] = min[i].min(row[i]);
+                                max[i] = max[i].max(row[i]);
+                            }
+                        }
+                        self.accessors[id]["min"] = json!(min);
+                        self.accessors[id]["max"] = json!(max);
+                    }
+                }
+                morphs.push(target);
+            }
+            primitive["targets"] = Value::Array(morphs);
+        }
         if !p.indices.is_empty() {
             let index = self.push(
                 p.indices.iter().copied().map(u32::to_le_bytes),
                 p.indices.len(),
                 "SCALAR",
-                true,
+                5125,
+                Some(34963),
             )?;
             primitive["indices"] = json!(index);
         }
@@ -88,6 +140,67 @@ impl Output {
             primitive["material"] = json!(id);
         }
         Ok(primitive)
+    }
+
+    fn track_data(&mut self, values: &[f32], kind: &str, width: usize) -> Result<usize> {
+        self.push(
+            values.iter().copied().map(f32::to_le_bytes),
+            values.len() / width,
+            kind,
+            5126,
+            None,
+        )
+    }
+
+    fn motion(&mut self, bundle: &AssetBundle, doc: &mut Value) -> Result<()> {
+        let mut skins = Vec::new();
+        for s in &bundle.skins {
+            let mut skin = json!({"name":s.id,"joints":s.joints});
+            if let Some(i) = s.skeleton {
+                skin["skeleton"] = json!(i);
+            }
+            if !s.inverse_bind_matrices.is_empty() {
+                let id = self.track_data(s.inverse_bind_matrices.as_flattened(), "MAT4", 16)?;
+                skin["inverseBindMatrices"] = json!(id);
+            }
+            skins.push(skin);
+        }
+        if !skins.is_empty() {
+            doc["skins"] = Value::Array(skins);
+        }
+        let mut animations = Vec::new();
+        for clip in &bundle.clips {
+            let mut samplers = Vec::new();
+            let mut channels = Vec::new();
+            for (i, t) in clip.tracks.iter().enumerate() {
+                let input = self.track_data(&t.times, "SCALAR", 1)?;
+                self.accessors[input]["min"] = json!([t.times[0]]);
+                self.accessors[input]["max"] = json!([t.times[t.times.len() - 1]]);
+                let output = match &t.values {
+                    TrackValues::Rotation(v) => self.track_data(v.as_flattened(), "VEC4", 4)?,
+                    TrackValues::Translation(v) | TrackValues::Scale(v) => {
+                        self.track_data(v.as_flattened(), "VEC3", 3)?
+                    }
+                    TrackValues::Weights(v) => {
+                        let width = v[0].len();
+                        let count = v
+                            .len()
+                            .checked_mul(width)
+                            .context("E_LIMIT: morph output")?;
+                        let values = (0..count).map(|i| v[i / width][i % width].to_le_bytes());
+                        self.push(values, count, "SCALAR", 5126, None)?
+                    }
+                };
+                samplers
+                    .push(json!({"input":input,"output":output,"interpolation":t.interpolation}));
+                channels.push(json!({"sampler":i,"target":{"node":t.node,"path":t.values.path()}}));
+            }
+            animations.push(json!({"name":clip.id,"samplers":samplers,"channels":channels}));
+        }
+        if !animations.is_empty() {
+            doc["animations"] = Value::Array(animations);
+        }
+        Ok(())
     }
 
     fn finish(self, mut doc: Value) -> Result<Vec<u8>> {
@@ -152,6 +265,8 @@ pub fn encode(bundle: &AssetBundle) -> Result<Vec<u8>> {
         doc["nodes"]=Value::Array(bundle.nodes.iter().zip(children).map(|(n,children)|{
             let mut node=json!({"name":n.id,"translation":n.translation,"rotation":n.rotation,"scale":n.scale});
             if let Some(mesh)=n.mesh {node["mesh"]=json!(mesh);}
+            if let Some(skin)=n.skin {node["skin"]=json!(skin);}
+            if !n.weights.is_empty(){node["weights"]=json!(n.weights);}
             if !children.is_empty(){node["children"]=json!(children);}
             node
         }).collect());
@@ -168,6 +283,7 @@ pub fn encode(bundle: &AssetBundle) -> Result<Vec<u8>> {
         }
         doc["meshes"] = Value::Array(meshes);
     }
+    out.motion(bundle, &mut doc)?;
     materials(bundle, &mut out, &mut doc)?;
     out.finish(doc)
 }

@@ -1,9 +1,11 @@
 //! Portable, unposed scene data. Metres, right-handed, +Y up, column vectors,
 //! local T * R * S, rotations in xyzw order. No editor or file format API.
+mod animation;
 pub mod pbr;
+pub use animation::*;
 
 use anyhow::{Context, Result, ensure};
-use glam::{DMat4, DQuat, DVec3};
+use glam::{DMat4, DVec3};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
 
@@ -16,6 +18,10 @@ pub struct AssetBundle {
     pub nodes: Vec<Node>,
     pub meshes: Vec<Mesh>,
     pub materials: Vec<Material>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub clips: Vec<Clip>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub skins: Vec<Skin>,
 }
 
 impl Default for AssetBundle {
@@ -26,6 +32,8 @@ impl Default for AssetBundle {
             nodes: vec![],
             meshes: vec![],
             materials: vec![],
+            clips: vec![],
+            skins: vec![],
         }
     }
 }
@@ -35,6 +43,11 @@ pub struct Node {
     pub id: String,
     pub parent: Option<usize>,
     pub mesh: Option<usize>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub skin: Option<usize>,
+    /// Initial morph weights per instance. Omitted weights mean zero.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub weights: Vec<f32>,
     pub translation: [f32; 3],
     pub rotation: [f32; 4],
     pub scale: [f32; 3],
@@ -46,6 +59,8 @@ impl Default for Node {
             id: String::new(),
             parent: None,
             mesh: None,
+            skin: None,
+            weights: vec![],
             translation: [0.; 3],
             rotation: [0., 0., 0., 1.],
             scale: [1.; 3],
@@ -70,6 +85,10 @@ pub struct Primitive {
     pub tangents: Vec<[f32; 4]>,
     pub indices: Vec<u32>,
     pub material: Option<usize>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub influences: Vec<Influences>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub morphs: Vec<Morph>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
@@ -271,50 +290,25 @@ impl AssetBundle {
             .iter()
             .map(Mesh::bounds)
             .collect::<Result<Vec<_>>>()?;
-        let mut children = vec![Vec::new(); self.nodes.len()];
-        let mut stack = Vec::new();
-        for (i, node) in self.nodes.iter().enumerate() {
-            if let Some(parent) = node.parent {
-                children
-                    .get_mut(parent)
-                    .context("E_REFERENCE: parent")?
-                    .push(i);
-            } else {
-                stack.push((i, DMat4::IDENTITY, 1));
-            }
-        }
+        let world = self.pose_matrices(&self.nodes)?;
+        self.validate_motion()?;
         let mut result = vec![None; self.nodes.len()];
-        let mut visited = 0;
-        while let Some((i, parent, depth)) = stack.pop() {
-            ensure!(depth <= 256, "E_LIMIT: hierarchy depth");
-            visited += 1;
-            let node = &self.nodes[i];
-            let rotation = DQuat::from_array(node.rotation.map(f64::from));
-            ensure!(
-                (rotation.length_squared() - 1.).abs() <= 1e-4,
-                "E_TRANSFORM: unit rotation required"
-            );
-            let local = DMat4::from_scale_rotation_translation(
-                DVec3::from_array(node.scale.map(f64::from)),
-                rotation.normalize(),
-                DVec3::from_array(node.translation.map(f64::from)),
-            );
-            let world = parent * local;
-            ensure!(
-                world.as_mat4().is_finite(),
-                "E_TRANSFORM: non-representable matrix"
-            );
-            if let Some(j) = node.mesh {
-                result[i] = Some(
-                    meshes
-                        .get(j)
-                        .context("E_REFERENCE: mesh")?
-                        .transformed(world)?,
-                );
+        for (i, node) in self.nodes.iter().enumerate() {
+            let Some(mesh) = node.mesh else { continue };
+            let bounds = meshes.get(mesh).context("E_REFERENCE: mesh")?;
+            if node.skin.is_none() && node.weights.is_empty() {
+                result[i] = Some(bounds.transformed(world[i])?);
+            } else {
+                let mut posed = Bounds {
+                    min: [f32::INFINITY; 3],
+                    max: [f32::NEG_INFINITY; 3],
+                };
+                for p in &self.meshes[mesh].primitives {
+                    self.visit_positions(&world, i, node, p, |position| posed.extend(position))?;
+                }
+                result[i] = Some(posed);
             }
-            stack.extend(children[i].iter().map(|&child| (child, world, depth + 1)));
         }
-        ensure!(visited == self.nodes.len(), "E_CYCLE: parent hierarchy");
         Ok(result)
     }
 }
