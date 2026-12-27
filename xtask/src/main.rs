@@ -1,8 +1,15 @@
 mod continuity;
+mod fixtures;
 
 fn main() -> anyhow::Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
+        Some("fixtures") => fixtures::fixtures(std::path::Path::new(
+            args.get(1)
+                .map(String::as_str)
+                .unwrap_or("fixtures/generated"),
+        )),
+        Some("verify-assets") => fixtures::verify(&args[1..]),
         Some("inventory") => {
             println!("{}", serde_json::to_string_pretty(&xtask::inventory()?)?);
             Ok(())

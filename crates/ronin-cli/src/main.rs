@@ -21,17 +21,38 @@ struct Cli {
 enum Action {
     /// Report supported operations on this host.
     Capabilities,
+    /// List rigid targets, references and rest bounds.
+    Inspect {
+        input: std::path::PathBuf,
+        #[arg(long, default_value_t = 0)]
+        offset: usize,
+        #[arg(long)]
+        limit: Option<usize>,
+        #[arg(long)]
+        parent: Option<String>,
+        #[arg(long)]
+        eligible_only: bool,
+    },
 }
 
 fn execute(command: Action) -> Result<Value> {
     match command {
-        Action::Capabilities => {
-            let commands = ["capabilities"];
-            Ok(json!({
-                "version":env!("CARGO_PKG_VERSION"), "compiled":commands,
-                "available":commands, "requires_display":false
-            }))
-        }
+        Action::Capabilities => Ok(ronin_forge::capabilities()),
+        Action::Inspect {
+            input,
+            offset,
+            limit,
+            parent,
+            eligible_only,
+        } => ronin_forge::inspect_page(
+            ronin_forge::SourceAsset::open(&input)?.inspect()?,
+            &ronin_forge::InspectQuery {
+                offset,
+                limit,
+                parent,
+                eligible_only,
+            },
+        ),
     }
 }
 

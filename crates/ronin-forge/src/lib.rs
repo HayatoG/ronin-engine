@@ -1,0 +1,152 @@
+//! Shared, provider-independent Forge interface.
+use anyhow::{Context, Result, ensure};
+use serde_json::{Value, json};
+use std::{fs::File, io::Read, path::Path, sync::Arc};
+
+pub fn hash(bytes: &[u8]) -> String {
+    blake3::hash(bytes).to_hex().to_string()
+}
+
+pub fn read_limited(path: &Path) -> Result<Vec<u8>> {
+    let file = File::open(path).context("E_IO: cannot open input")?;
+    let size = file.metadata()?;
+    ensure!(size.is_file(), "E_IO: expected regular file");
+    let limit = ronin_gltf::MAX_BYTES as u64;
+    ensure!(size.len() <= limit, "E_LIMIT: input larger than 256 MiB");
+    let mut bytes = Vec::with_capacity(size.len() as usize);
+    file.take(limit + 1).read_to_end(&mut bytes)?;
+    ensure!(
+        bytes.len() as u64 <= limit,
+        "E_LIMIT: input changed during read"
+    );
+    Ok(bytes)
+}
+
+#[derive(Debug)]
+pub struct SourceAsset {
+    bytes: Arc<[u8]>,
+    hash: String,
+    json: Value,
+    opaque_chunks: bool,
+}
+
+impl SourceAsset {
+    pub fn parse(bytes: impl Into<Arc<[u8]>>) -> Result<Self> {
+        let bytes = bytes.into();
+        let (json, bin) = ronin_gltf::parse(&bytes)?;
+        ronin_gltf::validate(&json, &bin)?;
+        let opaque_chunks = ronin_gltf::split(&bytes)?.extra_chunks;
+        Ok(Self {
+            hash: hash(&bytes),
+            bytes,
+            json,
+            opaque_chunks,
+        })
+    }
+
+    pub fn open(path: &Path) -> Result<Self> {
+        Self::parse(read_limited(path)?)
+    }
+    pub fn bytes(&self) -> &[u8] {
+        &self.bytes
+    }
+    pub fn json(&self) -> &Value {
+        &self.json
+    }
+    pub fn hash(&self) -> &str {
+        &self.hash
+    }
+
+    pub fn inspect(&self) -> Result<Value> {
+        let mut info = ronin_gltf::inspection::inspect(&self.json, &self.hash)?;
+        info["source_hash"] = json!(&self.hash);
+        info["source_bytes"] = json!(self.bytes.len());
+        info["opaque_chunks"] = json!(self.opaque_chunks);
+        if self.opaque_chunks {
+            for node in info["nodes"]
+                .as_array_mut()
+                .context("E_INTERNAL: no node table")?
+            {
+                node["eligible"] = json!(false);
+                node["reason"] = json!("E_OPAQUE_CHUNK");
+            }
+        }
+        Ok(info)
+    }
+}
+
+pub fn capabilities() -> Value {
+    let commands = ["capabilities", "inspect"];
+    json!({"version":env!("CARGO_PKG_VERSION"),"compiled":commands,
+        "available":commands, "requires_display":false,
+        "limits":{"file_bytes":ronin_gltf::MAX_BYTES,"depth":256,"nodes":100000}})
+}
+
+#[derive(Default, Debug, serde::Deserialize, serde::Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct InspectQuery {
+    #[serde(default)]
+    pub offset: usize,
+    pub limit: Option<usize>,
+    pub parent: Option<String>,
+    #[serde(default)]
+    pub eligible_only: bool,
+}
+
+pub fn inspect_page(mut full: Value, query: &InspectQuery) -> Result<Value> {
+    let mut nodes = full["nodes"].take();
+    let parts = nodes.as_array_mut().context("E_INTERNAL: missing nodes")?;
+    if let Some(id) = &query.parent {
+        let parent = parts
+            .iter()
+            .find(|p| p["id"] == *id)
+            .context("E_SELECTION: parent id not found")?["index"]
+            .clone();
+        parts.retain(|n| n["parent"] == parent);
+    }
+    if query.eligible_only {
+        parts.retain(|n| n["eligible"] == true);
+    }
+    let total = parts.len();
+    let limit = query.limit.unwrap_or(64);
+    ensure!(limit > 0 && limit <= 256, "E_LIMIT: limit must be 1..256");
+    ensure!(query.offset <= total, "E_CONTRACT: offset exceeds total");
+    let mut end = total.min(query.offset + limit);
+    if query.offset > 0 || end < total || serde_json::to_vec(&full)?.len() > 32768 {
+        full = json!({"source_hash":full["source_hash"],"source_bytes":full["source_bytes"],
+            "triangles":full["triangles"],"summary_only":true});
+    }
+    loop {
+        full["nodes"] = json!(&parts[query.offset..end]);
+        full["page"] =
+            json!({"offset":query.offset,"total":total,"next":(end<total).then_some(end)});
+        if serde_json::to_vec(&full)?.len() <= 62000 {
+            return Ok(full);
+        }
+        ensure!(
+            end > query.offset + 1,
+            "E_LIMIT: one record exceeds response budget"
+        );
+        end = query.offset + (end - query.offset) / 2;
+    }
+}
+
+#[test]
+fn paginated_filter_is_by_id() {
+    let input = json!({"nodes":[{"name":"root","id":"r","index":1},
+        {"eligible":true,"id":"a","parent":1},{"eligible":false,"id":"b","parent":1},
+        {"eligible":true,"id":"c","parent":1}]});
+    let mut q = InspectQuery {
+        parent: Some("r".into()),
+        eligible_only: true,
+        limit: Some(1),
+        ..Default::default()
+    };
+    let a = inspect_page(input.clone(), &q).unwrap();
+    assert_eq!(a["page"]["next"], 1);
+    assert_eq!(a["nodes"][0]["id"], "a");
+    q.offset = 1;
+    let b = inspect_page(input, &q).unwrap();
+    assert!(b["page"]["next"].is_null());
+    assert_eq!(b["nodes"][0]["id"], "c");
+}

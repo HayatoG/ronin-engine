@@ -9,6 +9,7 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
+ronin-forge = { path = "../ronin-forge" }
 serde.workspace = true
 serde_json.workspace = true
 anyhow.workspace = true
@@ -19,3 +20,6 @@ clap.workspace = true
 [[bin]]
 name = "ronin-forge"
 path = "src/main.rs"
+
+[dev-dependencies]
+ronin-fixtures = {path = "../ronin-fixtures"}

@@ -1,0 +1,15 @@
+name: Khronos validation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  glb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.15.1'
+      - run: npm ci --prefix tools/validator --ignore-scripts --no-audit
+      - run: cargo xtask fixtures
+      - run: cargo xtask verify-assets

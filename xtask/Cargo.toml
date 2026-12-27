@@ -15,3 +15,4 @@ anyhow.workspace = true
 blake3.workspace = true
 tempfile.workspace = true
 clap.workspace = true
+ronin-fixtures = {path="../crates/ronin-fixtures"}
