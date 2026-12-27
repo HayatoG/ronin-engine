@@ -321,7 +321,7 @@ fn payload_digest(tick: Tick, state: &State) -> Result<String> {
     digest(&(1u32, HZ, tick, state))
 }
 fn state_digest(world: &World, payload: &str) -> Result<String> {
-    digest(&(world.authoritative(), payload))
+    world.digest_with(payload)
 }
 
 impl Simulation {

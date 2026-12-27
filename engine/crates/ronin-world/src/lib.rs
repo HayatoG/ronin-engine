@@ -124,6 +124,7 @@ struct Global {
 
 #[derive(Default)]
 pub struct World {
+    prefix:std::sync::OnceLock<ronin_core::PairPrefix>,
     ecs: Ecs,
     ids: BTreeMap<EntityId, Entity>,
     children: BTreeMap<EntityId, BTreeSet<EntityId>>,
@@ -145,6 +146,7 @@ impl World {
             return Ok(());
         }
         let ready = transaction::prepare(self, commands)?;
+        self.prefix.take();
         ready.publish(self);
         Ok(())
     }
@@ -268,6 +270,15 @@ impl World {
     }
     pub fn authoritative(&self) -> Value {
         self.state(true)
+    }
+    /// The only write barrier is a successful flush of a nonempty command
+    /// buffer. Queued commands are deliberately absent from this projection.
+    pub fn digest_with(&self,payload:&str)->Result<String>{
+        if let Some(prefix)=self.prefix.get(){return prefix.with_str(payload);}
+        let prefix=ronin_core::PairPrefix::new(&self.authoritative())?;
+        let digest=prefix.with_str(payload)?;
+        let _=self.prefix.set(prefix);
+        Ok(digest)
     }
     /// Recreate private storage by stable ID. Pending work remains deferred.
     pub fn fork(&self) -> Result<Self> {

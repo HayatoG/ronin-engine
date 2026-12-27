@@ -12,6 +12,7 @@ mod creation;
 mod desktop;
 mod headless;
 mod inventory;
+mod profile;
 mod journey;
 mod live_swap;
 mod regression;
@@ -39,6 +40,8 @@ fn execute(command: &str) -> Result<Value> {
         "test-qa" => regression::verify(),
         "test-reconcile" => ronin_authoring::reconcile::verify(Path::new("examples/courtyard")),
         "test-replay" => replay::verify(),
+        "test-jobs"=>profile::jobs(),
+        "test-profile"=>profile::verify(),
         "test-spatial" => spatial::verify(),
         "test-render" => render::verify(),
         "test-journey" => journey::verify(),

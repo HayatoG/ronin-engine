@@ -225,6 +225,17 @@ impl Host {
                 report["revision"] = json!(rev);
                 Ok(report)
             }
+            "ronin_profile"=>{
+                let lock=Journal::open(root)?;
+                let p=ronin_project::load_runtime(root)?;
+                project(a,&p.id)?;
+                let times=a["repetitions"].as_u64().unwrap_or(20);
+                ensure!((1..=20).contains(&times),"E_LIMIT: 1..20 iterations");
+                let mut value=crate::profile::headless_with(lock.dir(),text(a,"scenario")?,times as usize,||check(cancel))?;
+                value["project_revision"]=value["revision"].take();
+                value["revision"]=json!(lock.revision(&p.revision));
+                Ok(value)
+            }
             "ronin_replay" => self.tapes(a),
             "ronin_query" => {
                 let mut view =

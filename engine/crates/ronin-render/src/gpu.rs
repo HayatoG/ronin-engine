@@ -28,6 +28,7 @@ struct Counters {
     buffer_allocations: u64,
     buffer_reuses: u64,
     texture_allocations: u64,
+    texture_decodes:u64,
     texture_reuses: u64,
     instances: u64,
     triangles: u64,
@@ -577,7 +578,7 @@ impl Renderer {
             "allocations":stats.buffer_allocations+stats.texture_allocations,
             "reuses":stats.buffer_reuses+stats.texture_reuses,
             "buffer_allocations":stats.buffer_allocations,"buffer_reuses":stats.buffer_reuses,
-            "texture_allocations":stats.texture_allocations,"texture_reuses":stats.texture_reuses,
+            "texture_decodes":stats.texture_decodes,"texture_allocations":stats.texture_allocations,"texture_reuses":stats.texture_reuses,
             "estimated_bytes":self.graphics_bytes(),"draw_calls":stats.draw_calls,"instances":stats.instances,
             "triangles":stats.triangles,"shadow_resolution":SHADOW_SIZE
         })

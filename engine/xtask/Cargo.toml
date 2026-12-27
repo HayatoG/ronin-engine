@@ -40,5 +40,4 @@ ronin-core.workspace = true
 ronin-templates.workspace = true
 tempfile.workspace = true
 schemars.workspace = true
-[dev-dependencies]
 ronin-world.workspace = true

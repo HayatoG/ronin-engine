@@ -154,6 +154,8 @@ enum Action {
         #[arg(long)]
         entity: Option<String>,
     },
+    /// Create a sealed scenario job or run it in an isolated local process
+    Job{#[command(subcommand)] action:Job},
     /// Measure a scenario, with optional desktop or offscreen rendering
     Profile(profile::Profile),
     /// Evaluate a scenario or run the regression suite across a range of seeds
@@ -187,6 +189,16 @@ struct History {
     expected_revision: String,
     #[arg(long)]
     request_id: String,
+}
+#[derive(Subcommand)]
+enum Job {
+    Create{
+        #[arg(long)]scenario:String,#[arg(long)]seed:Option<u64>,
+        #[arg(long,default_value_t=30000)]timeout_ms:u64,#[arg(long)]out:PathBuf
+    },
+    Run{#[arg(long)]job:PathBuf,#[arg(long)]out:PathBuf},
+    #[command(hide=true)]
+    Verify
 }
 #[derive(Subcommand)]
 enum Example {
@@ -310,6 +322,19 @@ fn run(root: &std::path::Path, action: Action) -> Result<Value> {
             }
             None => agent::inspect(seed, entity.as_deref()),
         },
+        Action::Job{action}=>match action{
+            Job::Create{scenario,seed,timeout_ms,out}=>{
+                use std::io::Write;
+                let job=agent::jobs::create(root,&scenario,seed,timeout_ms)?;
+                if let Some(dir)=out.parent(){std::fs::create_dir_all(dir)?;}
+                let mut file=std::fs::File::create_new(&out).context("E_CONFLICT: supply a new job path")?;
+                file.write_all(&serde_json::to_vec_pretty(&job)?)?;
+                file.sync_all()?;
+                Ok(serde_json::json!({"job":job,"artifacts":[out]}))
+            }
+            Job::Run{job,out}=>agent::jobs::run(root,&author::read(&job)?,&out,&std::sync::atomic::AtomicBool::new(false)),
+            Job::Verify=>agent::jobs::verify(root)
+        },
         Action::Profile(options) => options.run(root),
         Action::Test(test) => test.run(root),
         Action::QaCase(case) => case.run(root),
@@ -404,5 +429,6 @@ fn main() -> ExitCode {
         }
         Err(error) => (true, Err(anyhow::anyhow!("E_USAGE: {error}"))),
     };
+    if !compact && let Ok(data)=&result && data.get("bottleneck").is_some() && let Some(line)=data["summary"].as_str(){ eprintln!("{line}"); }
     output(compact, agent::reply(result))
 }

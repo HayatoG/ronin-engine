@@ -75,6 +75,11 @@ const PUBLIC: &[Spec] = &[
         "request_id project_id action ?session_id ?expected_revision ?label ?recording ?other ?tick ?before ?cross_revision",
     ),
     (
+        "ronin_profile",
+        "Profile one scenario without devices. Use the local CLI for native window profiles.",
+        "request_id project_id scenario ?repetitions",
+    ),
+    (
         "ronin_test",
         "Execute a named input-only scenario and evaluate assertions.",
         "request_id project_id scenario ?seed",
@@ -90,7 +95,7 @@ fn spec(name: &str) -> Result<Spec> {
 fn field(key: &str) -> Value {
     match key {
         "schema_version" => json!({"type":"integer","const":1}),
-        "tick" | "before" | "ticks" | "seed" | "offset" | "cursor" | "limit" | "width"
+        "repetitions"|"tick" | "before" | "ticks" | "seed" | "offset" | "cursor" | "limit" | "width"
         | "height" => {
             json!({"type":"integer","minimum":0})
         }
@@ -125,6 +130,7 @@ pub fn tools(read_only: bool) -> Vec<Value> {
 }
 pub fn schema(name: &str) -> Result<Value> {
     Ok(match name.strip_suffix(".v1").unwrap_or(name) {
+        "job"=>crate::jobs::schema(),
         "replay" => json!(schemars::schema_for!(ronin_replay::Replay)),
         "batch" => ronin_authoring::schema(),
         "input" => json!(schemars::schema_for!(ronin_core::InputFrame)),
