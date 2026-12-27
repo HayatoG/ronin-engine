@@ -1,0 +1,52 @@
+{
+  "arch": "aarch64",
+  "blocked_checks": [],
+  "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask test-qa",
+  "commands": [
+    [
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    [
+      "check",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--locked",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--no-default-features",
+      "--locked"
+    ],
+    [
+      "xtask",
+      "test-qa"
+    ]
+  ],
+  "error": null,
+  "input_hash": "dd88ceaf882a632cd1040857ff27ec7db99ce80b981279f2132f266ac7775c64",
+  "lockfile_hash": "93c0058bf6ad1fcb79058be7aa3b19993e48852e46001d9f1b6a4ec2b47fa550",
+  "log": ".ronin/evidence/E14/run-mXNeER/commands.log",
+  "log_hash": "2d63e2f524bcbca8c3b4eaabdc7281fb5e3382a8594a9ad007f02f5fb0edccb5",
+  "milestone": "E14",
+  "ok": true,
+  "os": "macos",
+  "schema_version": 1,
+  "source": "2d6d4b5373071c23a93ce8d7b305db3579e2a4d7"
+}
