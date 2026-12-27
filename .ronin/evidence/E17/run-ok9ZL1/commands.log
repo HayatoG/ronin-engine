@@ -1,0 +1,5400 @@
+$ cargo fmt --all -- --check
+
+
+exit status: 0 451.409792ms
+
+$ cargo check --workspace --locked
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.14s
+
+exit status: 0 169.112792ms
+
+$ cargo clippy --workspace --all-targets --locked -- -D warnings
+
+    Checking ronin-forge-bridge v1.0.0-rc.1 (./engine/crates/ronin-forge-bridge)
+    Checking ronin-player v1.0.0-rc.1 (./engine/crates/ronin-player)
+    Checking ronin-authoring v1.0.0-rc.1 (./engine/crates/ronin-authoring)
+    Checking ronin-templates v1.0.0-rc.1 (./engine/crates/ronin-templates)
+    Checking ronin-agent v1.0.0-rc.1 (./engine/crates/ronin-agent)
+    Checking xtask v1.0.0-rc.1 (./engine/xtask)
+    Checking ronin-cli v1.0.0-rc.1 (./engine/crates/ronin-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.72s
+
+exit status: 0 4.796209666s
+
+$ cargo test --workspace --locked
+
+running 10 tests
+test isolation::macos::tests::operating_system_denies_sibling_read_and_project_writes ... ignored, requires the macOS sandbox
+test isolation::macos::tests::restricted_child_has_a_wall_deadline_and_bounded_stdout ... ignored, requires the macOS sandbox
+test build::tests::session_refuses_linked_dist ... ok
+test jobs::tests::contract_pins_action_outputs_and_resource_restrictions ... ok
+test build::tests::confines_outputs_and_preserves_existing_files ... ok
+test isolation::macos::tests::stage_excludes_unrelated_files_and_rejects_links_and_escape ... ok
+test hub::tests::quota_cancel_and_read_only ... ok
+test jobs::tests::macos::exact_jobs_repeat_and_only_the_private_copy_takes_the_seed ... ok
+test jobs::tests::macos::pre_cancel_retains_receipt_and_never_overwrites_evidence ... ok
+test jobs::tests::macos::tampering_never_starts_a_child_or_claims_an_output_directory ... ok
+
+test result: ok. 8 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 1.20s
+
+
+running 1 test
+test transition_is_reversible_and_markers_do_not_repeat ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 10 tests
+test runtime::tests::collider_bounds_follow_rotated_nonuniform_scale ... ok
+test runtime::tests::unindexed_mesh_without_bake_data_and_distinct_reduced_geometry ... ok
+test registry::tests::publication_updates_all_users_and_retains_the_previous_frame ... ok
+test registry::tests::shared_content_releases_only_after_final_consumer_and_frame ... ok
+test registry::tests::invalid_ids_and_malformed_maps_never_publish ... ok
+test registry::tests::stale_revision_binding_and_clock_reject_before_mutation ... ok
+test runtime::tests::hero_is_independent_of_input_lifetime_and_keeps_its_pose_and_texture ... ok
+test runtime::tests::semantic_errors_are_diagnosed_after_byte_checks ... ok
+test runtime::tests::bad_pair_and_profile_leave_prepared_asset_usable ... ok
+test runtime::tests::reference_packages_retain_shared_draws_and_colliders ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 1 test
+test mixed_collision_cache_cannot_publish ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 6 tests
+test tests::local_muted_output_probe ... ignored, opens the local CPAL output with both buses muted
+test tests::listener_yaw_and_distance_change_the_stereo_image ... ok
+test output::tests::bounded_polyphony_and_device_loss_produce_valid_pcm ... ok
+test tests::silent_path_counts_once_across_pause_and_replayed_batches ... ok
+test output::tests::independent_buses_reset_queued_and_active_sounds ... ok
+test tests::every_effect_has_a_distinct_finite_attack_and_release ... ok
+
+test result: ok. 5 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 17 tests
+test journal::tests::writer_process ... ok
+test journal::tests::links_and_malformed_history_paths_are_refused ... ok
+test scene::tests::empty_patch_attaches_a_component_with_defaults ... ok
+test journal::tests::changed_source_or_edited_inverse_is_never_overwritten ... ok
+test journal::tests::failure_mid_publish_reverts_created_replaced_and_deleted_documents ... ok
+test journal::tests::recovery_after_head_publish_keeps_commit_and_receipt ... ok
+test journal::tests::process_lock_and_abrupt_exit_recover_on_next_open ... ok
+test scene::tests::strict_wire_contract ... ok
+test scene::tests::staged_symlinks_and_hardlinks_are_not_followed ... ok
+test scene::tests::invalid_documents_leave_the_staged_revision_unchanged ... ok
+test scene::tests::patches_do_not_flatten_an_instance_or_modify_its_peers ... ok
+test scene::tests::nested_create_duplicate_reparent_and_delete ... ok
+test journal::tests::private_preview_persistent_receipt_and_history_branches ... ok
+test reconcile::proof::tests::nested_native_width_and_fork_both_depend_on_the_same_asset ... ok
+test reconcile::proof::tests::overlapping_fields_and_inherited_instances_are_reserved ... ok
+test reconcile::proof::tests::stale_bases_and_failed_acceptance_never_issue_a_batch ... ok
+test reconcile::proof::tests::three_revisions_combine_or_conflict_without_publishing ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 28.89s
+
+
+running 9 tests
+test ipc::unix::tests::permissions_short_paths_ownership_and_dead_socket_recovery ... ok
+test mcp::tests::wire_preserves_catalog_and_success_and_error_envelopes ... ok
+test ipc::unix::tests::a_lost_response_never_reissues_a_write ... ok
+test mcp::tests::cancelling_a_blocking_call_does_not_block_json_rpc ... ok
+test ipc::unix::tests::inactive_server_releases_its_socket_and_owner_lock ... ok
+test ipc::unix::tests::client_disconnect_cancels_the_current_call ... ok
+test mcp::tests::line_limit_rejects_before_dispatch_and_transport_resynchronizes ... ok
+test ipc::unix::tests::clients_share_one_hub_and_close_the_listener_before_shutdown_reply ... ok
+test ipc::unix::tests::malformed_and_oversize_frames_do_not_kill_the_daemon ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+
+running 3 tests
+test documented_discovery_and_local_config ... ok
+test cpu_contract ... ok
+test input_reaches_tick_across_processes ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.40s
+
+
+running 1 test
+test clean_templates_and_stable_scene_ids ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.90s
+
+
+running 5 tests
+test tests::real_iife_source_map_declaration_and_strict_diagnostics ... ignored, run npm ci --ignore-scripts in engine/tools/ts, then cargo test -p ronin-compiler -- --ignored
+test tests::reject_import_escape_and_suppression_before_type_checking ... ignored, run npm ci --ignore-scripts in engine/tools/ts, then cargo test -p ronin-compiler -- --ignored
+test tests::private_snapshot_is_local_bounded_and_independent ... ok
+test tests::never_copy_linked_files_or_directories ... ok
+test tests::invalid_paths_and_ambient_modules_are_rejected_before_invoking_node ... ok
+
+test result: ok. 3 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 10 tests
+test clock::tests::recovers_without_dropping_steps_or_accumulating_roundoff ... ok
+test input::tests::axes_and_names_are_validated ... ok
+test digest::tests::invalid_numbers_are_never_coerced_to_null ... ok
+test input::tests::press_hold_and_release_are_ordered_and_replayable ... ok
+test clock::tests::invalid_settings_and_overflows_never_change_the_clock ... ok
+test rng::tests::stream_order_and_checkpoint_restore_are_independent ... ok
+test clock::tests::pause_does_not_consume_lag_and_manual_steps_survive_restore ... ok
+test digest::tests::sorted_objects_normalized_numbers_and_preserved_array_order ... ok
+test digest::tests::stream_state_and_tick_input_affect_the_digest ... ok
+test digest::cached_tuple_prefix_keeps_canonical_bytes ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 13 tests
+test source::tests::character_uses_original_bytes_and_shares_preparation ... ok
+test source::tests::rejected_candidates_keep_last_valid_revision_and_binding ... ok
+test source::tests::staged_recipe_preserves_disk_and_previous_shared_resources ... ok
+test avatar::tests::in_place_cycles_keep_feet_planted_and_hat_bound ... ok
+test tests::verifies_all_m12_pairs_and_all_three_samples ... ok
+test editor::tests::duplicates_corruption_and_path_escapes_fail_before_writing ... ok
+test editor::tests::symbolic_links_in_source_and_new_destinations_are_rejected ... ok
+test editor::tests::mixed_glb_edits_preserve_skinned_animation_and_selected_identity ... ok
+test editor::tests::producer_metadata_cannot_mask_a_new_glb_source_revision ... ok
+test editor::tests::width_changes_real_colliders_and_stale_revisions_are_refused ... ok
+test editor::tests::new_fork_changes_material_and_piece_only_in_new_asset ... ok
+test props::all_models_publish ... ok
+test avatar::tests::original_source_bakes_to_the_installed_character ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.83s
+
+
+running 2 tests
+test swapped_manifest_is_rejected ... ok
+test same_hinges_and_motion ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+
+running 3 tests
+test auto_alpha_matches_only_the_corresponding_explicit_mode ... ok
+test unchanged_revision_does_not_hide_loss_of_base_color_or_surface_data ... ok
+test courtyard_sources_match_all_runtime_fields ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+
+running 12 tests
+test level::tests::box_preserves_mirrored_offset_and_rejects_shear ... ok
+test level::tests::reflected_parent_scales_jamb_gap_and_places_the_rotating_leaf ... ok
+test level::tests::perimeter_and_walls_block_a_lateral_detour ... ok
+test level::tests::first_hit_tracks_gate_and_lid_as_they_open ... ok
+test save::tests::parent_relationship_pending_timer_and_held_input_survive_load ... ok
+test save::tests::legacy_migrates_in_memory_and_future_slot_is_never_overwritten ... ok
+test timings::tests::timings_are_exclusive_transient_and_only_commit_on_success ... ok
+test save::tests::concurrent_writer_cannot_displace_the_current_revision ... ok
+test level::tests::same_walk_crosses_only_the_open_wide_gate ... ok
+test save::tests::interruption_and_corrupt_primary_keep_verified_backup ... ok
+test save::tests::syntactically_intact_but_invalid_state_is_rejected ... ok
+test save::tests::r10_open_gate_reload_finish_and_revisit_looted_chest ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.12s
+
+
+running 1 test
+test far_inputs_do_not_grant_progress ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test ray_ids_sensors_and_layers_obey_pose_authority ... ok
+test fast_capsule_and_dynamic_ccd_cannot_tunnel_through_thin_wall ... ok
+test courtyard_walk_progresses_each_tick ... ok
+test stairs_and_slopes_obey_climb_limits ... ok
+test gravity_resolves_floor_and_keeps_ordered_contacts ... ok
+test contacts_survive_handle_reuse_and_replay_has_identical_samples ... ok
+test margin_rejects_narrow_door_and_allows_wide_door ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+
+running 10 tests
+test tests::smoke_requests_a_different_supported_size ... ok
+test input::tests::look_accumulates_once_and_reentry_has_no_cursor_jump ... ok
+test input::tests::opposing_keys_cancel_without_releasing_an_alias ... ok
+test input::tests::debug_taps_are_single_edges_outside_the_action_map ... ok
+test input::tests::clicks_between_ticks_and_held_interactions ... ok
+test gamepad::tests::missing_device_preserves_other_inputs ... ok
+test input::tests::menu_tap_and_click_survive_between_ticks ... ok
+test gamepad::tests::taps_holds_and_menu_bindings_share_input_edges ... ok
+test display::tests::enforce_positive_surface_and_pixel_budget ... ok
+test gamepad::tests::axes_are_radial_and_preserve_mouse_and_keyboard ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test tests::incompatible_recording_options_preserve_existing_files ... ok
+test tests::mark_and_single_step_never_change_logical_input_or_digest ... ok
+test tests::desktop_navigation_freezes_ticks_and_reuses_cached_hud ... ok
+test tests::headless_and_desktop_replay_the_same_recorded_ticks ... ok
+test tests::complete_a_public_scenario_click_restart_and_win_again ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.90s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test format::absent_title_keeps_legacy_header_serialization ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test standalone_clean_home_save_survives_a_compatible_update ... ignored, first build ronin-player in the matching profile
+test links_are_rejected_even_if_content_matches ... ok
+test resealed_invalid_inventory_cannot_redirect_verification ... ok
+test missing_and_tampered_files_are_distinct_and_complete ... ok
+test sealed_install_is_relocatable_and_dev_rejects_raw_js ... ok
+
+test result: ok. 4 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+
+running 10 tests
+test schemas_are_closed_and_versioned ... ok
+test symlinks_are_rejected_including_intermediate_directories ... ok
+test optional_directories_and_nested_documents_never_follow_links ... ok
+test empty_project_and_typescript_rule_revision ... ok
+test project_checks_schema_sdk_rule_and_paths ... ok
+test document_scan_has_directory_and_byte_limits ... ok
+test inventory_checks_versions_profiles_ids_hashes_and_licenses ... ok
+test project_uses_real_forge_pair_without_mutating_sources ... ok
+test optional_unicode_title_is_bounded_and_part_of_the_revision ... ok
+test revision_tracks_prefabs_alternate_scenes_input_and_nested_rule_modules ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+
+running 27 tests
+test camera::projection_has_expected_handedness_and_depth ... ok
+test gpu::material::tests::mipmaps_respect_srgb_and_linear_channels ... ok
+test gpu::profile::scene_timestamps_leave_color_depth_and_ids_unchanged ... ignored, requires a graphics adapter
+test gpu::smoke::draw_reuse_resize_recover ... ignored, requires a graphics adapter
+test extract::tests::generates_indexed_frames_for_mirrored_uvs_and_respects_wgpu_near_plane ... ok
+test capture::tests::mask_area_and_rect_use_only_visible_pixels_in_top_left_coordinates ... ok
+test capture::tests::full_plane_background_and_binding_errors ... ok
+test images::tests::repeat_capture_noise ... ignored, measures repeat capture error on the installed graphics adapter
+test images::tests::tolerance_depends_on_backend_and_requires_fixed_framing ... ok
+test images::tests::mask_follows_names_and_includes_the_disappearing_footprint ... ok
+test skinning::tests::four_weights_second_stream_and_morph_only_share_one_dispatch ... ignored, requires a compute adapter
+test skinning::tests::hero_body_and_helmet_match_forge_and_rendered_corners ... ignored, requires a compute adapter
+test no_backend_is_an_explicit_error ... ok
+test skinning::tests::tolerance_is_euclidean_and_rejects_nan ... ok
+test images::tests::all_planes_round_trip_and_corruption_is_rejected ... ok
+test images::tests::contact_sheet_labels_ticks_outside_pixels_and_bounds_layout ... ok
+test spatial::tests::oriented_solids_can_share_aabb_space_without_penetration ... ok
+test camera::tests::map_is_vertical_and_isometric_axes_are_equally_foreshortened ... ok
+test camera::tests::named_requires_unambiguous_finite_framing ... ok
+test extract::tests::skin_and_morph_use_the_asset_pose_without_losing_texture_mapping ... ok
+test spatial::tests::invisible_controller_boundary_does_not_occlude_a_view_from_outside ... ok
+test spatial::tests::moving_a_wall_occludes_the_chest_and_moving_it_back_restores_sight ... ok
+test spatial::tests::separate_distance_side_and_behind_from_occlusion ... ok
+test extract::tests::isolated_material_edit_retains_geometry_and_previous_frame ... ok
+test extract::tests::opening_rotates_real_pivots_without_rebuilding_buffers ... ok
+test spatial::tests::intersections_offscreen_elements_and_gate_width_are_geometric_facts ... ok
+test extract::tests::culls_behind_camera_batches_repeated_parts_and_keeps_entity_ids ... ok
+
+test result: ok. 22 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+
+running 10 tests
+test diagnosis::tests::json_pointer_escapes_script_keys_and_distinguishes_absent_null ... ok
+test tests::malformed_or_partial_recordings_cannot_replace_the_last_good_file ... ok
+test diagnosis::tests::script_timer_survives_seek_and_reaches_the_same_deadline ... ok
+test tests::a_new_branch_changes_only_the_future_and_divergence_names_the_first_tick ... ok
+test tests::seek_before_typescript_timer_deadline_retains_objective_and_transition_tick ... ok
+test tests::initial_metadata_and_revision_must_match_except_for_explicit_cross_runs ... ok
+test diagnosis::tests::cross_finds_the_contact_and_strict_rejects_mismatched_headers ... ok
+test diagnosis::tests::gameplay_outranks_an_earlier_inert_button_and_reduction_is_exact ... ok
+test tests::seek_from_a_gate_contact_matches_the_entire_suffix_across_a_scene_change ... ok
+test diagnosis::tests::context_follows_scene_reset_and_verified_suffix_for_six_hundred_ticks ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.66s
+
+
+running 7 tests
+test tests::generated_contract_has_recursive_children_and_partial_component_fields ... ok
+test tests::standalone_prefab_checks_accept_external_references_and_migrate_in_memory ... ok
+test tests::migration_is_in_memory_and_future_versions_do_not_replace_the_world ... ok
+test tests::inherited_fields_live_update_without_losing_overrides_or_identity ... ok
+test tests::reject_recursive_prefabs_unknown_fields_dangling_references_and_paths ... ok
+test tests::duplicate_reparent_failed_reload_and_undo_are_atomic ... ok
+test tests::reject_unreferenced_prefabs_with_invalid_versions_cycles_or_structure ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 9 tests
+test tests::synchronous_esbuild_export_and_serialized_tick_rng ... ok
+test tests::stack_budget_starts_at_vm_entry_even_with_deep_host_frames ... ok
+test tests::source_map_points_to_typescript_for_load_and_invocation ... ok
+test tests::no_ambient_authority_or_background_tasks ... ok
+test tests::reject_non_json_partial_commands_and_serializer_callbacks ... ok
+test tests::budgets_apply_to_heap_stack_and_transport ... ok
+test tests::scheduled_wait_and_runaway_script_have_separate_limits ... ok
+test tests::budgets_cover_startup_and_error_formatting_without_partial_effects ... ok
+test tests::interrupt_load_and_call_then_discard_tainted_realm ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+
+running 3 tests
+test tests::strict_compile_and_gameplay ... ignored, requires npm ci --ignore-scripts in engine/tools/ts
+test tests::closed_discriminated_messages_and_types ... ok
+test tests::no_dangling_schema_references ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test tests::invalid_input_or_future_transform_does_not_change_digest ... ok
+test tests::barriers_sort_input_and_contacts_before_game_rules ... ok
+test tests::failed_tick_keeps_transactions_rng_and_effects_pending ... ok
+test tests::state_and_future_work_affect_digest_while_presentation_does_not ... ok
+test tests::host_elapsed_time_does_not_enter_simulation_state ... ok
+test tests::pause_catch_up_and_manual_ticks_follow_the_same_input_edges ... ok
+test tests::r04_ten_runs_and_one_changed_frame ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.85s
+
+
+running 5 tests
+test tests::linked_parent_or_destination_is_rejected ... ok
+test tests::publication_is_exclusive_and_cleans_up_failed_work ... ok
+test tests::scene_variants_differ_only_in_the_fixture_conditions ... ok
+test tests::relocated_courtyard_has_valid_sources_and_sealed_runtime_pairs ... ok
+test tests::generic_projects_compile_in_isolation_and_have_no_demo_rules ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.01s
+
+
+running 6 tests
+test qa::tests::non_finite_motion_inventory_and_regression_are_invariants ... ok
+test qa::tests::custom_game_does_not_inherit_the_shrine_quest ... ok
+test qa::tests::mutation_is_bounded_deterministic_and_distinguishes_a_loss_from_a_loop ... ok
+test qa::tests::block_deletion_removes_idle_prefix_and_preserves_the_failing_action ... ok
+test qa::tests::assertion_failure_keeps_the_physical_regression_and_temporal_window ... ok
+test qa::tests::expected_block_and_waiting_for_denial_pass ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.08s
+
+
+running 9 tests
+test script_assertions_use_only_final_custom_values_and_default_missing_entries ... ok
+test defaults_do_not_hide_bad_observations_or_typos_in_fixed_fields ... ok
+test blocked_diagnostic_needs_gate_contact_in_the_inclusive_window ... ok
+test missing_observations_never_pass_negative_expectations ... ok
+test actions_persist_and_hash_compares_the_expanded_input_only ... ok
+test files_are_local_and_named_and_schema_roundtrips ... ok
+test invalid_inputs_privileged_actions_and_invalid_ranges_are_rejected ... ok
+test locked_gate_template_checks_press_release_and_all_assertions ... ok
+test temporary_open_and_early_denial_must_fail ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 4 tests
+test tests::prompts_follow_progress_and_hide_consumed_interactions ... ok
+test tests::tree_and_hits_match_at_all_anchors_and_scales ... ok
+test tests::project_hud_uses_title_live_action_objective_and_generic_restart ... ok
+test tests::overlay_renders_in_each_aspect_ratio_and_keeps_center_clear ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+
+running 6 tests
+test tests::ordered_dirty_subtrees_and_local_global_conversion ... ok
+test tests::fork_keeps_work_deferred_and_storage_independent ... ok
+test tests::snapshot_has_canonical_order_and_omits_visual_only_state_from_digest ... ok
+test tests::bad_batch_discards_all_edits_and_no_pending_reference_survives ... ok
+test tests::digest_cache_tracks_only_committed_mutations ... ok
+test tests::rejects_overflow_and_excessive_depth_before_publishing ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 6 tests
+test package_smoke::audit::tests::inventory_requires_every_declared_asset_and_nothing_private ... ok
+test contract::tests::rejects_stale_or_changed_contract_without_editing_evidence ... ok
+test live_swap::tests::live_swap_is_atomic_across_the_game_tick ... ok
+test swaps::two_chests_keep_state ... ok
+test contract::tests::rejects_duplicate_asset_or_aliased_facade_outside_bridge ... ok
+test regression_c::post_delivery_round_trip_has_one_reward_across_cadences ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.41s
+
+
+running 1 test
+test world_matches_forge_at_each_sample ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+   Compiling ronin-forge-bridge v1.0.0-rc.1 (./engine/crates/ronin-forge-bridge)
+   Compiling ronin-player v1.0.0-rc.1 (./engine/crates/ronin-player)
+   Compiling ronin-templates v1.0.0-rc.1 (./engine/crates/ronin-templates)
+   Compiling ronin-authoring v1.0.0-rc.1 (./engine/crates/ronin-authoring)
+   Compiling ronin-agent v1.0.0-rc.1 (./engine/crates/ronin-agent)
+   Compiling ronin-cli v1.0.0-rc.1 (./engine/crates/ronin-cli)
+   Compiling xtask v1.0.0-rc.1 (./engine/xtask)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.62s
+     Running unittests src/lib.rs (target/debug/deps/ronin_agent-2ecd88ea776be81a)
+     Running unittests src/lib.rs (target/debug/deps/ronin_animation-6f392ee91c48d9cb)
+     Running unittests src/lib.rs (target/debug/deps/ronin_assets-527bbde3b5523ff4)
+     Running tests/cache.rs (target/debug/deps/cache-ca313b56735929e0)
+     Running unittests src/lib.rs (target/debug/deps/ronin_audio-30d17f6999ffebac)
+     Running unittests src/lib.rs (target/debug/deps/ronin_authoring-44556c40dcb5effc)
+     Running unittests src/main.rs (target/debug/deps/ronin-12eb8e63280d5884)
+     Running tests/process.rs (target/debug/deps/process-86d46e50bb2e37e6)
+     Running tests/projects.rs (target/debug/deps/projects-6343fd725d915a9b)
+     Running unittests src/lib.rs (target/debug/deps/ronin_compiler-2298cb2857a8c2e9)
+     Running unittests src/lib.rs (target/debug/deps/ronin_core-f514c179d8fd0de5)
+     Running unittests src/lib.rs (target/debug/deps/ronin_forge_bridge-677777d8de777937)
+     Running tests/boundary.rs (target/debug/deps/boundary-918fbd62d59152f9)
+     Running tests/content.rs (target/debug/deps/content-996c8bca9bc5e9f0)
+     Running unittests src/lib.rs (target/debug/deps/ronin_game-e260ab171d142056)
+     Running tests/controls.rs (target/debug/deps/controls-d9501374343470fe)
+     Running unittests src/lib.rs (target/debug/deps/ronin_physics-f420c144b6d681a4)
+     Running tests/controller.rs (target/debug/deps/controller-040e9b295581caf9)
+     Running unittests src/lib.rs (target/debug/deps/ronin_platform-2a0e92a12bea1acc)
+     Running unittests src/lib.rs (target/debug/deps/ronin_player-8a356467e1ed7b60)
+     Running unittests src/main.rs (target/debug/deps/ronin_player-95173fc13f0ac3ec)
+     Running unittests src/lib.rs (target/debug/deps/ronin_project-082ef83f2d90fa2d)
+     Running tests/distribution.rs (target/debug/deps/distribution-20102c5a866e5d2b)
+     Running tests/open.rs (target/debug/deps/open-d0c2e9363d796394)
+     Running unittests src/lib.rs (target/debug/deps/ronin_render-cb0503a415a033d8)
+     Running unittests src/lib.rs (target/debug/deps/ronin_replay-325094db787cd454)
+     Running unittests src/lib.rs (target/debug/deps/ronin_scene-4a5247e71985a539)
+     Running unittests src/lib.rs (target/debug/deps/ronin_script-9e63b83318a213db)
+     Running unittests src/lib.rs (target/debug/deps/ronin_sdk-a73f12715e46bf99)
+     Running unittests src/lib.rs (target/debug/deps/ronin_sim-8bf63e5ca5bfd933)
+     Running unittests src/lib.rs (target/debug/deps/ronin_templates-ed0967467427bb5d)
+     Running unittests src/lib.rs (target/debug/deps/ronin_testkit-38cf86e4e641b353)
+     Running tests/scenario.rs (target/debug/deps/scenario-d45b80c281a2d9d9)
+     Running unittests src/lib.rs (target/debug/deps/ronin_ui-66956aca0ab246ba)
+     Running unittests src/lib.rs (target/debug/deps/ronin_world-7624fbc7b93970d4)
+     Running unittests src/main.rs (target/debug/deps/xtask-ffbdd6418c31b9fd)
+     Running tests/world.rs (target/debug/deps/world-4667da8a11182af2)
+   Doc-tests ronin_agent
+   Doc-tests ronin_animation
+   Doc-tests ronin_assets
+   Doc-tests ronin_audio
+   Doc-tests ronin_authoring
+   Doc-tests ronin_compiler
+   Doc-tests ronin_core
+   Doc-tests ronin_forge_bridge
+   Doc-tests ronin_game
+   Doc-tests ronin_physics
+   Doc-tests ronin_platform
+   Doc-tests ronin_player
+   Doc-tests ronin_project
+   Doc-tests ronin_render
+   Doc-tests ronin_replay
+   Doc-tests ronin_scene
+   Doc-tests ronin_script
+   Doc-tests ronin_sdk
+   Doc-tests ronin_sim
+   Doc-tests ronin_templates
+   Doc-tests ronin_testkit
+   Doc-tests ronin_ui
+   Doc-tests ronin_world
+
+exit status: 0 125.536018083s
+
+$ cargo test --workspace --no-default-features --locked
+
+running 10 tests
+test isolation::macos::tests::operating_system_denies_sibling_read_and_project_writes ... ignored, requires the macOS sandbox
+test isolation::macos::tests::restricted_child_has_a_wall_deadline_and_bounded_stdout ... ignored, requires the macOS sandbox
+test build::tests::session_refuses_linked_dist ... ok
+test build::tests::confines_outputs_and_preserves_existing_files ... ok
+test jobs::tests::contract_pins_action_outputs_and_resource_restrictions ... ok
+test isolation::macos::tests::stage_excludes_unrelated_files_and_rejects_links_and_escape ... ok
+test hub::tests::quota_cancel_and_read_only ... ok
+test jobs::tests::macos::exact_jobs_repeat_and_only_the_private_copy_takes_the_seed ... ok
+test jobs::tests::macos::pre_cancel_retains_receipt_and_never_overwrites_evidence ... ok
+test jobs::tests::macos::tampering_never_starts_a_child_or_claims_an_output_directory ... ok
+
+test result: ok. 8 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 1.16s
+
+
+running 1 test
+test transition_is_reversible_and_markers_do_not_repeat ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 10 tests
+test runtime::tests::collider_bounds_follow_rotated_nonuniform_scale ... ok
+test runtime::tests::unindexed_mesh_without_bake_data_and_distinct_reduced_geometry ... ok
+test registry::tests::publication_updates_all_users_and_retains_the_previous_frame ... ok
+test registry::tests::shared_content_releases_only_after_final_consumer_and_frame ... ok
+test registry::tests::invalid_ids_and_malformed_maps_never_publish ... ok
+test registry::tests::stale_revision_binding_and_clock_reject_before_mutation ... ok
+test runtime::tests::hero_is_independent_of_input_lifetime_and_keeps_its_pose_and_texture ... ok
+test runtime::tests::semantic_errors_are_diagnosed_after_byte_checks ... ok
+test runtime::tests::bad_pair_and_profile_leave_prepared_asset_usable ... ok
+test runtime::tests::reference_packages_retain_shared_draws_and_colliders ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 1 test
+test mixed_collision_cache_cannot_publish ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test tests::local_muted_output_probe ... ignored, opens the local CPAL output with both buses muted
+test tests::listener_yaw_and_distance_change_the_stereo_image ... ok
+test tests::silent_path_counts_once_across_pause_and_replayed_batches ... ok
+test output::tests::bounded_polyphony_and_device_loss_produce_valid_pcm ... ok
+test output::tests::independent_buses_reset_queued_and_active_sounds ... ok
+test tests::every_effect_has_a_distinct_finite_attack_and_release ... ok
+
+test result: ok. 5 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 17 tests
+test journal::tests::writer_process ... ok
+test journal::tests::links_and_malformed_history_paths_are_refused ... ok
+test scene::tests::empty_patch_attaches_a_component_with_defaults ... ok
+test journal::tests::changed_source_or_edited_inverse_is_never_overwritten ... ok
+test journal::tests::failure_mid_publish_reverts_created_replaced_and_deleted_documents ... ok
+test journal::tests::recovery_after_head_publish_keeps_commit_and_receipt ... ok
+test journal::tests::process_lock_and_abrupt_exit_recover_on_next_open ... ok
+test scene::tests::strict_wire_contract ... ok
+test scene::tests::staged_symlinks_and_hardlinks_are_not_followed ... ok
+test scene::tests::invalid_documents_leave_the_staged_revision_unchanged ... ok
+test scene::tests::patches_do_not_flatten_an_instance_or_modify_its_peers ... ok
+test scene::tests::nested_create_duplicate_reparent_and_delete ... ok
+test journal::tests::private_preview_persistent_receipt_and_history_branches ... ok
+test reconcile::proof::tests::overlapping_fields_and_inherited_instances_are_reserved ... ok
+test reconcile::proof::tests::nested_native_width_and_fork_both_depend_on_the_same_asset ... ok
+test reconcile::proof::tests::stale_bases_and_failed_acceptance_never_issue_a_batch ... ok
+test reconcile::proof::tests::three_revisions_combine_or_conflict_without_publishing ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 29.05s
+
+
+running 9 tests
+test mcp::tests::wire_preserves_catalog_and_success_and_error_envelopes ... ok
+test ipc::unix::tests::permissions_short_paths_ownership_and_dead_socket_recovery ... ok
+test mcp::tests::cancelling_a_blocking_call_does_not_block_json_rpc ... ok
+test ipc::unix::tests::a_lost_response_never_reissues_a_write ... ok
+test ipc::unix::tests::inactive_server_releases_its_socket_and_owner_lock ... ok
+test mcp::tests::line_limit_rejects_before_dispatch_and_transport_resynchronizes ... ok
+test ipc::unix::tests::client_disconnect_cancels_the_current_call ... ok
+test ipc::unix::tests::clients_share_one_hub_and_close_the_listener_before_shutdown_reply ... ok
+test ipc::unix::tests::malformed_and_oversize_frames_do_not_kill_the_daemon ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+
+running 3 tests
+test documented_discovery_and_local_config ... ok
+test cpu_contract ... ok
+test input_reaches_tick_across_processes ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.29s
+
+
+running 1 test
+test clean_templates_and_stable_scene_ids ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.24s
+
+
+running 5 tests
+test tests::real_iife_source_map_declaration_and_strict_diagnostics ... ignored, run npm ci --ignore-scripts in engine/tools/ts, then cargo test -p ronin-compiler -- --ignored
+test tests::reject_import_escape_and_suppression_before_type_checking ... ignored, run npm ci --ignore-scripts in engine/tools/ts, then cargo test -p ronin-compiler -- --ignored
+test tests::private_snapshot_is_local_bounded_and_independent ... ok
+test tests::never_copy_linked_files_or_directories ... ok
+test tests::invalid_paths_and_ambient_modules_are_rejected_before_invoking_node ... ok
+
+test result: ok. 3 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 10 tests
+test clock::tests::pause_does_not_consume_lag_and_manual_steps_survive_restore ... ok
+test clock::tests::recovers_without_dropping_steps_or_accumulating_roundoff ... ok
+test clock::tests::invalid_settings_and_overflows_never_change_the_clock ... ok
+test rng::tests::stream_order_and_checkpoint_restore_are_independent ... ok
+test input::tests::axes_and_names_are_validated ... ok
+test input::tests::press_hold_and_release_are_ordered_and_replayable ... ok
+test digest::tests::invalid_numbers_are_never_coerced_to_null ... ok
+test digest::tests::stream_state_and_tick_input_affect_the_digest ... ok
+test digest::tests::sorted_objects_normalized_numbers_and_preserved_array_order ... ok
+test digest::cached_tuple_prefix_keeps_canonical_bytes ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 13 tests
+test source::tests::character_uses_original_bytes_and_shares_preparation ... ok
+test source::tests::rejected_candidates_keep_last_valid_revision_and_binding ... ok
+test source::tests::staged_recipe_preserves_disk_and_previous_shared_resources ... ok
+test avatar::tests::in_place_cycles_keep_feet_planted_and_hat_bound ... ok
+test tests::verifies_all_m12_pairs_and_all_three_samples ... ok
+test editor::tests::symbolic_links_in_source_and_new_destinations_are_rejected ... ok
+test editor::tests::duplicates_corruption_and_path_escapes_fail_before_writing ... ok
+test editor::tests::mixed_glb_edits_preserve_skinned_animation_and_selected_identity ... ok
+test editor::tests::producer_metadata_cannot_mask_a_new_glb_source_revision ... ok
+test editor::tests::width_changes_real_colliders_and_stale_revisions_are_refused ... ok
+test editor::tests::new_fork_changes_material_and_piece_only_in_new_asset ... ok
+test props::all_models_publish ... ok
+test avatar::tests::original_source_bakes_to_the_installed_character ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.83s
+
+
+running 2 tests
+test swapped_manifest_is_rejected ... ok
+test same_hinges_and_motion ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 3 tests
+test auto_alpha_matches_only_the_corresponding_explicit_mode ... ok
+test unchanged_revision_does_not_hide_loss_of_base_color_or_surface_data ... ok
+test courtyard_sources_match_all_runtime_fields ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+
+running 12 tests
+test level::tests::box_preserves_mirrored_offset_and_rejects_shear ... ok
+test level::tests::first_hit_tracks_gate_and_lid_as_they_open ... ok
+test level::tests::perimeter_and_walls_block_a_lateral_detour ... ok
+test level::tests::reflected_parent_scales_jamb_gap_and_places_the_rotating_leaf ... ok
+test save::tests::parent_relationship_pending_timer_and_held_input_survive_load ... ok
+test save::tests::legacy_migrates_in_memory_and_future_slot_is_never_overwritten ... ok
+test timings::tests::timings_are_exclusive_transient_and_only_commit_on_success ... ok
+test save::tests::concurrent_writer_cannot_displace_the_current_revision ... ok
+test level::tests::same_walk_crosses_only_the_open_wide_gate ... ok
+test save::tests::interruption_and_corrupt_primary_keep_verified_backup ... ok
+test save::tests::syntactically_intact_but_invalid_state_is_rejected ... ok
+test save::tests::r10_open_gate_reload_finish_and_revisit_looted_chest ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.09s
+
+
+running 1 test
+test far_inputs_do_not_grant_progress ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test ray_ids_sensors_and_layers_obey_pose_authority ... ok
+test fast_capsule_and_dynamic_ccd_cannot_tunnel_through_thin_wall ... ok
+test courtyard_walk_progresses_each_tick ... ok
+test gravity_resolves_floor_and_keeps_ordered_contacts ... ok
+test stairs_and_slopes_obey_climb_limits ... ok
+test contacts_survive_handle_reuse_and_replay_has_identical_samples ... ok
+test margin_rejects_narrow_door_and_allows_wide_door ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+
+running 10 tests
+test display::tests::enforce_positive_surface_and_pixel_budget ... ok
+test gamepad::tests::axes_are_radial_and_preserve_mouse_and_keyboard ... ok
+test gamepad::tests::missing_device_preserves_other_inputs ... ok
+test input::tests::look_accumulates_once_and_reentry_has_no_cursor_jump ... ok
+test input::tests::debug_taps_are_single_edges_outside_the_action_map ... ok
+test input::tests::menu_tap_and_click_survive_between_ticks ... ok
+test tests::smoke_requests_a_different_supported_size ... ok
+test input::tests::opposing_keys_cancel_without_releasing_an_alias ... ok
+test input::tests::clicks_between_ticks_and_held_interactions ... ok
+test gamepad::tests::taps_holds_and_menu_bindings_share_input_edges ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test tests::incompatible_recording_options_preserve_existing_files ... ok
+test tests::mark_and_single_step_never_change_logical_input_or_digest ... ok
+test tests::desktop_navigation_freezes_ticks_and_reuses_cached_hud ... ok
+test tests::headless_and_desktop_replay_the_same_recorded_ticks ... ok
+test tests::complete_a_public_scenario_click_restart_and_win_again ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.88s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test format::absent_title_keeps_legacy_header_serialization ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test standalone_clean_home_save_survives_a_compatible_update ... ignored, first build ronin-player in the matching profile
+test links_are_rejected_even_if_content_matches ... ok
+test resealed_invalid_inventory_cannot_redirect_verification ... ok
+test sealed_install_is_relocatable_and_dev_rejects_raw_js ... ok
+test missing_and_tampered_files_are_distinct_and_complete ... ok
+
+test result: ok. 4 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+
+running 10 tests
+test schemas_are_closed_and_versioned ... ok
+test optional_directories_and_nested_documents_never_follow_links ... ok
+test symlinks_are_rejected_including_intermediate_directories ... ok
+test project_checks_schema_sdk_rule_and_paths ... ok
+test empty_project_and_typescript_rule_revision ... ok
+test document_scan_has_directory_and_byte_limits ... ok
+test inventory_checks_versions_profiles_ids_hashes_and_licenses ... ok
+test project_uses_real_forge_pair_without_mutating_sources ... ok
+test optional_unicode_title_is_bounded_and_part_of_the_revision ... ok
+test revision_tracks_prefabs_alternate_scenes_input_and_nested_rule_modules ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+
+running 27 tests
+test camera::projection_has_expected_handedness_and_depth ... ok
+test extract::tests::generates_indexed_frames_for_mirrored_uvs_and_respects_wgpu_near_plane ... ok
+test capture::tests::full_plane_background_and_binding_errors ... ok
+test capture::tests::mask_area_and_rect_use_only_visible_pixels_in_top_left_coordinates ... ok
+test gpu::profile::scene_timestamps_leave_color_depth_and_ids_unchanged ... ignored, requires a graphics adapter
+test gpu::smoke::draw_reuse_resize_recover ... ignored, requires a graphics adapter
+test gpu::material::tests::mipmaps_respect_srgb_and_linear_channels ... ok
+test images::tests::repeat_capture_noise ... ignored, measures repeat capture error on the installed graphics adapter
+test images::tests::tolerance_depends_on_backend_and_requires_fixed_framing ... ok
+test images::tests::mask_follows_names_and_includes_the_disappearing_footprint ... ok
+test no_backend_is_an_explicit_error ... ok
+test skinning::tests::four_weights_second_stream_and_morph_only_share_one_dispatch ... ignored, requires a compute adapter
+test skinning::tests::hero_body_and_helmet_match_forge_and_rendered_corners ... ignored, requires a compute adapter
+test skinning::tests::tolerance_is_euclidean_and_rejects_nan ... ok
+test images::tests::all_planes_round_trip_and_corruption_is_rejected ... ok
+test images::tests::contact_sheet_labels_ticks_outside_pixels_and_bounds_layout ... ok
+test spatial::tests::oriented_solids_can_share_aabb_space_without_penetration ... ok
+test camera::tests::map_is_vertical_and_isometric_axes_are_equally_foreshortened ... ok
+test spatial::tests::invisible_controller_boundary_does_not_occlude_a_view_from_outside ... ok
+test extract::tests::skin_and_morph_use_the_asset_pose_without_losing_texture_mapping ... ok
+test camera::tests::named_requires_unambiguous_finite_framing ... ok
+test spatial::tests::moving_a_wall_occludes_the_chest_and_moving_it_back_restores_sight ... ok
+test extract::tests::opening_rotates_real_pivots_without_rebuilding_buffers ... ok
+test spatial::tests::separate_distance_side_and_behind_from_occlusion ... ok
+test extract::tests::isolated_material_edit_retains_geometry_and_previous_frame ... ok
+test extract::tests::culls_behind_camera_batches_repeated_parts_and_keeps_entity_ids ... ok
+test spatial::tests::intersections_offscreen_elements_and_gate_width_are_geometric_facts ... ok
+
+test result: ok. 22 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+
+running 10 tests
+test diagnosis::tests::json_pointer_escapes_script_keys_and_distinguishes_absent_null ... ok
+test tests::malformed_or_partial_recordings_cannot_replace_the_last_good_file ... ok
+test diagnosis::tests::script_timer_survives_seek_and_reaches_the_same_deadline ... ok
+test tests::a_new_branch_changes_only_the_future_and_divergence_names_the_first_tick ... ok
+test tests::seek_before_typescript_timer_deadline_retains_objective_and_transition_tick ... ok
+test tests::initial_metadata_and_revision_must_match_except_for_explicit_cross_runs ... ok
+test diagnosis::tests::cross_finds_the_contact_and_strict_rejects_mismatched_headers ... ok
+test diagnosis::tests::gameplay_outranks_an_earlier_inert_button_and_reduction_is_exact ... ok
+test tests::seek_from_a_gate_contact_matches_the_entire_suffix_across_a_scene_change ... ok
+test diagnosis::tests::context_follows_scene_reset_and_verified_suffix_for_six_hundred_ticks ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.68s
+
+
+running 7 tests
+test tests::generated_contract_has_recursive_children_and_partial_component_fields ... ok
+test tests::standalone_prefab_checks_accept_external_references_and_migrate_in_memory ... ok
+test tests::migration_is_in_memory_and_future_versions_do_not_replace_the_world ... ok
+test tests::reject_recursive_prefabs_unknown_fields_dangling_references_and_paths ... ok
+test tests::inherited_fields_live_update_without_losing_overrides_or_identity ... ok
+test tests::duplicate_reparent_failed_reload_and_undo_are_atomic ... ok
+test tests::reject_unreferenced_prefabs_with_invalid_versions_cycles_or_structure ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 9 tests
+test tests::synchronous_esbuild_export_and_serialized_tick_rng ... ok
+test tests::stack_budget_starts_at_vm_entry_even_with_deep_host_frames ... ok
+test tests::source_map_points_to_typescript_for_load_and_invocation ... ok
+test tests::no_ambient_authority_or_background_tasks ... ok
+test tests::reject_non_json_partial_commands_and_serializer_callbacks ... ok
+test tests::budgets_apply_to_heap_stack_and_transport ... ok
+test tests::budgets_cover_startup_and_error_formatting_without_partial_effects ... ok
+test tests::scheduled_wait_and_runaway_script_have_separate_limits ... ok
+test tests::interrupt_load_and_call_then_discard_tainted_realm ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+
+running 3 tests
+test tests::strict_compile_and_gameplay ... ignored, requires npm ci --ignore-scripts in engine/tools/ts
+test tests::closed_discriminated_messages_and_types ... ok
+test tests::no_dangling_schema_references ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test tests::invalid_input_or_future_transform_does_not_change_digest ... ok
+test tests::failed_tick_keeps_transactions_rng_and_effects_pending ... ok
+test tests::barriers_sort_input_and_contacts_before_game_rules ... ok
+test tests::state_and_future_work_affect_digest_while_presentation_does_not ... ok
+test tests::host_elapsed_time_does_not_enter_simulation_state ... ok
+test tests::pause_catch_up_and_manual_ticks_follow_the_same_input_edges ... ok
+test tests::r04_ten_runs_and_one_changed_frame ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.83s
+
+
+running 5 tests
+test tests::linked_parent_or_destination_is_rejected ... ok
+test tests::publication_is_exclusive_and_cleans_up_failed_work ... ok
+test tests::scene_variants_differ_only_in_the_fixture_conditions ... ok
+test tests::relocated_courtyard_has_valid_sources_and_sealed_runtime_pairs ... ok
+test tests::generic_projects_compile_in_isolation_and_have_no_demo_rules ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.13s
+
+
+running 6 tests
+test qa::tests::non_finite_motion_inventory_and_regression_are_invariants ... ok
+test qa::tests::block_deletion_removes_idle_prefix_and_preserves_the_failing_action ... ok
+test qa::tests::custom_game_does_not_inherit_the_shrine_quest ... ok
+test qa::tests::assertion_failure_keeps_the_physical_regression_and_temporal_window ... ok
+test qa::tests::expected_block_and_waiting_for_denial_pass ... ok
+test qa::tests::mutation_is_bounded_deterministic_and_distinguishes_a_loss_from_a_loop ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.07s
+
+
+running 9 tests
+test actions_persist_and_hash_compares_the_expanded_input_only ... ok
+test blocked_diagnostic_needs_gate_contact_in_the_inclusive_window ... ok
+test script_assertions_use_only_final_custom_values_and_default_missing_entries ... ok
+test defaults_do_not_hide_bad_observations_or_typos_in_fixed_fields ... ok
+test missing_observations_never_pass_negative_expectations ... ok
+test invalid_inputs_privileged_actions_and_invalid_ranges_are_rejected ... ok
+test temporary_open_and_early_denial_must_fail ... ok
+test files_are_local_and_named_and_schema_roundtrips ... ok
+test locked_gate_template_checks_press_release_and_all_assertions ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test tests::prompts_follow_progress_and_hide_consumed_interactions ... ok
+test tests::tree_and_hits_match_at_all_anchors_and_scales ... ok
+test tests::project_hud_uses_title_live_action_objective_and_generic_restart ... ok
+test tests::overlay_renders_in_each_aspect_ratio_and_keeps_center_clear ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+
+running 6 tests
+test tests::fork_keeps_work_deferred_and_storage_independent ... ok
+test tests::ordered_dirty_subtrees_and_local_global_conversion ... ok
+test tests::snapshot_has_canonical_order_and_omits_visual_only_state_from_digest ... ok
+test tests::digest_cache_tracks_only_committed_mutations ... ok
+test tests::bad_batch_discards_all_edits_and_no_pending_reference_survives ... ok
+test tests::rejects_overflow_and_excessive_depth_before_publishing ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test package_smoke::audit::tests::inventory_requires_every_declared_asset_and_nothing_private ... ok
+test contract::tests::rejects_stale_or_changed_contract_without_editing_evidence ... ok
+test swaps::two_chests_keep_state ... ok
+test live_swap::tests::live_swap_is_atomic_across_the_game_tick ... ok
+test contract::tests::rejects_duplicate_asset_or_aliased_facade_outside_bridge ... ok
+test regression_c::post_delivery_round_trip_has_one_reward_across_cadences ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.42s
+
+
+running 1 test
+test world_matches_forge_at_each_sample ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.33s
+     Running unittests src/lib.rs (target/debug/deps/ronin_agent-2ecd88ea776be81a)
+     Running unittests src/lib.rs (target/debug/deps/ronin_animation-6f392ee91c48d9cb)
+     Running unittests src/lib.rs (target/debug/deps/ronin_assets-527bbde3b5523ff4)
+     Running tests/cache.rs (target/debug/deps/cache-ca313b56735929e0)
+     Running unittests src/lib.rs (target/debug/deps/ronin_audio-30d17f6999ffebac)
+     Running unittests src/lib.rs (target/debug/deps/ronin_authoring-44556c40dcb5effc)
+     Running unittests src/main.rs (target/debug/deps/ronin-12eb8e63280d5884)
+     Running tests/process.rs (target/debug/deps/process-86d46e50bb2e37e6)
+     Running tests/projects.rs (target/debug/deps/projects-6343fd725d915a9b)
+     Running unittests src/lib.rs (target/debug/deps/ronin_compiler-2298cb2857a8c2e9)
+     Running unittests src/lib.rs (target/debug/deps/ronin_core-f514c179d8fd0de5)
+     Running unittests src/lib.rs (target/debug/deps/ronin_forge_bridge-677777d8de777937)
+     Running tests/boundary.rs (target/debug/deps/boundary-918fbd62d59152f9)
+     Running tests/content.rs (target/debug/deps/content-996c8bca9bc5e9f0)
+     Running unittests src/lib.rs (target/debug/deps/ronin_game-e260ab171d142056)
+     Running tests/controls.rs (target/debug/deps/controls-d9501374343470fe)
+     Running unittests src/lib.rs (target/debug/deps/ronin_physics-f420c144b6d681a4)
+     Running tests/controller.rs (target/debug/deps/controller-040e9b295581caf9)
+     Running unittests src/lib.rs (target/debug/deps/ronin_platform-2a0e92a12bea1acc)
+     Running unittests src/lib.rs (target/debug/deps/ronin_player-8a356467e1ed7b60)
+     Running unittests src/main.rs (target/debug/deps/ronin_player-95173fc13f0ac3ec)
+     Running unittests src/lib.rs (target/debug/deps/ronin_project-082ef83f2d90fa2d)
+     Running tests/distribution.rs (target/debug/deps/distribution-20102c5a866e5d2b)
+     Running tests/open.rs (target/debug/deps/open-d0c2e9363d796394)
+     Running unittests src/lib.rs (target/debug/deps/ronin_render-cb0503a415a033d8)
+     Running unittests src/lib.rs (target/debug/deps/ronin_replay-325094db787cd454)
+     Running unittests src/lib.rs (target/debug/deps/ronin_scene-4a5247e71985a539)
+     Running unittests src/lib.rs (target/debug/deps/ronin_script-9e63b83318a213db)
+     Running unittests src/lib.rs (target/debug/deps/ronin_sdk-a73f12715e46bf99)
+     Running unittests src/lib.rs (target/debug/deps/ronin_sim-8bf63e5ca5bfd933)
+     Running unittests src/lib.rs (target/debug/deps/ronin_templates-ed0967467427bb5d)
+     Running unittests src/lib.rs (target/debug/deps/ronin_testkit-38cf86e4e641b353)
+     Running tests/scenario.rs (target/debug/deps/scenario-d45b80c281a2d9d9)
+     Running unittests src/lib.rs (target/debug/deps/ronin_ui-66956aca0ab246ba)
+     Running unittests src/lib.rs (target/debug/deps/ronin_world-7624fbc7b93970d4)
+     Running unittests src/main.rs (target/debug/deps/xtask-ffbdd6418c31b9fd)
+     Running tests/world.rs (target/debug/deps/world-4667da8a11182af2)
+   Doc-tests ronin_agent
+   Doc-tests ronin_animation
+   Doc-tests ronin_assets
+   Doc-tests ronin_audio
+   Doc-tests ronin_authoring
+   Doc-tests ronin_compiler
+   Doc-tests ronin_core
+   Doc-tests ronin_forge_bridge
+   Doc-tests ronin_game
+   Doc-tests ronin_physics
+   Doc-tests ronin_platform
+   Doc-tests ronin_player
+   Doc-tests ronin_project
+   Doc-tests ronin_render
+   Doc-tests ronin_replay
+   Doc-tests ronin_scene
+   Doc-tests ronin_script
+   Doc-tests ronin_sdk
+   Doc-tests ronin_sim
+   Doc-tests ronin_templates
+   Doc-tests ronin_testkit
+   Doc-tests ronin_ui
+   Doc-tests ronin_world
+
+exit status: 0 63.734084083s
+
+$ cargo xtask test-docs
+{
+  "complete_run": "67057dbed70e7b44d205cbc992a5b2b72947fa074fc7e11e0bb22c022d0e1286",
+  "edit": {
+    "negative_control": "E_ASSERTION",
+    "plan_matched_apply": true,
+    "restored": true
+  },
+  "first_contact": {
+    "part": "gate_frame/pillar_left",
+    "position": [
+      -0.00005742875509895384,
+      5.960464477539063e-8,
+      0.45693302154541016
+    ],
+    "tick": 137
+  },
+  "input_hash": "fbb9d4de605d1cf59c3f0714b669ac3589290947302fad1cb122ed261b9799d5",
+  "ok": true,
+  "reference": {
+    "commands_including_subcommands": 36,
+    "long_options": 72,
+    "syntax_only": 4
+  },
+  "replay_tick": 184,
+  "walk": 65
+}
+
+
+exit status: 0 7.661485875s
+
+$ cargo test --locked -p ronin-sim --no-default-features
+
+running 7 tests
+test tests::invalid_input_or_future_transform_does_not_change_digest ... ok
+test tests::barriers_sort_input_and_contacts_before_game_rules ... ok
+test tests::failed_tick_keeps_transactions_rng_and_effects_pending ... ok
+test tests::host_elapsed_time_does_not_enter_simulation_state ... ok
+test tests::state_and_future_work_affect_digest_while_presentation_does_not ... ok
+test tests::pause_catch_up_and_manual_ticks_follow_the_same_input_edges ... ok
+test tests::r04_ten_runs_and_one_changed_frame ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.84s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
+     Running unittests src/lib.rs (target/debug/deps/ronin_sim-6e656095ec121d26)
+   Doc-tests ronin_sim
+
+exit status: 0 6.213828416s
+
+$ cargo xtask verify-forge
+{
+  "comparison": {
+    "asset_version": 1,
+    "cases": {
+      "chest": {
+        "anchor": "lid",
+        "clip": "open",
+        "colliders": 29,
+        "corridor": null,
+        "glb_blake3": "5e2a7bccf4b4783c6096854f254bbf92cf5a3ed20a4c145e8c96190520e78a87",
+        "lods": 45,
+        "manifest_blake3": "146ef73c03f1a5f29cdbf80f65140a1bdb3693b5e51aa07092969b29d851197a",
+        "meshes": 15,
+        "nodes": 29,
+        "ok": true,
+        "pivot": [
+          0.0,
+          0.5199999809265137,
+          -0.3400000035762787
+        ],
+        "profile": "game-static",
+        "revision": "rev_487fc48af0547021fd95d84e4ea5b88a72ca22d82f5396ad5087bc7b5fc6d45c",
+        "samples": [
+          {
+            "motion": {
+              "collider_center": [
+                0.0,
+                0.5699999928474426,
+                2.9802322387695312e-8
+              ]
+            },
+            "seconds": 0.0,
+            "vertices": 2856
+          },
+          {
+            "motion": {
+              "collider_center": [
+                0.0,
+                0.812594473361969,
+                -0.15975439548492432
+              ]
+            },
+            "seconds": 0.5,
+            "vertices": 2856
+          },
+          {
+            "motion": {
+              "collider_center": [
+                0.0,
+                0.8461523056030273,
+                -0.4482807517051697
+              ]
+            },
+            "seconds": 1.0,
+            "vertices": 2856
+          }
+        ]
+      },
+      "door": {
+        "anchor": "gate",
+        "clip": "open",
+        "colliders": 25,
+        "corridor": {
+          "clear_width_m": 0.8999999673105775,
+          "passes": true
+        },
+        "glb_blake3": "6ee7ec898a13515fe21c3e1d1a371e108ae3b3cb1c227a2bfc23068ca1a674ed",
+        "lods": 33,
+        "manifest_blake3": "66d8a7b2c9164ff0a85d5d6a43429b6ed53d42b1ace3581c418e8c39f5ac731d",
+        "meshes": 11,
+        "nodes": 25,
+        "ok": true,
+        "pivot": [
+          -0.44999998807907104,
+          0.0,
+          0.0
+        ],
+        "profile": "game-static",
+        "revision": "rev_875d06722f7b5143f0d3200625af97b5fc26055e92f170d0b4e9e4e8049dd32c",
+        "samples": [
+          {
+            "motion": {
+              "collider_center": [
+                0.0,
+                1.1499998569488525,
+                -0.03200000151991844
+              ]
+            },
+            "seconds": 0.0,
+            "vertices": 600
+          },
+          {
+            "motion": {
+              "collider_center": [
+                -0.1544293761253357,
+                1.1499998569488525,
+                -0.3408254384994507
+              ]
+            },
+            "seconds": 0.5,
+            "vertices": 600
+          },
+          {
+            "motion": {
+              "collider_center": [
+                -0.4819999933242798,
+                1.1499998569488525,
+                -0.44999998807907104
+              ]
+            },
+            "seconds": 1.0,
+            "vertices": 600
+          }
+        ]
+      },
+      "hero": {
+        "anchor": "Head",
+        "clip": "turn",
+        "colliders": 3,
+        "corridor": null,
+        "glb_blake3": "b03679e003fe46103f9b4b0434a474f7d5ea63ccef7a9831e67311dc1074812f",
+        "lods": 6,
+        "manifest_blake3": "6439ce1d864d10b50f6b38b30d5d8166de9dbaebb8d7b390b51508d1cdb61dbb",
+        "meshes": 2,
+        "nodes": 5,
+        "ok": true,
+        "pivot": [
+          0.0,
+          1.5,
+          0.0
+        ],
+        "profile": "game-character",
+        "revision": "c043dcf468a2a538cf8a21be5cec050869c9240068677c46be5b504a41fb7b47",
+        "samples": [
+          {
+            "motion": {
+              "helmet": [
+                0.10000000149011612,
+                1.7000000476837158,
+                0.0
+              ],
+              "joint_blend": [
+                -0.10000000149011612,
+                1.350000023841858,
+                0.0
+              ],
+              "morph_skin": [
+                0.10000000149011612,
+                1.600000023841858,
+                0.0
+              ]
+            },
+            "seconds": 0.0,
+            "vertices": 16
+          },
+          {
+            "motion": {
+              "helmet": [
+                0.0707106813788414,
+                1.7000000476837158,
+                -0.0707106813788414
+              ],
+              "joint_blend": [
+                -0.08535534143447876,
+                1.350000023841858,
+                0.0353553406894207
+              ],
+              "morph_skin": [
+                0.07778174430131912,
+                1.600000023841858,
+                -0.06363961100578308
+              ]
+            },
+            "seconds": 0.5,
+            "vertices": 16
+          },
+          {
+            "motion": {
+              "helmet": [
+                -2.2204460823375376e-17,
+                1.7000000476837158,
+                -0.10000000149011612
+              ],
+              "joint_blend": [
+                -0.05000000074505806,
+                1.350000023841858,
+                0.05000000074505806
+              ],
+              "morph_skin": [
+                0.019999999552965164,
+                1.600000023841858,
+                -0.10000000149011612
+              ]
+            },
+            "seconds": 1.0,
+            "vertices": 16
+          }
+        ]
+      },
+      "narrow": {
+        "anchor": "gate",
+        "clip": "open",
+        "colliders": 25,
+        "corridor": {
+          "clear_width_m": 0.6499999673105776,
+          "passes": false
+        },
+        "glb_blake3": "3a5536af0188af15e30b6af235a5c7506fab25460259fad0119d373be26bedf0",
+        "lods": 33,
+        "manifest_blake3": "f401c69f7f7a48d9a03b29f50b18ccdac657c189187426355713d29f1f3ff85e",
+        "meshes": 11,
+        "nodes": 25,
+        "ok": true,
+        "pivot": [
+          -0.32499998807907104,
+          0.0,
+          0.0
+        ],
+        "profile": "game-static",
+        "revision": "rev_6beff39573daaf155e43d9565737c8e4b12215e98017287218fa9109a5e11e46",
+        "samples": [
+          {
+            "motion": {
+              "collider_center": [
+                0.0,
+                1.1499998569488525,
+                -0.03200000151991844
+              ]
+            },
+            "seconds": 0.0,
+            "vertices": 600
+          },
+          {
+            "motion": {
+              "collider_center": [
+                -0.1178177148103714,
+                1.1499998569488525,
+                -0.25243711471557617
+              ]
+            },
+            "seconds": 0.5,
+            "vertices": 600
+          },
+          {
+            "motion": {
+              "collider_center": [
+                -0.3569999933242798,
+                1.1499998569488525,
+                -0.32499998807907104
+              ]
+            },
+            "seconds": 1.0,
+            "vertices": 600
+          }
+        ]
+      }
+    },
+    "ok": true,
+    "paths": {
+      "native": "ronin_forge::bake",
+      "runtime": "ronin_asset_io::load"
+    },
+    "position_tolerance_m": 9.999999747378752e-6,
+    "schema_version": 1,
+    "swapped_manifest_rejected": true
+  },
+  "ok": true,
+  "provenance": {
+    "asset_packages": 1,
+    "asset_source": "../crates/ronin-asset",
+    "asset_version": 1,
+    "blocked_checks": [
+      "Execução nativa em Linux e Windows não verificada"
+    ],
+    "corpus_blake3": "adcc28bd8eeccde8d0502911dc13133a7135063ae9dcf267f377b20989dc1d10",
+    "corpus_files": 12,
+    "engine_lockfile_hash": "ed0d93e11687a26df7720cd38c3ae2100e837cf2de1cab4b5bf05860ae961444",
+    "facade_importer": "ronin-forge-bridge",
+    "forge_version": "1.0.0",
+    "handoff_blake3": "8e65d2015e759eaa10b7d34a56e4e1879cd9ae549b29afaebd73e1b1ad1081d3",
+    "lockfile_hash": "f8ff45f397494ba3d57a03fd9a0f331f9ee05296b74fee42bc85889f3a3175e5",
+    "milestone": "F1-F6",
+    "ok": true,
+    "reader": "ronin-asset-io",
+    "schema_blake3": "8fd989d1a51d83a24094a3940c613b8d19fe8af89f1c544db23e4e81faf6435b",
+    "source": "7e8f58ca0a40de6aef995b253942dc43f41283d7",
+    "tolerances": {
+      "angle_rad": 0.0001,
+      "details": "docs/engine-handoff.md",
+      "incompatibilities": "docs/engine-handoff.md",
+      "position_m": 0.00001,
+      "profiles": [
+        "runtime",
+        "authoring"
+      ]
+    }
+  },
+  "schema_version": 1
+}
+
+
+exit status: 0 1.559285s
+
+$ cargo xtask verify-schemas
+{
+  "ok": true,
+  "schemas": {
+    "assets.v1.json": "8177d67d28acab9aed2fe36827ea98d72c1649a82126be119a75f0a3192ffe5c",
+    "batch.v1.json": "ad48534e952677e89385c7c10882ea459c9594f8f9211e6d3965fe7fcfe34f50",
+    "distribution.v1.json": "8ee725a9ce7384fa8d30642992c6c7b369a9cb8c238e22d71a943d5f912163bc",
+    "input.v1.json": "665c7e5690f4f048cd83e5b5708730bfeacb2d48879378e34e861b58035fcd48",
+    "job.v1.json": "2cf5faae26bad9789cfc5563743857aeb1b4921465ff7cd354cf2b951c4b97b6",
+    "prefab.v1.json": "2884fc8522c7db619ed0b053a8ac0e324046bece45a807a9425e3e418ebdbc4c",
+    "project.v1.json": "f51ff647ca33b3ebf8aa42ef9041e279f746b16ed0bc2ef0db1b84c7b930a850",
+    "replay.v1.json": "31af0d70fcb32216d4f82fed2bf7859cf751bc5484f33a0053654068edd00f38",
+    "scenario.v1.json": "f9f7b22fdce50b463ad7353780677db3c85e5ee1b9d3c1776ee3b2269828329d",
+    "scene.v1.json": "840483654128cb072098c40e8179892e0c98aa6cb5b220b9404914e72fffb788",
+    "sdk.v1.json": "48a74401b33e53b41f6fbea9b2fef295dd08cbcbe27a78c924393e58879b5590",
+    "sdk/README.md": "d6b5a9c5e82ce57be796ba0008b0c2f0a3fb908b68a57d593ae52532f762b8ba",
+    "sdk/example.ts": "00eab9da9d063345e6b26c8996ca60811df36a81ffea7334bc8464d86799e30a",
+    "sdk/index.ts": "f8fd9634ca0de5c9b2e7111932f2e496ae0cceb44fcb48c2972aeaae2a268320",
+    "sdk/sdk.d.ts": "c957fbeaf84f11dc1ee1cdaa7616abb3e8c56717f2b53007572a60bd1f54cc70",
+    "tools.v1.json": "3d38f43700307d30a1e687819700bc2342eec2e80193fda460e53a4a332587b6"
+  }
+}
+
+
+exit status: 0 10.267696375s
+
+$ cargo xtask test-headless
+{
+  "determinism": {
+    "digest": "1a9c916eb5dc0b0ae0c304ed0b974a7bf0708e1ee7eb7ab3c71589f34dc46a1b",
+    "divergence": {
+      "actual": 4.5334954261779785,
+      "entity": "player",
+      "expected": 4.497995376586914,
+      "path": "/entities/player/transform/translation/0",
+      "tick": 184
+    },
+    "first_divergent_tick": 184,
+    "ok": true,
+    "order": [
+      "begin",
+      "input",
+      "pre_physics",
+      "physics",
+      "post_physics",
+      "animation",
+      "commit"
+    ],
+    "runs": 10,
+    "same_environment_only": true,
+    "seed": 48291,
+    "ticks": 3600
+  },
+  "journey": {
+    "complete_run": {
+      "assertions": [
+        {
+          "actual": 1,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "key_collected",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 1,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "gate_opened",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 1,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "gate_crossed",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 1,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "seal_collected",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 1,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "victory",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": true,
+          "equals": true,
+          "from_tick": 360,
+          "kind": "flag_at_end",
+          "name": "crossed",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": true,
+          "equals": true,
+          "from_tick": 360,
+          "kind": "flag_at_end",
+          "name": "chest_open",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": true,
+          "equals": true,
+          "from_tick": 360,
+          "kind": "flag_at_end",
+          "name": "victory",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 0,
+          "equals": 0,
+          "from_tick": 360,
+          "kind": "inventory_at_end",
+          "name": "seal",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": false,
+          "entity": "gate_frame",
+          "equals": false,
+          "from_tick": 126,
+          "kind": "contact_seen",
+          "ok": true,
+          "to_tick": 245
+        }
+      ],
+      "code": "OK",
+      "events": [
+        {
+          "events": [
+            "key_collected"
+          ],
+          "position": [
+            -0.00007824852946214378,
+            5.960464477539063e-8,
+            2.8491432666778564
+          ],
+          "tick": 24
+        },
+        {
+          "events": [
+            "gate_opened"
+          ],
+          "position": [
+            -0.00021424230362754315,
+            5.960464477539063e-8,
+            1.049320936203003
+          ],
+          "tick": 62
+        },
+        {
+          "events": [
+            "gate_crossed"
+          ],
+          "position": [
+            0.00012661688379012048,
+            0.0,
+            -0.5498512983322144
+          ],
+          "tick": 157
+        },
+        {
+          "events": [
+            "seal_collected"
+          ],
+          "position": [
+            0.00021090226073283702,
+            5.960464477539063e-8,
+            -4.947860240936279
+          ],
+          "tick": 248
+        },
+        {
+          "events": [
+            "victory"
+          ],
+          "position": [
+            2.9502243995666504,
+            0.0,
+            -4.947813987731934
+          ],
+          "tick": 322
+        }
+      ],
+      "final": {
+        "clear_width_m": 0.8999999761581421,
+        "clips": {
+          "gate_frame": [
+            "open",
+            62
+          ],
+          "reward_chest": [
+            "open",
+            248
+          ]
+        },
+        "contacts": [
+          "ground/surface"
+        ],
+        "crossing": true,
+        "custom_flags": {},
+        "digest": "d904f97d23b1b2cbb1fb2c20f0abc1f118d33e7c3db43349f77b0b81e763b4fc",
+        "event_data": {},
+        "events": [],
+        "flags": {
+          "chest_open": true,
+          "crossed": true,
+          "gate_open": true,
+          "key_taken": true,
+          "victory": true
+        },
+        "gate_ticks": 60,
+        "grounded": true,
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "items": {},
+        "lid_ticks": 60,
+        "locomotion": {
+          "cursor": 0,
+          "fade": 0
+        },
+        "objective": null,
+        "pitch": 0.0,
+        "position": [
+          2.9502243995666504,
+          0.0,
+          -4.947813987731934
+        ],
+        "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+        "scene": "courtyard",
+        "script_state": {},
+        "target": null,
+        "tick": 360,
+        "vertical_velocity": 0.0,
+        "walking": false,
+        "yaw": 0.0
+      },
+      "input_hash": "fbb9d4de605d1cf59c3f0714b669ac3589290947302fad1cb122ed261b9799d5",
+      "measurements": {
+        "capsule_radius_m": 0.35,
+        "clear_width_m": 0.8999999761581421,
+        "first_gate_contact": null,
+        "margin_per_side_m": 0.02,
+        "passage_blocked": false,
+        "required_width_m": 0.74
+      },
+      "ok": true,
+      "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+      "scenario": "complete_run",
+      "scene": "courtyard",
+      "seed": 48291
+    },
+    "correction": {
+      "after": "rev_7ddf5733e0cbd10d30a0038b47529afab2bb591650a9ea03d2dd7992458c0055",
+      "asset": "narrow",
+      "before": "rev_6beff39573daaf155e43d9565737c8e4b12215e98017287218fa9109a5e11e46",
+      "first_position_difference": {
+        "after": [
+          -0.00018877515685744584,
+          0.0,
+          0.4496094286441803
+        ],
+        "before": [
+          -0.00005742875509895384,
+          5.960464477539063e-8,
+          0.45693302154541016
+        ],
+        "tick": 137
+      },
+      "result": {
+        "assertions": [
+          {
+            "actual": 1,
+            "equals": 1,
+            "from_tick": 1,
+            "kind": "event_count",
+            "name": "key_collected",
+            "ok": true,
+            "to_tick": 360
+          },
+          {
+            "actual": 1,
+            "equals": 1,
+            "from_tick": 1,
+            "kind": "event_count",
+            "name": "gate_opened",
+            "ok": true,
+            "to_tick": 360
+          },
+          {
+            "actual": 1,
+            "equals": 1,
+            "from_tick": 1,
+            "kind": "event_count",
+            "name": "gate_crossed",
+            "ok": true,
+            "to_tick": 360
+          },
+          {
+            "actual": 1,
+            "equals": 1,
+            "from_tick": 1,
+            "kind": "event_count",
+            "name": "seal_collected",
+            "ok": true,
+            "to_tick": 360
+          },
+          {
+            "actual": 1,
+            "equals": 1,
+            "from_tick": 1,
+            "kind": "event_count",
+            "name": "victory",
+            "ok": true,
+            "to_tick": 360
+          },
+          {
+            "actual": true,
+            "equals": true,
+            "from_tick": 360,
+            "kind": "flag_at_end",
+            "name": "crossed",
+            "ok": true,
+            "to_tick": 360
+          },
+          {
+            "actual": true,
+            "equals": true,
+            "from_tick": 360,
+            "kind": "flag_at_end",
+            "name": "chest_open",
+            "ok": true,
+            "to_tick": 360
+          },
+          {
+            "actual": true,
+            "equals": true,
+            "from_tick": 360,
+            "kind": "flag_at_end",
+            "name": "victory",
+            "ok": true,
+            "to_tick": 360
+          },
+          {
+            "actual": 0,
+            "equals": 0,
+            "from_tick": 360,
+            "kind": "inventory_at_end",
+            "name": "seal",
+            "ok": true,
+            "to_tick": 360
+          },
+          {
+            "actual": false,
+            "entity": "gate_frame",
+            "equals": false,
+            "from_tick": 126,
+            "kind": "contact_seen",
+            "ok": true,
+            "to_tick": 245
+          }
+        ],
+        "code": "OK",
+        "events": [
+          {
+            "events": [
+              "key_collected"
+            ],
+            "position": [
+              -0.00007824852946214378,
+              5.960464477539063e-8,
+              2.8491432666778564
+            ],
+            "tick": 24
+          },
+          {
+            "events": [
+              "gate_opened"
+            ],
+            "position": [
+              -0.00021424230362754315,
+              5.960464477539063e-8,
+              1.049320936203003
+            ],
+            "tick": 62
+          },
+          {
+            "events": [
+              "gate_crossed"
+            ],
+            "position": [
+              0.00012661688379012048,
+              0.0,
+              -0.5498512983322144
+            ],
+            "tick": 157
+          },
+          {
+            "events": [
+              "seal_collected"
+            ],
+            "position": [
+              0.00021090226073283702,
+              5.960464477539063e-8,
+              -4.947860240936279
+            ],
+            "tick": 248
+          },
+          {
+            "events": [
+              "victory"
+            ],
+            "position": [
+              2.9502243995666504,
+              0.0,
+              -4.947813987731934
+            ],
+            "tick": 322
+          }
+        ],
+        "final": {
+          "clear_width_m": 0.8999999761581421,
+          "clips": {
+            "gate_frame": [
+              "open",
+              62
+            ],
+            "reward_chest": [
+              "open",
+              248
+            ]
+          },
+          "contacts": [
+            "ground/surface"
+          ],
+          "crossing": true,
+          "custom_flags": {},
+          "digest": "ec32cb3b581fe2648fce7a780542238d46b1aef0c8900309e086cc92ff763e16",
+          "event_data": {},
+          "events": [],
+          "flags": {
+            "chest_open": true,
+            "crossed": true,
+            "gate_open": true,
+            "key_taken": true,
+            "victory": true
+          },
+          "gate_ticks": 60,
+          "grounded": true,
+          "inventory": {
+            "key": 0,
+            "seal": 0
+          },
+          "items": {},
+          "lid_ticks": 60,
+          "locomotion": {
+            "cursor": 0,
+            "fade": 0
+          },
+          "objective": null,
+          "pitch": 0.0,
+          "position": [
+            2.9502243995666504,
+            0.0,
+            -4.947813987731934
+          ],
+          "revision": "3e767b4b0cf992a809d9b974e3a3f49f92e7441fa3dffc49a15b589484781d16",
+          "scene": "narrow_gate",
+          "script_state": {},
+          "target": null,
+          "tick": 360,
+          "vertical_velocity": 0.0,
+          "walking": false,
+          "yaw": 0.0
+        },
+        "input_hash": "fbb9d4de605d1cf59c3f0714b669ac3589290947302fad1cb122ed261b9799d5",
+        "measurements": {
+          "capsule_radius_m": 0.35,
+          "clear_width_m": 0.8999999761581421,
+          "first_gate_contact": null,
+          "margin_per_side_m": 0.02,
+          "passage_blocked": false,
+          "required_width_m": 0.74
+        },
+        "ok": true,
+        "revision": "3e767b4b0cf992a809d9b974e3a3f49f92e7441fa3dffc49a15b589484781d16",
+        "scenario": "complete_run",
+        "scene": "narrow_gate",
+        "seed": 48291
+      }
+    },
+    "hashes": {
+      "actions": "fbb9d4de605d1cf59c3f0714b669ac3589290947302fad1cb122ed261b9799d5",
+      "entry": "66c73c51d1370ec0bc1f04fcd5b88df29bc6d655bcb9625bd9e6acb6702ba2f2",
+      "expectations": "63433e50da6cf4eb0ee153f38b948176ab12ed6927643f93a0bd730f11f376a0",
+      "game": "cf46a17af9c0dba66bbfe110a9c5d513d3cfc4788e9e274a7d2beb3f24223c23",
+      "input_map": "2b739fc962702f024aea72854350bda80ef968dfde749eaabcaa592d94212888",
+      "physics": "191002a7959eacdf151b454a33567749a583bd474d924d204782f0e3b2a31e2f",
+      "rules": "dd29fe982d1b53e13321cc4f0d59ccca854321459aa702f2f674d79d52e42d78"
+    },
+    "locked_gate": {
+      "assertions": [
+        {
+          "actual": 1,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "gate_denied",
+          "ok": true,
+          "to_tick": 120
+        },
+        {
+          "actual": false,
+          "equals": false,
+          "from_tick": 120,
+          "kind": "flag_at_end",
+          "name": "gate_open",
+          "ok": true,
+          "to_tick": 120
+        },
+        {
+          "actual": 0,
+          "equals": 0,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "victory",
+          "ok": true,
+          "to_tick": 120
+        },
+        {
+          "actual": false,
+          "equals": false,
+          "from_tick": 1,
+          "kind": "flag_throughout",
+          "name": "gate_open",
+          "ok": true,
+          "to_tick": 120
+        },
+        {
+          "actual": 1,
+          "equals": 1,
+          "from_tick": 10,
+          "kind": "event_count",
+          "name": "gate_denied",
+          "ok": true,
+          "to_tick": 10
+        }
+      ],
+      "code": "OK",
+      "events": [
+        {
+          "events": [
+            "gate_denied"
+          ],
+          "position": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tick": 10
+        }
+      ],
+      "final": {
+        "clear_width_m": 0.8999999761581421,
+        "clips": {},
+        "contacts": [
+          "ground/surface"
+        ],
+        "crossing": false,
+        "custom_flags": {},
+        "digest": "4814c8ab5ebaa2e7fcb763c1db6984ea6a588f11d9481ce18a8a338527e09701",
+        "event_data": {},
+        "events": [],
+        "flags": {
+          "chest_open": false,
+          "crossed": false,
+          "gate_open": false,
+          "key_taken": false,
+          "victory": false
+        },
+        "gate_ticks": 0,
+        "grounded": true,
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "items": {},
+        "lid_ticks": 0,
+        "locomotion": {
+          "cursor": 0,
+          "fade": 0
+        },
+        "objective": null,
+        "pitch": 0.0,
+        "position": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "revision": "4b74bc325ae187618a423faa008444f9f50fc25040864b2eb3a09b3e1b49902d",
+        "scene": "locked_gate",
+        "script_state": {},
+        "target": "gate_frame",
+        "tick": 120,
+        "vertical_velocity": 0.0,
+        "walking": false,
+        "yaw": 0.0
+      },
+      "input_hash": "5f9e663ac58f774513c1ea21d3b0cdc6899fcf51236130e617fb1170a95b9616",
+      "measurements": {
+        "capsule_radius_m": 0.35,
+        "clear_width_m": 0.8999999761581421,
+        "first_gate_contact": null,
+        "margin_per_side_m": 0.02,
+        "passage_blocked": false,
+        "required_width_m": 0.74
+      },
+      "ok": true,
+      "revision": "4b74bc325ae187618a423faa008444f9f50fc25040864b2eb3a09b3e1b49902d",
+      "scenario": "locked_gate",
+      "scene": "locked_gate",
+      "seed": 48291
+    },
+    "narrow_as_complete_run": {
+      "assertions": [
+        {
+          "actual": 1,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "key_collected",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 1,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "gate_opened",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 0,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "gate_crossed",
+          "ok": false,
+          "to_tick": 360
+        },
+        {
+          "actual": 0,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "seal_collected",
+          "ok": false,
+          "to_tick": 360
+        },
+        {
+          "actual": 0,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "victory",
+          "ok": false,
+          "to_tick": 360
+        },
+        {
+          "actual": false,
+          "equals": true,
+          "from_tick": 360,
+          "kind": "flag_at_end",
+          "name": "crossed",
+          "ok": false,
+          "to_tick": 360
+        },
+        {
+          "actual": false,
+          "equals": true,
+          "from_tick": 360,
+          "kind": "flag_at_end",
+          "name": "chest_open",
+          "ok": false,
+          "to_tick": 360
+        },
+        {
+          "actual": false,
+          "equals": true,
+          "from_tick": 360,
+          "kind": "flag_at_end",
+          "name": "victory",
+          "ok": false,
+          "to_tick": 360
+        },
+        {
+          "actual": 0,
+          "equals": 0,
+          "from_tick": 360,
+          "kind": "inventory_at_end",
+          "name": "seal",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": true,
+          "entity": "gate_frame",
+          "equals": false,
+          "first_contact": {
+            "name": "gate_frame/pillar_left",
+            "position": [
+              -0.00005742875509895384,
+              5.960464477539063e-8,
+              0.45693302154541016
+            ],
+            "tick": 137
+          },
+          "from_tick": 126,
+          "kind": "contact_seen",
+          "ok": false,
+          "to_tick": 245
+        }
+      ],
+      "code": "E_PASSAGE_BLOCKED",
+      "ok": false
+    },
+    "narrow_gate": {
+      "assertions": [
+        {
+          "actual": 1,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "key_collected",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 1,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "gate_opened",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 0,
+          "equals": 0,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "gate_crossed",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 0,
+          "equals": 0,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "seal_collected",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 0,
+          "equals": 0,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "victory",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": false,
+          "equals": false,
+          "from_tick": 360,
+          "kind": "flag_at_end",
+          "name": "crossed",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": false,
+          "equals": false,
+          "from_tick": 360,
+          "kind": "flag_at_end",
+          "name": "chest_open",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": false,
+          "equals": false,
+          "from_tick": 360,
+          "kind": "flag_at_end",
+          "name": "victory",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 0,
+          "equals": 0,
+          "from_tick": 360,
+          "kind": "inventory_at_end",
+          "name": "seal",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": true,
+          "entity": "gate_frame",
+          "equals": true,
+          "first_contact": {
+            "name": "gate_frame/pillar_left",
+            "position": [
+              -0.00005742875509895384,
+              5.960464477539063e-8,
+              0.45693302154541016
+            ],
+            "tick": 137
+          },
+          "from_tick": 126,
+          "kind": "contact_seen",
+          "ok": true,
+          "to_tick": 245
+        }
+      ],
+      "code": "OK",
+      "events": [
+        {
+          "events": [
+            "key_collected"
+          ],
+          "position": [
+            -0.00007824852946214378,
+            5.960464477539063e-8,
+            2.8491432666778564
+          ],
+          "tick": 24
+        },
+        {
+          "events": [
+            "gate_opened"
+          ],
+          "position": [
+            -0.00021424230362754315,
+            5.960464477539063e-8,
+            1.049320936203003
+          ],
+          "tick": 62
+        },
+        {
+          "events": [
+            "interaction_denied"
+          ],
+          "position": [
+            5.222405889071524e-6,
+            5.960464477539063e-8,
+            0.45694372057914734
+          ],
+          "tick": 248
+        },
+        {
+          "events": [
+            "interaction_denied"
+          ],
+          "position": [
+            2.5972506999969482,
+            5.960464477539063e-8,
+            0.7778570652008057
+          ],
+          "tick": 322
+        }
+      ],
+      "final": {
+        "clear_width_m": 0.6499999761581421,
+        "clips": {
+          "gate_frame": [
+            "open",
+            62
+          ]
+        },
+        "contacts": [
+          "ground/surface"
+        ],
+        "crossing": false,
+        "custom_flags": {},
+        "digest": "fc73887a2d5e8b148df307dd40b369804d92686f49e4411854e34f31bb3edec3",
+        "event_data": {},
+        "events": [],
+        "flags": {
+          "chest_open": false,
+          "crossed": false,
+          "gate_open": true,
+          "key_taken": true,
+          "victory": false
+        },
+        "gate_ticks": 60,
+        "grounded": true,
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "items": {},
+        "lid_ticks": 0,
+        "locomotion": {
+          "cursor": 0,
+          "fade": 0
+        },
+        "objective": null,
+        "pitch": 0.0,
+        "position": [
+          2.5972506999969482,
+          5.960464477539063e-8,
+          0.7778570652008057
+        ],
+        "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+        "scene": "narrow_gate",
+        "script_state": {},
+        "target": null,
+        "tick": 360,
+        "vertical_velocity": 0.0,
+        "walking": false,
+        "yaw": 0.0
+      },
+      "input_hash": "fbb9d4de605d1cf59c3f0714b669ac3589290947302fad1cb122ed261b9799d5",
+      "measurements": {
+        "capsule_radius_m": 0.35,
+        "clear_width_m": 0.6499999761581421,
+        "first_gate_contact": {
+          "part": "gate_frame/pillar_left",
+          "position": [
+            -0.00005742875509895384,
+            5.960464477539063e-8,
+            0.45693302154541016
+          ],
+          "tick": 137
+        },
+        "margin_per_side_m": 0.02,
+        "passage_blocked": true,
+        "required_width_m": 0.74
+      },
+      "ok": true,
+      "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+      "scenario": "narrow_gate",
+      "scene": "narrow_gate",
+      "seed": 48291
+    },
+    "ok": true,
+    "seed": 48291,
+    "ticks": 360
+  },
+  "ok": true,
+  "profile": "sim",
+  "schema_version": 1,
+  "verification_us": 1858392
+}
+
+
+exit status: 0 11.772629625s
+
+$ cargo xtask test-agent
+{
+  "cancellation_probe": true,
+  "cli_reconnected": true,
+  "concurrency": {
+    "accepted": 1,
+    "conflict": "E_REVISION_CONFLICT",
+    "consistent_read": true,
+    "writers": 2
+  },
+  "expired_session_rejected": true,
+  "ok": true,
+  "parity": {
+    "asset": "rev_7ddf5733e0cbd10d30a0038b47529afab2bb591650a9ea03d2dd7992458c0055",
+    "capture": {
+      "height": 180,
+      "pixels": "e50d8b2125dbe798e18ea4752017d120e3ae1f503b68df3d2992d2844cd758a2",
+      "width": 320
+    },
+    "changed": [
+      {
+        "after": "97db5f9d165686b1933aa3985de608fa786c549f6f8d144a1ed45e7603e02fa0",
+        "before": "b2e25b322c562bef7aa7835cf259a0ea7edbaa3fc62cf855b6ab982e107193ea",
+        "path": "assets/manifest.json"
+      },
+      {
+        "after": "75231009a8e904febcfb34b03409e958a8f98b2e34487cdd4ab5c070c8f00bbe",
+        "before": "3a5536af0188af15e30b6af235a5c7506fab25460259fad0119d373be26bedf0",
+        "path": "assets/runtime/narrow/model.glb"
+      },
+      {
+        "after": "42afa463cbf5ac0fd0a6de5f5adc6a8d5016aff49da756f1f32375fa2afa2199",
+        "before": "f401c69f7f7a48d9a03b29f50b18ccdac657c189187426355713d29f1f3ff85e",
+        "path": "assets/runtime/narrow/model.ronin.json"
+      },
+      {
+        "after": "eebde8aa9d724212d3cd83a0e328cb89cfdee45ea3682a58fa91ab645c444992",
+        "before": "bf7e0e0e362e3f289fcc89d079add5b092aeedb9acb4e84a9da13849257a839c",
+        "path": "assets/source/narrow.forge.json"
+      }
+    ],
+    "errors": [
+      "E_LIMIT",
+      "E_PROJECT",
+      "E_INPUT",
+      "E_BIND",
+      "E_IDEMPOTENCY",
+      "E_REVISION_CONFLICT",
+      "E_LIMIT"
+    ],
+    "events": [
+      {
+        "cursor": 1,
+        "events": [
+          "key_collected"
+        ],
+        "position": [
+          -0.00007824852946214378,
+          5.960464477539063e-8,
+          2.8491432666778564
+        ],
+        "tick": 24
+      },
+      {
+        "cursor": 2,
+        "events": [
+          "gate_opened"
+        ],
+        "position": [
+          -0.00021424230362754315,
+          5.960464477539063e-8,
+          1.049320936203003
+        ],
+        "tick": 62
+      },
+      {
+        "cursor": 3,
+        "events": [
+          "gate_crossed"
+        ],
+        "position": [
+          0.00012661688379012048,
+          0.0,
+          -0.5498512983322144
+        ],
+        "tick": 157
+      },
+      {
+        "cursor": 4,
+        "events": [
+          "seal_collected"
+        ],
+        "position": [
+          0.00021090226073283702,
+          5.960464477539063e-8,
+          -4.947860240936279
+        ],
+        "tick": 248
+      },
+      {
+        "cursor": 5,
+        "events": [
+          "victory"
+        ],
+        "position": [
+          2.9502243995666504,
+          0.0,
+          -4.947813987731934
+        ],
+        "tick": 322
+      }
+    ],
+    "revision": "d5e1c3b2e765f866fc08a99e9909fc9b7f400f6b58c1b7b03213f3c6210792a5",
+    "state": {
+      "clear_width_m": 0.8999999761581421,
+      "clips": {
+        "gate_frame": [
+          "open",
+          62
+        ],
+        "reward_chest": [
+          "open",
+          248
+        ]
+      },
+      "contacts": [
+        "ground/surface"
+      ],
+      "crossing": true,
+      "custom_flags": {},
+      "digest": "e7b3b4bedbf98c62d049d2d398cecd5ab870102e40de6396ec34cee2550b23df",
+      "event_data": {},
+      "events": [],
+      "flags": {
+        "chest_open": true,
+        "crossed": true,
+        "gate_open": true,
+        "key_taken": true,
+        "victory": true
+      },
+      "gate_ticks": 60,
+      "grounded": true,
+      "inventory": {
+        "key": 0,
+        "seal": 0
+      },
+      "items": {},
+      "lid_ticks": 60,
+      "locomotion": {
+        "cursor": 0,
+        "fade": 0
+      },
+      "objective": null,
+      "pitch": 0.0,
+      "position": [
+        2.9502243995666504,
+        0.0,
+        -4.947813987731934
+      ],
+      "revision": "8a5621eacd85a3766779eb18d67ca4faaf395f6ca78fb8a18a286eb549712fac",
+      "scene": "narrow_gate",
+      "script_state": {},
+      "target": null,
+      "tick": 360,
+      "vertical_velocity": 0.0,
+      "walking": false,
+      "yaw": 0.0
+    }
+  },
+  "protocol": "2025-11-25",
+  "read_only": [
+    "mcp",
+    "rpc"
+  ],
+  "stale_session_rejected": true,
+  "tools": [
+    "ronin_apply",
+    "ronin_build",
+    "ronin_capabilities",
+    "ronin_capture",
+    "ronin_check",
+    "ronin_forge",
+    "ronin_help",
+    "ronin_input",
+    "ronin_observe",
+    "ronin_plan",
+    "ronin_profile",
+    "ronin_project",
+    "ronin_query",
+    "ronin_replay",
+    "ronin_session",
+    "ronin_step",
+    "ronin_test"
+  ],
+  "unverified": []
+}
+
+
+exit status: 0 19.95186975s
+
+$ cargo xtask test-replay
+{
+  "difference": {
+    "artifacts": [
+      "minimal/left.json",
+      "minimal/right.json"
+    ],
+    "cross": false,
+    "equal": false,
+    "first": {
+      "entity": "player",
+      "field": "/position/1",
+      "kind": "gameplay",
+      "left": 0.0,
+      "left_present": true,
+      "left_scene": "courtyard",
+      "right": 5.960464477539063e-8,
+      "right_present": true,
+      "right_scene": "courtyard",
+      "tick": 184
+    },
+    "left_ticks": 360,
+    "reduced_through": 184,
+    "replayed_ticks": 184,
+    "right_ticks": 360
+  },
+  "marked": {
+    "frames": [
+      {
+        "clips": {
+          "gate_frame": [
+            "open",
+            62
+          ]
+        },
+        "contacts": [
+          "ground/surface"
+        ],
+        "crossing": true,
+        "custom_flags": {},
+        "event_data": {},
+        "events": [],
+        "flags": {
+          "chest_open": false,
+          "crossed": true,
+          "gate_open": true,
+          "key_taken": true,
+          "victory": false
+        },
+        "gate_ticks": 60,
+        "grounded": true,
+        "input": {
+          "held": [],
+          "look": [
+            0.0,
+            0.0
+          ],
+          "movement": [
+            0.0,
+            1.0
+          ]
+        },
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "items": {},
+        "lid_ticks": 0,
+        "local_tick": 176,
+        "locomotion": {
+          "cursor": 11,
+          "fade": 10
+        },
+        "objective": null,
+        "pitch": 0.0,
+        "position": [
+          0.00012050650548189878,
+          5.960464477539063e-8,
+          -1.4998873472213745
+        ],
+        "scene": "courtyard",
+        "script_state": {},
+        "target": null,
+        "tick": 176,
+        "vertical_velocity": 0.0,
+        "walking": true,
+        "yaw": 0.0
+      },
+      {
+        "clips": {
+          "gate_frame": [
+            "open",
+            62
+          ]
+        },
+        "contacts": [
+          "ground/surface"
+        ],
+        "crossing": true,
+        "custom_flags": {},
+        "event_data": {},
+        "events": [],
+        "flags": {
+          "chest_open": false,
+          "crossed": true,
+          "gate_open": true,
+          "key_taken": true,
+          "victory": false
+        },
+        "gate_ticks": 60,
+        "grounded": true,
+        "input": {
+          "held": [],
+          "look": [
+            0.0,
+            0.0
+          ],
+          "movement": [
+            0.0,
+            1.0
+          ]
+        },
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "items": {},
+        "lid_ticks": 0,
+        "local_tick": 177,
+        "locomotion": {
+          "cursor": 12,
+          "fade": 10
+        },
+        "objective": null,
+        "pitch": 0.0,
+        "position": [
+          0.00012050643272232264,
+          0.0,
+          -1.5499080419540405
+        ],
+        "scene": "courtyard",
+        "script_state": {},
+        "target": null,
+        "tick": 177,
+        "vertical_velocity": 0.0,
+        "walking": true,
+        "yaw": 0.0
+      },
+      {
+        "clips": {
+          "gate_frame": [
+            "open",
+            62
+          ]
+        },
+        "contacts": [
+          "ground/surface"
+        ],
+        "crossing": true,
+        "custom_flags": {},
+        "event_data": {},
+        "events": [],
+        "flags": {
+          "chest_open": false,
+          "crossed": true,
+          "gate_open": true,
+          "key_taken": true,
+          "victory": false
+        },
+        "gate_ticks": 60,
+        "grounded": true,
+        "input": {
+          "held": [],
+          "look": [
+            0.0,
+            0.0
+          ],
+          "movement": [
+            0.0,
+            1.0
+          ]
+        },
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "items": {},
+        "lid_ticks": 0,
+        "local_tick": 178,
+        "locomotion": {
+          "cursor": 13,
+          "fade": 10
+        },
+        "objective": null,
+        "pitch": 0.0,
+        "position": [
+          0.00010107909474754706,
+          0.0,
+          -1.5999274253845215
+        ],
+        "scene": "courtyard",
+        "script_state": {},
+        "target": null,
+        "tick": 178,
+        "vertical_velocity": 0.0,
+        "walking": true,
+        "yaw": 0.0
+      },
+      {
+        "clips": {
+          "gate_frame": [
+            "open",
+            62
+          ]
+        },
+        "contacts": [
+          "ground/surface"
+        ],
+        "crossing": true,
+        "custom_flags": {},
+        "event_data": {},
+        "events": [],
+        "flags": {
+          "chest_open": false,
+          "crossed": true,
+          "gate_open": true,
+          "key_taken": true,
+          "victory": false
+        },
+        "gate_ticks": 60,
+        "grounded": true,
+        "input": {
+          "held": [],
+          "look": [
+            0.0,
+            0.0
+          ],
+          "movement": [
+            0.0,
+            1.0
+          ]
+        },
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "items": {},
+        "lid_ticks": 0,
+        "local_tick": 179,
+        "locomotion": {
+          "cursor": 14,
+          "fade": 10
+        },
+        "objective": null,
+        "pitch": 0.0,
+        "position": [
+          0.00009999028407037258,
+          0.0,
+          -1.6499271392822266
+        ],
+        "scene": "courtyard",
+        "script_state": {},
+        "target": null,
+        "tick": 179,
+        "vertical_velocity": 0.0,
+        "walking": true,
+        "yaw": 0.0
+      },
+      {
+        "clips": {
+          "gate_frame": [
+            "open",
+            62
+          ]
+        },
+        "contacts": [
+          "ground/surface"
+        ],
+        "crossing": true,
+        "custom_flags": {},
+        "event_data": {},
+        "events": [],
+        "flags": {
+          "chest_open": false,
+          "crossed": true,
+          "gate_open": true,
+          "key_taken": true,
+          "victory": false
+        },
+        "gate_ticks": 60,
+        "grounded": true,
+        "input": {
+          "held": [],
+          "look": [
+            0.0,
+            0.0
+          ],
+          "movement": [
+            0.0,
+            1.0
+          ]
+        },
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "items": {},
+        "lid_ticks": 0,
+        "local_tick": 180,
+        "locomotion": {
+          "cursor": 15,
+          "fade": 10
+        },
+        "objective": null,
+        "pitch": 0.0,
+        "position": [
+          0.00008669809903949499,
+          5.960464477539063e-8,
+          -1.6999309062957764
+        ],
+        "scene": "courtyard",
+        "script_state": {},
+        "target": null,
+        "tick": 180,
+        "vertical_velocity": 0.0,
+        "walking": true,
+        "yaw": 0.0
+      },
+      {
+        "clips": {
+          "gate_frame": [
+            "open",
+            62
+          ]
+        },
+        "contacts": [
+          "ground/surface"
+        ],
+        "crossing": true,
+        "custom_flags": {},
+        "event_data": {},
+        "events": [],
+        "flags": {
+          "chest_open": false,
+          "crossed": true,
+          "gate_open": true,
+          "key_taken": true,
+          "victory": false
+        },
+        "gate_ticks": 60,
+        "grounded": true,
+        "input": {
+          "held": [],
+          "look": [
+            0.0,
+            0.0
+          ],
+          "movement": [
+            0.0,
+            1.0
+          ]
+        },
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "items": {},
+        "lid_ticks": 0,
+        "local_tick": 181,
+        "locomotion": {
+          "cursor": 16,
+          "fade": 10
+        },
+        "objective": null,
+        "pitch": 0.0,
+        "position": [
+          0.0000781429189373739,
+          0.0,
+          -1.749927043914795
+        ],
+        "scene": "courtyard",
+        "script_state": {},
+        "target": null,
+        "tick": 181,
+        "vertical_velocity": 0.0,
+        "walking": true,
+        "yaw": 0.0
+      },
+      {
+        "clips": {
+          "gate_frame": [
+            "open",
+            62
+          ]
+        },
+        "contacts": [
+          "ground/surface"
+        ],
+        "crossing": true,
+        "custom_flags": {},
+        "event_data": {},
+        "events": [],
+        "flags": {
+          "chest_open": false,
+          "crossed": true,
+          "gate_open": true,
+          "key_taken": true,
+          "victory": false
+        },
+        "gate_ticks": 60,
+        "grounded": true,
+        "input": {
+          "held": [],
+          "look": [
+            0.0,
+            0.0
+          ],
+          "movement": [
+            0.0,
+            1.0
+          ]
+        },
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "items": {},
+        "lid_ticks": 0,
+        "local_tick": 182,
+        "locomotion": {
+          "cursor": 17,
+          "fade": 10
+        },
+        "objective": null,
+        "pitch": 0.0,
+        "position": [
+          0.00006733846385031939,
+          5.960464477539063e-8,
+          -1.799908995628357
+        ],
+        "scene": "courtyard",
+        "script_state": {},
+        "target": null,
+        "tick": 182,
+        "vertical_velocity": 0.0,
+        "walking": true,
+        "yaw": 0.0
+      },
+      {
+        "clips": {
+          "gate_frame": [
+            "open",
+            62
+          ]
+        },
+        "contacts": [
+          "ground/surface"
+        ],
+        "crossing": true,
+        "custom_flags": {},
+        "event_data": {},
+        "events": [],
+        "flags": {
+          "chest_open": false,
+          "crossed": true,
+          "gate_open": true,
+          "key_taken": true,
+          "victory": false
+        },
+        "gate_ticks": 60,
+        "grounded": true,
+        "input": {
+          "held": [],
+          "look": [
+            0.0,
+            0.0
+          ],
+          "movement": [
+            0.0,
+            1.0
+          ]
+        },
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "items": {},
+        "lid_ticks": 0,
+        "local_tick": 183,
+        "locomotion": {
+          "cursor": 18,
+          "fade": 10
+        },
+        "objective": null,
+        "pitch": 0.0,
+        "position": [
+          -0.00005004132253816351,
+          5.960464477539063e-8,
+          -1.8497916460037231
+        ],
+        "scene": "courtyard",
+        "script_state": {},
+        "target": null,
+        "tick": 183,
+        "vertical_velocity": 0.0,
+        "walking": true,
+        "yaw": 0.0
+      },
+      {
+        "clips": {
+          "gate_frame": [
+            "open",
+            62
+          ]
+        },
+        "contacts": [
+          "ground/surface"
+        ],
+        "crossing": true,
+        "custom_flags": {},
+        "event_data": {},
+        "events": [],
+        "flags": {
+          "chest_open": false,
+          "crossed": true,
+          "gate_open": true,
+          "key_taken": true,
+          "victory": false
+        },
+        "gate_ticks": 60,
+        "grounded": true,
+        "input": {
+          "held": [],
+          "look": [
+            0.0,
+            0.0
+          ],
+          "movement": [
+            0.0,
+            1.0
+          ]
+        },
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "items": {},
+        "lid_ticks": 0,
+        "local_tick": 184,
+        "locomotion": {
+          "cursor": 19,
+          "fade": 10
+        },
+        "objective": null,
+        "pitch": 0.0,
+        "position": [
+          -0.00005004132253816351,
+          0.0,
+          -1.8997915983200073
+        ],
+        "scene": "courtyard",
+        "script_state": {},
+        "target": null,
+        "tick": 184,
+        "vertical_velocity": 0.0,
+        "walking": true,
+        "yaw": 0.0
+      }
+    ],
+    "from": 176,
+    "from_origin": true,
+    "markers": [
+      {
+        "label": "mark_at",
+        "tick": 184
+      }
+    ],
+    "replayed_ticks": 184,
+    "through": 184,
+    "tick": 184,
+    "truncated": false
+  },
+  "ok": true,
+  "scene_change": {
+    "contacts": true,
+    "digest": "45c10039d32ae929d8e65226b3fabd934fe5caa29b1154452468bb072ac7267a",
+    "fast_seek": false,
+    "restored": 175,
+    "timer": false,
+    "transition": {
+      "261": "courtyard"
+    },
+    "verified_suffix": 755,
+    "walk": true
+  },
+  "script": {
+    "contacts": false,
+    "digest": "582d6f4f16fdd59bc0d45f9b0b5831e9f1564014f2457120a75d6459e488fa75",
+    "fast_seek": false,
+    "restored": 83,
+    "timer": true,
+    "transition": {},
+    "verified_suffix": 847,
+    "walk": true
+  },
+  "seek": {
+    "checkpoint": "origin",
+    "seek_origin": 0,
+    "seek_us": 205879,
+    "stepped": 184
+  },
+  "session": {
+    "markers": [
+      {
+        "label": "check",
+        "tick": 184
+      }
+    ],
+    "ok": true,
+    "tick": 184
+  },
+  "strict": "E_REPLAY_INCOMPATIBLE",
+  "ticks": 360,
+  "window": true
+}
+
+
+exit status: 0 21.694138833s
+
+$ cargo xtask test-render
+{
+  "after": {
+    "allocations": 396,
+    "backend": "Metal",
+    "buffer_allocations": 384,
+    "buffer_reuses": 691,
+    "device": "Apple M4",
+    "device_lost": false,
+    "device_type": "IntegratedGpu",
+    "draw_calls": 353,
+    "driver": "",
+    "driver_info": "",
+    "estimated_bytes": 24436584,
+    "frames": 4,
+    "instances": 498,
+    "recoveries": 0,
+    "reuses": 2472,
+    "shadow_resolution": 2048,
+    "texture_allocations": 12,
+    "texture_decodes": 0,
+    "texture_reuses": 1781,
+    "triangles": 15498
+  },
+  "backend": "Metal",
+  "before": {
+    "allocations": 396,
+    "backend": "Metal",
+    "buffer_allocations": 384,
+    "buffer_reuses": 161,
+    "device": "Apple M4",
+    "device_lost": false,
+    "device_type": "IntegratedGpu",
+    "draw_calls": 353,
+    "driver": "",
+    "driver_info": "",
+    "estimated_bytes": 24436584,
+    "frames": 3,
+    "instances": 498,
+    "recoveries": 0,
+    "reuses": 1058,
+    "shadow_resolution": 2048,
+    "texture_allocations": 12,
+    "texture_decodes": 0,
+    "texture_reuses": 897,
+    "triangles": 15498
+  },
+  "occlusion": {
+    "expected_depth": 0.05957680940628052,
+    "revealed": {
+      "0": 48817,
+      "2": 784
+    },
+    "sampled_depth": 0.05957680940628052,
+    "wall": {
+      "0": 48817,
+      "1": 784
+    }
+  },
+  "ok": true,
+  "orthographic": {
+    "buffers_blake3": {
+      "color": "b8960af99a45e1fd2d6320e7ffa739a50c66f737fc37e89825cea8c9efd576c0",
+      "depth": "215687b4862f071fd54dbd8593e6cf1d6f55eb674657da3f60d0e7c2374e1ddf",
+      "ids": "63cf9ecab79034c1bd4434cf89ad1cd780bdad7b2dc32d0bd46b2ebc27c882df"
+    },
+    "camera": {
+      "eye": [
+        7.800000190734863,
+        14.0,
+        9.0
+      ],
+      "far_m": 100.0,
+      "near_m": 0.04500000178813934,
+      "orthographic": true,
+      "target": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "view_projection_columns": [
+        0.06336178630590439,
+        -0.06511647254228592,
+        -0.004130982328206301,
+        0.0,
+        0.0,
+        0.09590963274240494,
+        -0.007414583116769791,
+        0.0,
+        -0.04942220076918602,
+        -0.08348264545202255,
+        -0.005296131130307913,
+        0.0,
+        -0.04942215234041214,
+        -0.0834825411438942,
+        0.18324080109596252,
+        1.0
+      ]
+    },
+    "culled": 39,
+    "depth_encoding": "device_z_0_to_1_f32le",
+    "entities": {
+      "11185642": "player",
+      "1302723": "altar",
+      "15262348": "gate_frame",
+      "16260076": "reward_chest",
+      "2854655": "key",
+      "4428905": "garden",
+      "5465911": "wall_right",
+      "6983226": "wall_left",
+      "909837": "ground"
+    },
+    "height": 540,
+    "id_encoding": "rgb_le_u24_zero_is_background",
+    "origin": "top_left",
+    "pixels": {
+      "0": 182071,
+      "11185642": 1016,
+      "1302723": 1029,
+      "15262348": 3112,
+      "16260076": 1809,
+      "2854655": 173,
+      "4428905": 192685,
+      "5465911": 8488,
+      "6983226": 14298,
+      "909837": 113719
+    },
+    "rect_encoding": "xywh_pixels_top_left",
+    "renderer": {
+      "allocations": 422,
+      "backend": "Metal",
+      "buffer_allocations": 410,
+      "buffer_reuses": 1192,
+      "device": "Apple M4",
+      "device_lost": false,
+      "device_type": "IntegratedGpu",
+      "draw_calls": 351,
+      "driver": "",
+      "driver_info": "",
+      "estimated_bytes": 24470904,
+      "frames": 5,
+      "instances": 555,
+      "recoveries": 0,
+      "reuses": 3852,
+      "shadow_resolution": 2048,
+      "texture_allocations": 12,
+      "texture_decodes": 0,
+      "texture_reuses": 2660,
+      "triangles": 17190
+    },
+    "schema_version": 1,
+    "shadows": true,
+    "tick": 0,
+    "visibility": {
+      "altar": {
+        "entity": "altar",
+        "fraction": 0.0019849537037037036,
+        "id": 1302723,
+        "pixels": 1029,
+        "rect": [
+          651,
+          149,
+          47,
+          70
+        ],
+        "visible": true
+      },
+      "garden": {
+        "entity": "garden",
+        "fraction": 0.37169174382716047,
+        "id": 4428905,
+        "pixels": 192685,
+        "rect": [
+          20,
+          0,
+          940,
+          540
+        ],
+        "visible": true
+      },
+      "gate_frame": {
+        "entity": "gate_frame",
+        "fraction": 0.006003086419753087,
+        "id": 15262348,
+        "pixels": 3112,
+        "rect": [
+          426,
+          214,
+          48,
+          99
+        ],
+        "visible": true
+      },
+      "ground": {
+        "entity": "ground",
+        "fraction": 0.2193653549382716,
+        "id": 909837,
+        "pixels": 113719,
+        "rect": [
+          176,
+          0,
+          603,
+          475
+        ],
+        "visible": true
+      },
+      "key": {
+        "entity": "key",
+        "fraction": 0.00033371913580246916,
+        "id": 2854655,
+        "pixels": 173,
+        "rect": [
+          402,
+          302,
+          13,
+          24
+        ],
+        "visible": true
+      },
+      "player": {
+        "entity": "player",
+        "fraction": 0.0019598765432098765,
+        "id": 11185642,
+        "pixels": 1016,
+        "rect": [
+          344,
+          332,
+          30,
+          55
+        ],
+        "visible": true
+      },
+      "reward_chest": {
+        "entity": "reward_chest",
+        "fraction": 0.0034895833333333333,
+        "id": 16260076,
+        "pixels": 1809,
+        "rect": [
+          571,
+          122,
+          55,
+          53
+        ],
+        "visible": true
+      },
+      "wall_left": {
+        "entity": "wall_left",
+        "fraction": 0.02758101851851852,
+        "id": 6983226,
+        "pixels": 14298,
+        "rect": [
+          264,
+          110,
+          183,
+          172
+        ],
+        "visible": true
+      },
+      "wall_right": {
+        "entity": "wall_right",
+        "fraction": 0.016373456790123458,
+        "id": 5465911,
+        "pixels": 8488,
+        "rect": [
+          466,
+          227,
+          183,
+          124
+        ],
+        "visible": true
+      }
+    },
+    "visible_entities": [
+      "ground",
+      "altar",
+      "key",
+      "garden",
+      "wall_right",
+      "wall_left",
+      "player",
+      "gate_frame",
+      "reward_chest"
+    ],
+    "visible_ids": [
+      909837,
+      1302723,
+      2854655,
+      4428905,
+      5465911,
+      6983226,
+      11185642,
+      15262348,
+      16260076
+    ],
+    "width": 960
+  },
+  "perspective": {
+    "buffers_blake3": {
+      "color": "00117d9320b6cae3a43a228be58f6b51c71909ec973042af8052fc5ec4aa213a",
+      "depth": "934d02fcdf694dcca3733e28a7064b0049e681d1bfa162634f28fd2e29d14c51",
+      "ids": "32fbde628d10f9556b6951b37b8a2bff8bf2891d4f48dd284ff5e8138b49489b"
+    },
+    "camera": {
+      "eye": [
+        1.46999990940094,
+        2.3600001335144043,
+        7.559999942779541
+      ],
+      "far_m": 100.0,
+      "near_m": 0.04500000178813934,
+      "orthographic": false,
+      "target": [
+        0.7599999904632568,
+        1.0399999618530273,
+        3.0999999046325684
+      ],
+      "view_projection_columns": [
+        1.1389544010162354,
+        -0.09042967110872269,
+        -0.1509675234556198,
+        -0.15089960396289825,
+        0.0,
+        1.9679651260375977,
+        -0.2806720733642578,
+        -0.28054580092430115,
+        -0.18131333589553833,
+        -0.568051278591156,
+        -0.9483314156532288,
+        -0.9479047060012817,
+        -0.3035340905189514,
+        -0.21699823439121246,
+        8.008673667907715,
+        8.050069808959961
+      ]
+    },
+    "culled": 96,
+    "depth_encoding": "device_z_0_to_1_f32le",
+    "entities": {
+      "11185642": "player",
+      "1302723": "altar",
+      "15262348": "gate_frame",
+      "16260076": "reward_chest",
+      "2854655": "key",
+      "4428905": "garden",
+      "5465911": "wall_right",
+      "6983226": "wall_left",
+      "909837": "ground"
+    },
+    "height": 540,
+    "id_encoding": "rgb_le_u24_zero_is_background",
+    "origin": "top_left",
+    "pixels": {
+      "0": 23303,
+      "11185642": 15761,
+      "15262348": 17861,
+      "2854655": 1101,
+      "4428905": 68047,
+      "5465911": 96972,
+      "6983226": 60079,
+      "909837": 235276
+    },
+    "rect_encoding": "xywh_pixels_top_left",
+    "renderer": {
+      "allocations": 396,
+      "backend": "Metal",
+      "buffer_allocations": 384,
+      "buffer_reuses": 161,
+      "device": "Apple M4",
+      "device_lost": false,
+      "device_type": "IntegratedGpu",
+      "draw_calls": 353,
+      "driver": "",
+      "driver_info": "",
+      "estimated_bytes": 24436584,
+      "frames": 3,
+      "instances": 498,
+      "recoveries": 0,
+      "reuses": 1058,
+      "shadow_resolution": 2048,
+      "texture_allocations": 12,
+      "texture_decodes": 0,
+      "texture_reuses": 897,
+      "triangles": 15498
+    },
+    "schema_version": 1,
+    "shadows": true,
+    "tick": 0,
+    "visibility": {
+      "altar": {
+        "entity": "altar",
+        "fraction": 0.0,
+        "id": 1302723,
+        "pixels": 0,
+        "rect": null,
+        "visible": false
+      },
+      "garden": {
+        "entity": "garden",
+        "fraction": 0.13126350308641976,
+        "id": 4428905,
+        "pixels": 68047,
+        "rect": [
+          0,
+          0,
+          960,
+          322
+        ],
+        "visible": true
+      },
+      "gate_frame": {
+        "entity": "gate_frame",
+        "fraction": 0.03445408950617284,
+        "id": 15262348,
+        "pixels": 17861,
+        "rect": [
+          399,
+          91,
+          116,
+          196
+        ],
+        "visible": true
+      },
+      "ground": {
+        "entity": "ground",
+        "fraction": 0.4538503086419753,
+        "id": 909837,
+        "pixels": 235276,
+        "rect": [
+          0,
+          184,
+          960,
+          356
+        ],
+        "visible": true
+      },
+      "key": {
+        "entity": "key",
+        "fraction": 0.0021238425925925925,
+        "id": 2854655,
+        "pixels": 1101,
+        "rect": [
+          407,
+          214,
+          36,
+          69
+        ],
+        "visible": true
+      },
+      "player": {
+        "entity": "player",
+        "fraction": 0.030403163580246913,
+        "id": 11185642,
+        "pixels": 15761,
+        "rect": [
+          281,
+          200,
+          128,
+          235
+        ],
+        "visible": true
+      },
+      "reward_chest": {
+        "entity": "reward_chest",
+        "fraction": 0.0,
+        "id": 16260076,
+        "pixels": 0,
+        "rect": null,
+        "visible": false
+      },
+      "wall_left": {
+        "entity": "wall_left",
+        "fraction": 0.11589313271604938,
+        "id": 6983226,
+        "pixels": 60079,
+        "rect": [
+          37,
+          76,
+          386,
+          202
+        ],
+        "visible": true
+      },
+      "wall_right": {
+        "entity": "wall_right",
+        "fraction": 0.1870601851851852,
+        "id": 5465911,
+        "pixels": 96972,
+        "rect": [
+          502,
+          71,
+          458,
+          232
+        ],
+        "visible": true
+      }
+    },
+    "visible_entities": [
+      "ground",
+      "key",
+      "garden",
+      "wall_right",
+      "wall_left",
+      "player",
+      "gate_frame"
+    ],
+    "visible_ids": [
+      909837,
+      2854655,
+      4428905,
+      5465911,
+      6983226,
+      11185642,
+      15262348
+    ],
+    "width": 960
+  },
+  "recoveries": 1
+}
+
+
+exit status: 0 2.748588416s
+
+$ cargo xtask package-smoke
+{
+  "inventory": {
+    "arch": "aarch64",
+    "notices": {
+      "player": {
+        "count": 226,
+        "missing_text": [],
+        "supplemental_review": [
+          "block2 0.6.2",
+          "dispatch 0.2.0",
+          "dispatch2 0.3.1",
+          "gilrs 0.11.2",
+          "gilrs-core 0.6.8",
+          "objc2 0.6.5",
+          "objc2-audio-toolbox 0.3.2",
+          "objc2-core-audio 0.3.2",
+          "objc2-core-audio-types 0.3.2",
+          "objc2-core-foundation 0.3.2",
+          "objc2-core-graphics 0.3.2",
+          "objc2-encode 4.1.0",
+          "objc2-foundation 0.3.2",
+          "objc2-io-kit 0.3.2",
+          "objc2-metal 0.3.2",
+          "objc2-quartz-core 0.3.2"
+        ]
+      },
+      "sdk": {
+        "count": 245,
+        "missing_text": [],
+        "supplemental_review": [
+          "block2 0.6.2",
+          "dispatch 0.2.0",
+          "dispatch2 0.3.1",
+          "gilrs 0.11.2",
+          "gilrs-core 0.6.8",
+          "objc2 0.6.5",
+          "objc2-audio-toolbox 0.3.2",
+          "objc2-core-audio 0.3.2",
+          "objc2-core-audio-types 0.3.2",
+          "objc2-core-foundation 0.3.2",
+          "objc2-core-graphics 0.3.2",
+          "objc2-encode 4.1.0",
+          "objc2-foundation 0.3.2",
+          "objc2-io-kit 0.3.2",
+          "objc2-metal 0.3.2",
+          "objc2-quartz-core 0.3.2"
+        ]
+      }
+    },
+    "os": "macos",
+    "ronin": {
+      "blake3": "bd3cc830fd4ed77889aba3e37157ddc3016ebe91ed79df78e2929560ee06ffb4",
+      "bytes": 26463280
+    },
+    "ronin-player": {
+      "blake3": "f7fbd0592a02da86f7969b995ef2cb192f631e4496b925eb750ee2c2726f4004",
+      "bytes": 13976912
+    },
+    "version": "1.0.0-rc.1"
+  },
+  "ok": true,
+  "package": {
+    "arch": "aarch64",
+    "distribution": "local",
+    "games": [
+      {
+        "default_user_save": true,
+        "folder": "Edição de teste courtyard",
+        "initial": {
+          "assets": [
+            "altar",
+            "chest_oak",
+            "floor",
+            "garden",
+            "gate_frame",
+            "key",
+            "ronin",
+            "wall"
+          ],
+          "files": 27,
+          "game_version": "1.0.0",
+          "inventory": {
+            "Content/assets/manifest.json": "3ea85c0f4c7a7f1aa0431e355d1d5e29b9761b6b0570d7cdaf4e710355d54a3e",
+            "Content/assets/runtime/altar/model.glb": "fd36a754956edd8433505071ae8003e11c4d74b5be816ae5f3b3c937c1985025",
+            "Content/assets/runtime/altar/model.ronin.json": "c820931cce9e25656f03c4e8a1eff0aaede72708ef00e904aaa082fbf70d66d2",
+            "Content/assets/runtime/chest_oak/model.glb": "5e2a7bccf4b4783c6096854f254bbf92cf5a3ed20a4c145e8c96190520e78a87",
+            "Content/assets/runtime/chest_oak/model.ronin.json": "146ef73c03f1a5f29cdbf80f65140a1bdb3693b5e51aa07092969b29d851197a",
+            "Content/assets/runtime/floor/model.glb": "8e9d883eacc2da8dded642eee021ac5eae024b741fdcc5670765505063e48b22",
+            "Content/assets/runtime/floor/model.ronin.json": "eb41ed5f0fc501e1a658f5f06c38169c50c94592f3c6450ce5900caee54692a7",
+            "Content/assets/runtime/garden/model.glb": "b1b9373009f3a660efaa6c537fc8dee080c43b5ed9080b7fccf31dbf790a9cda",
+            "Content/assets/runtime/garden/model.ronin.json": "91fd3176c94b7066f50a63c5c6a87897d3534537bfd03438cd1664f3226fbf63",
+            "Content/assets/runtime/gate_frame/model.glb": "6ee7ec898a13515fe21c3e1d1a371e108ae3b3cb1c227a2bfc23068ca1a674ed",
+            "Content/assets/runtime/gate_frame/model.ronin.json": "66d8a7b2c9164ff0a85d5d6a43429b6ed53d42b1ace3581c418e8c39f5ac731d",
+            "Content/assets/runtime/key/model.glb": "38b8236dbac53092be012a0b773654a3335d8e03b056c05cc8d329672da2a95f",
+            "Content/assets/runtime/key/model.ronin.json": "da3b510d8ba29a3f7b604108f0327e426e8fc534159f3920369a963000cf8614",
+            "Content/assets/runtime/ronin/model.glb": "7c4248ef04c045f85b42c9bcf56adc718320f38569bd377d77be9abc90add1ae",
+            "Content/assets/runtime/ronin/model.ronin.json": "0922fd81f80d0603097d726d3b83a78b6cf3f6e9bb2793e062d5878663ed40f2",
+            "Content/assets/runtime/wall/model.glb": "3143bf1c761b76416aa1e575ab4d9f9809ebed18d9346df42230f41815b03a2b",
+            "Content/assets/runtime/wall/model.ronin.json": "0f77efb274b2a6c9277db3dc994fcad6fcb1771c6280926722cc68745c99137f",
+            "Content/ronin.toml": "d2aead1bd208408bb278ff1eae7e729a7c34eff390195f66d0d1af626c8be093",
+            "Content/scenes/courtyard.scene.json": "44156f7572021b790af9cddde02525d1c74c0a918cc28975cddda88d14847c21",
+            "Content/scripts/game.js": "a01648f91674fa0d9e21e20a52f6f9432c66ab9526fadc835d00c25ef38dea8d",
+            "LEIA-ME.txt": "dee8d5be456e93cc9d4a285331ecc2b59d17b342a755c0228e69f13b6b01280e",
+            "LICENCAS.txt": "93dd75835e31c46c191536c7b193dd14c13c4e26f2ae296d527df12670620cfd",
+            "THIRD_PARTY_NOTICES.txt": "bd54fab73ee5852d585b51300f4dd98d99952634a6ed9209c2740a62a193e941",
+            "Ubuntu-Font.txt": "97a1c4bb32a36ef9e9bb45010a3ffd6f81e10069fa3edcabe6a5563a76ad960a",
+            "ronin-player": "f7fbd0592a02da86f7969b995ef2cb192f631e4496b925eb750ee2c2726f4004"
+          },
+          "manifest_blake3": "7a5f5389f528a79d644da88d2e10ace09cf70943285b461ac5a0d08f482380f6",
+          "project_id": "courtyard",
+          "scene": "courtyard"
+        },
+        "input_hash": "fbb9d4de605d1cf59c3f0714b669ac3589290947302fad1cb122ed261b9799d5",
+        "inputs": 360,
+        "isolated": {
+          "backend": "sandbox-exec",
+          "clean_home": true,
+          "network": false,
+          "package_writable": false,
+          "path_empty": true,
+          "policy_blake3": "e38d55fd8e13b2fd3db46c504c377c8303904213fe81e7f49ea9c7ca237bd231",
+          "project_read": false,
+          "repository_read": false
+        },
+        "negatives": {
+          "missing": "E_PACKAGE_MISSING",
+          "tampered": "E_PACKAGE_INTEGRITY",
+          "withheld": "Content/assets/runtime/altar/model.glb"
+        },
+        "play": {
+          "adapter": "Apple M4",
+          "backend": "Metal",
+          "frames": 361,
+          "game": {
+            "clear_width_m": 0.8999999761581421,
+            "clips": {
+              "gate_frame": [
+                "open",
+                62
+              ],
+              "reward_chest": [
+                "open",
+                248
+              ]
+            },
+            "contacts": [
+              "ground/surface"
+            ],
+            "crossing": true,
+            "custom_flags": {},
+            "digest": "34424e3925607036e115c87e0655e624ae47b9ecbd021669ca7c2b1a06d33c76",
+            "event_data": {},
+            "events": [],
+            "flags": {
+              "chest_open": true,
+              "crossed": true,
+              "gate_open": true,
+              "key_taken": true,
+              "victory": true
+            },
+            "gate_ticks": 60,
+            "grounded": true,
+            "inventory": {
+              "key": 0,
+              "seal": 0
+            },
+            "items": {},
+            "lid_ticks": 60,
+            "locomotion": {
+              "cursor": 0,
+              "fade": 0
+            },
+            "objective": null,
+            "pitch": 0.0,
+            "position": [
+              2.9502243995666504,
+              0.0,
+              -4.947813987731934
+            ],
+            "revision": "a09ac3f0be48cb3c0def56d1031f88dde9549c17cfb43c497c4fe368bc9cbe71",
+            "scene": "courtyard",
+            "script_state": {},
+            "target": null,
+            "tick": 360,
+            "vertical_velocity": 0.0,
+            "walking": false,
+            "yaw": 0.0
+          },
+          "height": 540,
+          "load": null,
+          "package": {
+            "engine_version": "1.0.0-rc.1",
+            "game_version": "1.0.0",
+            "project_id": "courtyard",
+            "verified": true
+          },
+          "save": {
+            "backup": false,
+            "blake3": "61b3e6dc10b6737862a4ab0ab7e1594e115d03e18f13c428bf50854ceca5e2e2",
+            "bytes": 5492,
+            "ok": true,
+            "scene": "courtyard",
+            "schema_version": 1,
+            "tick": 130
+          },
+          "width": 960
+        },
+        "project": "courtyard",
+        "resumed": {
+          "adapter": "Apple M4",
+          "backend": "Metal",
+          "frames": 231,
+          "game": {
+            "clear_width_m": 0.8999999761581421,
+            "clips": {
+              "gate_frame": [
+                "open",
+                62
+              ],
+              "reward_chest": [
+                "open",
+                248
+              ]
+            },
+            "contacts": [
+              "ground/surface"
+            ],
+            "crossing": true,
+            "custom_flags": {},
+            "digest": "34424e3925607036e115c87e0655e624ae47b9ecbd021669ca7c2b1a06d33c76",
+            "event_data": {},
+            "events": [],
+            "flags": {
+              "chest_open": true,
+              "crossed": true,
+              "gate_open": true,
+              "key_taken": true,
+              "victory": true
+            },
+            "gate_ticks": 60,
+            "grounded": true,
+            "inventory": {
+              "key": 0,
+              "seal": 0
+            },
+            "items": {},
+            "lid_ticks": 60,
+            "locomotion": {
+              "cursor": 0,
+              "fade": 0
+            },
+            "objective": null,
+            "pitch": 0.0,
+            "position": [
+              2.9502243995666504,
+              0.0,
+              -4.947813987731934
+            ],
+            "revision": "a09ac3f0be48cb3c0def56d1031f88dde9549c17cfb43c497c4fe368bc9cbe71",
+            "scene": "courtyard",
+            "script_state": {},
+            "target": null,
+            "tick": 360,
+            "vertical_velocity": 0.0,
+            "walking": false,
+            "yaw": 0.0
+          },
+          "height": 540,
+          "load": {
+            "migrated_from": null,
+            "ok": true,
+            "recovered": false,
+            "schema_version": 1,
+            "tick": 130
+          },
+          "package": {
+            "engine_version": "1.0.0-rc.1",
+            "game_version": "1.0.1",
+            "project_id": "courtyard",
+            "verified": true
+          },
+          "save": null,
+          "width": 960
+        },
+        "save_blake3": "6b583d8fcb720be87eaf5ff298c528c67f1b2a11b47dfc1615fdd06f98d81029",
+        "seed": 48291,
+        "updated": {
+          "assets": [
+            "altar",
+            "chest_oak",
+            "floor",
+            "garden",
+            "gate_frame",
+            "key",
+            "ronin",
+            "wall"
+          ],
+          "files": 27,
+          "game_version": "1.0.1",
+          "inventory": {
+            "Content/assets/manifest.json": "3ea85c0f4c7a7f1aa0431e355d1d5e29b9761b6b0570d7cdaf4e710355d54a3e",
+            "Content/assets/runtime/altar/model.glb": "fd36a754956edd8433505071ae8003e11c4d74b5be816ae5f3b3c937c1985025",
+            "Content/assets/runtime/altar/model.ronin.json": "c820931cce9e25656f03c4e8a1eff0aaede72708ef00e904aaa082fbf70d66d2",
+            "Content/assets/runtime/chest_oak/model.glb": "5e2a7bccf4b4783c6096854f254bbf92cf5a3ed20a4c145e8c96190520e78a87",
+            "Content/assets/runtime/chest_oak/model.ronin.json": "146ef73c03f1a5f29cdbf80f65140a1bdb3693b5e51aa07092969b29d851197a",
+            "Content/assets/runtime/floor/model.glb": "8e9d883eacc2da8dded642eee021ac5eae024b741fdcc5670765505063e48b22",
+            "Content/assets/runtime/floor/model.ronin.json": "eb41ed5f0fc501e1a658f5f06c38169c50c94592f3c6450ce5900caee54692a7",
+            "Content/assets/runtime/garden/model.glb": "b1b9373009f3a660efaa6c537fc8dee080c43b5ed9080b7fccf31dbf790a9cda",
+            "Content/assets/runtime/garden/model.ronin.json": "91fd3176c94b7066f50a63c5c6a87897d3534537bfd03438cd1664f3226fbf63",
+            "Content/assets/runtime/gate_frame/model.glb": "6ee7ec898a13515fe21c3e1d1a371e108ae3b3cb1c227a2bfc23068ca1a674ed",
+            "Content/assets/runtime/gate_frame/model.ronin.json": "66d8a7b2c9164ff0a85d5d6a43429b6ed53d42b1ace3581c418e8c39f5ac731d",
+            "Content/assets/runtime/key/model.glb": "38b8236dbac53092be012a0b773654a3335d8e03b056c05cc8d329672da2a95f",
+            "Content/assets/runtime/key/model.ronin.json": "da3b510d8ba29a3f7b604108f0327e426e8fc534159f3920369a963000cf8614",
+            "Content/assets/runtime/ronin/model.glb": "7c4248ef04c045f85b42c9bcf56adc718320f38569bd377d77be9abc90add1ae",
+            "Content/assets/runtime/ronin/model.ronin.json": "0922fd81f80d0603097d726d3b83a78b6cf3f6e9bb2793e062d5878663ed40f2",
+            "Content/assets/runtime/wall/model.glb": "3143bf1c761b76416aa1e575ab4d9f9809ebed18d9346df42230f41815b03a2b",
+            "Content/assets/runtime/wall/model.ronin.json": "0f77efb274b2a6c9277db3dc994fcad6fcb1771c6280926722cc68745c99137f",
+            "Content/ronin.toml": "d2aead1bd208408bb278ff1eae7e729a7c34eff390195f66d0d1af626c8be093",
+            "Content/scenes/courtyard.scene.json": "44156f7572021b790af9cddde02525d1c74c0a918cc28975cddda88d14847c21",
+            "Content/scripts/game.js": "a01648f91674fa0d9e21e20a52f6f9432c66ab9526fadc835d00c25ef38dea8d",
+            "LEIA-ME.txt": "d5ff8321ffb0c8eed8e23071ee0aee4090ed5709cd94b9af7ad101430db4856c",
+            "LICENCAS.txt": "93dd75835e31c46c191536c7b193dd14c13c4e26f2ae296d527df12670620cfd",
+            "THIRD_PARTY_NOTICES.txt": "bd54fab73ee5852d585b51300f4dd98d99952634a6ed9209c2740a62a193e941",
+            "Ubuntu-Font.txt": "97a1c4bb32a36ef9e9bb45010a3ffd6f81e10069fa3edcabe6a5563a76ad960a",
+            "ronin-player": "f7fbd0592a02da86f7969b995ef2cb192f631e4496b925eb750ee2c2726f4004"
+          },
+          "manifest_blake3": "b9bf26b8ca8f4b34087255223357330dd2ed233703d8e883107f4515a5c5e505",
+          "project_id": "courtyard",
+          "scene": "courtyard"
+        }
+      },
+      {
+        "default_user_save": true,
+        "folder": "Edição de teste lanterns",
+        "initial": {
+          "assets": [
+            "arandela",
+            "canteiro",
+            "floor",
+            "garden",
+            "lanterna_de_seda",
+            "loto",
+            "petalas",
+            "poente",
+            "portico",
+            "ronin",
+            "tampa"
+          ],
+          "files": 33,
+          "game_version": "1.0.0",
+          "inventory": {
+            "Content/assets/manifest.json": "84a48d5bf733c286666156f61e69824192864ede662ff6a64969a3f6cf121be9",
+            "Content/assets/runtime/arandela/model.glb": "49a7f3f9a8a439a62832d363d431d17a6f2013363f445aa5a50153725c2d6ec5",
+            "Content/assets/runtime/arandela/model.ronin.json": "7c6c3932fa892e3e46c9417bbded41132cef5e4b5e6c9fa896d58fd6fe3d5bcf",
+            "Content/assets/runtime/canteiro/model.glb": "cb016b1d1f995445528d0b56fc17df73954ba668a7cb3937c9b12472d8e49b0d",
+            "Content/assets/runtime/canteiro/model.ronin.json": "c23447626a6e9eb5ce493f67f625ba84144633540e4b674dc932f32251713103",
+            "Content/assets/runtime/floor/model.glb": "71b3ddeffd7a26aa0e597c614b838f0b6b7a6d019ee3de641f693daa2e84fd1b",
+            "Content/assets/runtime/floor/model.ronin.json": "e9d5ad146b470ea1aa6d0df2bea602fc277d3c7e7acbdd2aa5c20798b48d036f",
+            "Content/assets/runtime/garden/model.glb": "27548f4622caedf57a6a24d94f6fb8f77ffb3623f705ff47d97f1e55f6492aac",
+            "Content/assets/runtime/garden/model.ronin.json": "f568fd1fe5bde9d685fe2c7c612412d260ea4d6cb92efe3984cff53c52f3eaa4",
+            "Content/assets/runtime/lanterna_de_seda/model.glb": "73a518f3e478ae5b1a7a40b03d7f7912dc5be6706af08c9e824b7b42a6b68981",
+            "Content/assets/runtime/lanterna_de_seda/model.ronin.json": "94cb3de71fbfaaa33816b7127f1587df418befb75c82dfe9b0fe2770a19c4fe7",
+            "Content/assets/runtime/loto/model.glb": "40a434b3700fa5fab13149093aba550a833ff850c906f273b050c351cb7c44f4",
+            "Content/assets/runtime/loto/model.ronin.json": "c690b5526075d0c4af97132da959448e0b37f2987da621200c1d6f1b096b3072",
+            "Content/assets/runtime/petalas/model.glb": "0c3bf0e41108efe294d6b9b138dae510c2b0ab30b8f5238896c888588647dcb7",
+            "Content/assets/runtime/petalas/model.ronin.json": "70b7f4b65bd0d6e7925890689f872511b34df1fe4c873ab62e2407f2d82a6220",
+            "Content/assets/runtime/poente/model.glb": "471fafc2a59149214b15ce952ec1f294e3db1a6da25fdd6f818b8fc27f88bf51",
+            "Content/assets/runtime/poente/model.ronin.json": "0e67c0f222252b09071c5730db2455a6dc180e866bc6386672cec29076b84d06",
+            "Content/assets/runtime/portico/model.glb": "f6cced5d3ad678ef4e2dba6a27dd27cc02a54d9b8ba2edb8c5c0327b9ac9d4ae",
+            "Content/assets/runtime/portico/model.ronin.json": "4955001815e8b1138333e466669c1df20e5a729761e994d829b529ca64a9013b",
+            "Content/assets/runtime/ronin/model.glb": "7c4248ef04c045f85b42c9bcf56adc718320f38569bd377d77be9abc90add1ae",
+            "Content/assets/runtime/ronin/model.ronin.json": "0922fd81f80d0603097d726d3b83a78b6cf3f6e9bb2793e062d5878663ed40f2",
+            "Content/assets/runtime/tampa/model.glb": "ccaeee2240c02f6e224fec1f4955187732987c066c5149120b07e2e2509ce27a",
+            "Content/assets/runtime/tampa/model.ronin.json": "63f8a1a4050fbdf7fbc47a0f5e3f7e0cf2d84e019df32387d99b01bef9635bef",
+            "Content/ronin.toml": "49a8a389292b512246abaa218f95264d1dc13c44498d3dad62a3b486cea47109",
+            "Content/scenes/main.scene.json": "75f6242b8c261cdcc3d5f8d217adfc9a1fbce7f5ef1047edf0eb129306214eff",
+            "Content/scripts/game.js": "bf4836915a8530983c8a710bd85c3c76d354fef9335df7acd873aa739a3bd233",
+            "LEIA-ME.txt": "2f583114bf6d54f96326c21f5aed1bd9834790eb622e01effdb48dfd13f1ed9d",
+            "LICENCAS.txt": "6da81cf568bf846dc14b21b9057abd7a5004918cbee5e35dd36789bf04077e2d",
+            "THIRD_PARTY_NOTICES.txt": "bd54fab73ee5852d585b51300f4dd98d99952634a6ed9209c2740a62a193e941",
+            "Ubuntu-Font.txt": "97a1c4bb32a36ef9e9bb45010a3ffd6f81e10069fa3edcabe6a5563a76ad960a",
+            "ronin-player": "f7fbd0592a02da86f7969b995ef2cb192f631e4496b925eb750ee2c2726f4004"
+          },
+          "manifest_blake3": "56fa3c49d96686f93aaf43c011c39e739ac4e50bc5ba46b6093d8f4c38dc1471",
+          "project_id": "lanterns",
+          "scene": "main"
+        },
+        "input_hash": "43f8602f371fa64767915ffe21114acbb41b742d091d3f4b9563e6234b0a5243",
+        "inputs": 356,
+        "isolated": {
+          "backend": "sandbox-exec",
+          "clean_home": true,
+          "network": false,
+          "package_writable": false,
+          "path_empty": true,
+          "policy_blake3": "e38d55fd8e13b2fd3db46c504c377c8303904213fe81e7f49ea9c7ca237bd231",
+          "project_read": false,
+          "repository_read": false
+        },
+        "negatives": {
+          "missing": "E_PACKAGE_MISSING",
+          "tampered": "E_PACKAGE_INTEGRITY",
+          "withheld": "Content/assets/runtime/arandela/model.glb"
+        },
+        "play": {
+          "adapter": "Apple M4",
+          "backend": "Metal",
+          "frames": 357,
+          "game": {
+            "clear_width_m": 0.0,
+            "clips": {},
+            "contacts": [
+              "ground/surface"
+            ],
+            "crossing": false,
+            "custom_flags": {
+              "luz_flor": true,
+              "luz_lua": true,
+              "luz_mare": true
+            },
+            "digest": "b12545e7281cb0afde9df94e24b95363c2c6ac87f21c39b36aa318248f42f938",
+            "event_data": {},
+            "events": [],
+            "flags": {
+              "chest_open": false,
+              "crossed": false,
+              "gate_open": false,
+              "key_taken": false,
+              "victory": true
+            },
+            "gate_ticks": 0,
+            "grounded": true,
+            "inventory": {
+              "key": 0,
+              "seal": 0
+            },
+            "items": {
+              "lanterna": 3
+            },
+            "lid_ticks": 0,
+            "locomotion": {
+              "cursor": 0,
+              "fade": 0
+            },
+            "objective": "3/3  |  O pórtico voltou a brilhar!",
+            "pitch": 0.0,
+            "position": [
+              -0.7783726453781128,
+              0.0,
+              -6.464229583740234
+            ],
+            "revision": "111111a2dbfe5c785b452d4965e5d569365e2003cab26bb1aae07fbc88a9f4b6",
+            "scene": "main",
+            "script_state": {
+              "aviso": "3/3  |  O pórtico voltou a brilhar!",
+              "mensagem_ate": 277
+            },
+            "target": null,
+            "tick": 356,
+            "vertical_velocity": 0.0,
+            "walking": false,
+            "yaw": 0.0
+          },
+          "height": 540,
+          "load": null,
+          "package": {
+            "engine_version": "1.0.0-rc.1",
+            "game_version": "1.0.0",
+            "project_id": "lanterns",
+            "verified": true
+          },
+          "save": {
+            "backup": false,
+            "blake3": "141bedeac169b477708d7d00df4ae12a1b19e887213fa38cd2160a4e47e8b10a",
+            "bytes": 10822,
+            "ok": true,
+            "scene": "main",
+            "schema_version": 1,
+            "tick": 130
+          },
+          "width": 960
+        },
+        "project": "lanterns",
+        "resumed": {
+          "adapter": "Apple M4",
+          "backend": "Metal",
+          "frames": 227,
+          "game": {
+            "clear_width_m": 0.0,
+            "clips": {},
+            "contacts": [
+              "ground/surface"
+            ],
+            "crossing": false,
+            "custom_flags": {
+              "luz_flor": true,
+              "luz_lua": true,
+              "luz_mare": true
+            },
+            "digest": "b12545e7281cb0afde9df94e24b95363c2c6ac87f21c39b36aa318248f42f938",
+            "event_data": {},
+            "events": [],
+            "flags": {
+              "chest_open": false,
+              "crossed": false,
+              "gate_open": false,
+              "key_taken": false,
+              "victory": true
+            },
+            "gate_ticks": 0,
+            "grounded": true,
+            "inventory": {
+              "key": 0,
+              "seal": 0
+            },
+            "items": {
+              "lanterna": 3
+            },
+            "lid_ticks": 0,
+            "locomotion": {
+              "cursor": 0,
+              "fade": 0
+            },
+            "objective": "3/3  |  O pórtico voltou a brilhar!",
+            "pitch": 0.0,
+            "position": [
+              -0.7783726453781128,
+              0.0,
+              -6.464229583740234
+            ],
+            "revision": "111111a2dbfe5c785b452d4965e5d569365e2003cab26bb1aae07fbc88a9f4b6",
+            "scene": "main",
+            "script_state": {
+              "aviso": "3/3  |  O pórtico voltou a brilhar!",
+              "mensagem_ate": 277
+            },
+            "target": null,
+            "tick": 356,
+            "vertical_velocity": 0.0,
+            "walking": false,
+            "yaw": 0.0
+          },
+          "height": 540,
+          "load": {
+            "migrated_from": null,
+            "ok": true,
+            "recovered": false,
+            "schema_version": 1,
+            "tick": 130
+          },
+          "package": {
+            "engine_version": "1.0.0-rc.1",
+            "game_version": "1.0.1",
+            "project_id": "lanterns",
+            "verified": true
+          },
+          "save": null,
+          "width": 960
+        },
+        "save_blake3": "4b9a5d59c3d23ce7d4d33eef6c4b2bab523e29f8cbb06aa99e3de4bb600a49ff",
+        "seed": 48291,
+        "updated": {
+          "assets": [
+            "arandela",
+            "canteiro",
+            "floor",
+            "garden",
+            "lanterna_de_seda",
+            "loto",
+            "petalas",
+            "poente",
+            "portico",
+            "ronin",
+            "tampa"
+          ],
+          "files": 33,
+          "game_version": "1.0.1",
+          "inventory": {
+            "Content/assets/manifest.json": "84a48d5bf733c286666156f61e69824192864ede662ff6a64969a3f6cf121be9",
+            "Content/assets/runtime/arandela/model.glb": "49a7f3f9a8a439a62832d363d431d17a6f2013363f445aa5a50153725c2d6ec5",
+            "Content/assets/runtime/arandela/model.ronin.json": "7c6c3932fa892e3e46c9417bbded41132cef5e4b5e6c9fa896d58fd6fe3d5bcf",
+            "Content/assets/runtime/canteiro/model.glb": "cb016b1d1f995445528d0b56fc17df73954ba668a7cb3937c9b12472d8e49b0d",
+            "Content/assets/runtime/canteiro/model.ronin.json": "c23447626a6e9eb5ce493f67f625ba84144633540e4b674dc932f32251713103",
+            "Content/assets/runtime/floor/model.glb": "71b3ddeffd7a26aa0e597c614b838f0b6b7a6d019ee3de641f693daa2e84fd1b",
+            "Content/assets/runtime/floor/model.ronin.json": "e9d5ad146b470ea1aa6d0df2bea602fc277d3c7e7acbdd2aa5c20798b48d036f",
+            "Content/assets/runtime/garden/model.glb": "27548f4622caedf57a6a24d94f6fb8f77ffb3623f705ff47d97f1e55f6492aac",
+            "Content/assets/runtime/garden/model.ronin.json": "f568fd1fe5bde9d685fe2c7c612412d260ea4d6cb92efe3984cff53c52f3eaa4",
+            "Content/assets/runtime/lanterna_de_seda/model.glb": "73a518f3e478ae5b1a7a40b03d7f7912dc5be6706af08c9e824b7b42a6b68981",
+            "Content/assets/runtime/lanterna_de_seda/model.ronin.json": "94cb3de71fbfaaa33816b7127f1587df418befb75c82dfe9b0fe2770a19c4fe7",
+            "Content/assets/runtime/loto/model.glb": "40a434b3700fa5fab13149093aba550a833ff850c906f273b050c351cb7c44f4",
+            "Content/assets/runtime/loto/model.ronin.json": "c690b5526075d0c4af97132da959448e0b37f2987da621200c1d6f1b096b3072",
+            "Content/assets/runtime/petalas/model.glb": "0c3bf0e41108efe294d6b9b138dae510c2b0ab30b8f5238896c888588647dcb7",
+            "Content/assets/runtime/petalas/model.ronin.json": "70b7f4b65bd0d6e7925890689f872511b34df1fe4c873ab62e2407f2d82a6220",
+            "Content/assets/runtime/poente/model.glb": "471fafc2a59149214b15ce952ec1f294e3db1a6da25fdd6f818b8fc27f88bf51",
+            "Content/assets/runtime/poente/model.ronin.json": "0e67c0f222252b09071c5730db2455a6dc180e866bc6386672cec29076b84d06",
+            "Content/assets/runtime/portico/model.glb": "f6cced5d3ad678ef4e2dba6a27dd27cc02a54d9b8ba2edb8c5c0327b9ac9d4ae",
+            "Content/assets/runtime/portico/model.ronin.json": "4955001815e8b1138333e466669c1df20e5a729761e994d829b529ca64a9013b",
+            "Content/assets/runtime/ronin/model.glb": "7c4248ef04c045f85b42c9bcf56adc718320f38569bd377d77be9abc90add1ae",
+            "Content/assets/runtime/ronin/model.ronin.json": "0922fd81f80d0603097d726d3b83a78b6cf3f6e9bb2793e062d5878663ed40f2",
+            "Content/assets/runtime/tampa/model.glb": "ccaeee2240c02f6e224fec1f4955187732987c066c5149120b07e2e2509ce27a",
+            "Content/assets/runtime/tampa/model.ronin.json": "63f8a1a4050fbdf7fbc47a0f5e3f7e0cf2d84e019df32387d99b01bef9635bef",
+            "Content/ronin.toml": "49a8a389292b512246abaa218f95264d1dc13c44498d3dad62a3b486cea47109",
+            "Content/scenes/main.scene.json": "75f6242b8c261cdcc3d5f8d217adfc9a1fbce7f5ef1047edf0eb129306214eff",
+            "Content/scripts/game.js": "bf4836915a8530983c8a710bd85c3c76d354fef9335df7acd873aa739a3bd233",
+            "LEIA-ME.txt": "d3fdf1269686f700a03333f78e80c5ec1e31d65cfd923b28ec5a5fe3de0375b3",
+            "LICENCAS.txt": "6da81cf568bf846dc14b21b9057abd7a5004918cbee5e35dd36789bf04077e2d",
+            "THIRD_PARTY_NOTICES.txt": "bd54fab73ee5852d585b51300f4dd98d99952634a6ed9209c2740a62a193e941",
+            "Ubuntu-Font.txt": "97a1c4bb32a36ef9e9bb45010a3ffd6f81e10069fa3edcabe6a5563a76ad960a",
+            "ronin-player": "f7fbd0592a02da86f7969b995ef2cb192f631e4496b925eb750ee2c2726f4004"
+          },
+          "manifest_blake3": "d3c5aeb6e283f77928ef50f04bd39d294b558d627a21e16ed4fb7b6877a67fb6",
+          "project_id": "lanterns",
+          "scene": "main"
+        }
+      }
+    ],
+    "normal_dependencies": {
+      "edges": "normal",
+      "package_count": 272,
+      "runtime": [
+        "ronin-animation",
+        "ronin-asset",
+        "ronin-asset-io",
+        "ronin-assets",
+        "ronin-audio",
+        "ronin-core",
+        "ronin-game",
+        "ronin-physics",
+        "ronin-platform",
+        "ronin-player",
+        "ronin-project",
+        "ronin-render",
+        "ronin-replay",
+        "ronin-scene",
+        "ronin-script",
+        "ronin-sim",
+        "ronin-ui",
+        "ronin-world"
+      ]
+    },
+    "ok": true,
+    "os": "macos",
+    "player_blake3": "f7fbd0592a02da86f7969b995ef2cb192f631e4496b925eb750ee2c2726f4004",
+    "schema_version": 1
+  },
+  "protocol": {
+    "build": {
+      "arch": "aarch64",
+      "artifacts": [
+        "dist/host/manifest.json"
+      ],
+      "assets": [
+        "altar",
+        "chest_oak",
+        "floor",
+        "garden",
+        "gate_frame",
+        "key",
+        "ronin",
+        "wall"
+      ],
+      "distribution": "local",
+      "game_version": "1.0.0",
+      "manifest_blake3": "7a5f5389f528a79d644da88d2e10ace09cf70943285b461ac5a0d08f482380f6",
+      "metrics": {
+        "assets": 8,
+        "entities": 11,
+        "files": 25,
+        "omitted_assets": 2,
+        "payload_bytes": 15932273
+      },
+      "os": "macos",
+      "project_id": "courtyard",
+      "request_id": "host",
+      "revision": "a5e97f7991f27d034271de43c99cd4cc90c634ecb84d641ac695eb0c372cd368",
+      "runtime_revision": "6197a71ebfb16dde09975c785a2c36af5a11e90f3868902759e05bc64a47a783",
+      "scene": "courtyard",
+      "script_blake3": "a01648f91674fa0d9e21e20a52f6f9432c66ab9526fadc835d00c25ef38dea8d",
+      "signed_for_distribution": false
+    },
+    "cached": true,
+    "identical": true,
+    "ok": true,
+    "read_only": true,
+    "stale_rejected": true,
+    "type_error": "E_TYPESCRIPT"
+  },
+  "sdk": {
+    "build_blake3": "d2d59f840efd57839a1949c8d7d08a488b7f8811257a6df525b59bd8a6fc5d0a",
+    "examples": {
+      "courtyard": "d904f97d23b1b2cbb1fb2c20f0abc1f118d33e7c3db43349f77b0b81e763b4fc",
+      "lanterns": "3b3ffb44c2de42866dc3716932f2c259b54839661e88e0664851a3515f26d5bb"
+    },
+    "forge": "rev_875d06722f7b5143f0d3200625af97b5fc26055e92f170d0b4e9e4e8049dd32c",
+    "isolated": true,
+    "mcp_tools": 14,
+    "network": false,
+    "ok": true,
+    "privacy_scan": true,
+    "reproducible": true,
+    "schemas": 12,
+    "sdk": {
+      "files": 212,
+      "manifest_blake3": "cc3053912f75a196193fd3a3a75d256f51da284860ce1bd282f7fb56e3798bba",
+      "ok": true,
+      "target": "aarch64-apple-darwin",
+      "version": "1.0.0-rc.1"
+    },
+    "third_person": "675a28e96cf4cbd22cfb7930c49f27ec517a6457a0106be17d5a60910d9ae272",
+    "walk": "8e856ec9aa92399eacfe2b925d4a6b37cbeed7f4b4fc248e94de8d33292b7bdc"
+  }
+}
+
+
+exit status: 0 42.470626958s
+
+$ cargo tree --locked -p ronin-player -e normal --no-default-features --features desktop,script
+ronin-player v1.0.0-rc.1 (./engine/crates/ronin-player)
+├── anyhow v1.0.105
+├── blake3 v1.8.9
+│   ├── arrayvec v0.7.9
+│   ├── cfg-if v1.0.5
+│   └── constant_time_eq v0.6.2
+├── clap v4.6.10
+│   ├── clap_builder v4.6.10
+│   │   ├── anstream v1.0.1
+│   │   │   ├── anstyle v1.0.15
+│   │   │   ├── anstyle-parse v1.0.1
+│   │   │   │   └── utf8parse v0.2.2
+│   │   │   ├── anstyle-query v1.1.6
+│   │   │   ├── colorchoice v1.0.6
+│   │   │   ├── is_terminal_polyfill v1.70.2
+│   │   │   └── utf8parse v0.2.2
+│   │   ├── anstyle v1.0.15
+│   │   ├── clap_lex v1.1.2
+│   │   └── strsim v0.11.1
+│   └── clap_derive v4.6.9 (proc-macro)
+│       ├── heck v0.5.0
+│       ├── proc-macro2 v1.0.112
+│       │   └── unicode-ident v1.0.27
+│       ├── quote v1.0.47
+│       │   └── proc-macro2 v1.0.112 (*)
+│       └── syn v3.0.11
+│           ├── proc-macro2 v1.0.112 (*)
+│           ├── quote v1.0.47 (*)
+│           └── unicode-ident v1.0.27
+├── glam v0.30.10
+├── image v0.25.10
+│   ├── bytemuck v1.25.2
+│   │   └── bytemuck_derive v1.12.1 (proc-macro)
+│   │       ├── proc-macro2 v1.0.112 (*)
+│   │       ├── quote v1.0.47 (*)
+│   │       └── syn v3.0.11 (*)
+│   ├── byteorder-lite v0.1.0
+│   ├── moxcms v0.8.2
+│   │   ├── num-traits v0.2.19
+│   │   │   └── libm v0.2.16
+│   │   └── pxfm v0.2.4
+│   ├── num-traits v0.2.19 (*)
+│   ├── png v0.18.1
+│   │   ├── bitflags v2.13.2
+│   │   ├── crc32fast v1.5.6
+│   │   │   └── cfg-if v1.0.5
+│   │   ├── fdeflate v0.3.7
+│   │   │   └── simd-adler32 v0.3.10
+│   │   ├── flate2 v1.1.11
+│   │   │   ├── crc32fast v1.5.6 (*)
+│   │   │   └── miniz_oxide v0.9.1
+│   │   │       ├── adler2 v2.0.1
+│   │   │       └── simd-adler32 v0.3.10
+│   │   └── miniz_oxide v0.8.9
+│   │       ├── adler2 v2.0.1
+│   │       └── simd-adler32 v0.3.10
+│   ├── zune-core v0.5.6
+│   └── zune-jpeg v0.5.19
+│       └── zune-core v0.5.6
+├── ronin-audio v1.0.0-rc.1 (./engine/crates/ronin-audio)
+│   ├── anyhow v1.0.105
+│   ├── cpal v0.18.2
+│   │   ├── coreaudio-rs v0.14.2
+│   │   │   ├── bitflags v2.13.2
+│   │   │   ├── libc v0.2.192
+│   │   │   ├── objc2-audio-toolbox v0.3.2
+│   │   │   │   ├── bitflags v2.13.2
+│   │   │   │   ├── libc v0.2.192
+│   │   │   │   ├── objc2 v0.6.5
+│   │   │   │   │   └── objc2-encode v4.1.0
+│   │   │   │   ├── objc2-core-audio v0.3.2
+│   │   │   │   │   ├── objc2 v0.6.5 (*)
+│   │   │   │   │   ├── objc2-core-audio-types v0.3.2
+│   │   │   │   │   │   ├── bitflags v2.13.2
+│   │   │   │   │   │   └── objc2 v0.6.5 (*)
+│   │   │   │   │   ├── objc2-core-foundation v0.3.2
+│   │   │   │   │   │   ├── bitflags v2.13.2
+│   │   │   │   │   │   ├── block2 v0.6.2
+│   │   │   │   │   │   │   └── objc2 v0.6.5 (*)
+│   │   │   │   │   │   ├── dispatch2 v0.3.1
+│   │   │   │   │   │   │   ├── bitflags v2.13.2
+│   │   │   │   │   │   │   └── objc2 v0.6.5 (*)
+│   │   │   │   │   │   ├── libc v0.2.192
+│   │   │   │   │   │   └── objc2 v0.6.5 (*)
+│   │   │   │   │   └── objc2-foundation v0.3.2
+│   │   │   │   │       ├── bitflags v2.13.2
+│   │   │   │   │       ├── objc2 v0.6.5 (*)
+│   │   │   │   │       └── objc2-core-foundation v0.3.2 (*)
+│   │   │   │   ├── objc2-core-audio-types v0.3.2 (*)
+│   │   │   │   ├── objc2-core-foundation v0.3.2 (*)
+│   │   │   │   └── objc2-foundation v0.3.2 (*)
+│   │   │   ├── objc2-core-audio v0.3.2 (*)
+│   │   │   ├── objc2-core-audio-types v0.3.2 (*)
+│   │   │   └── objc2-core-foundation v0.3.2 (*)
+│   │   ├── dasp_sample v0.11.0
+│   │   ├── mach2 v0.6.0
+│   │   ├── objc2 v0.6.5 (*)
+│   │   ├── objc2-audio-toolbox v0.3.2 (*)
+│   │   ├── objc2-core-audio v0.3.2 (*)
+│   │   ├── objc2-core-audio-types v0.3.2 (*)
+│   │   ├── objc2-core-foundation v0.3.2 (*)
+│   │   └── objc2-foundation v0.3.2 (*)
+│   ├── glam v0.30.10
+│   ├── ronin-core v1.0.0-rc.1 (./engine/crates/ronin-core)
+│   │   ├── anyhow v1.0.105
+│   │   ├── blake3 v1.8.9 (*)
+│   │   ├── schemars v1.2.3
+│   │   │   ├── dyn-clone v1.0.20
+│   │   │   ├── ref-cast v1.0.27
+│   │   │   │   └── ref-cast-impl v1.0.27 (proc-macro)
+│   │   │   │       ├── proc-macro2 v1.0.112 (*)
+│   │   │   │       ├── quote v1.0.47 (*)
+│   │   │   │       └── syn v3.0.11 (*)
+│   │   │   ├── schemars_derive v1.2.3 (proc-macro)
+│   │   │   │   ├── proc-macro2 v1.0.112 (*)
+│   │   │   │   ├── quote v1.0.47 (*)
+│   │   │   │   ├── serde_derive_internals v0.30.0
+│   │   │   │   │   ├── proc-macro2 v1.0.112 (*)
+│   │   │   │   │   ├── quote v1.0.47 (*)
+│   │   │   │   │   └── syn v3.0.11 (*)
+│   │   │   │   └── syn v3.0.11 (*)
+│   │   │   ├── serde v1.0.230
+│   │   │   │   ├── serde_core v1.0.230
+│   │   │   │   └── serde_derive v1.0.230 (proc-macro)
+│   │   │   │       ├── proc-macro2 v1.0.112 (*)
+│   │   │   │       ├── quote v1.0.47 (*)
+│   │   │   │       └── syn v3.0.11 (*)
+│   │   │   └── serde_json v1.0.157
+│   │   │       ├── itoa v1.0.19
+│   │   │       ├── memchr v2.8.4
+│   │   │       ├── serde_core v1.0.230
+│   │   │       └── zmij v1.0.23
+│   │   ├── serde v1.0.230 (*)
+│   │   └── serde_json v1.0.157 (*)
+│   ├── ronin-sim v1.0.0-rc.1 (./engine/crates/ronin-sim)
+│   │   ├── anyhow v1.0.105
+│   │   ├── blake3 v1.8.9 (*)
+│   │   ├── glam v0.30.10
+│   │   ├── ronin-assets v1.0.0-rc.1 (./engine/crates/ronin-assets)
+│   │   │   ├── anyhow v1.0.105
+│   │   │   ├── blake3 v1.8.9 (*)
+│   │   │   ├── glam v0.30.10
+│   │   │   ├── ronin-asset v1.0.0 (./crates/ronin-asset)
+│   │   │   │   ├── anyhow v1.0.105
+│   │   │   │   ├── glam v0.30.10
+│   │   │   │   └── serde v1.0.230 (*)
+│   │   │   ├── ronin-asset-io v1.0.0 (./crates/ronin-asset-io)
+│   │   │   │   ├── anyhow v1.0.105
+│   │   │   │   ├── blake3 v1.8.9 (*)
+│   │   │   │   ├── gltf v1.4.1
+│   │   │   │   │   ├── byteorder v1.5.1
+│   │   │   │   │   ├── gltf-json v1.4.1
+│   │   │   │   │   │   ├── gltf-derive v1.4.1 (proc-macro)
+│   │   │   │   │   │   │   ├── inflections v1.1.1
+│   │   │   │   │   │   │   ├── proc-macro2 v1.0.112 (*)
+│   │   │   │   │   │   │   ├── quote v1.0.47 (*)
+│   │   │   │   │   │   │   └── syn v2.0.119
+│   │   │   │   │   │   │       ├── proc-macro2 v1.0.112 (*)
+│   │   │   │   │   │   │       ├── quote v1.0.47 (*)
+│   │   │   │   │   │   │       └── unicode-ident v1.0.27
+│   │   │   │   │   │   ├── serde v1.0.230 (*)
+│   │   │   │   │   │   ├── serde_derive v1.0.230 (proc-macro) (*)
+│   │   │   │   │   │   └── serde_json v1.0.157 (*)
+│   │   │   │   │   ├── lazy_static v1.5.1
+│   │   │   │   │   └── serde_json v1.0.157 (*)
+│   │   │   │   ├── imagesize v0.13.0
+│   │   │   │   ├── ronin-asset v1.0.0 (./crates/ronin-asset) (*)
+│   │   │   │   ├── serde v1.0.230 (*)
+│   │   │   │   └── serde_json v1.0.157 (*)
+│   │   │   ├── ronin-core v1.0.0-rc.1 (./engine/crates/ronin-core) (*)
+│   │   │   ├── serde v1.0.230 (*)
+│   │   │   └── serde_json v1.0.157 (*)
+│   │   ├── ronin-core v1.0.0-rc.1 (./engine/crates/ronin-core) (*)
+│   │   ├── ronin-world v1.0.0-rc.1 (./engine/crates/ronin-world)
+│   │   │   ├── anyhow v1.0.105
+│   │   │   ├── bevy_ecs v0.20.1
+│   │   │   │   ├── arrayvec v0.7.9
+│   │   │   │   ├── bevy_ecs_macros v0.20.1 (proc-macro)
+│   │   │   │   │   ├── bevy_ecs_macro_logic v0.20.1
+│   │   │   │   │   │   ├── bevy_macro_utils v0.20.1
+│   │   │   │   │   │   │   ├── proc-macro2 v1.0.112 (*)
+│   │   │   │   │   │   │   ├── quote v1.0.47 (*)
+│   │   │   │   │   │   │   ├── syn v2.0.119 (*)
+│   │   │   │   │   │   │   └── toml_edit v0.25.22+spec-1.1.0
+│   │   │   │   │   │   │       ├── indexmap v2.15.0
+│   │   │   │   │   │   │       │   ├── equivalent v1.0.3
+│   │   │   │   │   │   │       │   └── hashbrown v0.17.2
+│   │   │   │   │   │   │       ├── toml_datetime v1.1.3+spec-1.1.0
+│   │   │   │   │   │   │       ├── toml_parser v1.1.7+spec-1.1.0
+│   │   │   │   │   │   │       │   └── winnow v1.0.5
+│   │   │   │   │   │   │       └── winnow v1.0.5
+│   │   │   │   │   │   ├── proc-macro2 v1.0.112 (*)
+│   │   │   │   │   │   ├── quote v1.0.47 (*)
+│   │   │   │   │   │   └── syn v2.0.119 (*)
+│   │   │   │   │   ├── bevy_macro_utils v0.20.1 (*)
+│   │   │   │   │   ├── proc-macro2 v1.0.112 (*)
+│   │   │   │   │   ├── quote v1.0.47 (*)
+│   │   │   │   │   └── syn v2.0.119 (*)
+│   │   │   │   ├── bevy_platform v0.20.1
+│   │   │   │   │   ├── foldhash v0.2.0
+│   │   │   │   │   ├── hashbrown v0.16.1
+│   │   │   │   │   │   └── equivalent v1.0.3
+│   │   │   │   │   └── spin v0.12.3
+│   │   │   │   ├── bevy_ptr v0.20.1
+│   │   │   │   ├── bevy_tasks v0.20.1
+│   │   │   │   │   ├── async-task v4.8.0
+│   │   │   │   │   ├── atomic-waker v1.1.2
+│   │   │   │   │   ├── bevy_platform v0.20.1 (*)
+│   │   │   │   │   ├── crossbeam-queue v0.3.14
+│   │   │   │   │   │   └── crossbeam-utils v0.8.23
+│   │   │   │   │   ├── derive_more v2.1.1
+│   │   │   │   │   │   └── derive_more-impl v2.1.1 (proc-macro)
+│   │   │   │   │   │       ├── convert_case v0.10.0
+│   │   │   │   │   │       │   └── unicode-segmentation v1.14.0
+│   │   │   │   │   │       ├── proc-macro2 v1.0.112 (*)
+│   │   │   │   │   │       ├── quote v1.0.47 (*)
+│   │   │   │   │   │       ├── syn v2.0.119 (*)
+│   │   │   │   │   │       └── unicode-xid v0.2.6
+│   │   │   │   │   └── futures-lite v2.7.0
+│   │   │   │   │       ├── futures-core v0.3.34
+│   │   │   │   │       └── pin-project-lite v0.2.19
+│   │   │   │   ├── bevy_utils v0.20.1
+│   │   │   │   │   ├── bevy_platform v0.20.1 (*)
+│   │   │   │   │   ├── disqualified v1.1.0
+│   │   │   │   │   ├── indexmap v2.15.0
+│   │   │   │   │   │   ├── equivalent v1.0.3
+│   │   │   │   │   │   ├── hashbrown v0.17.2
+│   │   │   │   │   │   │   ├── allocator-api2 v0.2.22
+│   │   │   │   │   │   │   ├── equivalent v1.0.3
+│   │   │   │   │   │   │   └── foldhash v0.2.0
+│   │   │   │   │   │   └── serde_core v1.0.230
+│   │   │   │   │   └── thread_local v1.1.10
+│   │   │   │   │       └── cfg-if v1.0.5
+│   │   │   │   ├── bitflags v2.13.2
+│   │   │   │   ├── bumpalo v3.20.4
+│   │   │   │   ├── concurrent-queue v2.5.0
+│   │   │   │   │   └── crossbeam-utils v0.8.23
+│   │   │   │   ├── derive_more v2.1.1 (*)
+│   │   │   │   ├── fixedbitset v0.5.9
+│   │   │   │   ├── indexmap v2.15.0 (*)
+│   │   │   │   ├── log v0.4.35
+│   │   │   │   ├── nonmax v0.5.5
+│   │   │   │   ├── slotmap v1.1.1
+│   │   │   │   ├── smallvec v1.16.7
+│   │   │   │   ├── thiserror v2.0.24
+│   │   │   │   │   └── thiserror-impl v2.0.24 (proc-macro)
+│   │   │   │   │       ├── proc-macro2 v1.0.112 (*)
+│   │   │   │   │       ├── quote v1.0.47 (*)
+│   │   │   │   │       └── syn v3.0.11 (*)
+│   │   │   │   └── variadics_please v2.0.0 (proc-macro)
+│   │   │   │       ├── quote v1.0.47 (*)
+│   │   │   │       └── unsynn v0.3.0
+│   │   │   │           ├── mutants v0.0.3 (proc-macro)
+│   │   │   │           ├── proc-macro2 v1.0.112 (*)
+│   │   │   │           └── rustc-hash v2.1.5
+│   │   │   ├── glam v0.30.10
+│   │   │   ├── ronin-core v1.0.0-rc.1 (./engine/crates/ronin-core) (*)
+│   │   │   ├── schemars v1.2.3 (*)
+│   │   │   ├── serde v1.0.230 (*)
+│   │   │   └── serde_json v1.0.157 (*)
+│   │   ├── schemars v1.2.3 (*)
+│   │   ├── serde v1.0.230 (*)
+│   │   └── serde_json v1.0.157 (*)
+│   ├── serde v1.0.230 (*)
+│   └── serde_json v1.0.157 (*)
+├── ronin-core v1.0.0-rc.1 (./engine/crates/ronin-core) (*)
+├── ronin-game v1.0.0-rc.1 (./engine/crates/ronin-game)
+│   ├── anyhow v1.0.105
+│   ├── blake3 v1.8.9 (*)
+│   ├── glam v0.30.10
+│   ├── ronin-animation v1.0.0-rc.1 (./engine/crates/ronin-animation)
+│   │   ├── anyhow v1.0.105
+│   │   ├── glam v0.30.10
+│   │   ├── ronin-asset v1.0.0 (./crates/ronin-asset) (*)
+│   │   └── serde v1.0.230 (*)
+│   ├── ronin-asset v1.0.0 (./crates/ronin-asset) (*)
+│   ├── ronin-assets v1.0.0-rc.1 (./engine/crates/ronin-assets) (*)
+│   ├── ronin-core v1.0.0-rc.1 (./engine/crates/ronin-core) (*)
+│   ├── ronin-physics v1.0.0-rc.1 (./engine/crates/ronin-physics)
+│   │   ├── anyhow v1.0.105
+│   │   ├── glam v0.30.10
+│   │   ├── rapier3d v0.36.1
+│   │   │   ├── approx v0.5.1
+│   │   │   │   └── num-traits v0.2.19 (*)
+│   │   │   ├── arrayvec v0.7.9
+│   │   │   ├── bitflags v2.13.2
+│   │   │   ├── glamx v0.3.1
+│   │   │   │   ├── approx v0.5.1 (*)
+│   │   │   │   ├── glam v0.33.12
+│   │   │   │   │   ├── approx v0.5.1 (*)
+│   │   │   │   │   └── libm v0.2.16
+│   │   │   │   ├── nalgebra v0.35.0
+│   │   │   │   │   ├── approx v0.5.1 (*)
+│   │   │   │   │   ├── glam v0.33.12 (*)
+│   │   │   │   │   ├── matrixmultiply v0.3.11
+│   │   │   │   │   │   └── rawpointer v0.2.1
+│   │   │   │   │   ├── nalgebra-macros v0.3.0 (proc-macro)
+│   │   │   │   │   │   ├── proc-macro2 v1.0.112 (*)
+│   │   │   │   │   │   ├── quote v1.0.47 (*)
+│   │   │   │   │   │   └── syn v2.0.119 (*)
+│   │   │   │   │   ├── num-complex v0.4.6
+│   │   │   │   │   │   └── num-traits v0.2.19 (*)
+│   │   │   │   │   ├── num-rational v0.4.2
+│   │   │   │   │   │   ├── num-integer v0.1.47
+│   │   │   │   │   │   │   └── num-traits v0.2.19 (*)
+│   │   │   │   │   │   └── num-traits v0.2.19 (*)
+│   │   │   │   │   ├── num-traits v0.2.19 (*)
+│   │   │   │   │   ├── simba v0.10.2
+│   │   │   │   │   │   ├── approx v0.5.1 (*)
+│   │   │   │   │   │   ├── libm v0.2.16
+│   │   │   │   │   │   ├── num-complex v0.4.6 (*)
+│   │   │   │   │   │   ├── num-traits v0.2.19 (*)
+│   │   │   │   │   │   └── wide v1.8.0
+│   │   │   │   │   │       └── bytemuck v1.25.2 (*)
+│   │   │   │   │   └── typenum v1.20.1
+│   │   │   │   ├── num-traits v0.2.19 (*)
+│   │   │   │   └── simba v0.10.2 (*)
+│   │   │   ├── log v0.4.35
+│   │   │   ├── nalgebra v0.35.0 (*)
+│   │   │   ├── num-traits v0.2.19 (*)
+│   │   │   ├── parry3d v0.31.1
+│   │   │   │   ├── approx v0.5.1 (*)
+│   │   │   │   ├── arrayvec v0.7.9
+│   │   │   │   ├── bitflags v2.13.2
+│   │   │   │   ├── downcast-rs v2.0.2
+│   │   │   │   ├── either v1.19.0
+│   │   │   │   ├── ena v0.14.4
+│   │   │   │   │   └── log v0.4.35
+│   │   │   │   ├── foldhash v0.2.0
+│   │   │   │   ├── glamx v0.3.1 (*)
+│   │   │   │   ├── hashbrown v0.17.2 (*)
+│   │   │   │   ├── indexmap v2.15.0 (*)
+│   │   │   │   ├── log v0.4.35
+│   │   │   │   ├── num-derive v0.5.1 (proc-macro)
+│   │   │   │   │   ├── proc-macro2 v1.0.112 (*)
+│   │   │   │   │   ├── quote v1.0.47 (*)
+│   │   │   │   │   └── syn v3.0.11 (*)
+│   │   │   │   ├── num-traits v0.2.19 (*)
+│   │   │   │   ├── ordered-float v5.5.1
+│   │   │   │   │   └── num-traits v0.2.19 (*)
+│   │   │   │   ├── rstar v0.13.1
+│   │   │   │   │   ├── heapless v0.8.0
+│   │   │   │   │   │   ├── hash32 v0.3.1
+│   │   │   │   │   │   │   └── byteorder v1.5.1
+│   │   │   │   │   │   └── stable_deref_trait v1.2.1
+│   │   │   │   │   ├── num-traits v0.2.19 (*)
+│   │   │   │   │   └── smallvec v1.16.7
+│   │   │   │   ├── simba v0.10.2 (*)
+│   │   │   │   ├── slab v0.4.12
+│   │   │   │   ├── smallvec v1.16.7
+│   │   │   │   ├── static_assertions v1.1.0
+│   │   │   │   └── thiserror v2.0.24 (*)
+│   │   │   ├── profiling v1.0.18
+│   │   │   │   └── profiling-procmacros v1.0.18 (proc-macro)
+│   │   │   │       ├── quote v1.0.47 (*)
+│   │   │   │       └── syn v2.0.119 (*)
+│   │   │   ├── simba v0.10.2 (*)
+│   │   │   ├── static_assertions v1.1.0
+│   │   │   ├── thiserror v2.0.24 (*)
+│   │   │   └── wide v1.8.0 (*)
+│   │   ├── serde v1.0.230 (*)
+│   │   └── serde_json v1.0.157 (*)
+│   ├── ronin-project v1.0.0-rc.1 (./engine/crates/ronin-project)
+│   │   ├── anyhow v1.0.105
+│   │   ├── blake3 v1.8.9 (*)
+│   │   ├── ronin-assets v1.0.0-rc.1 (./engine/crates/ronin-assets) (*)
+│   │   ├── ronin-core v1.0.0-rc.1 (./engine/crates/ronin-core) (*)
+│   │   ├── schemars v1.2.3 (*)
+│   │   ├── serde v1.0.230 (*)
+│   │   ├── serde_json v1.0.157 (*)
+│   │   └── toml v1.2.3+spec-1.1.0
+│   │       ├── serde_core v1.0.230
+│   │       ├── serde_spanned v1.1.3
+│   │       │   └── serde_core v1.0.230
+│   │       ├── toml_datetime v1.1.3+spec-1.1.0
+│   │       │   └── serde_core v1.0.230
+│   │       ├── toml_parser v1.1.7+spec-1.1.0
+│   │       │   └── winnow v1.0.5
+│   │       ├── toml_writer v1.2.0+spec-1.1.0
+│   │       └── winnow v1.0.5
+│   ├── ronin-scene v1.0.0-rc.1 (./engine/crates/ronin-scene)
+│   │   ├── anyhow v1.0.105
+│   │   ├── blake3 v1.8.9 (*)
+│   │   ├── glam v0.30.10
+│   │   ├── ronin-assets v1.0.0-rc.1 (./engine/crates/ronin-assets) (*)
+│   │   ├── ronin-core v1.0.0-rc.1 (./engine/crates/ronin-core) (*)
+│   │   ├── ronin-world v1.0.0-rc.1 (./engine/crates/ronin-world) (*)
+│   │   ├── schemars v1.2.3 (*)
+│   │   ├── serde v1.0.230 (*)
+│   │   └── serde_json v1.0.157 (*)
+│   ├── ronin-script v1.0.0-rc.1 (./engine/crates/ronin-script)
+│   │   ├── anyhow v1.0.105
+│   │   ├── blake3 v1.8.9 (*)
+│   │   ├── ronin-core v1.0.0-rc.1 (./engine/crates/ronin-core) (*)
+│   │   ├── rquickjs v0.15.0
+│   │   │   └── rquickjs-core v0.15.0
+│   │   │       ├── hashbrown v0.17.2 (*)
+│   │   │       └── rquickjs-sys v0.15.0
+│   │   ├── rustix v1.1.7
+│   │   │   ├── bitflags v2.13.2
+│   │   │   ├── errno v0.3.15
+│   │   │   │   └── libc v0.2.192
+│   │   │   └── libc v0.2.192
+│   │   ├── serde v1.0.230 (*)
+│   │   ├── serde_json v1.0.157 (*)
+│   │   └── sourcemap v9.3.2
+│   │       ├── base64-simd v0.8.0
+│   │       │   ├── outref v0.5.2
+│   │       │   └── vsimd v0.8.0
+│   │       ├── bitvec v1.1.1
+│   │       │   ├── funty v2.0.0
+│   │       │   ├── radium v0.7.0
+│   │       │   ├── tap v1.0.1
+│   │       │   └── wyz v0.5.1
+│   │       │       └── tap v1.0.1
+│   │       ├── data-encoding v2.11.1
+│   │       ├── debugid v0.8.0
+│   │       │   ├── serde v1.0.230 (*)
+│   │       │   └── uuid v1.30.0
+│   │       ├── if_chain v1.0.3
+│   │       ├── rustc-hash v2.1.5
+│   │       ├── serde v1.0.230 (*)
+│   │       ├── serde_json v1.0.157 (*)
+│   │       ├── unicode-id-start v1.5.0
+│   │       └── url v2.5.9
+│   │           ├── form_urlencoded v1.2.3
+│   │           │   └── percent-encoding v2.3.2
+│   │           ├── idna v1.1.0
+│   │           │   ├── idna_adapter v1.2.2
+│   │           │   │   ├── icu_normalizer v2.4.0
+│   │           │   │   │   ├── icu_collections v2.4.0
+│   │           │   │   │   │   ├── displaydoc v0.2.7 (proc-macro)
+│   │           │   │   │   │   │   ├── proc-macro2 v1.0.112 (*)
+│   │           │   │   │   │   │   ├── quote v1.0.47 (*)
+│   │           │   │   │   │   │   └── syn v3.0.11 (*)
+│   │           │   │   │   │   ├── potential_utf v0.1.6
+│   │           │   │   │   │   │   └── zerovec v0.11.9
+│   │           │   │   │   │   │       ├── yoke v0.8.4
+│   │           │   │   │   │   │       │   ├── stable_deref_trait v1.2.1
+│   │           │   │   │   │   │       │   ├── yoke-derive v0.8.4 (proc-macro)
+│   │           │   │   │   │   │       │   │   ├── proc-macro2 v1.0.112 (*)
+│   │           │   │   │   │   │       │   │   ├── quote v1.0.47 (*)
+│   │           │   │   │   │   │       │   │   ├── syn v3.0.11 (*)
+│   │           │   │   │   │   │       │   │   └── synstructure v0.14.0
+│   │           │   │   │   │   │       │   │       ├── proc-macro2 v1.0.112 (*)
+│   │           │   │   │   │   │       │   │       ├── quote v1.0.47 (*)
+│   │           │   │   │   │   │       │   │       └── syn v3.0.11 (*)
+│   │           │   │   │   │   │       │   └── zerofrom v0.1.8
+│   │           │   │   │   │   │       │       └── zerofrom-derive v0.1.8 (proc-macro)
+│   │           │   │   │   │   │       │           ├── proc-macro2 v1.0.112 (*)
+│   │           │   │   │   │   │       │           ├── quote v1.0.47 (*)
+│   │           │   │   │   │   │       │           ├── syn v3.0.11 (*)
+│   │           │   │   │   │   │       │           └── synstructure v0.14.0 (*)
+│   │           │   │   │   │   │       ├── zerofrom v0.1.8 (*)
+│   │           │   │   │   │   │       └── zerovec-derive v0.11.7 (proc-macro)
+│   │           │   │   │   │   │           ├── proc-macro2 v1.0.112 (*)
+│   │           │   │   │   │   │           ├── quote v1.0.47 (*)
+│   │           │   │   │   │   │           └── syn v3.0.11 (*)
+│   │           │   │   │   │   ├── utf8_iter v1.1.0
+│   │           │   │   │   │   │   └── utf_types v1.0.0
+│   │           │   │   │   │   ├── yoke v0.8.4 (*)
+│   │           │   │   │   │   ├── zerofrom v0.1.8 (*)
+│   │           │   │   │   │   └── zerovec v0.11.9 (*)
+│   │           │   │   │   ├── icu_normalizer_data v2.4.0
+│   │           │   │   │   ├── icu_provider v2.4.0
+│   │           │   │   │   │   ├── displaydoc v0.2.7 (proc-macro) (*)
+│   │           │   │   │   │   ├── icu_locale_core v2.4.0
+│   │           │   │   │   │   │   ├── displaydoc v0.2.7 (proc-macro) (*)
+│   │           │   │   │   │   │   ├── litemap v0.8.3
+│   │           │   │   │   │   │   ├── tinystr v0.8.5
+│   │           │   │   │   │   │   │   ├── displaydoc v0.2.7 (proc-macro) (*)
+│   │           │   │   │   │   │   │   └── zerovec v0.11.9 (*)
+│   │           │   │   │   │   │   ├── writeable v0.6.4
+│   │           │   │   │   │   │   └── zerovec v0.11.9 (*)
+│   │           │   │   │   │   ├── writeable v0.6.4
+│   │           │   │   │   │   ├── yoke v0.8.4 (*)
+│   │           │   │   │   │   ├── zerofrom v0.1.8 (*)
+│   │           │   │   │   │   ├── zerotrie v0.2.5
+│   │           │   │   │   │   │   ├── displaydoc v0.2.7 (proc-macro) (*)
+│   │           │   │   │   │   │   ├── yoke v0.8.4 (*)
+│   │           │   │   │   │   │   └── zerofrom v0.1.8 (*)
+│   │           │   │   │   │   └── zerovec v0.11.9 (*)
+│   │           │   │   │   ├── smallvec v1.16.7
+│   │           │   │   │   └── zerovec v0.11.9 (*)
+│   │           │   │   └── icu_properties v2.4.0
+│   │           │   │       ├── displaydoc v0.2.7 (proc-macro) (*)
+│   │           │   │       ├── icu_collections v2.4.0 (*)
+│   │           │   │       ├── icu_locale_core v2.4.0 (*)
+│   │           │   │       ├── icu_properties_data v2.4.0
+│   │           │   │       ├── icu_provider v2.4.0 (*)
+│   │           │   │       ├── zerotrie v0.2.5 (*)
+│   │           │   │       └── zerovec v0.11.9 (*)
+│   │           │   ├── smallvec v1.16.7
+│   │           │   └── utf8_iter v1.1.0 (*)
+│   │           └── percent-encoding v2.3.2
+│   ├── ronin-sim v1.0.0-rc.1 (./engine/crates/ronin-sim) (*)
+│   ├── ronin-world v1.0.0-rc.1 (./engine/crates/ronin-world) (*)
+│   ├── schemars v1.2.3 (*)
+│   ├── serde v1.0.230 (*)
+│   └── serde_json v1.0.157 (*)
+├── ronin-platform v1.0.0-rc.1 (./engine/crates/ronin-platform)
+│   ├── anyhow v1.0.105
+│   ├── gilrs v0.11.2
+│   │   ├── fnv v1.0.7
+│   │   ├── gilrs-core v0.6.8
+│   │   │   ├── log v0.4.35
+│   │   │   ├── objc2-core-foundation v0.3.2 (*)
+│   │   │   ├── objc2-io-kit v0.3.2
+│   │   │   │   ├── bitflags v2.13.2
+│   │   │   │   ├── libc v0.2.192
+│   │   │   │   └── objc2-core-foundation v0.3.2 (*)
+│   │   │   ├── uuid v1.30.0
+│   │   │   └── vec_map v0.8.2
+│   │   ├── log v0.4.35
+│   │   ├── uuid v1.30.0
+│   │   └── vec_map v0.8.2
+│   ├── glam v0.30.10
+│   ├── pollster v1.0.1
+│   ├── ronin-core v1.0.0-rc.1 (./engine/crates/ronin-core) (*)
+│   ├── ronin-render v1.0.0-rc.1 (./engine/crates/ronin-render)
+│   │   ├── anyhow v1.0.105
+│   │   ├── blake3 v1.8.9 (*)
+│   │   ├── bytemuck v1.25.2 (*)
+│   │   ├── glam v0.30.10
+│   │   ├── image v0.25.10 (*)
+│   │   ├── pollster v1.0.1
+│   │   ├── ronin-animation v1.0.0-rc.1 (./engine/crates/ronin-animation) (*)
+│   │   ├── ronin-asset v1.0.0 (./crates/ronin-asset) (*)
+│   │   ├── ronin-assets v1.0.0-rc.1 (./engine/crates/ronin-assets) (*)
+│   │   ├── ronin-core v1.0.0-rc.1 (./engine/crates/ronin-core) (*)
+│   │   ├── ronin-game v1.0.0-rc.1 (./engine/crates/ronin-game) (*)
+│   │   ├── ronin-world v1.0.0-rc.1 (./engine/crates/ronin-world) (*)
+│   │   ├── serde v1.0.230 (*)
+│   │   ├── serde_json v1.0.157 (*)
+│   │   └── wgpu v30.0.2
+│   │       ├── arrayvec v0.7.9
+│   │       ├── bitflags v2.13.2
+│   │       ├── bytemuck v1.25.2 (*)
+│   │       ├── cfg-if v1.0.5
+│   │       ├── document-features v0.2.12 (proc-macro)
+│   │       │   └── litrs v1.1.0
+│   │       ├── hashbrown v0.17.2 (*)
+│   │       ├── log v0.4.35
+│   │       ├── profiling v1.0.18 (*)
+│   │       ├── raw-window-handle v0.6.2
+│   │       ├── smallvec v1.16.7
+│   │       ├── static_assertions v1.1.0
+│   │       ├── wgpu-core v30.0.2
+│   │       │   ├── arrayvec v0.7.9
+│   │       │   ├── bit-set v0.10.0
+│   │       │   │   └── bit-vec v0.9.1
+│   │       │   ├── bit-vec v0.9.1
+│   │       │   ├── bitflags v2.13.2
+│   │       │   ├── bytemuck v1.25.2 (*)
+│   │       │   ├── document-features v0.2.12 (proc-macro) (*)
+│   │       │   ├── hashbrown v0.17.2 (*)
+│   │       │   ├── indexmap v2.15.0 (*)
+│   │       │   ├── log v0.4.35
+│   │       │   ├── naga v30.0.2
+│   │       │   │   ├── arrayvec v0.7.9
+│   │       │   │   ├── bit-set v0.10.0 (*)
+│   │       │   │   ├── bitflags v2.13.2
+│   │       │   │   ├── cfg-if v1.0.5
+│   │       │   │   ├── codespan-reporting v0.13.1
+│   │       │   │   │   └── unicode-width v0.2.3
+│   │       │   │   ├── half v2.7.1
+│   │       │   │   │   ├── cfg-if v1.0.5
+│   │       │   │   │   ├── num-traits v0.2.19 (*)
+│   │       │   │   │   └── zerocopy v0.8.66
+│   │       │   │   │       └── zerocopy-derive v0.8.66 (proc-macro)
+│   │       │   │   │           ├── proc-macro2 v1.0.112 (*)
+│   │       │   │   │           ├── quote v1.0.47 (*)
+│   │       │   │   │           └── syn v2.0.119 (*)
+│   │       │   │   ├── hashbrown v0.17.2 (*)
+│   │       │   │   ├── indexmap v2.15.0 (*)
+│   │       │   │   ├── libm v0.2.16
+│   │       │   │   ├── log v0.4.35
+│   │       │   │   ├── naga-types v30.0.2
+│   │       │   │   │   ├── hashbrown v0.17.2 (*)
+│   │       │   │   │   ├── indexmap v2.15.0 (*)
+│   │       │   │   │   ├── rustc-hash v1.1.0
+│   │       │   │   │   └── thiserror v2.0.24 (*)
+│   │       │   │   ├── num-traits v0.2.19 (*)
+│   │       │   │   ├── once_cell v1.21.4
+│   │       │   │   ├── rustc-hash v1.1.0
+│   │       │   │   ├── thiserror v2.0.24 (*)
+│   │       │   │   └── unicode-ident v1.0.27
+│   │       │   ├── naga-types v30.0.2 (*)
+│   │       │   ├── once_cell v1.21.4
+│   │       │   ├── parking_lot v0.12.5
+│   │       │   │   ├── lock_api v0.4.14
+│   │       │   │   │   └── scopeguard v1.2.0
+│   │       │   │   └── parking_lot_core v0.9.12
+│   │       │   │       ├── cfg-if v1.0.5
+│   │       │   │       ├── libc v0.2.192
+│   │       │   │       └── smallvec v1.16.7
+│   │       │   ├── profiling v1.0.18 (*)
+│   │       │   ├── raw-window-handle v0.6.2
+│   │       │   ├── rustc-hash v1.1.0
+│   │       │   ├── smallvec v1.16.7
+│   │       │   ├── thiserror v2.0.24 (*)
+│   │       │   ├── wgpu-core-deps-apple v30.0.2
+│   │       │   │   └── wgpu-hal v30.0.2
+│   │       │   │       ├── arrayvec v0.7.9
+│   │       │   │       ├── bitflags v2.13.2
+│   │       │   │       ├── block2 v0.6.2 (*)
+│   │       │   │       ├── bytemuck v1.25.2 (*)
+│   │       │   │       ├── cfg-if v1.0.5
+│   │       │   │       ├── hashbrown v0.17.2 (*)
+│   │       │   │       ├── libloading v0.8.9
+│   │       │   │       │   └── cfg-if v1.0.5
+│   │       │   │       ├── log v0.4.35
+│   │       │   │       ├── naga v30.0.2 (*)
+│   │       │   │       ├── naga-types v30.0.2 (*)
+│   │       │   │       ├── objc2 v0.6.5 (*)
+│   │       │   │       ├── objc2-core-foundation v0.3.2 (*)
+│   │       │   │       ├── objc2-core-graphics v0.3.2
+│   │       │   │       │   ├── objc2 v0.6.5 (*)
+│   │       │   │       │   └── objc2-core-foundation v0.3.2 (*)
+│   │       │   │       ├── objc2-foundation v0.3.2 (*)
+│   │       │   │       ├── objc2-metal v0.3.2
+│   │       │   │       │   ├── bitflags v2.13.2
+│   │       │   │       │   ├── block2 v0.6.2 (*)
+│   │       │   │       │   ├── objc2 v0.6.5 (*)
+│   │       │   │       │   └── objc2-foundation v0.3.2 (*)
+│   │       │   │       ├── objc2-quartz-core v0.3.2
+│   │       │   │       │   ├── bitflags v2.13.2
+│   │       │   │       │   ├── objc2 v0.6.5 (*)
+│   │       │   │       │   ├── objc2-core-foundation v0.3.2 (*)
+│   │       │   │       │   ├── objc2-core-graphics v0.3.2 (*)
+│   │       │   │       │   ├── objc2-foundation v0.3.2 (*)
+│   │       │   │       │   └── objc2-metal v0.3.2 (*)
+│   │       │   │       ├── parking_lot v0.12.5 (*)
+│   │       │   │       ├── profiling v1.0.18 (*)
+│   │       │   │       ├── raw-window-handle v0.6.2
+│   │       │   │       ├── raw-window-metal v1.1.0
+│   │       │   │       │   ├── objc2 v0.6.5 (*)
+│   │       │   │       │   ├── objc2-core-foundation v0.3.2 (*)
+│   │       │   │       │   ├── objc2-foundation v0.3.2 (*)
+│   │       │   │       │   └── objc2-quartz-core v0.3.2 (*)
+│   │       │   │       ├── smallvec v1.16.7
+│   │       │   │       ├── static_assertions v1.1.0
+│   │       │   │       ├── thiserror v2.0.24 (*)
+│   │       │   │       ├── wgpu-naga-bridge v30.0.2
+│   │       │   │       │   ├── naga v30.0.2 (*)
+│   │       │   │       │   └── wgpu-types v30.0.2
+│   │       │   │       │       ├── bitflags v2.13.2
+│   │       │   │       │       ├── bytemuck v1.25.2 (*)
+│   │       │   │       │       ├── log v0.4.35
+│   │       │   │       │       ├── naga-types v30.0.2 (*)
+│   │       │   │       │       ├── raw-window-handle v0.6.2
+│   │       │   │       │       └── static_assertions v1.1.0
+│   │       │   │       └── wgpu-types v30.0.2 (*)
+│   │       │   ├── wgpu-hal v30.0.2 (*)
+│   │       │   ├── wgpu-naga-bridge v30.0.2 (*)
+│   │       │   └── wgpu-types v30.0.2 (*)
+│   │       ├── wgpu-hal v30.0.2 (*)
+│   │       └── wgpu-types v30.0.2 (*)
+│   ├── serde_json v1.0.157 (*)
+│   ├── wgpu v30.0.2 (*)
+│   └── winit v0.30.13
+│       ├── bitflags v2.13.2
+│       ├── block2 v0.5.1
+│       │   └── objc2 v0.5.3
+│       │       ├── objc-sys v0.3.5
+│       │       └── objc2-encode v4.1.0
+│       ├── core-foundation v0.9.4
+│       │   ├── core-foundation-sys v0.8.7
+│       │   └── libc v0.2.192
+│       ├── core-graphics v0.23.2
+│       │   ├── bitflags v1.3.2
+│       │   ├── core-foundation v0.9.4 (*)
+│       │   ├── core-graphics-types v0.1.3
+│       │   │   ├── bitflags v1.3.2
+│       │   │   ├── core-foundation v0.9.4 (*)
+│       │   │   └── libc v0.2.192
+│       │   ├── foreign-types v0.5.0
+│       │   │   ├── foreign-types-macros v0.2.4 (proc-macro)
+│       │   │   │   ├── proc-macro2 v1.0.112 (*)
+│       │   │   │   ├── quote v1.0.47 (*)
+│       │   │   │   └── syn v3.0.11 (*)
+│       │   │   └── foreign-types-shared v0.3.1
+│       │   └── libc v0.2.192
+│       ├── cursor-icon v1.2.0
+│       ├── dpi v0.1.2
+│       ├── objc2 v0.5.3 (*)
+│       ├── objc2-app-kit v0.2.2
+│       │   ├── bitflags v2.13.2
+│       │   ├── objc2 v0.5.3 (*)
+│       │   └── objc2-foundation v0.2.2
+│       │       ├── bitflags v2.13.2
+│       │       ├── block2 v0.5.1 (*)
+│       │       ├── dispatch v0.2.0
+│       │       └── objc2 v0.5.3 (*)
+│       ├── objc2-foundation v0.2.2 (*)
+│       ├── raw-window-handle v0.6.2
+│       ├── smol_str v0.2.2
+│       └── tracing v0.1.45
+│           ├── pin-project-lite v0.2.19
+│           └── tracing-core v0.1.37
+├── ronin-project v1.0.0-rc.1 (./engine/crates/ronin-project) (*)
+├── ronin-render v1.0.0-rc.1 (./engine/crates/ronin-render) (*)
+├── ronin-replay v1.0.0-rc.1 (./engine/crates/ronin-replay)
+│   ├── anyhow v1.0.105
+│   ├── blake3 v1.8.9 (*)
+│   ├── ronin-core v1.0.0-rc.1 (./engine/crates/ronin-core) (*)
+│   ├── ronin-game v1.0.0-rc.1 (./engine/crates/ronin-game) (*)
+│   ├── ronin-project v1.0.0-rc.1 (./engine/crates/ronin-project) (*)
+│   ├── schemars v1.2.3 (*)
+│   ├── serde v1.0.230 (*)
+│   ├── serde_json v1.0.157 (*)
+│   └── tempfile v3.27.0
+│       ├── fastrand v2.5.0
+│       ├── getrandom v0.4.4
+│       │   ├── cfg-if v1.0.5
+│       │   └── libc v0.2.192
+│       ├── once_cell v1.21.4
+│       └── rustix v1.1.7 (*)
+├── ronin-sim v1.0.0-rc.1 (./engine/crates/ronin-sim) (*)
+├── ronin-ui v1.0.0-rc.1 (./engine/crates/ronin-ui)
+│   ├── ab_glyph v0.2.33
+│   │   ├── ab_glyph_rasterizer v0.1.10
+│   │   └── owned_ttf_parser v0.25.3
+│   │       └── ttf-parser v0.25.1
+│   ├── anyhow v1.0.105
+│   ├── epaint_default_fonts v0.38.1
+│   ├── image v0.25.10 (*)
+│   ├── ronin-game v1.0.0-rc.1 (./engine/crates/ronin-game) (*)
+│   ├── serde v1.0.230 (*)
+│   └── serde_json v1.0.157 (*)
+├── ronin-world v1.0.0-rc.1 (./engine/crates/ronin-world) (*)
+├── serde v1.0.230 (*)
+└── serde_json v1.0.157 (*)
+
+
+exit status: 0 117.967666ms
+

@@ -1,0 +1,195 @@
+{
+  "cancellation_probe": true,
+  "cli_reconnected": true,
+  "concurrency": {
+    "accepted": 1,
+    "conflict": "E_REVISION_CONFLICT",
+    "consistent_read": true,
+    "writers": 2
+  },
+  "expired_session_rejected": true,
+  "ok": true,
+  "parity": {
+    "asset": "rev_7ddf5733e0cbd10d30a0038b47529afab2bb591650a9ea03d2dd7992458c0055",
+    "capture": {
+      "height": 180,
+      "pixels": "e50d8b2125dbe798e18ea4752017d120e3ae1f503b68df3d2992d2844cd758a2",
+      "width": 320
+    },
+    "changed": [
+      {
+        "after": "97db5f9d165686b1933aa3985de608fa786c549f6f8d144a1ed45e7603e02fa0",
+        "before": "b2e25b322c562bef7aa7835cf259a0ea7edbaa3fc62cf855b6ab982e107193ea",
+        "path": "assets/manifest.json"
+      },
+      {
+        "after": "75231009a8e904febcfb34b03409e958a8f98b2e34487cdd4ab5c070c8f00bbe",
+        "before": "3a5536af0188af15e30b6af235a5c7506fab25460259fad0119d373be26bedf0",
+        "path": "assets/runtime/narrow/model.glb"
+      },
+      {
+        "after": "42afa463cbf5ac0fd0a6de5f5adc6a8d5016aff49da756f1f32375fa2afa2199",
+        "before": "f401c69f7f7a48d9a03b29f50b18ccdac657c189187426355713d29f1f3ff85e",
+        "path": "assets/runtime/narrow/model.ronin.json"
+      },
+      {
+        "after": "eebde8aa9d724212d3cd83a0e328cb89cfdee45ea3682a58fa91ab645c444992",
+        "before": "bf7e0e0e362e3f289fcc89d079add5b092aeedb9acb4e84a9da13849257a839c",
+        "path": "assets/source/narrow.forge.json"
+      }
+    ],
+    "errors": [
+      "E_LIMIT",
+      "E_PROJECT",
+      "E_INPUT",
+      "E_BIND",
+      "E_IDEMPOTENCY",
+      "E_REVISION_CONFLICT",
+      "E_LIMIT"
+    ],
+    "events": [
+      {
+        "cursor": 1,
+        "events": [
+          "key_collected"
+        ],
+        "position": [
+          -7.824852946214378e-05,
+          5.960464477539063e-08,
+          2.8491432666778564
+        ],
+        "tick": 24
+      },
+      {
+        "cursor": 2,
+        "events": [
+          "gate_opened"
+        ],
+        "position": [
+          -0.00021424230362754315,
+          5.960464477539063e-08,
+          1.049320936203003
+        ],
+        "tick": 62
+      },
+      {
+        "cursor": 3,
+        "events": [
+          "gate_crossed"
+        ],
+        "position": [
+          0.00012661688379012048,
+          0.0,
+          -0.5498512983322144
+        ],
+        "tick": 157
+      },
+      {
+        "cursor": 4,
+        "events": [
+          "seal_collected"
+        ],
+        "position": [
+          0.00021090226073283702,
+          5.960464477539063e-08,
+          -4.947860240936279
+        ],
+        "tick": 248
+      },
+      {
+        "cursor": 5,
+        "events": [
+          "victory"
+        ],
+        "position": [
+          2.9502243995666504,
+          0.0,
+          -4.947813987731934
+        ],
+        "tick": 322
+      }
+    ],
+    "revision": "d5e1c3b2e765f866fc08a99e9909fc9b7f400f6b58c1b7b03213f3c6210792a5",
+    "state": {
+      "clear_width_m": 0.8999999761581421,
+      "clips": {
+        "gate_frame": [
+          "open",
+          62
+        ],
+        "reward_chest": [
+          "open",
+          248
+        ]
+      },
+      "contacts": [
+        "ground/surface"
+      ],
+      "crossing": true,
+      "custom_flags": {},
+      "digest": "e7b3b4bedbf98c62d049d2d398cecd5ab870102e40de6396ec34cee2550b23df",
+      "event_data": {},
+      "events": [],
+      "flags": {
+        "chest_open": true,
+        "crossed": true,
+        "gate_open": true,
+        "key_taken": true,
+        "victory": true
+      },
+      "gate_ticks": 60,
+      "grounded": true,
+      "inventory": {
+        "key": 0,
+        "seal": 0
+      },
+      "items": {},
+      "lid_ticks": 60,
+      "locomotion": {
+        "cursor": 0,
+        "fade": 0
+      },
+      "objective": null,
+      "pitch": 0.0,
+      "position": [
+        2.9502243995666504,
+        0.0,
+        -4.947813987731934
+      ],
+      "revision": "8a5621eacd85a3766779eb18d67ca4faaf395f6ca78fb8a18a286eb549712fac",
+      "scene": "narrow_gate",
+      "script_state": {},
+      "target": null,
+      "tick": 360,
+      "vertical_velocity": 0.0,
+      "walking": false,
+      "yaw": 0.0
+    }
+  },
+  "protocol": "2025-11-25",
+  "read_only": [
+    "mcp",
+    "rpc"
+  ],
+  "stale_session_rejected": true,
+  "tools": [
+    "ronin_apply",
+    "ronin_build",
+    "ronin_capabilities",
+    "ronin_capture",
+    "ronin_check",
+    "ronin_forge",
+    "ronin_help",
+    "ronin_input",
+    "ronin_observe",
+    "ronin_plan",
+    "ronin_profile",
+    "ronin_project",
+    "ronin_query",
+    "ronin_replay",
+    "ronin_session",
+    "ronin_step",
+    "ronin_test"
+  ],
+  "unverified": []
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "revision": 35,
+  "phase": "engine",
+  "milestone": "E17",
+  "status": "completed",
+  "forge_root": ".",
+  "engine_root": "engine",
+  "last_verified": {
+    "milestone": "E17",
+    "input_hash": "af36dfb7b4921585608ccdc87341e0d150a08e003751210009239a376a9ee268",
+    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask test-docs && cargo test --locked -p ronin-sim --no-default-features && cargo xtask verify-forge && cargo xtask verify-schemas && cargo xtask test-headless && cargo xtask test-agent && cargo xtask test-replay && cargo xtask test-render && cargo xtask package-smoke && cargo tree --locked -p ronin-player -e normal --no-default-features --features desktop,script",
+    "evidence": ".ronin/evidence/E17/run-ok9ZL1/summary.json",
+    "digest": "0ae171fcb703aedbb673a8fdd5d510a85b91e4b09271bb647164e61862d65ddd"
+  },
+  "handoff": {
+    "milestone": "F1-F6",
+    "input_hash": "6f179a6208b21bb03ea44cdd05f866675f0ac85e176fe95e99b7ae1ba84fbf5e",
+    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo build --locked --workspace && cargo xtask fixtures && cargo xtask check-schemas && cargo xtask demo helmet && cargo xtask demo chest && cargo xtask verify-assets && cargo xtask verify-consumer && cargo xtask package-smoke && cargo test --locked --manifest-path integrations/consumer-rust/Cargo.toml --no-default-features --features runtime && cargo test --locked --manifest-path integrations/consumer-rust/Cargo.toml --no-default-features --features authoring && cargo tree --locked --manifest-path integrations/consumer-rust/Cargo.toml --no-default-features --features runtime -e normal",
+    "evidence": ".ronin/evidence/forge-handoff.json",
+    "digest": "8e65d2015e759eaa10b7d34a56e4e1879cd9ae549b29afaebd73e1b1ad1081d3"
+  },
+  "next_action": "Candidato local entregue. Conservar os pacotes e as provas para futuras verificações",
+  "blocked_checks": [
+    "Execução nativa em Linux e Windows não verificada"
+  ]
+}

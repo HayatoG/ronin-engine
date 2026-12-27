@@ -1,0 +1,517 @@
+{
+  "after": {
+    "allocations": 396,
+    "backend": "Metal",
+    "buffer_allocations": 384,
+    "buffer_reuses": 691,
+    "device": "Apple M4",
+    "device_lost": false,
+    "device_type": "IntegratedGpu",
+    "draw_calls": 353,
+    "driver": "",
+    "driver_info": "",
+    "estimated_bytes": 24436584,
+    "frames": 4,
+    "instances": 498,
+    "recoveries": 0,
+    "reuses": 2472,
+    "shadow_resolution": 2048,
+    "texture_allocations": 12,
+    "texture_decodes": 0,
+    "texture_reuses": 1781,
+    "triangles": 15498
+  },
+  "backend": "Metal",
+  "before": {
+    "allocations": 396,
+    "backend": "Metal",
+    "buffer_allocations": 384,
+    "buffer_reuses": 161,
+    "device": "Apple M4",
+    "device_lost": false,
+    "device_type": "IntegratedGpu",
+    "draw_calls": 353,
+    "driver": "",
+    "driver_info": "",
+    "estimated_bytes": 24436584,
+    "frames": 3,
+    "instances": 498,
+    "recoveries": 0,
+    "reuses": 1058,
+    "shadow_resolution": 2048,
+    "texture_allocations": 12,
+    "texture_decodes": 0,
+    "texture_reuses": 897,
+    "triangles": 15498
+  },
+  "occlusion": {
+    "expected_depth": 0.05957680940628052,
+    "revealed": {
+      "0": 48817,
+      "2": 784
+    },
+    "sampled_depth": 0.05957680940628052,
+    "wall": {
+      "0": 48817,
+      "1": 784
+    }
+  },
+  "ok": true,
+  "orthographic": {
+    "buffers_blake3": {
+      "color": "b8960af99a45e1fd2d6320e7ffa739a50c66f737fc37e89825cea8c9efd576c0",
+      "depth": "215687b4862f071fd54dbd8593e6cf1d6f55eb674657da3f60d0e7c2374e1ddf",
+      "ids": "63cf9ecab79034c1bd4434cf89ad1cd780bdad7b2dc32d0bd46b2ebc27c882df"
+    },
+    "camera": {
+      "eye": [
+        7.800000190734863,
+        14.0,
+        9.0
+      ],
+      "far_m": 100.0,
+      "near_m": 0.04500000178813934,
+      "orthographic": true,
+      "target": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "view_projection_columns": [
+        0.06336178630590439,
+        -0.06511647254228592,
+        -0.004130982328206301,
+        0.0,
+        0.0,
+        0.09590963274240494,
+        -0.007414583116769791,
+        0.0,
+        -0.04942220076918602,
+        -0.08348264545202255,
+        -0.005296131130307913,
+        0.0,
+        -0.04942215234041214,
+        -0.0834825411438942,
+        0.18324080109596252,
+        1.0
+      ]
+    },
+    "culled": 39,
+    "depth_encoding": "device_z_0_to_1_f32le",
+    "entities": {
+      "11185642": "player",
+      "1302723": "altar",
+      "15262348": "gate_frame",
+      "16260076": "reward_chest",
+      "2854655": "key",
+      "4428905": "garden",
+      "5465911": "wall_right",
+      "6983226": "wall_left",
+      "909837": "ground"
+    },
+    "height": 540,
+    "id_encoding": "rgb_le_u24_zero_is_background",
+    "origin": "top_left",
+    "pixels": {
+      "0": 182071,
+      "11185642": 1016,
+      "1302723": 1029,
+      "15262348": 3112,
+      "16260076": 1809,
+      "2854655": 173,
+      "4428905": 192685,
+      "5465911": 8488,
+      "6983226": 14298,
+      "909837": 113719
+    },
+    "rect_encoding": "xywh_pixels_top_left",
+    "renderer": {
+      "allocations": 422,
+      "backend": "Metal",
+      "buffer_allocations": 410,
+      "buffer_reuses": 1192,
+      "device": "Apple M4",
+      "device_lost": false,
+      "device_type": "IntegratedGpu",
+      "draw_calls": 351,
+      "driver": "",
+      "driver_info": "",
+      "estimated_bytes": 24470904,
+      "frames": 5,
+      "instances": 555,
+      "recoveries": 0,
+      "reuses": 3852,
+      "shadow_resolution": 2048,
+      "texture_allocations": 12,
+      "texture_decodes": 0,
+      "texture_reuses": 2660,
+      "triangles": 17190
+    },
+    "schema_version": 1,
+    "shadows": true,
+    "tick": 0,
+    "visibility": {
+      "altar": {
+        "entity": "altar",
+        "fraction": 0.0019849537037037036,
+        "id": 1302723,
+        "pixels": 1029,
+        "rect": [
+          651,
+          149,
+          47,
+          70
+        ],
+        "visible": true
+      },
+      "garden": {
+        "entity": "garden",
+        "fraction": 0.37169174382716047,
+        "id": 4428905,
+        "pixels": 192685,
+        "rect": [
+          20,
+          0,
+          940,
+          540
+        ],
+        "visible": true
+      },
+      "gate_frame": {
+        "entity": "gate_frame",
+        "fraction": 0.006003086419753087,
+        "id": 15262348,
+        "pixels": 3112,
+        "rect": [
+          426,
+          214,
+          48,
+          99
+        ],
+        "visible": true
+      },
+      "ground": {
+        "entity": "ground",
+        "fraction": 0.2193653549382716,
+        "id": 909837,
+        "pixels": 113719,
+        "rect": [
+          176,
+          0,
+          603,
+          475
+        ],
+        "visible": true
+      },
+      "key": {
+        "entity": "key",
+        "fraction": 0.00033371913580246916,
+        "id": 2854655,
+        "pixels": 173,
+        "rect": [
+          402,
+          302,
+          13,
+          24
+        ],
+        "visible": true
+      },
+      "player": {
+        "entity": "player",
+        "fraction": 0.0019598765432098765,
+        "id": 11185642,
+        "pixels": 1016,
+        "rect": [
+          344,
+          332,
+          30,
+          55
+        ],
+        "visible": true
+      },
+      "reward_chest": {
+        "entity": "reward_chest",
+        "fraction": 0.0034895833333333333,
+        "id": 16260076,
+        "pixels": 1809,
+        "rect": [
+          571,
+          122,
+          55,
+          53
+        ],
+        "visible": true
+      },
+      "wall_left": {
+        "entity": "wall_left",
+        "fraction": 0.02758101851851852,
+        "id": 6983226,
+        "pixels": 14298,
+        "rect": [
+          264,
+          110,
+          183,
+          172
+        ],
+        "visible": true
+      },
+      "wall_right": {
+        "entity": "wall_right",
+        "fraction": 0.016373456790123458,
+        "id": 5465911,
+        "pixels": 8488,
+        "rect": [
+          466,
+          227,
+          183,
+          124
+        ],
+        "visible": true
+      }
+    },
+    "visible_entities": [
+      "ground",
+      "altar",
+      "key",
+      "garden",
+      "wall_right",
+      "wall_left",
+      "player",
+      "gate_frame",
+      "reward_chest"
+    ],
+    "visible_ids": [
+      909837,
+      1302723,
+      2854655,
+      4428905,
+      5465911,
+      6983226,
+      11185642,
+      15262348,
+      16260076
+    ],
+    "width": 960
+  },
+  "perspective": {
+    "buffers_blake3": {
+      "color": "00117d9320b6cae3a43a228be58f6b51c71909ec973042af8052fc5ec4aa213a",
+      "depth": "934d02fcdf694dcca3733e28a7064b0049e681d1bfa162634f28fd2e29d14c51",
+      "ids": "32fbde628d10f9556b6951b37b8a2bff8bf2891d4f48dd284ff5e8138b49489b"
+    },
+    "camera": {
+      "eye": [
+        1.46999990940094,
+        2.3600001335144043,
+        7.559999942779541
+      ],
+      "far_m": 100.0,
+      "near_m": 0.04500000178813934,
+      "orthographic": false,
+      "target": [
+        0.7599999904632568,
+        1.0399999618530273,
+        3.0999999046325684
+      ],
+      "view_projection_columns": [
+        1.1389544010162354,
+        -0.09042967110872269,
+        -0.1509675234556198,
+        -0.15089960396289825,
+        0.0,
+        1.9679651260375977,
+        -0.2806720733642578,
+        -0.28054580092430115,
+        -0.18131333589553833,
+        -0.568051278591156,
+        -0.9483314156532288,
+        -0.9479047060012817,
+        -0.3035340905189514,
+        -0.21699823439121246,
+        8.008673667907715,
+        8.050069808959961
+      ]
+    },
+    "culled": 96,
+    "depth_encoding": "device_z_0_to_1_f32le",
+    "entities": {
+      "11185642": "player",
+      "1302723": "altar",
+      "15262348": "gate_frame",
+      "16260076": "reward_chest",
+      "2854655": "key",
+      "4428905": "garden",
+      "5465911": "wall_right",
+      "6983226": "wall_left",
+      "909837": "ground"
+    },
+    "height": 540,
+    "id_encoding": "rgb_le_u24_zero_is_background",
+    "origin": "top_left",
+    "pixels": {
+      "0": 23303,
+      "11185642": 15761,
+      "15262348": 17861,
+      "2854655": 1101,
+      "4428905": 68047,
+      "5465911": 96972,
+      "6983226": 60079,
+      "909837": 235276
+    },
+    "rect_encoding": "xywh_pixels_top_left",
+    "renderer": {
+      "allocations": 396,
+      "backend": "Metal",
+      "buffer_allocations": 384,
+      "buffer_reuses": 161,
+      "device": "Apple M4",
+      "device_lost": false,
+      "device_type": "IntegratedGpu",
+      "draw_calls": 353,
+      "driver": "",
+      "driver_info": "",
+      "estimated_bytes": 24436584,
+      "frames": 3,
+      "instances": 498,
+      "recoveries": 0,
+      "reuses": 1058,
+      "shadow_resolution": 2048,
+      "texture_allocations": 12,
+      "texture_decodes": 0,
+      "texture_reuses": 897,
+      "triangles": 15498
+    },
+    "schema_version": 1,
+    "shadows": true,
+    "tick": 0,
+    "visibility": {
+      "altar": {
+        "entity": "altar",
+        "fraction": 0.0,
+        "id": 1302723,
+        "pixels": 0,
+        "rect": null,
+        "visible": false
+      },
+      "garden": {
+        "entity": "garden",
+        "fraction": 0.13126350308641976,
+        "id": 4428905,
+        "pixels": 68047,
+        "rect": [
+          0,
+          0,
+          960,
+          322
+        ],
+        "visible": true
+      },
+      "gate_frame": {
+        "entity": "gate_frame",
+        "fraction": 0.03445408950617284,
+        "id": 15262348,
+        "pixels": 17861,
+        "rect": [
+          399,
+          91,
+          116,
+          196
+        ],
+        "visible": true
+      },
+      "ground": {
+        "entity": "ground",
+        "fraction": 0.4538503086419753,
+        "id": 909837,
+        "pixels": 235276,
+        "rect": [
+          0,
+          184,
+          960,
+          356
+        ],
+        "visible": true
+      },
+      "key": {
+        "entity": "key",
+        "fraction": 0.0021238425925925925,
+        "id": 2854655,
+        "pixels": 1101,
+        "rect": [
+          407,
+          214,
+          36,
+          69
+        ],
+        "visible": true
+      },
+      "player": {
+        "entity": "player",
+        "fraction": 0.030403163580246913,
+        "id": 11185642,
+        "pixels": 15761,
+        "rect": [
+          281,
+          200,
+          128,
+          235
+        ],
+        "visible": true
+      },
+      "reward_chest": {
+        "entity": "reward_chest",
+        "fraction": 0.0,
+        "id": 16260076,
+        "pixels": 0,
+        "rect": null,
+        "visible": false
+      },
+      "wall_left": {
+        "entity": "wall_left",
+        "fraction": 0.11589313271604938,
+        "id": 6983226,
+        "pixels": 60079,
+        "rect": [
+          37,
+          76,
+          386,
+          202
+        ],
+        "visible": true
+      },
+      "wall_right": {
+        "entity": "wall_right",
+        "fraction": 0.1870601851851852,
+        "id": 5465911,
+        "pixels": 96972,
+        "rect": [
+          502,
+          71,
+          458,
+          232
+        ],
+        "visible": true
+      }
+    },
+    "visible_entities": [
+      "ground",
+      "key",
+      "garden",
+      "wall_right",
+      "wall_left",
+      "player",
+      "gate_frame"
+    ],
+    "visible_ids": [
+      909837,
+      2854655,
+      4428905,
+      5465911,
+      6983226,
+      11185642,
+      15262348
+    ],
+    "width": 960
+  },
+  "recoveries": 1
+}

@@ -1,0 +1,712 @@
+{
+  "inventory": {
+    "arch": "aarch64",
+    "notices": {
+      "player": {
+        "count": 226,
+        "missing_text": [],
+        "supplemental_review": [
+          "block2 0.6.2",
+          "dispatch 0.2.0",
+          "dispatch2 0.3.1",
+          "gilrs 0.11.2",
+          "gilrs-core 0.6.8",
+          "objc2 0.6.5",
+          "objc2-audio-toolbox 0.3.2",
+          "objc2-core-audio 0.3.2",
+          "objc2-core-audio-types 0.3.2",
+          "objc2-core-foundation 0.3.2",
+          "objc2-core-graphics 0.3.2",
+          "objc2-encode 4.1.0",
+          "objc2-foundation 0.3.2",
+          "objc2-io-kit 0.3.2",
+          "objc2-metal 0.3.2",
+          "objc2-quartz-core 0.3.2"
+        ]
+      },
+      "sdk": {
+        "count": 245,
+        "missing_text": [],
+        "supplemental_review": [
+          "block2 0.6.2",
+          "dispatch 0.2.0",
+          "dispatch2 0.3.1",
+          "gilrs 0.11.2",
+          "gilrs-core 0.6.8",
+          "objc2 0.6.5",
+          "objc2-audio-toolbox 0.3.2",
+          "objc2-core-audio 0.3.2",
+          "objc2-core-audio-types 0.3.2",
+          "objc2-core-foundation 0.3.2",
+          "objc2-core-graphics 0.3.2",
+          "objc2-encode 4.1.0",
+          "objc2-foundation 0.3.2",
+          "objc2-io-kit 0.3.2",
+          "objc2-metal 0.3.2",
+          "objc2-quartz-core 0.3.2"
+        ]
+      }
+    },
+    "os": "macos",
+    "ronin": {
+      "blake3": "bd3cc830fd4ed77889aba3e37157ddc3016ebe91ed79df78e2929560ee06ffb4",
+      "bytes": 26463280
+    },
+    "ronin-player": {
+      "blake3": "f7fbd0592a02da86f7969b995ef2cb192f631e4496b925eb750ee2c2726f4004",
+      "bytes": 13976912
+    },
+    "version": "1.0.0-rc.1"
+  },
+  "ok": true,
+  "package": {
+    "arch": "aarch64",
+    "distribution": "local",
+    "games": [
+      {
+        "default_user_save": true,
+        "folder": "Edição de teste courtyard",
+        "initial": {
+          "assets": [
+            "altar",
+            "chest_oak",
+            "floor",
+            "garden",
+            "gate_frame",
+            "key",
+            "ronin",
+            "wall"
+          ],
+          "files": 27,
+          "game_version": "1.0.0",
+          "inventory": {
+            "Content/assets/manifest.json": "3ea85c0f4c7a7f1aa0431e355d1d5e29b9761b6b0570d7cdaf4e710355d54a3e",
+            "Content/assets/runtime/altar/model.glb": "fd36a754956edd8433505071ae8003e11c4d74b5be816ae5f3b3c937c1985025",
+            "Content/assets/runtime/altar/model.ronin.json": "c820931cce9e25656f03c4e8a1eff0aaede72708ef00e904aaa082fbf70d66d2",
+            "Content/assets/runtime/chest_oak/model.glb": "5e2a7bccf4b4783c6096854f254bbf92cf5a3ed20a4c145e8c96190520e78a87",
+            "Content/assets/runtime/chest_oak/model.ronin.json": "146ef73c03f1a5f29cdbf80f65140a1bdb3693b5e51aa07092969b29d851197a",
+            "Content/assets/runtime/floor/model.glb": "8e9d883eacc2da8dded642eee021ac5eae024b741fdcc5670765505063e48b22",
+            "Content/assets/runtime/floor/model.ronin.json": "eb41ed5f0fc501e1a658f5f06c38169c50c94592f3c6450ce5900caee54692a7",
+            "Content/assets/runtime/garden/model.glb": "b1b9373009f3a660efaa6c537fc8dee080c43b5ed9080b7fccf31dbf790a9cda",
+            "Content/assets/runtime/garden/model.ronin.json": "91fd3176c94b7066f50a63c5c6a87897d3534537bfd03438cd1664f3226fbf63",
+            "Content/assets/runtime/gate_frame/model.glb": "6ee7ec898a13515fe21c3e1d1a371e108ae3b3cb1c227a2bfc23068ca1a674ed",
+            "Content/assets/runtime/gate_frame/model.ronin.json": "66d8a7b2c9164ff0a85d5d6a43429b6ed53d42b1ace3581c418e8c39f5ac731d",
+            "Content/assets/runtime/key/model.glb": "38b8236dbac53092be012a0b773654a3335d8e03b056c05cc8d329672da2a95f",
+            "Content/assets/runtime/key/model.ronin.json": "da3b510d8ba29a3f7b604108f0327e426e8fc534159f3920369a963000cf8614",
+            "Content/assets/runtime/ronin/model.glb": "7c4248ef04c045f85b42c9bcf56adc718320f38569bd377d77be9abc90add1ae",
+            "Content/assets/runtime/ronin/model.ronin.json": "0922fd81f80d0603097d726d3b83a78b6cf3f6e9bb2793e062d5878663ed40f2",
+            "Content/assets/runtime/wall/model.glb": "3143bf1c761b76416aa1e575ab4d9f9809ebed18d9346df42230f41815b03a2b",
+            "Content/assets/runtime/wall/model.ronin.json": "0f77efb274b2a6c9277db3dc994fcad6fcb1771c6280926722cc68745c99137f",
+            "Content/ronin.toml": "d2aead1bd208408bb278ff1eae7e729a7c34eff390195f66d0d1af626c8be093",
+            "Content/scenes/courtyard.scene.json": "44156f7572021b790af9cddde02525d1c74c0a918cc28975cddda88d14847c21",
+            "Content/scripts/game.js": "a01648f91674fa0d9e21e20a52f6f9432c66ab9526fadc835d00c25ef38dea8d",
+            "LEIA-ME.txt": "dee8d5be456e93cc9d4a285331ecc2b59d17b342a755c0228e69f13b6b01280e",
+            "LICENCAS.txt": "93dd75835e31c46c191536c7b193dd14c13c4e26f2ae296d527df12670620cfd",
+            "THIRD_PARTY_NOTICES.txt": "bd54fab73ee5852d585b51300f4dd98d99952634a6ed9209c2740a62a193e941",
+            "Ubuntu-Font.txt": "97a1c4bb32a36ef9e9bb45010a3ffd6f81e10069fa3edcabe6a5563a76ad960a",
+            "ronin-player": "f7fbd0592a02da86f7969b995ef2cb192f631e4496b925eb750ee2c2726f4004"
+          },
+          "manifest_blake3": "7a5f5389f528a79d644da88d2e10ace09cf70943285b461ac5a0d08f482380f6",
+          "project_id": "courtyard",
+          "scene": "courtyard"
+        },
+        "input_hash": "fbb9d4de605d1cf59c3f0714b669ac3589290947302fad1cb122ed261b9799d5",
+        "inputs": 360,
+        "isolated": {
+          "backend": "sandbox-exec",
+          "clean_home": true,
+          "network": false,
+          "package_writable": false,
+          "path_empty": true,
+          "policy_blake3": "e38d55fd8e13b2fd3db46c504c377c8303904213fe81e7f49ea9c7ca237bd231",
+          "project_read": false,
+          "repository_read": false
+        },
+        "negatives": {
+          "missing": "E_PACKAGE_MISSING",
+          "tampered": "E_PACKAGE_INTEGRITY",
+          "withheld": "Content/assets/runtime/altar/model.glb"
+        },
+        "play": {
+          "adapter": "Apple M4",
+          "backend": "Metal",
+          "frames": 361,
+          "game": {
+            "clear_width_m": 0.8999999761581421,
+            "clips": {
+              "gate_frame": [
+                "open",
+                62
+              ],
+              "reward_chest": [
+                "open",
+                248
+              ]
+            },
+            "contacts": [
+              "ground/surface"
+            ],
+            "crossing": true,
+            "custom_flags": {},
+            "digest": "34424e3925607036e115c87e0655e624ae47b9ecbd021669ca7c2b1a06d33c76",
+            "event_data": {},
+            "events": [],
+            "flags": {
+              "chest_open": true,
+              "crossed": true,
+              "gate_open": true,
+              "key_taken": true,
+              "victory": true
+            },
+            "gate_ticks": 60,
+            "grounded": true,
+            "inventory": {
+              "key": 0,
+              "seal": 0
+            },
+            "items": {},
+            "lid_ticks": 60,
+            "locomotion": {
+              "cursor": 0,
+              "fade": 0
+            },
+            "objective": null,
+            "pitch": 0.0,
+            "position": [
+              2.9502243995666504,
+              0.0,
+              -4.947813987731934
+            ],
+            "revision": "a09ac3f0be48cb3c0def56d1031f88dde9549c17cfb43c497c4fe368bc9cbe71",
+            "scene": "courtyard",
+            "script_state": {},
+            "target": null,
+            "tick": 360,
+            "vertical_velocity": 0.0,
+            "walking": false,
+            "yaw": 0.0
+          },
+          "height": 540,
+          "load": null,
+          "package": {
+            "engine_version": "1.0.0-rc.1",
+            "game_version": "1.0.0",
+            "project_id": "courtyard",
+            "verified": true
+          },
+          "save": {
+            "backup": false,
+            "blake3": "61b3e6dc10b6737862a4ab0ab7e1594e115d03e18f13c428bf50854ceca5e2e2",
+            "bytes": 5492,
+            "ok": true,
+            "scene": "courtyard",
+            "schema_version": 1,
+            "tick": 130
+          },
+          "width": 960
+        },
+        "project": "courtyard",
+        "resumed": {
+          "adapter": "Apple M4",
+          "backend": "Metal",
+          "frames": 231,
+          "game": {
+            "clear_width_m": 0.8999999761581421,
+            "clips": {
+              "gate_frame": [
+                "open",
+                62
+              ],
+              "reward_chest": [
+                "open",
+                248
+              ]
+            },
+            "contacts": [
+              "ground/surface"
+            ],
+            "crossing": true,
+            "custom_flags": {},
+            "digest": "34424e3925607036e115c87e0655e624ae47b9ecbd021669ca7c2b1a06d33c76",
+            "event_data": {},
+            "events": [],
+            "flags": {
+              "chest_open": true,
+              "crossed": true,
+              "gate_open": true,
+              "key_taken": true,
+              "victory": true
+            },
+            "gate_ticks": 60,
+            "grounded": true,
+            "inventory": {
+              "key": 0,
+              "seal": 0
+            },
+            "items": {},
+            "lid_ticks": 60,
+            "locomotion": {
+              "cursor": 0,
+              "fade": 0
+            },
+            "objective": null,
+            "pitch": 0.0,
+            "position": [
+              2.9502243995666504,
+              0.0,
+              -4.947813987731934
+            ],
+            "revision": "a09ac3f0be48cb3c0def56d1031f88dde9549c17cfb43c497c4fe368bc9cbe71",
+            "scene": "courtyard",
+            "script_state": {},
+            "target": null,
+            "tick": 360,
+            "vertical_velocity": 0.0,
+            "walking": false,
+            "yaw": 0.0
+          },
+          "height": 540,
+          "load": {
+            "migrated_from": null,
+            "ok": true,
+            "recovered": false,
+            "schema_version": 1,
+            "tick": 130
+          },
+          "package": {
+            "engine_version": "1.0.0-rc.1",
+            "game_version": "1.0.1",
+            "project_id": "courtyard",
+            "verified": true
+          },
+          "save": null,
+          "width": 960
+        },
+        "save_blake3": "6b583d8fcb720be87eaf5ff298c528c67f1b2a11b47dfc1615fdd06f98d81029",
+        "seed": 48291,
+        "updated": {
+          "assets": [
+            "altar",
+            "chest_oak",
+            "floor",
+            "garden",
+            "gate_frame",
+            "key",
+            "ronin",
+            "wall"
+          ],
+          "files": 27,
+          "game_version": "1.0.1",
+          "inventory": {
+            "Content/assets/manifest.json": "3ea85c0f4c7a7f1aa0431e355d1d5e29b9761b6b0570d7cdaf4e710355d54a3e",
+            "Content/assets/runtime/altar/model.glb": "fd36a754956edd8433505071ae8003e11c4d74b5be816ae5f3b3c937c1985025",
+            "Content/assets/runtime/altar/model.ronin.json": "c820931cce9e25656f03c4e8a1eff0aaede72708ef00e904aaa082fbf70d66d2",
+            "Content/assets/runtime/chest_oak/model.glb": "5e2a7bccf4b4783c6096854f254bbf92cf5a3ed20a4c145e8c96190520e78a87",
+            "Content/assets/runtime/chest_oak/model.ronin.json": "146ef73c03f1a5f29cdbf80f65140a1bdb3693b5e51aa07092969b29d851197a",
+            "Content/assets/runtime/floor/model.glb": "8e9d883eacc2da8dded642eee021ac5eae024b741fdcc5670765505063e48b22",
+            "Content/assets/runtime/floor/model.ronin.json": "eb41ed5f0fc501e1a658f5f06c38169c50c94592f3c6450ce5900caee54692a7",
+            "Content/assets/runtime/garden/model.glb": "b1b9373009f3a660efaa6c537fc8dee080c43b5ed9080b7fccf31dbf790a9cda",
+            "Content/assets/runtime/garden/model.ronin.json": "91fd3176c94b7066f50a63c5c6a87897d3534537bfd03438cd1664f3226fbf63",
+            "Content/assets/runtime/gate_frame/model.glb": "6ee7ec898a13515fe21c3e1d1a371e108ae3b3cb1c227a2bfc23068ca1a674ed",
+            "Content/assets/runtime/gate_frame/model.ronin.json": "66d8a7b2c9164ff0a85d5d6a43429b6ed53d42b1ace3581c418e8c39f5ac731d",
+            "Content/assets/runtime/key/model.glb": "38b8236dbac53092be012a0b773654a3335d8e03b056c05cc8d329672da2a95f",
+            "Content/assets/runtime/key/model.ronin.json": "da3b510d8ba29a3f7b604108f0327e426e8fc534159f3920369a963000cf8614",
+            "Content/assets/runtime/ronin/model.glb": "7c4248ef04c045f85b42c9bcf56adc718320f38569bd377d77be9abc90add1ae",
+            "Content/assets/runtime/ronin/model.ronin.json": "0922fd81f80d0603097d726d3b83a78b6cf3f6e9bb2793e062d5878663ed40f2",
+            "Content/assets/runtime/wall/model.glb": "3143bf1c761b76416aa1e575ab4d9f9809ebed18d9346df42230f41815b03a2b",
+            "Content/assets/runtime/wall/model.ronin.json": "0f77efb274b2a6c9277db3dc994fcad6fcb1771c6280926722cc68745c99137f",
+            "Content/ronin.toml": "d2aead1bd208408bb278ff1eae7e729a7c34eff390195f66d0d1af626c8be093",
+            "Content/scenes/courtyard.scene.json": "44156f7572021b790af9cddde02525d1c74c0a918cc28975cddda88d14847c21",
+            "Content/scripts/game.js": "a01648f91674fa0d9e21e20a52f6f9432c66ab9526fadc835d00c25ef38dea8d",
+            "LEIA-ME.txt": "d5ff8321ffb0c8eed8e23071ee0aee4090ed5709cd94b9af7ad101430db4856c",
+            "LICENCAS.txt": "93dd75835e31c46c191536c7b193dd14c13c4e26f2ae296d527df12670620cfd",
+            "THIRD_PARTY_NOTICES.txt": "bd54fab73ee5852d585b51300f4dd98d99952634a6ed9209c2740a62a193e941",
+            "Ubuntu-Font.txt": "97a1c4bb32a36ef9e9bb45010a3ffd6f81e10069fa3edcabe6a5563a76ad960a",
+            "ronin-player": "f7fbd0592a02da86f7969b995ef2cb192f631e4496b925eb750ee2c2726f4004"
+          },
+          "manifest_blake3": "b9bf26b8ca8f4b34087255223357330dd2ed233703d8e883107f4515a5c5e505",
+          "project_id": "courtyard",
+          "scene": "courtyard"
+        }
+      },
+      {
+        "default_user_save": true,
+        "folder": "Edição de teste lanterns",
+        "initial": {
+          "assets": [
+            "arandela",
+            "canteiro",
+            "floor",
+            "garden",
+            "lanterna_de_seda",
+            "loto",
+            "petalas",
+            "poente",
+            "portico",
+            "ronin",
+            "tampa"
+          ],
+          "files": 33,
+          "game_version": "1.0.0",
+          "inventory": {
+            "Content/assets/manifest.json": "84a48d5bf733c286666156f61e69824192864ede662ff6a64969a3f6cf121be9",
+            "Content/assets/runtime/arandela/model.glb": "49a7f3f9a8a439a62832d363d431d17a6f2013363f445aa5a50153725c2d6ec5",
+            "Content/assets/runtime/arandela/model.ronin.json": "7c6c3932fa892e3e46c9417bbded41132cef5e4b5e6c9fa896d58fd6fe3d5bcf",
+            "Content/assets/runtime/canteiro/model.glb": "cb016b1d1f995445528d0b56fc17df73954ba668a7cb3937c9b12472d8e49b0d",
+            "Content/assets/runtime/canteiro/model.ronin.json": "c23447626a6e9eb5ce493f67f625ba84144633540e4b674dc932f32251713103",
+            "Content/assets/runtime/floor/model.glb": "71b3ddeffd7a26aa0e597c614b838f0b6b7a6d019ee3de641f693daa2e84fd1b",
+            "Content/assets/runtime/floor/model.ronin.json": "e9d5ad146b470ea1aa6d0df2bea602fc277d3c7e7acbdd2aa5c20798b48d036f",
+            "Content/assets/runtime/garden/model.glb": "27548f4622caedf57a6a24d94f6fb8f77ffb3623f705ff47d97f1e55f6492aac",
+            "Content/assets/runtime/garden/model.ronin.json": "f568fd1fe5bde9d685fe2c7c612412d260ea4d6cb92efe3984cff53c52f3eaa4",
+            "Content/assets/runtime/lanterna_de_seda/model.glb": "73a518f3e478ae5b1a7a40b03d7f7912dc5be6706af08c9e824b7b42a6b68981",
+            "Content/assets/runtime/lanterna_de_seda/model.ronin.json": "94cb3de71fbfaaa33816b7127f1587df418befb75c82dfe9b0fe2770a19c4fe7",
+            "Content/assets/runtime/loto/model.glb": "40a434b3700fa5fab13149093aba550a833ff850c906f273b050c351cb7c44f4",
+            "Content/assets/runtime/loto/model.ronin.json": "c690b5526075d0c4af97132da959448e0b37f2987da621200c1d6f1b096b3072",
+            "Content/assets/runtime/petalas/model.glb": "0c3bf0e41108efe294d6b9b138dae510c2b0ab30b8f5238896c888588647dcb7",
+            "Content/assets/runtime/petalas/model.ronin.json": "70b7f4b65bd0d6e7925890689f872511b34df1fe4c873ab62e2407f2d82a6220",
+            "Content/assets/runtime/poente/model.glb": "471fafc2a59149214b15ce952ec1f294e3db1a6da25fdd6f818b8fc27f88bf51",
+            "Content/assets/runtime/poente/model.ronin.json": "0e67c0f222252b09071c5730db2455a6dc180e866bc6386672cec29076b84d06",
+            "Content/assets/runtime/portico/model.glb": "f6cced5d3ad678ef4e2dba6a27dd27cc02a54d9b8ba2edb8c5c0327b9ac9d4ae",
+            "Content/assets/runtime/portico/model.ronin.json": "4955001815e8b1138333e466669c1df20e5a729761e994d829b529ca64a9013b",
+            "Content/assets/runtime/ronin/model.glb": "7c4248ef04c045f85b42c9bcf56adc718320f38569bd377d77be9abc90add1ae",
+            "Content/assets/runtime/ronin/model.ronin.json": "0922fd81f80d0603097d726d3b83a78b6cf3f6e9bb2793e062d5878663ed40f2",
+            "Content/assets/runtime/tampa/model.glb": "ccaeee2240c02f6e224fec1f4955187732987c066c5149120b07e2e2509ce27a",
+            "Content/assets/runtime/tampa/model.ronin.json": "63f8a1a4050fbdf7fbc47a0f5e3f7e0cf2d84e019df32387d99b01bef9635bef",
+            "Content/ronin.toml": "49a8a389292b512246abaa218f95264d1dc13c44498d3dad62a3b486cea47109",
+            "Content/scenes/main.scene.json": "75f6242b8c261cdcc3d5f8d217adfc9a1fbce7f5ef1047edf0eb129306214eff",
+            "Content/scripts/game.js": "bf4836915a8530983c8a710bd85c3c76d354fef9335df7acd873aa739a3bd233",
+            "LEIA-ME.txt": "2f583114bf6d54f96326c21f5aed1bd9834790eb622e01effdb48dfd13f1ed9d",
+            "LICENCAS.txt": "6da81cf568bf846dc14b21b9057abd7a5004918cbee5e35dd36789bf04077e2d",
+            "THIRD_PARTY_NOTICES.txt": "bd54fab73ee5852d585b51300f4dd98d99952634a6ed9209c2740a62a193e941",
+            "Ubuntu-Font.txt": "97a1c4bb32a36ef9e9bb45010a3ffd6f81e10069fa3edcabe6a5563a76ad960a",
+            "ronin-player": "f7fbd0592a02da86f7969b995ef2cb192f631e4496b925eb750ee2c2726f4004"
+          },
+          "manifest_blake3": "56fa3c49d96686f93aaf43c011c39e739ac4e50bc5ba46b6093d8f4c38dc1471",
+          "project_id": "lanterns",
+          "scene": "main"
+        },
+        "input_hash": "43f8602f371fa64767915ffe21114acbb41b742d091d3f4b9563e6234b0a5243",
+        "inputs": 356,
+        "isolated": {
+          "backend": "sandbox-exec",
+          "clean_home": true,
+          "network": false,
+          "package_writable": false,
+          "path_empty": true,
+          "policy_blake3": "e38d55fd8e13b2fd3db46c504c377c8303904213fe81e7f49ea9c7ca237bd231",
+          "project_read": false,
+          "repository_read": false
+        },
+        "negatives": {
+          "missing": "E_PACKAGE_MISSING",
+          "tampered": "E_PACKAGE_INTEGRITY",
+          "withheld": "Content/assets/runtime/arandela/model.glb"
+        },
+        "play": {
+          "adapter": "Apple M4",
+          "backend": "Metal",
+          "frames": 357,
+          "game": {
+            "clear_width_m": 0.0,
+            "clips": {},
+            "contacts": [
+              "ground/surface"
+            ],
+            "crossing": false,
+            "custom_flags": {
+              "luz_flor": true,
+              "luz_lua": true,
+              "luz_mare": true
+            },
+            "digest": "b12545e7281cb0afde9df94e24b95363c2c6ac87f21c39b36aa318248f42f938",
+            "event_data": {},
+            "events": [],
+            "flags": {
+              "chest_open": false,
+              "crossed": false,
+              "gate_open": false,
+              "key_taken": false,
+              "victory": true
+            },
+            "gate_ticks": 0,
+            "grounded": true,
+            "inventory": {
+              "key": 0,
+              "seal": 0
+            },
+            "items": {
+              "lanterna": 3
+            },
+            "lid_ticks": 0,
+            "locomotion": {
+              "cursor": 0,
+              "fade": 0
+            },
+            "objective": "3/3  |  O pórtico voltou a brilhar!",
+            "pitch": 0.0,
+            "position": [
+              -0.7783726453781128,
+              0.0,
+              -6.464229583740234
+            ],
+            "revision": "111111a2dbfe5c785b452d4965e5d569365e2003cab26bb1aae07fbc88a9f4b6",
+            "scene": "main",
+            "script_state": {
+              "aviso": "3/3  |  O pórtico voltou a brilhar!",
+              "mensagem_ate": 277
+            },
+            "target": null,
+            "tick": 356,
+            "vertical_velocity": 0.0,
+            "walking": false,
+            "yaw": 0.0
+          },
+          "height": 540,
+          "load": null,
+          "package": {
+            "engine_version": "1.0.0-rc.1",
+            "game_version": "1.0.0",
+            "project_id": "lanterns",
+            "verified": true
+          },
+          "save": {
+            "backup": false,
+            "blake3": "141bedeac169b477708d7d00df4ae12a1b19e887213fa38cd2160a4e47e8b10a",
+            "bytes": 10822,
+            "ok": true,
+            "scene": "main",
+            "schema_version": 1,
+            "tick": 130
+          },
+          "width": 960
+        },
+        "project": "lanterns",
+        "resumed": {
+          "adapter": "Apple M4",
+          "backend": "Metal",
+          "frames": 227,
+          "game": {
+            "clear_width_m": 0.0,
+            "clips": {},
+            "contacts": [
+              "ground/surface"
+            ],
+            "crossing": false,
+            "custom_flags": {
+              "luz_flor": true,
+              "luz_lua": true,
+              "luz_mare": true
+            },
+            "digest": "b12545e7281cb0afde9df94e24b95363c2c6ac87f21c39b36aa318248f42f938",
+            "event_data": {},
+            "events": [],
+            "flags": {
+              "chest_open": false,
+              "crossed": false,
+              "gate_open": false,
+              "key_taken": false,
+              "victory": true
+            },
+            "gate_ticks": 0,
+            "grounded": true,
+            "inventory": {
+              "key": 0,
+              "seal": 0
+            },
+            "items": {
+              "lanterna": 3
+            },
+            "lid_ticks": 0,
+            "locomotion": {
+              "cursor": 0,
+              "fade": 0
+            },
+            "objective": "3/3  |  O pórtico voltou a brilhar!",
+            "pitch": 0.0,
+            "position": [
+              -0.7783726453781128,
+              0.0,
+              -6.464229583740234
+            ],
+            "revision": "111111a2dbfe5c785b452d4965e5d569365e2003cab26bb1aae07fbc88a9f4b6",
+            "scene": "main",
+            "script_state": {
+              "aviso": "3/3  |  O pórtico voltou a brilhar!",
+              "mensagem_ate": 277
+            },
+            "target": null,
+            "tick": 356,
+            "vertical_velocity": 0.0,
+            "walking": false,
+            "yaw": 0.0
+          },
+          "height": 540,
+          "load": {
+            "migrated_from": null,
+            "ok": true,
+            "recovered": false,
+            "schema_version": 1,
+            "tick": 130
+          },
+          "package": {
+            "engine_version": "1.0.0-rc.1",
+            "game_version": "1.0.1",
+            "project_id": "lanterns",
+            "verified": true
+          },
+          "save": null,
+          "width": 960
+        },
+        "save_blake3": "4b9a5d59c3d23ce7d4d33eef6c4b2bab523e29f8cbb06aa99e3de4bb600a49ff",
+        "seed": 48291,
+        "updated": {
+          "assets": [
+            "arandela",
+            "canteiro",
+            "floor",
+            "garden",
+            "lanterna_de_seda",
+            "loto",
+            "petalas",
+            "poente",
+            "portico",
+            "ronin",
+            "tampa"
+          ],
+          "files": 33,
+          "game_version": "1.0.1",
+          "inventory": {
+            "Content/assets/manifest.json": "84a48d5bf733c286666156f61e69824192864ede662ff6a64969a3f6cf121be9",
+            "Content/assets/runtime/arandela/model.glb": "49a7f3f9a8a439a62832d363d431d17a6f2013363f445aa5a50153725c2d6ec5",
+            "Content/assets/runtime/arandela/model.ronin.json": "7c6c3932fa892e3e46c9417bbded41132cef5e4b5e6c9fa896d58fd6fe3d5bcf",
+            "Content/assets/runtime/canteiro/model.glb": "cb016b1d1f995445528d0b56fc17df73954ba668a7cb3937c9b12472d8e49b0d",
+            "Content/assets/runtime/canteiro/model.ronin.json": "c23447626a6e9eb5ce493f67f625ba84144633540e4b674dc932f32251713103",
+            "Content/assets/runtime/floor/model.glb": "71b3ddeffd7a26aa0e597c614b838f0b6b7a6d019ee3de641f693daa2e84fd1b",
+            "Content/assets/runtime/floor/model.ronin.json": "e9d5ad146b470ea1aa6d0df2bea602fc277d3c7e7acbdd2aa5c20798b48d036f",
+            "Content/assets/runtime/garden/model.glb": "27548f4622caedf57a6a24d94f6fb8f77ffb3623f705ff47d97f1e55f6492aac",
+            "Content/assets/runtime/garden/model.ronin.json": "f568fd1fe5bde9d685fe2c7c612412d260ea4d6cb92efe3984cff53c52f3eaa4",
+            "Content/assets/runtime/lanterna_de_seda/model.glb": "73a518f3e478ae5b1a7a40b03d7f7912dc5be6706af08c9e824b7b42a6b68981",
+            "Content/assets/runtime/lanterna_de_seda/model.ronin.json": "94cb3de71fbfaaa33816b7127f1587df418befb75c82dfe9b0fe2770a19c4fe7",
+            "Content/assets/runtime/loto/model.glb": "40a434b3700fa5fab13149093aba550a833ff850c906f273b050c351cb7c44f4",
+            "Content/assets/runtime/loto/model.ronin.json": "c690b5526075d0c4af97132da959448e0b37f2987da621200c1d6f1b096b3072",
+            "Content/assets/runtime/petalas/model.glb": "0c3bf0e41108efe294d6b9b138dae510c2b0ab30b8f5238896c888588647dcb7",
+            "Content/assets/runtime/petalas/model.ronin.json": "70b7f4b65bd0d6e7925890689f872511b34df1fe4c873ab62e2407f2d82a6220",
+            "Content/assets/runtime/poente/model.glb": "471fafc2a59149214b15ce952ec1f294e3db1a6da25fdd6f818b8fc27f88bf51",
+            "Content/assets/runtime/poente/model.ronin.json": "0e67c0f222252b09071c5730db2455a6dc180e866bc6386672cec29076b84d06",
+            "Content/assets/runtime/portico/model.glb": "f6cced5d3ad678ef4e2dba6a27dd27cc02a54d9b8ba2edb8c5c0327b9ac9d4ae",
+            "Content/assets/runtime/portico/model.ronin.json": "4955001815e8b1138333e466669c1df20e5a729761e994d829b529ca64a9013b",
+            "Content/assets/runtime/ronin/model.glb": "7c4248ef04c045f85b42c9bcf56adc718320f38569bd377d77be9abc90add1ae",
+            "Content/assets/runtime/ronin/model.ronin.json": "0922fd81f80d0603097d726d3b83a78b6cf3f6e9bb2793e062d5878663ed40f2",
+            "Content/assets/runtime/tampa/model.glb": "ccaeee2240c02f6e224fec1f4955187732987c066c5149120b07e2e2509ce27a",
+            "Content/assets/runtime/tampa/model.ronin.json": "63f8a1a4050fbdf7fbc47a0f5e3f7e0cf2d84e019df32387d99b01bef9635bef",
+            "Content/ronin.toml": "49a8a389292b512246abaa218f95264d1dc13c44498d3dad62a3b486cea47109",
+            "Content/scenes/main.scene.json": "75f6242b8c261cdcc3d5f8d217adfc9a1fbce7f5ef1047edf0eb129306214eff",
+            "Content/scripts/game.js": "bf4836915a8530983c8a710bd85c3c76d354fef9335df7acd873aa739a3bd233",
+            "LEIA-ME.txt": "d3fdf1269686f700a03333f78e80c5ec1e31d65cfd923b28ec5a5fe3de0375b3",
+            "LICENCAS.txt": "6da81cf568bf846dc14b21b9057abd7a5004918cbee5e35dd36789bf04077e2d",
+            "THIRD_PARTY_NOTICES.txt": "bd54fab73ee5852d585b51300f4dd98d99952634a6ed9209c2740a62a193e941",
+            "Ubuntu-Font.txt": "97a1c4bb32a36ef9e9bb45010a3ffd6f81e10069fa3edcabe6a5563a76ad960a",
+            "ronin-player": "f7fbd0592a02da86f7969b995ef2cb192f631e4496b925eb750ee2c2726f4004"
+          },
+          "manifest_blake3": "d3c5aeb6e283f77928ef50f04bd39d294b558d627a21e16ed4fb7b6877a67fb6",
+          "project_id": "lanterns",
+          "scene": "main"
+        }
+      }
+    ],
+    "normal_dependencies": {
+      "edges": "normal",
+      "package_count": 272,
+      "runtime": [
+        "ronin-animation",
+        "ronin-asset",
+        "ronin-asset-io",
+        "ronin-assets",
+        "ronin-audio",
+        "ronin-core",
+        "ronin-game",
+        "ronin-physics",
+        "ronin-platform",
+        "ronin-player",
+        "ronin-project",
+        "ronin-render",
+        "ronin-replay",
+        "ronin-scene",
+        "ronin-script",
+        "ronin-sim",
+        "ronin-ui",
+        "ronin-world"
+      ]
+    },
+    "ok": true,
+    "os": "macos",
+    "player_blake3": "f7fbd0592a02da86f7969b995ef2cb192f631e4496b925eb750ee2c2726f4004",
+    "schema_version": 1
+  },
+  "protocol": {
+    "build": {
+      "arch": "aarch64",
+      "artifacts": [
+        "dist/host/manifest.json"
+      ],
+      "assets": [
+        "altar",
+        "chest_oak",
+        "floor",
+        "garden",
+        "gate_frame",
+        "key",
+        "ronin",
+        "wall"
+      ],
+      "distribution": "local",
+      "game_version": "1.0.0",
+      "manifest_blake3": "7a5f5389f528a79d644da88d2e10ace09cf70943285b461ac5a0d08f482380f6",
+      "metrics": {
+        "assets": 8,
+        "entities": 11,
+        "files": 25,
+        "omitted_assets": 2,
+        "payload_bytes": 15932273
+      },
+      "os": "macos",
+      "project_id": "courtyard",
+      "request_id": "host",
+      "revision": "a5e97f7991f27d034271de43c99cd4cc90c634ecb84d641ac695eb0c372cd368",
+      "runtime_revision": "6197a71ebfb16dde09975c785a2c36af5a11e90f3868902759e05bc64a47a783",
+      "scene": "courtyard",
+      "script_blake3": "a01648f91674fa0d9e21e20a52f6f9432c66ab9526fadc835d00c25ef38dea8d",
+      "signed_for_distribution": false
+    },
+    "cached": true,
+    "identical": true,
+    "ok": true,
+    "read_only": true,
+    "stale_rejected": true,
+    "type_error": "E_TYPESCRIPT"
+  },
+  "sdk": {
+    "build_blake3": "d2d59f840efd57839a1949c8d7d08a488b7f8811257a6df525b59bd8a6fc5d0a",
+    "examples": {
+      "courtyard": "d904f97d23b1b2cbb1fb2c20f0abc1f118d33e7c3db43349f77b0b81e763b4fc",
+      "lanterns": "3b3ffb44c2de42866dc3716932f2c259b54839661e88e0664851a3515f26d5bb"
+    },
+    "forge": "rev_875d06722f7b5143f0d3200625af97b5fc26055e92f170d0b4e9e4e8049dd32c",
+    "isolated": true,
+    "mcp_tools": 14,
+    "network": false,
+    "ok": true,
+    "privacy_scan": true,
+    "reproducible": true,
+    "schemas": 12,
+    "sdk": {
+      "files": 212,
+      "manifest_blake3": "cc3053912f75a196193fd3a3a75d256f51da284860ce1bd282f7fb56e3798bba",
+      "ok": true,
+      "target": "aarch64-apple-darwin",
+      "version": "1.0.0-rc.1"
+    },
+    "third_person": "675a28e96cf4cbd22cfb7930c49f27ec517a6457a0106be17d5a60910d9ae272",
+    "walk": "8e856ec9aa92399eacfe2b925d4a6b37cbeed7f4b4fc248e94de8d33292b7bdc"
+  }
+}

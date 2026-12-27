@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "revision": 34,
+  "revision": 35,
   "phase": "engine",
   "milestone": "E17",
-  "status": "in_progress",
+  "status": "completed",
   "forge_root": ".",
   "engine_root": "engine",
   "last_verified": {
-    "milestone": "E16",
-    "input_hash": "e8bbabd828c39e78f7a6c1d4b0403937a9ee138460fb1cdd54430efafd08c763",
-    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask package-smoke",
-    "evidence": ".ronin/evidence/E16/run-aAP1k4/summary.json",
-    "digest": "2fbfbddfe903bef138b90001f34c7f636ab16d75cf1ed37fe98c2d746f0f5ba2"
+    "milestone": "E17",
+    "input_hash": "af36dfb7b4921585608ccdc87341e0d150a08e003751210009239a376a9ee268",
+    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask test-docs && cargo test --locked -p ronin-sim --no-default-features && cargo xtask verify-forge && cargo xtask verify-schemas && cargo xtask test-headless && cargo xtask test-agent && cargo xtask test-replay && cargo xtask test-render && cargo xtask package-smoke && cargo tree --locked -p ronin-player -e normal --no-default-features --features desktop,script",
+    "evidence": ".ronin/evidence/E17/run-ok9ZL1/summary.json",
+    "digest": "0ae171fcb703aedbb673a8fdd5d510a85b91e4b09271bb647164e61862d65ddd"
   },
   "handoff": {
     "milestone": "F1-F6",
@@ -20,7 +20,7 @@
     "evidence": ".ronin/evidence/forge-handoff.json",
     "digest": "8e65d2015e759eaa10b7d34a56e4e1879cd9ae549b29afaebd73e1b1ad1081d3"
   },
-  "next_action": "Repetir o contrato Forge, a criação com o SDK instalado e toda a matriz do candidato local",
+  "next_action": "Candidato local entregue. Conservar os pacotes e as provas para futuras verificações",
   "blocked_checks": [
     "Execução nativa em Linux e Windows não verificada"
   ]

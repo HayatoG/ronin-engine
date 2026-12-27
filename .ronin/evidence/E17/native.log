@@ -1,23 +1,11 @@
-   Compiling ronin-player v1.0.0-rc.1 (./engine/crates/ronin-player)
-   Compiling xtask v1.0.0-rc.1 (./engine/xtask)
-   Compiling ronin-agent v1.0.0-rc.1 (./engine/crates/ronin-agent)
-   Compiling ronin-platform v1.0.0-rc.1 (./engine/crates/ronin-platform)
-   Compiling ronin-cli v1.0.0-rc.1 (./engine/crates/ronin-cli)
-   Compiling ronin-ui v1.0.0-rc.1 (./engine/crates/ronin-ui)
-   Compiling ronin-render v1.0.0-rc.1 (./engine/crates/ronin-render)
-   Compiling ronin-replay v1.0.0-rc.1 (./engine/crates/ronin-replay)
-   Compiling ronin-authoring v1.0.0-rc.1 (./engine/crates/ronin-authoring)
-   Compiling ronin-testkit v1.0.0-rc.1 (./engine/crates/ronin-testkit)
-   Compiling ronin-game v1.0.0-rc.1 (./engine/crates/ronin-game)
-   Compiling ronin-script v1.0.0-rc.1 (./engine/crates/ronin-script)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 19.46s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.14s
      Running unittests src/lib.rs (target/debug/deps/ronin_agent-2ecd88ea776be81a)
 
 running 2 tests
 test isolation::macos::tests::operating_system_denies_sibling_read_and_project_writes ... ok
 test isolation::macos::tests::restricted_child_has_a_wall_deadline_and_bounded_stdout ... ok
 
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.05s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.03s
 
      Running unittests src/lib.rs (target/debug/deps/ronin_animation-6f392ee91c48d9cb)
 
@@ -42,7 +30,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; fini
 running 1 test
 test tests::local_muted_output_probe ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 1.53s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.55s
 
      Running unittests src/lib.rs (target/debug/deps/ronin_authoring-44556c40dcb5effc)
 
@@ -74,7 +62,7 @@ running 2 tests
 test tests::real_iife_source_map_declaration_and_strict_diagnostics ... ok
 test tests::reject_import_escape_and_suppression_before_type_checking ... ok
 
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 6.09s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 2.85s
 
      Running unittests src/lib.rs (target/debug/deps/ronin_core-f514c179d8fd0de5)
 
@@ -153,7 +141,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; fini
 running 1 test
 test standalone_clean_home_save_survives_a_compatible_update ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 13.79s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 6.42s
 
      Running tests/open.rs (target/debug/deps/open-d0c2e9363d796394)
 
@@ -170,7 +158,7 @@ test images::tests::repeat_capture_noise ... ok
 test skinning::tests::four_weights_second_stream_and_morph_only_share_one_dispatch ... ok
 test skinning::tests::hero_body_and_helmet_match_forge_and_rendered_corners ... ok
 
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 22 filtered out; finished in 6.11s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 22 filtered out; finished in 4.33s
 
      Running unittests src/lib.rs (target/debug/deps/ronin_replay-325094db787cd454)
 
@@ -195,7 +183,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; fini
 running 1 test
 test tests::strict_compile_and_gameplay ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.30s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.25s
 
      Running unittests src/lib.rs (target/debug/deps/ronin_sim-8bf63e5ca5bfd933)
 
@@ -382,4 +370,3 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-

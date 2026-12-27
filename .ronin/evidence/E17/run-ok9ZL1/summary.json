@@ -1,0 +1,98 @@
+{
+  "arch": "aarch64",
+  "blocked_checks": [],
+  "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask test-docs && cargo test --locked -p ronin-sim --no-default-features && cargo xtask verify-forge && cargo xtask verify-schemas && cargo xtask test-headless && cargo xtask test-agent && cargo xtask test-replay && cargo xtask test-render && cargo xtask package-smoke && cargo tree --locked -p ronin-player -e normal --no-default-features --features desktop,script",
+  "commands": [
+    [
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    [
+      "check",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--locked",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--no-default-features",
+      "--locked"
+    ],
+    [
+      "xtask",
+      "test-docs"
+    ],
+    [
+      "test",
+      "--locked",
+      "-p",
+      "ronin-sim",
+      "--no-default-features"
+    ],
+    [
+      "xtask",
+      "verify-forge"
+    ],
+    [
+      "xtask",
+      "verify-schemas"
+    ],
+    [
+      "xtask",
+      "test-headless"
+    ],
+    [
+      "xtask",
+      "test-agent"
+    ],
+    [
+      "xtask",
+      "test-replay"
+    ],
+    [
+      "xtask",
+      "test-render"
+    ],
+    [
+      "xtask",
+      "package-smoke"
+    ],
+    [
+      "tree",
+      "--locked",
+      "-p",
+      "ronin-player",
+      "-e",
+      "normal",
+      "--no-default-features",
+      "--features",
+      "desktop,script"
+    ]
+  ],
+  "error": null,
+  "input_hash": "af36dfb7b4921585608ccdc87341e0d150a08e003751210009239a376a9ee268",
+  "lockfile_hash": "ed0d93e11687a26df7720cd38c3ae2100e837cf2de1cab4b5bf05860ae961444",
+  "log": ".ronin/evidence/E17/run-ok9ZL1/commands.log",
+  "log_hash": "f1898bec785825f692044b614baabb6081e19c5dedddfb87fd5446e186f7e2a6",
+  "milestone": "E17",
+  "ok": true,
+  "os": "macos",
+  "schema_version": 1,
+  "source": "d3c9b57348ca8a7c9213f5329c1bf20aa5ac9715"
+}

@@ -1,0 +1,956 @@
+{
+  "determinism": {
+    "digest": "1a9c916eb5dc0b0ae0c304ed0b974a7bf0708e1ee7eb7ab3c71589f34dc46a1b",
+    "divergence": {
+      "actual": 4.5334954261779785,
+      "entity": "player",
+      "expected": 4.497995376586914,
+      "path": "/entities/player/transform/translation/0",
+      "tick": 184
+    },
+    "first_divergent_tick": 184,
+    "ok": true,
+    "order": [
+      "begin",
+      "input",
+      "pre_physics",
+      "physics",
+      "post_physics",
+      "animation",
+      "commit"
+    ],
+    "runs": 10,
+    "same_environment_only": true,
+    "seed": 48291,
+    "ticks": 3600
+  },
+  "journey": {
+    "complete_run": {
+      "assertions": [
+        {
+          "actual": 1,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "key_collected",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 1,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "gate_opened",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 1,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "gate_crossed",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 1,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "seal_collected",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 1,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "victory",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": true,
+          "equals": true,
+          "from_tick": 360,
+          "kind": "flag_at_end",
+          "name": "crossed",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": true,
+          "equals": true,
+          "from_tick": 360,
+          "kind": "flag_at_end",
+          "name": "chest_open",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": true,
+          "equals": true,
+          "from_tick": 360,
+          "kind": "flag_at_end",
+          "name": "victory",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 0,
+          "equals": 0,
+          "from_tick": 360,
+          "kind": "inventory_at_end",
+          "name": "seal",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": false,
+          "entity": "gate_frame",
+          "equals": false,
+          "from_tick": 126,
+          "kind": "contact_seen",
+          "ok": true,
+          "to_tick": 245
+        }
+      ],
+      "code": "OK",
+      "events": [
+        {
+          "events": [
+            "key_collected"
+          ],
+          "position": [
+            -7.824852946214378e-05,
+            5.960464477539063e-08,
+            2.8491432666778564
+          ],
+          "tick": 24
+        },
+        {
+          "events": [
+            "gate_opened"
+          ],
+          "position": [
+            -0.00021424230362754315,
+            5.960464477539063e-08,
+            1.049320936203003
+          ],
+          "tick": 62
+        },
+        {
+          "events": [
+            "gate_crossed"
+          ],
+          "position": [
+            0.00012661688379012048,
+            0.0,
+            -0.5498512983322144
+          ],
+          "tick": 157
+        },
+        {
+          "events": [
+            "seal_collected"
+          ],
+          "position": [
+            0.00021090226073283702,
+            5.960464477539063e-08,
+            -4.947860240936279
+          ],
+          "tick": 248
+        },
+        {
+          "events": [
+            "victory"
+          ],
+          "position": [
+            2.9502243995666504,
+            0.0,
+            -4.947813987731934
+          ],
+          "tick": 322
+        }
+      ],
+      "final": {
+        "clear_width_m": 0.8999999761581421,
+        "clips": {
+          "gate_frame": [
+            "open",
+            62
+          ],
+          "reward_chest": [
+            "open",
+            248
+          ]
+        },
+        "contacts": [
+          "ground/surface"
+        ],
+        "crossing": true,
+        "custom_flags": {},
+        "digest": "d904f97d23b1b2cbb1fb2c20f0abc1f118d33e7c3db43349f77b0b81e763b4fc",
+        "event_data": {},
+        "events": [],
+        "flags": {
+          "chest_open": true,
+          "crossed": true,
+          "gate_open": true,
+          "key_taken": true,
+          "victory": true
+        },
+        "gate_ticks": 60,
+        "grounded": true,
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "items": {},
+        "lid_ticks": 60,
+        "locomotion": {
+          "cursor": 0,
+          "fade": 0
+        },
+        "objective": null,
+        "pitch": 0.0,
+        "position": [
+          2.9502243995666504,
+          0.0,
+          -4.947813987731934
+        ],
+        "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+        "scene": "courtyard",
+        "script_state": {},
+        "target": null,
+        "tick": 360,
+        "vertical_velocity": 0.0,
+        "walking": false,
+        "yaw": 0.0
+      },
+      "input_hash": "fbb9d4de605d1cf59c3f0714b669ac3589290947302fad1cb122ed261b9799d5",
+      "measurements": {
+        "capsule_radius_m": 0.35,
+        "clear_width_m": 0.8999999761581421,
+        "first_gate_contact": null,
+        "margin_per_side_m": 0.02,
+        "passage_blocked": false,
+        "required_width_m": 0.74
+      },
+      "ok": true,
+      "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+      "scenario": "complete_run",
+      "scene": "courtyard",
+      "seed": 48291
+    },
+    "correction": {
+      "after": "rev_7ddf5733e0cbd10d30a0038b47529afab2bb591650a9ea03d2dd7992458c0055",
+      "asset": "narrow",
+      "before": "rev_6beff39573daaf155e43d9565737c8e4b12215e98017287218fa9109a5e11e46",
+      "first_position_difference": {
+        "after": [
+          -0.00018877515685744584,
+          0.0,
+          0.4496094286441803
+        ],
+        "before": [
+          -5.742875509895384e-05,
+          5.960464477539063e-08,
+          0.45693302154541016
+        ],
+        "tick": 137
+      },
+      "result": {
+        "assertions": [
+          {
+            "actual": 1,
+            "equals": 1,
+            "from_tick": 1,
+            "kind": "event_count",
+            "name": "key_collected",
+            "ok": true,
+            "to_tick": 360
+          },
+          {
+            "actual": 1,
+            "equals": 1,
+            "from_tick": 1,
+            "kind": "event_count",
+            "name": "gate_opened",
+            "ok": true,
+            "to_tick": 360
+          },
+          {
+            "actual": 1,
+            "equals": 1,
+            "from_tick": 1,
+            "kind": "event_count",
+            "name": "gate_crossed",
+            "ok": true,
+            "to_tick": 360
+          },
+          {
+            "actual": 1,
+            "equals": 1,
+            "from_tick": 1,
+            "kind": "event_count",
+            "name": "seal_collected",
+            "ok": true,
+            "to_tick": 360
+          },
+          {
+            "actual": 1,
+            "equals": 1,
+            "from_tick": 1,
+            "kind": "event_count",
+            "name": "victory",
+            "ok": true,
+            "to_tick": 360
+          },
+          {
+            "actual": true,
+            "equals": true,
+            "from_tick": 360,
+            "kind": "flag_at_end",
+            "name": "crossed",
+            "ok": true,
+            "to_tick": 360
+          },
+          {
+            "actual": true,
+            "equals": true,
+            "from_tick": 360,
+            "kind": "flag_at_end",
+            "name": "chest_open",
+            "ok": true,
+            "to_tick": 360
+          },
+          {
+            "actual": true,
+            "equals": true,
+            "from_tick": 360,
+            "kind": "flag_at_end",
+            "name": "victory",
+            "ok": true,
+            "to_tick": 360
+          },
+          {
+            "actual": 0,
+            "equals": 0,
+            "from_tick": 360,
+            "kind": "inventory_at_end",
+            "name": "seal",
+            "ok": true,
+            "to_tick": 360
+          },
+          {
+            "actual": false,
+            "entity": "gate_frame",
+            "equals": false,
+            "from_tick": 126,
+            "kind": "contact_seen",
+            "ok": true,
+            "to_tick": 245
+          }
+        ],
+        "code": "OK",
+        "events": [
+          {
+            "events": [
+              "key_collected"
+            ],
+            "position": [
+              -7.824852946214378e-05,
+              5.960464477539063e-08,
+              2.8491432666778564
+            ],
+            "tick": 24
+          },
+          {
+            "events": [
+              "gate_opened"
+            ],
+            "position": [
+              -0.00021424230362754315,
+              5.960464477539063e-08,
+              1.049320936203003
+            ],
+            "tick": 62
+          },
+          {
+            "events": [
+              "gate_crossed"
+            ],
+            "position": [
+              0.00012661688379012048,
+              0.0,
+              -0.5498512983322144
+            ],
+            "tick": 157
+          },
+          {
+            "events": [
+              "seal_collected"
+            ],
+            "position": [
+              0.00021090226073283702,
+              5.960464477539063e-08,
+              -4.947860240936279
+            ],
+            "tick": 248
+          },
+          {
+            "events": [
+              "victory"
+            ],
+            "position": [
+              2.9502243995666504,
+              0.0,
+              -4.947813987731934
+            ],
+            "tick": 322
+          }
+        ],
+        "final": {
+          "clear_width_m": 0.8999999761581421,
+          "clips": {
+            "gate_frame": [
+              "open",
+              62
+            ],
+            "reward_chest": [
+              "open",
+              248
+            ]
+          },
+          "contacts": [
+            "ground/surface"
+          ],
+          "crossing": true,
+          "custom_flags": {},
+          "digest": "ec32cb3b581fe2648fce7a780542238d46b1aef0c8900309e086cc92ff763e16",
+          "event_data": {},
+          "events": [],
+          "flags": {
+            "chest_open": true,
+            "crossed": true,
+            "gate_open": true,
+            "key_taken": true,
+            "victory": true
+          },
+          "gate_ticks": 60,
+          "grounded": true,
+          "inventory": {
+            "key": 0,
+            "seal": 0
+          },
+          "items": {},
+          "lid_ticks": 60,
+          "locomotion": {
+            "cursor": 0,
+            "fade": 0
+          },
+          "objective": null,
+          "pitch": 0.0,
+          "position": [
+            2.9502243995666504,
+            0.0,
+            -4.947813987731934
+          ],
+          "revision": "3e767b4b0cf992a809d9b974e3a3f49f92e7441fa3dffc49a15b589484781d16",
+          "scene": "narrow_gate",
+          "script_state": {},
+          "target": null,
+          "tick": 360,
+          "vertical_velocity": 0.0,
+          "walking": false,
+          "yaw": 0.0
+        },
+        "input_hash": "fbb9d4de605d1cf59c3f0714b669ac3589290947302fad1cb122ed261b9799d5",
+        "measurements": {
+          "capsule_radius_m": 0.35,
+          "clear_width_m": 0.8999999761581421,
+          "first_gate_contact": null,
+          "margin_per_side_m": 0.02,
+          "passage_blocked": false,
+          "required_width_m": 0.74
+        },
+        "ok": true,
+        "revision": "3e767b4b0cf992a809d9b974e3a3f49f92e7441fa3dffc49a15b589484781d16",
+        "scenario": "complete_run",
+        "scene": "narrow_gate",
+        "seed": 48291
+      }
+    },
+    "hashes": {
+      "actions": "fbb9d4de605d1cf59c3f0714b669ac3589290947302fad1cb122ed261b9799d5",
+      "entry": "66c73c51d1370ec0bc1f04fcd5b88df29bc6d655bcb9625bd9e6acb6702ba2f2",
+      "expectations": "63433e50da6cf4eb0ee153f38b948176ab12ed6927643f93a0bd730f11f376a0",
+      "game": "cf46a17af9c0dba66bbfe110a9c5d513d3cfc4788e9e274a7d2beb3f24223c23",
+      "input_map": "2b739fc962702f024aea72854350bda80ef968dfde749eaabcaa592d94212888",
+      "physics": "191002a7959eacdf151b454a33567749a583bd474d924d204782f0e3b2a31e2f",
+      "rules": "dd29fe982d1b53e13321cc4f0d59ccca854321459aa702f2f674d79d52e42d78"
+    },
+    "locked_gate": {
+      "assertions": [
+        {
+          "actual": 1,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "gate_denied",
+          "ok": true,
+          "to_tick": 120
+        },
+        {
+          "actual": false,
+          "equals": false,
+          "from_tick": 120,
+          "kind": "flag_at_end",
+          "name": "gate_open",
+          "ok": true,
+          "to_tick": 120
+        },
+        {
+          "actual": 0,
+          "equals": 0,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "victory",
+          "ok": true,
+          "to_tick": 120
+        },
+        {
+          "actual": false,
+          "equals": false,
+          "from_tick": 1,
+          "kind": "flag_throughout",
+          "name": "gate_open",
+          "ok": true,
+          "to_tick": 120
+        },
+        {
+          "actual": 1,
+          "equals": 1,
+          "from_tick": 10,
+          "kind": "event_count",
+          "name": "gate_denied",
+          "ok": true,
+          "to_tick": 10
+        }
+      ],
+      "code": "OK",
+      "events": [
+        {
+          "events": [
+            "gate_denied"
+          ],
+          "position": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tick": 10
+        }
+      ],
+      "final": {
+        "clear_width_m": 0.8999999761581421,
+        "clips": {},
+        "contacts": [
+          "ground/surface"
+        ],
+        "crossing": false,
+        "custom_flags": {},
+        "digest": "4814c8ab5ebaa2e7fcb763c1db6984ea6a588f11d9481ce18a8a338527e09701",
+        "event_data": {},
+        "events": [],
+        "flags": {
+          "chest_open": false,
+          "crossed": false,
+          "gate_open": false,
+          "key_taken": false,
+          "victory": false
+        },
+        "gate_ticks": 0,
+        "grounded": true,
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "items": {},
+        "lid_ticks": 0,
+        "locomotion": {
+          "cursor": 0,
+          "fade": 0
+        },
+        "objective": null,
+        "pitch": 0.0,
+        "position": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "revision": "4b74bc325ae187618a423faa008444f9f50fc25040864b2eb3a09b3e1b49902d",
+        "scene": "locked_gate",
+        "script_state": {},
+        "target": "gate_frame",
+        "tick": 120,
+        "vertical_velocity": 0.0,
+        "walking": false,
+        "yaw": 0.0
+      },
+      "input_hash": "5f9e663ac58f774513c1ea21d3b0cdc6899fcf51236130e617fb1170a95b9616",
+      "measurements": {
+        "capsule_radius_m": 0.35,
+        "clear_width_m": 0.8999999761581421,
+        "first_gate_contact": null,
+        "margin_per_side_m": 0.02,
+        "passage_blocked": false,
+        "required_width_m": 0.74
+      },
+      "ok": true,
+      "revision": "4b74bc325ae187618a423faa008444f9f50fc25040864b2eb3a09b3e1b49902d",
+      "scenario": "locked_gate",
+      "scene": "locked_gate",
+      "seed": 48291
+    },
+    "narrow_as_complete_run": {
+      "assertions": [
+        {
+          "actual": 1,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "key_collected",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 1,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "gate_opened",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 0,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "gate_crossed",
+          "ok": false,
+          "to_tick": 360
+        },
+        {
+          "actual": 0,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "seal_collected",
+          "ok": false,
+          "to_tick": 360
+        },
+        {
+          "actual": 0,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "victory",
+          "ok": false,
+          "to_tick": 360
+        },
+        {
+          "actual": false,
+          "equals": true,
+          "from_tick": 360,
+          "kind": "flag_at_end",
+          "name": "crossed",
+          "ok": false,
+          "to_tick": 360
+        },
+        {
+          "actual": false,
+          "equals": true,
+          "from_tick": 360,
+          "kind": "flag_at_end",
+          "name": "chest_open",
+          "ok": false,
+          "to_tick": 360
+        },
+        {
+          "actual": false,
+          "equals": true,
+          "from_tick": 360,
+          "kind": "flag_at_end",
+          "name": "victory",
+          "ok": false,
+          "to_tick": 360
+        },
+        {
+          "actual": 0,
+          "equals": 0,
+          "from_tick": 360,
+          "kind": "inventory_at_end",
+          "name": "seal",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": true,
+          "entity": "gate_frame",
+          "equals": false,
+          "first_contact": {
+            "name": "gate_frame/pillar_left",
+            "position": [
+              -5.742875509895384e-05,
+              5.960464477539063e-08,
+              0.45693302154541016
+            ],
+            "tick": 137
+          },
+          "from_tick": 126,
+          "kind": "contact_seen",
+          "ok": false,
+          "to_tick": 245
+        }
+      ],
+      "code": "E_PASSAGE_BLOCKED",
+      "ok": false
+    },
+    "narrow_gate": {
+      "assertions": [
+        {
+          "actual": 1,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "key_collected",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 1,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "gate_opened",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 0,
+          "equals": 0,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "gate_crossed",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 0,
+          "equals": 0,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "seal_collected",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 0,
+          "equals": 0,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "victory",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": false,
+          "equals": false,
+          "from_tick": 360,
+          "kind": "flag_at_end",
+          "name": "crossed",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": false,
+          "equals": false,
+          "from_tick": 360,
+          "kind": "flag_at_end",
+          "name": "chest_open",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": false,
+          "equals": false,
+          "from_tick": 360,
+          "kind": "flag_at_end",
+          "name": "victory",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 0,
+          "equals": 0,
+          "from_tick": 360,
+          "kind": "inventory_at_end",
+          "name": "seal",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": true,
+          "entity": "gate_frame",
+          "equals": true,
+          "first_contact": {
+            "name": "gate_frame/pillar_left",
+            "position": [
+              -5.742875509895384e-05,
+              5.960464477539063e-08,
+              0.45693302154541016
+            ],
+            "tick": 137
+          },
+          "from_tick": 126,
+          "kind": "contact_seen",
+          "ok": true,
+          "to_tick": 245
+        }
+      ],
+      "code": "OK",
+      "events": [
+        {
+          "events": [
+            "key_collected"
+          ],
+          "position": [
+            -7.824852946214378e-05,
+            5.960464477539063e-08,
+            2.8491432666778564
+          ],
+          "tick": 24
+        },
+        {
+          "events": [
+            "gate_opened"
+          ],
+          "position": [
+            -0.00021424230362754315,
+            5.960464477539063e-08,
+            1.049320936203003
+          ],
+          "tick": 62
+        },
+        {
+          "events": [
+            "interaction_denied"
+          ],
+          "position": [
+            5.222405889071524e-06,
+            5.960464477539063e-08,
+            0.45694372057914734
+          ],
+          "tick": 248
+        },
+        {
+          "events": [
+            "interaction_denied"
+          ],
+          "position": [
+            2.5972506999969482,
+            5.960464477539063e-08,
+            0.7778570652008057
+          ],
+          "tick": 322
+        }
+      ],
+      "final": {
+        "clear_width_m": 0.6499999761581421,
+        "clips": {
+          "gate_frame": [
+            "open",
+            62
+          ]
+        },
+        "contacts": [
+          "ground/surface"
+        ],
+        "crossing": false,
+        "custom_flags": {},
+        "digest": "fc73887a2d5e8b148df307dd40b369804d92686f49e4411854e34f31bb3edec3",
+        "event_data": {},
+        "events": [],
+        "flags": {
+          "chest_open": false,
+          "crossed": false,
+          "gate_open": true,
+          "key_taken": true,
+          "victory": false
+        },
+        "gate_ticks": 60,
+        "grounded": true,
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "items": {},
+        "lid_ticks": 0,
+        "locomotion": {
+          "cursor": 0,
+          "fade": 0
+        },
+        "objective": null,
+        "pitch": 0.0,
+        "position": [
+          2.5972506999969482,
+          5.960464477539063e-08,
+          0.7778570652008057
+        ],
+        "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+        "scene": "narrow_gate",
+        "script_state": {},
+        "target": null,
+        "tick": 360,
+        "vertical_velocity": 0.0,
+        "walking": false,
+        "yaw": 0.0
+      },
+      "input_hash": "fbb9d4de605d1cf59c3f0714b669ac3589290947302fad1cb122ed261b9799d5",
+      "measurements": {
+        "capsule_radius_m": 0.35,
+        "clear_width_m": 0.6499999761581421,
+        "first_gate_contact": {
+          "part": "gate_frame/pillar_left",
+          "position": [
+            -5.742875509895384e-05,
+            5.960464477539063e-08,
+            0.45693302154541016
+          ],
+          "tick": 137
+        },
+        "margin_per_side_m": 0.02,
+        "passage_blocked": true,
+        "required_width_m": 0.74
+      },
+      "ok": true,
+      "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+      "scenario": "narrow_gate",
+      "scene": "narrow_gate",
+      "seed": 48291
+    },
+    "ok": true,
+    "seed": 48291,
+    "ticks": 360
+  },
+  "ok": true,
+  "profile": "sim",
+  "schema_version": 1,
+  "verification_us": 1858392
+}
