@@ -1,5 +1,6 @@
 //! Original metric recipes for the courtyard. Generated into the caller's
 //! private project staging directory. Distribution uses only baked data.
+mod garden;
 use anyhow::{Result, ensure};
 use ronin_forge::bake::{self, BakeProfile};
 use serde_json::{Value, json};
@@ -19,6 +20,7 @@ fn spin(mut base: Value, radians: f32) -> Value {
 fn model(id: &str) -> Value {
     let mut n = json!({});
     match id {
+        "garden" => garden::compose(&mut n),
         "key" => {
             n["shaft"] = block("gold", [0.072, 0.41, 0.07], [0., 0.76, 0.]);
             n["teeth"] = row(
@@ -120,6 +122,8 @@ fn model(id: &str) -> Value {
         _ => unreachable!(),
     }
     json!({"schema_version":1,"materials":{
+        "wine":[0.43,0.044,0.092,1],"coral":[0.85,0.145,0.19,1],"sakura":[1,0.42,0.4,1],
+        "bark":[0.072,0.033,0.03,1],"pine":[0.015,0.088,0.055,1],"leaf":[0.17,0.47,0.27,1],"white":[1,0.92,0.84,1],
         "gold":[0.95,0.57,0.085,1],"stone":[0.44,0.40,0.35,1],"pearl":[0.30,0.32,0.33,1],
         "blue":[0.15,0.21,0.26,1],"tile":[0.03,0.058,0.082,1],"jade":[0.04,0.32,0.24,1],
         "slate":[0.055,0.076,0.103,1],"red":[0.47,0.044,0.021,1],"wood":[0.13,0.043,0.019,1],
@@ -130,7 +134,7 @@ pub fn install(root: &Path) -> Result<Vec<Value>> {
     fs::create_dir_all(root.join("assets/source"))?;
     fs::create_dir_all(root.join("assets/runtime"))?;
     let mut entries = vec![];
-    for id in ["key", "altar", "floor", "wall"] {
+    for id in ["key", "altar", "floor", "wall", "garden"] {
         let bytes = serde_json::to_vec_pretty(&model(id))?;
         let source = format!("assets/source/{id}.forge.json");
         let out = format!("assets/runtime/{id}");
@@ -153,7 +157,7 @@ pub fn install(root: &Path) -> Result<Vec<Value>> {
 fn all_models_publish() -> Result<()> {
     let tmp = tempfile::tempdir()?;
     let models = install(tmp.path())?;
-    assert_eq!(models.len(), 4);
+    assert_eq!(models.len(), 5);
     assert!(install(tmp.path()).is_err());
     Ok(())
 }

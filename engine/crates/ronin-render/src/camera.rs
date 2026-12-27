@@ -68,9 +68,9 @@ fn chase(game: &Game, position: Vec3) -> Result<(Vec3, Vec3)> {
     let yaw = Quat::from_rotation_y(-game.state.yaw);
     let pitch = Quat::from_rotation_x(-game.state.pitch.clamp(-0.82, 0.85));
     let pivot = position + Vec3::Y * 1.34;
-    let desired = pivot + yaw * pitch * Vec3::new(1.20, 1.22, 3.56);
+    let desired = pivot + yaw * pitch * Vec3::new(1.47, 1.02, 3.56);
     let mut eye = game.level.camera_eye(pivot, desired)?;
-    let mut target = position + Vec3::Y * 1.04 + yaw * Vec3::new(0.66, 0., -0.9);
+    let mut target = position + Vec3::Y * 1.04 + yaw * Vec3::new(0.76, 0., -0.9);
     // A lintel or post may obstruct the shoulder but leave the centre free.
     // Try a centred, lower boom before falling back to a close view.
     if eye.distance(pivot) < 2.9 {

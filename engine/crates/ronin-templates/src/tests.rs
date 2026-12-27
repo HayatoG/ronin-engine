@@ -114,7 +114,7 @@ fn relocated_courtyard_has_valid_sources_and_sealed_runtime_pairs() -> Result<()
             "key",
             "altar",
             "wall",
-            "floor"
+            "floor", "garden"
         ])
     );
     Ok(())

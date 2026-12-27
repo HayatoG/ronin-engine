@@ -82,6 +82,9 @@ pub(super) fn courtyard(root: &Path) -> Result<()> {
             }}));
         }
         entities.extend([
+            json!({"id":"garden","components":{
+                "Transform":{"translation":[0,0,0]},"Renderable":{"asset":"garden"}
+            }}),
             json!({"id":"ground","components":{
                 "Transform":{"translation":[0,0,0]},"Renderable":{"asset":"floor"},
                 "Collider":{"source":"asset"}
