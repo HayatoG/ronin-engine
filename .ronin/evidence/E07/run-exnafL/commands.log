@@ -1,0 +1,2533 @@
+$ cargo fmt --all -- --check
+
+
+exit status: 0 341.632417ms
+
+$ cargo check --workspace --locked
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.17s
+
+exit status: 0 198.894375ms
+
+$ cargo clippy --workspace --all-targets --locked -- -D warnings
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.17s
+
+exit status: 0 232.110834ms
+
+$ cargo test --workspace --locked
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test transition_is_reversible_and_markers_do_not_repeat ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 10 tests
+test runtime::tests::collider_bounds_follow_rotated_nonuniform_scale ... ok
+test runtime::tests::unindexed_mesh_without_bake_data_and_distinct_reduced_geometry ... ok
+test runtime::tests::hero_is_independent_of_input_lifetime_and_keeps_its_pose_and_texture ... ok
+test registry::tests::shared_content_releases_only_after_final_consumer_and_frame ... ok
+test registry::tests::invalid_ids_and_malformed_maps_never_publish ... ok
+test registry::tests::publication_updates_all_users_and_retains_the_previous_frame ... ok
+test registry::tests::stale_revision_binding_and_clock_reject_before_mutation ... ok
+test runtime::tests::semantic_errors_are_diagnosed_after_byte_checks ... ok
+test runtime::tests::bad_pair_and_profile_leave_prepared_asset_usable ... ok
+test runtime::tests::reference_packages_retain_shared_draws_and_colliders ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 1 test
+test mixed_collision_cache_cannot_publish ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 6 tests
+test tests::local_muted_output_probe ... ignored, opens the local CPAL output with both buses muted
+test tests::listener_yaw_and_distance_change_the_stereo_image ... ok
+test tests::silent_path_counts_once_across_pause_and_replayed_batches ... ok
+test output::tests::bounded_polyphony_and_device_loss_produce_valid_pcm ... ok
+test output::tests::independent_buses_reset_queued_and_active_sounds ... ok
+test tests::every_effect_has_a_distinct_finite_attack_and_release ... ok
+
+test result: ok. 5 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test cpu_contract ... ok
+test input_reaches_tick_across_processes ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.09s
+
+
+running 1 test
+test clean_templates_and_stable_scene_ids ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.78s
+
+
+running 9 tests
+test clock::tests::recovers_without_dropping_steps_or_accumulating_roundoff ... ok
+test input::tests::axes_and_names_are_validated ... ok
+test clock::tests::invalid_settings_and_overflows_never_change_the_clock ... ok
+test rng::tests::stream_order_and_checkpoint_restore_are_independent ... ok
+test clock::tests::pause_does_not_consume_lag_and_manual_steps_survive_restore ... ok
+test digest::tests::invalid_numbers_are_never_coerced_to_null ... ok
+test input::tests::press_hold_and_release_are_ordered_and_replayable ... ok
+test digest::tests::sorted_objects_normalized_numbers_and_preserved_array_order ... ok
+test digest::tests::stream_state_and_tick_input_affect_the_digest ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test source::tests::character_uses_original_bytes_and_shares_preparation ... ok
+test source::tests::rejected_candidates_keep_last_valid_revision_and_binding ... ok
+test source::tests::staged_recipe_preserves_disk_and_previous_shared_resources ... ok
+test tests::verifies_all_m12_pairs_and_all_three_samples ... ok
+test avatar::tests::in_place_cycles_keep_feet_planted_and_hat_bound ... ok
+test props::all_models_publish ... ok
+test avatar::tests::original_source_bakes_to_the_installed_character ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.65s
+
+
+running 2 tests
+test swapped_manifest_is_rejected ... ok
+test same_hinges_and_motion ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+
+running 3 tests
+test auto_alpha_matches_only_the_corresponding_explicit_mode ... ok
+test unchanged_revision_does_not_hide_loss_of_base_color_or_surface_data ... ok
+test courtyard_sources_match_all_runtime_fields ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+
+running 11 tests
+test level::tests::box_preserves_mirrored_offset_and_rejects_shear ... ok
+test level::tests::reflected_parent_scales_jamb_gap_and_places_the_rotating_leaf ... ok
+test level::tests::first_hit_tracks_gate_and_lid_as_they_open ... ok
+test level::tests::perimeter_and_walls_block_a_lateral_detour ... ok
+test save::tests::parent_relationship_pending_timer_and_held_input_survive_load ... ok
+test save::tests::legacy_migrates_in_memory_and_future_slot_is_never_overwritten ... ok
+test save::tests::concurrent_writer_cannot_displace_the_current_revision ... ok
+test level::tests::same_walk_crosses_only_the_open_wide_gate ... ok
+test save::tests::interruption_and_corrupt_primary_keep_verified_backup ... ok
+test save::tests::r10_open_gate_reload_finish_and_revisit_looted_chest ... ok
+test save::tests::syntactically_intact_but_invalid_state_is_rejected ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.94s
+
+
+running 1 test
+test far_inputs_do_not_grant_progress ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test ray_ids_sensors_and_layers_obey_pose_authority ... ok
+test fast_capsule_and_dynamic_ccd_cannot_tunnel_through_thin_wall ... ok
+test courtyard_walk_progresses_each_tick ... ok
+test stairs_and_slopes_obey_climb_limits ... ok
+test gravity_resolves_floor_and_keeps_ordered_contacts ... ok
+test contacts_survive_handle_reuse_and_replay_has_identical_samples ... ok
+test margin_rejects_narrow_door_and_allows_wide_door ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+
+running 9 tests
+test tests::smoke_requests_a_different_supported_size ... ok
+test input::tests::menu_tap_and_click_survive_between_ticks ... ok
+test input::tests::opposing_keys_cancel_without_releasing_an_alias ... ok
+test input::tests::look_accumulates_once_and_reentry_has_no_cursor_jump ... ok
+test gamepad::tests::missing_device_preserves_other_inputs ... ok
+test input::tests::clicks_between_ticks_and_held_interactions ... ok
+test gamepad::tests::taps_holds_and_menu_bindings_share_input_edges ... ok
+test display::tests::enforce_positive_surface_and_pixel_budget ... ok
+test gamepad::tests::axes_are_radial_and_preserve_mouse_and_keyboard ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test tests::desktop_navigation_freezes_ticks_and_reuses_cached_hud ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 9 tests
+test schemas_are_closed_and_versioned ... ok
+test symlinks_are_rejected_including_intermediate_directories ... ok
+test optional_directories_and_nested_documents_never_follow_links ... ok
+test project_checks_schema_sdk_rule_and_paths ... ok
+test empty_project_and_typescript_rule_revision ... ok
+test document_scan_has_directory_and_byte_limits ... ok
+test inventory_checks_versions_profiles_ids_hashes_and_licenses ... ok
+test project_uses_real_forge_pair_without_mutating_sources ... ok
+test revision_tracks_prefabs_alternate_scenes_input_and_nested_rule_modules ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+
+running 12 tests
+test gpu::smoke::draw_reuse_resize_recover ... ignored, requires a graphics adapter
+test skinning::tests::four_weights_second_stream_and_morph_only_share_one_dispatch ... ignored, requires a compute adapter
+test skinning::tests::hero_body_and_helmet_match_forge_and_rendered_corners ... ignored, requires a compute adapter
+test skinning::tests::tolerance_is_euclidean_and_rejects_nan ... ok
+test no_backend_is_an_explicit_error ... ok
+test camera::projection_has_expected_handedness_and_depth ... ok
+test gpu::material::tests::mipmaps_respect_srgb_and_linear_channels ... ok
+test extract::tests::generates_indexed_frames_for_mirrored_uvs_and_respects_wgpu_near_plane ... ok
+test extract::tests::skin_and_morph_use_the_asset_pose_without_losing_texture_mapping ... ok
+test extract::tests::isolated_material_edit_retains_geometry_and_previous_frame ... ok
+test extract::tests::opening_rotates_real_pivots_without_rebuilding_buffers ... ok
+test extract::tests::culls_behind_camera_batches_repeated_parts_and_keeps_entity_ids ... ok
+
+test result: ok. 9 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+
+running 7 tests
+test tests::generated_contract_has_recursive_children_and_partial_component_fields ... ok
+test tests::standalone_prefab_checks_accept_external_references_and_migrate_in_memory ... ok
+test tests::migration_is_in_memory_and_future_versions_do_not_replace_the_world ... ok
+test tests::reject_recursive_prefabs_unknown_fields_dangling_references_and_paths ... ok
+test tests::inherited_fields_live_update_without_losing_overrides_or_identity ... ok
+test tests::duplicate_reparent_failed_reload_and_undo_are_atomic ... ok
+test tests::reject_unreferenced_prefabs_with_invalid_versions_cycles_or_structure ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 6 tests
+test tests::invalid_input_or_future_transform_does_not_change_digest ... ok
+test tests::barriers_sort_input_and_contacts_before_game_rules ... ok
+test tests::failed_tick_keeps_transactions_rng_and_effects_pending ... ok
+test tests::state_and_future_work_affect_digest_while_presentation_does_not ... ok
+test tests::pause_catch_up_and_manual_ticks_follow_the_same_input_edges ... ok
+test tests::r04_ten_runs_and_one_changed_frame ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.86s
+
+
+running 5 tests
+test tests::linked_parent_or_destination_is_rejected ... ok
+test tests::publication_is_exclusive_and_cleans_up_failed_work ... ok
+test tests::scene_variants_differ_only_in_the_fixture_conditions ... ok
+test tests::generic_projects_compile_in_isolation_and_have_no_demo_rules ... ok
+test tests::relocated_courtyard_has_valid_sources_and_sealed_runtime_pairs ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.04s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test blocked_diagnostic_needs_gate_contact_in_the_inclusive_window ... ok
+test actions_persist_and_hash_compares_the_expanded_input_only ... ok
+test missing_observations_never_pass_negative_expectations ... ok
+test files_are_local_and_named_and_schema_roundtrips ... ok
+test invalid_inputs_privileged_actions_and_invalid_ranges_are_rejected ... ok
+test temporary_open_and_early_denial_must_fail ... ok
+test locked_gate_template_checks_press_release_and_all_assertions ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test tests::prompts_follow_progress_and_hide_consumed_interactions ... ok
+test tests::tree_and_hits_match_at_all_anchors_and_scales ... ok
+test tests::overlay_renders_in_each_aspect_ratio_and_keeps_center_clear ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+
+running 5 tests
+test tests::fork_keeps_work_deferred_and_storage_independent ... ok
+test tests::ordered_dirty_subtrees_and_local_global_conversion ... ok
+test tests::snapshot_has_canonical_order_and_omits_visual_only_state_from_digest ... ok
+test tests::bad_batch_discards_all_edits_and_no_pending_reference_survives ... ok
+test tests::rejects_overflow_and_excessive_depth_before_publishing ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 4 tests
+test contract::tests::rejects_stale_or_changed_contract_without_editing_evidence ... ok
+test live_swap::tests::live_swap_is_atomic_across_the_game_tick ... ok
+test swaps::two_chests_keep_state ... ok
+test contract::tests::rejects_duplicate_asset_or_aliased_facade_outside_bridge ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+
+running 1 test
+test world_matches_forge_at_each_sample ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+   Compiling ronin-testkit v1.0.0-rc.1 (./engine/crates/ronin-testkit)
+   Compiling ronin-agent v1.0.0-rc.1 (./engine/crates/ronin-agent)
+   Compiling ronin-ui v1.0.0-rc.1 (./engine/crates/ronin-ui)
+   Compiling ronin-audio v1.0.0-rc.1 (./engine/crates/ronin-audio)
+   Compiling ronin-platform v1.0.0-rc.1 (./engine/crates/ronin-platform)
+   Compiling ronin-render v1.0.0-rc.1 (./engine/crates/ronin-render)
+   Compiling ronin-templates v1.0.0-rc.1 (./engine/crates/ronin-templates)
+   Compiling ronin-player v1.0.0-rc.1 (./engine/crates/ronin-player)
+   Compiling ronin-cli v1.0.0-rc.1 (./engine/crates/ronin-cli)
+   Compiling xtask v1.0.0-rc.1 (./engine/xtask)
+   Compiling ronin-game v1.0.0-rc.1 (./engine/crates/ronin-game)
+   Compiling ronin-sim v1.0.0-rc.1 (./engine/crates/ronin-sim)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.98s
+     Running unittests src/lib.rs (target/debug/deps/ronin_agent-dcf77698da48bef9)
+     Running unittests src/lib.rs (target/debug/deps/ronin_animation-bf66bcc3aec33520)
+     Running unittests src/lib.rs (target/debug/deps/ronin_assets-f4335320da06aee2)
+     Running tests/cache.rs (target/debug/deps/cache-27880928e3f66a11)
+     Running unittests src/lib.rs (target/debug/deps/ronin_audio-53b2c56c19e20976)
+     Running unittests src/main.rs (target/debug/deps/ronin-bc85fcff12a972a1)
+     Running tests/process.rs (target/debug/deps/process-8136991b5d07a880)
+     Running tests/projects.rs (target/debug/deps/projects-1f81f52d3aca9432)
+     Running unittests src/lib.rs (target/debug/deps/ronin_core-4ba11e0d7f98ea3d)
+     Running unittests src/lib.rs (target/debug/deps/ronin_forge_bridge-b241e802e43f4785)
+     Running tests/boundary.rs (target/debug/deps/boundary-faf2263c5e1f623f)
+     Running tests/content.rs (target/debug/deps/content-3a4dc955f46441af)
+     Running unittests src/lib.rs (target/debug/deps/ronin_game-6a9e2134426413af)
+     Running tests/controls.rs (target/debug/deps/controls-a0e4c8e41d509717)
+     Running unittests src/lib.rs (target/debug/deps/ronin_physics-57c53f7d74de4e99)
+     Running tests/controller.rs (target/debug/deps/controller-b86947edf935faa6)
+     Running unittests src/lib.rs (target/debug/deps/ronin_platform-3dda70781c8bc1b7)
+     Running unittests src/lib.rs (target/debug/deps/ronin_player-411c4d05ab88c23f)
+     Running unittests src/main.rs (target/debug/deps/ronin_player-0164f06f037e695c)
+     Running unittests src/lib.rs (target/debug/deps/ronin_project-0f1f7d5c50b3dfb9)
+     Running tests/open.rs (target/debug/deps/open-b4e77de8034da90c)
+     Running unittests src/lib.rs (target/debug/deps/ronin_render-41d280e61fe33902)
+     Running unittests src/lib.rs (target/debug/deps/ronin_scene-effb36552e2a17e0)
+     Running unittests src/lib.rs (target/debug/deps/ronin_sim-6cab20cf662232e6)
+     Running unittests src/lib.rs (target/debug/deps/ronin_templates-69b016a7db78145d)
+     Running unittests src/lib.rs (target/debug/deps/ronin_testkit-a67c1f041f1b4d64)
+     Running tests/scenario.rs (target/debug/deps/scenario-b4ac404be096d2da)
+     Running unittests src/lib.rs (target/debug/deps/ronin_ui-fccc6ed7ae4ef913)
+     Running unittests src/lib.rs (target/debug/deps/ronin_world-9bf4f31e83b102af)
+     Running unittests src/main.rs (target/debug/deps/xtask-fe2f9a0fac3d93db)
+     Running tests/world.rs (target/debug/deps/world-c69c01a011995a1a)
+   Doc-tests ronin_agent
+   Doc-tests ronin_animation
+   Doc-tests ronin_assets
+   Doc-tests ronin_audio
+   Doc-tests ronin_core
+   Doc-tests ronin_forge_bridge
+   Doc-tests ronin_game
+   Doc-tests ronin_physics
+   Doc-tests ronin_platform
+   Doc-tests ronin_player
+   Doc-tests ronin_project
+   Doc-tests ronin_render
+   Doc-tests ronin_scene
+   Doc-tests ronin_sim
+   Doc-tests ronin_templates
+   Doc-tests ronin_testkit
+   Doc-tests ronin_ui
+   Doc-tests ronin_world
+
+exit status: 0 24.8625945s
+
+$ cargo test --workspace --no-default-features --locked
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test transition_is_reversible_and_markers_do_not_repeat ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 10 tests
+test runtime::tests::collider_bounds_follow_rotated_nonuniform_scale ... ok
+test runtime::tests::unindexed_mesh_without_bake_data_and_distinct_reduced_geometry ... ok
+test registry::tests::publication_updates_all_users_and_retains_the_previous_frame ... ok
+test registry::tests::shared_content_releases_only_after_final_consumer_and_frame ... ok
+test registry::tests::invalid_ids_and_malformed_maps_never_publish ... ok
+test registry::tests::stale_revision_binding_and_clock_reject_before_mutation ... ok
+test runtime::tests::hero_is_independent_of_input_lifetime_and_keeps_its_pose_and_texture ... ok
+test runtime::tests::semantic_errors_are_diagnosed_after_byte_checks ... ok
+test runtime::tests::bad_pair_and_profile_leave_prepared_asset_usable ... ok
+test runtime::tests::reference_packages_retain_shared_draws_and_colliders ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 1 test
+test mixed_collision_cache_cannot_publish ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test tests::local_muted_output_probe ... ignored, opens the local CPAL output with both buses muted
+test tests::listener_yaw_and_distance_change_the_stereo_image ... ok
+test tests::silent_path_counts_once_across_pause_and_replayed_batches ... ok
+test output::tests::bounded_polyphony_and_device_loss_produce_valid_pcm ... ok
+test output::tests::independent_buses_reset_queued_and_active_sounds ... ok
+test tests::every_effect_has_a_distinct_finite_attack_and_release ... ok
+
+test result: ok. 5 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test cpu_contract ... ok
+test input_reaches_tick_across_processes ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.97s
+
+
+running 1 test
+test clean_templates_and_stable_scene_ids ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.60s
+
+
+running 9 tests
+test clock::tests::pause_does_not_consume_lag_and_manual_steps_survive_restore ... ok
+test clock::tests::recovers_without_dropping_steps_or_accumulating_roundoff ... ok
+test clock::tests::invalid_settings_and_overflows_never_change_the_clock ... ok
+test input::tests::axes_and_names_are_validated ... ok
+test rng::tests::stream_order_and_checkpoint_restore_are_independent ... ok
+test input::tests::press_hold_and_release_are_ordered_and_replayable ... ok
+test digest::tests::invalid_numbers_are_never_coerced_to_null ... ok
+test digest::tests::sorted_objects_normalized_numbers_and_preserved_array_order ... ok
+test digest::tests::stream_state_and_tick_input_affect_the_digest ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test source::tests::character_uses_original_bytes_and_shares_preparation ... ok
+test source::tests::rejected_candidates_keep_last_valid_revision_and_binding ... ok
+test source::tests::staged_recipe_preserves_disk_and_previous_shared_resources ... ok
+test tests::verifies_all_m12_pairs_and_all_three_samples ... ok
+test avatar::tests::in_place_cycles_keep_feet_planted_and_hat_bound ... ok
+test props::all_models_publish ... ok
+test avatar::tests::original_source_bakes_to_the_installed_character ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s
+
+
+running 2 tests
+test swapped_manifest_is_rejected ... ok
+test same_hinges_and_motion ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 3 tests
+test auto_alpha_matches_only_the_corresponding_explicit_mode ... ok
+test unchanged_revision_does_not_hide_loss_of_base_color_or_surface_data ... ok
+test courtyard_sources_match_all_runtime_fields ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+
+running 11 tests
+test level::tests::box_preserves_mirrored_offset_and_rejects_shear ... ok
+test level::tests::first_hit_tracks_gate_and_lid_as_they_open ... ok
+test level::tests::perimeter_and_walls_block_a_lateral_detour ... ok
+test level::tests::reflected_parent_scales_jamb_gap_and_places_the_rotating_leaf ... ok
+test save::tests::parent_relationship_pending_timer_and_held_input_survive_load ... ok
+test save::tests::legacy_migrates_in_memory_and_future_slot_is_never_overwritten ... ok
+test save::tests::concurrent_writer_cannot_displace_the_current_revision ... ok
+test level::tests::same_walk_crosses_only_the_open_wide_gate ... ok
+test save::tests::interruption_and_corrupt_primary_keep_verified_backup ... ok
+test save::tests::r10_open_gate_reload_finish_and_revisit_looted_chest ... ok
+test save::tests::syntactically_intact_but_invalid_state_is_rejected ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.96s
+
+
+running 1 test
+test far_inputs_do_not_grant_progress ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test ray_ids_sensors_and_layers_obey_pose_authority ... ok
+test fast_capsule_and_dynamic_ccd_cannot_tunnel_through_thin_wall ... ok
+test courtyard_walk_progresses_each_tick ... ok
+test gravity_resolves_floor_and_keeps_ordered_contacts ... ok
+test stairs_and_slopes_obey_climb_limits ... ok
+test contacts_survive_handle_reuse_and_replay_has_identical_samples ... ok
+test margin_rejects_narrow_door_and_allows_wide_door ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+
+running 9 tests
+test display::tests::enforce_positive_surface_and_pixel_budget ... ok
+test gamepad::tests::axes_are_radial_and_preserve_mouse_and_keyboard ... ok
+test gamepad::tests::missing_device_preserves_other_inputs ... ok
+test input::tests::menu_tap_and_click_survive_between_ticks ... ok
+test input::tests::look_accumulates_once_and_reentry_has_no_cursor_jump ... ok
+test tests::smoke_requests_a_different_supported_size ... ok
+test gamepad::tests::taps_holds_and_menu_bindings_share_input_edges ... ok
+test input::tests::opposing_keys_cancel_without_releasing_an_alias ... ok
+test input::tests::clicks_between_ticks_and_held_interactions ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test tests::desktop_navigation_freezes_ticks_and_reuses_cached_hud ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 9 tests
+test schemas_are_closed_and_versioned ... ok
+test symlinks_are_rejected_including_intermediate_directories ... ok
+test optional_directories_and_nested_documents_never_follow_links ... ok
+test empty_project_and_typescript_rule_revision ... ok
+test project_checks_schema_sdk_rule_and_paths ... ok
+test document_scan_has_directory_and_byte_limits ... ok
+test inventory_checks_versions_profiles_ids_hashes_and_licenses ... ok
+test project_uses_real_forge_pair_without_mutating_sources ... ok
+test revision_tracks_prefabs_alternate_scenes_input_and_nested_rule_modules ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+
+running 12 tests
+test camera::projection_has_expected_handedness_and_depth ... ok
+test gpu::smoke::draw_reuse_resize_recover ... ignored, requires a graphics adapter
+test skinning::tests::four_weights_second_stream_and_morph_only_share_one_dispatch ... ignored, requires a compute adapter
+test skinning::tests::hero_body_and_helmet_match_forge_and_rendered_corners ... ignored, requires a compute adapter
+test skinning::tests::tolerance_is_euclidean_and_rejects_nan ... ok
+test gpu::material::tests::mipmaps_respect_srgb_and_linear_channels ... ok
+test extract::tests::generates_indexed_frames_for_mirrored_uvs_and_respects_wgpu_near_plane ... ok
+test no_backend_is_an_explicit_error ... ok
+test extract::tests::skin_and_morph_use_the_asset_pose_without_losing_texture_mapping ... ok
+test extract::tests::isolated_material_edit_retains_geometry_and_previous_frame ... ok
+test extract::tests::opening_rotates_real_pivots_without_rebuilding_buffers ... ok
+test extract::tests::culls_behind_camera_batches_repeated_parts_and_keeps_entity_ids ... ok
+
+test result: ok. 9 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+
+running 7 tests
+test tests::generated_contract_has_recursive_children_and_partial_component_fields ... ok
+test tests::standalone_prefab_checks_accept_external_references_and_migrate_in_memory ... ok
+test tests::migration_is_in_memory_and_future_versions_do_not_replace_the_world ... ok
+test tests::inherited_fields_live_update_without_losing_overrides_or_identity ... ok
+test tests::reject_recursive_prefabs_unknown_fields_dangling_references_and_paths ... ok
+test tests::duplicate_reparent_failed_reload_and_undo_are_atomic ... ok
+test tests::reject_unreferenced_prefabs_with_invalid_versions_cycles_or_structure ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 6 tests
+test tests::invalid_input_or_future_transform_does_not_change_digest ... ok
+test tests::failed_tick_keeps_transactions_rng_and_effects_pending ... ok
+test tests::barriers_sort_input_and_contacts_before_game_rules ... ok
+test tests::state_and_future_work_affect_digest_while_presentation_does_not ... ok
+test tests::pause_catch_up_and_manual_ticks_follow_the_same_input_edges ... ok
+test tests::r04_ten_runs_and_one_changed_frame ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.84s
+
+
+running 5 tests
+test tests::linked_parent_or_destination_is_rejected ... ok
+test tests::publication_is_exclusive_and_cleans_up_failed_work ... ok
+test tests::scene_variants_differ_only_in_the_fixture_conditions ... ok
+test tests::generic_projects_compile_in_isolation_and_have_no_demo_rules ... ok
+test tests::relocated_courtyard_has_valid_sources_and_sealed_runtime_pairs ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.02s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test blocked_diagnostic_needs_gate_contact_in_the_inclusive_window ... ok
+test actions_persist_and_hash_compares_the_expanded_input_only ... ok
+test missing_observations_never_pass_negative_expectations ... ok
+test invalid_inputs_privileged_actions_and_invalid_ranges_are_rejected ... ok
+test files_are_local_and_named_and_schema_roundtrips ... ok
+test locked_gate_template_checks_press_release_and_all_assertions ... ok
+test temporary_open_and_early_denial_must_fail ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test tests::prompts_follow_progress_and_hide_consumed_interactions ... ok
+test tests::tree_and_hits_match_at_all_anchors_and_scales ... ok
+test tests::overlay_renders_in_each_aspect_ratio_and_keeps_center_clear ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+
+running 5 tests
+test tests::ordered_dirty_subtrees_and_local_global_conversion ... ok
+test tests::fork_keeps_work_deferred_and_storage_independent ... ok
+test tests::snapshot_has_canonical_order_and_omits_visual_only_state_from_digest ... ok
+test tests::bad_batch_discards_all_edits_and_no_pending_reference_survives ... ok
+test tests::rejects_overflow_and_excessive_depth_before_publishing ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test contract::tests::rejects_stale_or_changed_contract_without_editing_evidence ... ok
+test swaps::two_chests_keep_state ... ok
+test live_swap::tests::live_swap_is_atomic_across_the_game_tick ... ok
+test contract::tests::rejects_duplicate_asset_or_aliased_facade_outside_bridge ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+
+running 1 test
+test world_matches_forge_at_each_sample ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s
+     Running unittests src/lib.rs (target/debug/deps/ronin_agent-dcf77698da48bef9)
+     Running unittests src/lib.rs (target/debug/deps/ronin_animation-bf66bcc3aec33520)
+     Running unittests src/lib.rs (target/debug/deps/ronin_assets-f4335320da06aee2)
+     Running tests/cache.rs (target/debug/deps/cache-27880928e3f66a11)
+     Running unittests src/lib.rs (target/debug/deps/ronin_audio-53b2c56c19e20976)
+     Running unittests src/main.rs (target/debug/deps/ronin-bc85fcff12a972a1)
+     Running tests/process.rs (target/debug/deps/process-8136991b5d07a880)
+     Running tests/projects.rs (target/debug/deps/projects-1f81f52d3aca9432)
+     Running unittests src/lib.rs (target/debug/deps/ronin_core-4ba11e0d7f98ea3d)
+     Running unittests src/lib.rs (target/debug/deps/ronin_forge_bridge-b241e802e43f4785)
+     Running tests/boundary.rs (target/debug/deps/boundary-faf2263c5e1f623f)
+     Running tests/content.rs (target/debug/deps/content-3a4dc955f46441af)
+     Running unittests src/lib.rs (target/debug/deps/ronin_game-6a9e2134426413af)
+     Running tests/controls.rs (target/debug/deps/controls-a0e4c8e41d509717)
+     Running unittests src/lib.rs (target/debug/deps/ronin_physics-57c53f7d74de4e99)
+     Running tests/controller.rs (target/debug/deps/controller-b86947edf935faa6)
+     Running unittests src/lib.rs (target/debug/deps/ronin_platform-3dda70781c8bc1b7)
+     Running unittests src/lib.rs (target/debug/deps/ronin_player-411c4d05ab88c23f)
+     Running unittests src/main.rs (target/debug/deps/ronin_player-0164f06f037e695c)
+     Running unittests src/lib.rs (target/debug/deps/ronin_project-0f1f7d5c50b3dfb9)
+     Running tests/open.rs (target/debug/deps/open-b4e77de8034da90c)
+     Running unittests src/lib.rs (target/debug/deps/ronin_render-41d280e61fe33902)
+     Running unittests src/lib.rs (target/debug/deps/ronin_scene-effb36552e2a17e0)
+     Running unittests src/lib.rs (target/debug/deps/ronin_sim-6cab20cf662232e6)
+     Running unittests src/lib.rs (target/debug/deps/ronin_templates-69b016a7db78145d)
+     Running unittests src/lib.rs (target/debug/deps/ronin_testkit-a67c1f041f1b4d64)
+     Running tests/scenario.rs (target/debug/deps/scenario-b4ac404be096d2da)
+     Running unittests src/lib.rs (target/debug/deps/ronin_ui-fccc6ed7ae4ef913)
+     Running unittests src/lib.rs (target/debug/deps/ronin_world-9bf4f31e83b102af)
+     Running unittests src/main.rs (target/debug/deps/xtask-fe2f9a0fac3d93db)
+     Running tests/world.rs (target/debug/deps/world-c69c01a011995a1a)
+   Doc-tests ronin_agent
+   Doc-tests ronin_animation
+   Doc-tests ronin_assets
+   Doc-tests ronin_audio
+   Doc-tests ronin_core
+   Doc-tests ronin_forge_bridge
+   Doc-tests ronin_game
+   Doc-tests ronin_physics
+   Doc-tests ronin_platform
+   Doc-tests ronin_player
+   Doc-tests ronin_project
+   Doc-tests ronin_render
+   Doc-tests ronin_scene
+   Doc-tests ronin_sim
+   Doc-tests ronin_templates
+   Doc-tests ronin_testkit
+   Doc-tests ronin_ui
+   Doc-tests ronin_world
+
+exit status: 0 12.18398s
+
+$ cargo xtask test-desktop
+{
+  "development": "dist/dev/Santuario/ronin-player",
+  "hud": {
+    "backend": "Metal",
+    "cases": [
+      {
+        "color": "328194d2cc45fd7a46b045f8b2350621e23bf72076e6f6b2404e346008f60ad9",
+        "layout": {
+          "actions": [
+            "start",
+            "load",
+            "quit"
+          ],
+          "children": [
+            {
+              "action": null,
+              "focused": false,
+              "id": "title",
+              "index": null,
+              "label": "Santuário do Ronin",
+              "rect": [
+                856.0,
+                209.0,
+                348.0,
+                112.0
+              ],
+              "role": "heading"
+            },
+            {
+              "action": "start",
+              "focused": true,
+              "id": "start",
+              "index": 0,
+              "label": "Iniciar jornada",
+              "rect": [
+                864.0,
+                376.0,
+                332.0,
+                51.0
+              ],
+              "role": "button"
+            },
+            {
+              "action": "load",
+              "focused": false,
+              "id": "load",
+              "index": 1,
+              "label": "Carregar partida",
+              "rect": [
+                864.0,
+                433.0,
+                332.0,
+                51.0
+              ],
+              "role": "button"
+            },
+            {
+              "action": "quit",
+              "focused": false,
+              "id": "quit",
+              "index": 2,
+              "label": "Sair",
+              "rect": [
+                864.0,
+                490.0,
+                332.0,
+                51.0
+              ],
+              "role": "button"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "navigation",
+              "index": null,
+              "label": "Setas para navegar · Enter para confirmar",
+              "rect": [
+                857.0,
+                624.0,
+                346.0,
+                32.0
+              ],
+              "role": "hint"
+            }
+          ],
+          "focus": 0,
+          "height": 720,
+          "id": "hud",
+          "origin": "top_left",
+          "rect_format": "xywh",
+          "role": "screen",
+          "scale": 1.0,
+          "schema_version": 1,
+          "screen": "start",
+          "units": "pixels",
+          "width": 1280
+        }
+      },
+      {
+        "color": "116b4ebcfed932922a23e456f4db3566e914684990a0a77ddf69eaec4e119674",
+        "layout": {
+          "actions": [],
+          "children": [
+            {
+              "action": null,
+              "focused": false,
+              "id": "objective",
+              "index": null,
+              "label": "Encontre a chave",
+              "rect": [
+                28.0,
+                27.0,
+                356.0,
+                78.0
+              ],
+              "role": "objective"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "inventory",
+              "index": null,
+              "label": "Sem itens",
+              "rect": [
+                1070.0,
+                27.0,
+                182.0,
+                58.0
+              ],
+              "role": "inventory"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "prompt",
+              "index": null,
+              "label": "Pegar a chave",
+              "rect": [
+                489.0,
+                604.0,
+                302.0,
+                57.0
+              ],
+              "role": "prompt"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "move",
+              "index": null,
+              "label": "WASD   Mover",
+              "rect": [
+                32.0,
+                669.0,
+                160.0,
+                29.0
+              ],
+              "role": "hint"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "pause",
+              "index": null,
+              "label": "Esc   Pausar",
+              "rect": [
+                1116.0,
+                669.0,
+                132.0,
+                29.0
+              ],
+              "role": "hint"
+            }
+          ],
+          "focus": null,
+          "height": 720,
+          "id": "hud",
+          "origin": "top_left",
+          "rect_format": "xywh",
+          "role": "screen",
+          "scale": 1.0,
+          "schema_version": 1,
+          "screen": "playing",
+          "units": "pixels",
+          "width": 1280
+        }
+      },
+      {
+        "color": "b320b770fc1b42bd5d5fb81a10d08b579863a28b498df9fd264133b10eff2dee",
+        "layout": {
+          "actions": [
+            "resume",
+            "save",
+            "load",
+            "restart",
+            "quit"
+          ],
+          "children": [
+            {
+              "action": null,
+              "focused": false,
+              "id": "title",
+              "index": null,
+              "label": "Pausa",
+              "rect": [
+                860.0,
+                162.0,
+                340.0,
+                62.0
+              ],
+              "role": "heading"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "objective",
+              "index": null,
+              "label": "Encontre a chave",
+              "rect": [
+                864.0,
+                232.0,
+                332.0,
+                35.0
+              ],
+              "role": "objective"
+            },
+            {
+              "action": "resume",
+              "focused": true,
+              "id": "resume",
+              "index": 0,
+              "label": "Continuar",
+              "rect": [
+                864.0,
+                284.0,
+                332.0,
+                51.0
+              ],
+              "role": "button"
+            },
+            {
+              "action": "save",
+              "focused": false,
+              "id": "save",
+              "index": 1,
+              "label": "Salvar partida",
+              "rect": [
+                864.0,
+                341.0,
+                332.0,
+                51.0
+              ],
+              "role": "button"
+            },
+            {
+              "action": "load",
+              "focused": false,
+              "id": "load",
+              "index": 2,
+              "label": "Carregar partida",
+              "rect": [
+                864.0,
+                398.0,
+                332.0,
+                51.0
+              ],
+              "role": "button"
+            },
+            {
+              "action": "restart",
+              "focused": false,
+              "id": "restart",
+              "index": 3,
+              "label": "Recomeçar",
+              "rect": [
+                864.0,
+                455.0,
+                332.0,
+                51.0
+              ],
+              "role": "button"
+            },
+            {
+              "action": "quit",
+              "focused": false,
+              "id": "quit",
+              "index": 4,
+              "label": "Sair",
+              "rect": [
+                864.0,
+                512.0,
+                332.0,
+                51.0
+              ],
+              "role": "button"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "navigation",
+              "index": null,
+              "label": "Setas para navegar · Enter para confirmar",
+              "rect": [
+                857.0,
+                624.0,
+                346.0,
+                32.0
+              ],
+              "role": "hint"
+            }
+          ],
+          "focus": 0,
+          "height": 720,
+          "id": "hud",
+          "origin": "top_left",
+          "rect_format": "xywh",
+          "role": "screen",
+          "scale": 1.0,
+          "schema_version": 1,
+          "screen": "paused",
+          "units": "pixels",
+          "width": 1280
+        }
+      },
+      {
+        "color": "62e812d0c6f30e716e482f34c6573dc444b5edb641ed48c33fab9cbbd89ea1f7",
+        "layout": {
+          "actions": [
+            "restart",
+            "quit"
+          ],
+          "children": [
+            {
+              "action": null,
+              "focused": false,
+              "id": "title",
+              "index": null,
+              "label": "Vitória",
+              "rect": [
+                856.0,
+                230.0,
+                348.0,
+                81.0
+              ],
+              "role": "heading"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "objective",
+              "index": null,
+              "label": "O selo repousa no altar",
+              "rect": [
+                855.0,
+                331.0,
+                350.0,
+                45.0
+              ],
+              "role": "objective"
+            },
+            {
+              "action": "restart",
+              "focused": true,
+              "id": "restart",
+              "index": 0,
+              "label": "Recomeçar",
+              "rect": [
+                864.0,
+                419.0,
+                332.0,
+                51.0
+              ],
+              "role": "button"
+            },
+            {
+              "action": "quit",
+              "focused": false,
+              "id": "quit",
+              "index": 1,
+              "label": "Sair",
+              "rect": [
+                864.0,
+                476.0,
+                332.0,
+                51.0
+              ],
+              "role": "button"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "navigation",
+              "index": null,
+              "label": "Setas para navegar · Enter para confirmar",
+              "rect": [
+                857.0,
+                624.0,
+                346.0,
+                32.0
+              ],
+              "role": "hint"
+            }
+          ],
+          "focus": 0,
+          "height": 720,
+          "id": "hud",
+          "origin": "top_left",
+          "rect_format": "xywh",
+          "role": "screen",
+          "scale": 1.0,
+          "schema_version": 1,
+          "screen": "victory",
+          "units": "pixels",
+          "width": 1280
+        }
+      },
+      {
+        "color": "63eea6e808cf2369d3bb113845e685676278f3191a03d0e468446d5b9e0613b6",
+        "layout": {
+          "actions": [
+            "start",
+            "load",
+            "quit"
+          ],
+          "children": [
+            {
+              "action": null,
+              "focused": false,
+              "id": "title",
+              "index": null,
+              "label": "Santuário do Ronin",
+              "rect": [
+                1284.0,
+                313.5,
+                522.0,
+                168.0
+              ],
+              "role": "heading"
+            },
+            {
+              "action": "start",
+              "focused": true,
+              "id": "start",
+              "index": 0,
+              "label": "Iniciar jornada",
+              "rect": [
+                1296.0,
+                564.0,
+                498.0,
+                76.5
+              ],
+              "role": "button"
+            },
+            {
+              "action": "load",
+              "focused": false,
+              "id": "load",
+              "index": 1,
+              "label": "Carregar partida",
+              "rect": [
+                1296.0,
+                649.5,
+                498.0,
+                76.5
+              ],
+              "role": "button"
+            },
+            {
+              "action": "quit",
+              "focused": false,
+              "id": "quit",
+              "index": 2,
+              "label": "Sair",
+              "rect": [
+                1296.0,
+                735.0,
+                498.0,
+                76.5
+              ],
+              "role": "button"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "navigation",
+              "index": null,
+              "label": "Setas para navegar · Enter para confirmar",
+              "rect": [
+                1285.5,
+                936.0,
+                519.0,
+                48.0
+              ],
+              "role": "hint"
+            }
+          ],
+          "focus": 0,
+          "height": 1080,
+          "id": "hud",
+          "origin": "top_left",
+          "rect_format": "xywh",
+          "role": "screen",
+          "scale": 1.5,
+          "schema_version": 1,
+          "screen": "start",
+          "units": "pixels",
+          "width": 1920
+        }
+      },
+      {
+        "color": "b7a9968fd5d4bfa726b472788694f3fc67ed37c68a111e242f6cee9800a47cf7",
+        "layout": {
+          "actions": [],
+          "children": [
+            {
+              "action": null,
+              "focused": false,
+              "id": "objective",
+              "index": null,
+              "label": "Encontre a chave",
+              "rect": [
+                42.0,
+                40.5,
+                534.0,
+                117.0
+              ],
+              "role": "objective"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "inventory",
+              "index": null,
+              "label": "Sem itens",
+              "rect": [
+                1605.0,
+                40.5,
+                273.0,
+                87.0
+              ],
+              "role": "inventory"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "prompt",
+              "index": null,
+              "label": "Pegar a chave",
+              "rect": [
+                733.5,
+                906.0,
+                453.0,
+                85.5
+              ],
+              "role": "prompt"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "move",
+              "index": null,
+              "label": "WASD   Mover",
+              "rect": [
+                48.0,
+                1003.5,
+                240.0,
+                43.5
+              ],
+              "role": "hint"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "pause",
+              "index": null,
+              "label": "Esc   Pausar",
+              "rect": [
+                1674.0,
+                1003.5,
+                198.0,
+                43.5
+              ],
+              "role": "hint"
+            }
+          ],
+          "focus": null,
+          "height": 1080,
+          "id": "hud",
+          "origin": "top_left",
+          "rect_format": "xywh",
+          "role": "screen",
+          "scale": 1.5,
+          "schema_version": 1,
+          "screen": "playing",
+          "units": "pixels",
+          "width": 1920
+        }
+      },
+      {
+        "color": "cee4d808f00235614520a29db147bf592d6bd26a9d3733f56d41a3093eb2e9a3",
+        "layout": {
+          "actions": [
+            "resume",
+            "save",
+            "load",
+            "restart",
+            "quit"
+          ],
+          "children": [
+            {
+              "action": null,
+              "focused": false,
+              "id": "title",
+              "index": null,
+              "label": "Pausa",
+              "rect": [
+                1290.0,
+                243.0,
+                510.0,
+                93.0
+              ],
+              "role": "heading"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "objective",
+              "index": null,
+              "label": "Encontre a chave",
+              "rect": [
+                1296.0,
+                348.0,
+                498.0,
+                52.5
+              ],
+              "role": "objective"
+            },
+            {
+              "action": "resume",
+              "focused": true,
+              "id": "resume",
+              "index": 0,
+              "label": "Continuar",
+              "rect": [
+                1296.0,
+                426.0,
+                498.0,
+                76.5
+              ],
+              "role": "button"
+            },
+            {
+              "action": "save",
+              "focused": false,
+              "id": "save",
+              "index": 1,
+              "label": "Salvar partida",
+              "rect": [
+                1296.0,
+                511.5,
+                498.0,
+                76.5
+              ],
+              "role": "button"
+            },
+            {
+              "action": "load",
+              "focused": false,
+              "id": "load",
+              "index": 2,
+              "label": "Carregar partida",
+              "rect": [
+                1296.0,
+                597.0,
+                498.0,
+                76.5
+              ],
+              "role": "button"
+            },
+            {
+              "action": "restart",
+              "focused": false,
+              "id": "restart",
+              "index": 3,
+              "label": "Recomeçar",
+              "rect": [
+                1296.0,
+                682.5,
+                498.0,
+                76.5
+              ],
+              "role": "button"
+            },
+            {
+              "action": "quit",
+              "focused": false,
+              "id": "quit",
+              "index": 4,
+              "label": "Sair",
+              "rect": [
+                1296.0,
+                768.0,
+                498.0,
+                76.5
+              ],
+              "role": "button"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "navigation",
+              "index": null,
+              "label": "Setas para navegar · Enter para confirmar",
+              "rect": [
+                1285.5,
+                936.0,
+                519.0,
+                48.0
+              ],
+              "role": "hint"
+            }
+          ],
+          "focus": 0,
+          "height": 1080,
+          "id": "hud",
+          "origin": "top_left",
+          "rect_format": "xywh",
+          "role": "screen",
+          "scale": 1.5,
+          "schema_version": 1,
+          "screen": "paused",
+          "units": "pixels",
+          "width": 1920
+        }
+      },
+      {
+        "color": "34e3ddad753d28ea51ec74221a975b02d48f7c497585a99928832f473afbfb51",
+        "layout": {
+          "actions": [
+            "restart",
+            "quit"
+          ],
+          "children": [
+            {
+              "action": null,
+              "focused": false,
+              "id": "title",
+              "index": null,
+              "label": "Vitória",
+              "rect": [
+                1284.0,
+                345.0,
+                522.0,
+                121.5
+              ],
+              "role": "heading"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "objective",
+              "index": null,
+              "label": "O selo repousa no altar",
+              "rect": [
+                1282.5,
+                496.5,
+                525.0,
+                67.5
+              ],
+              "role": "objective"
+            },
+            {
+              "action": "restart",
+              "focused": true,
+              "id": "restart",
+              "index": 0,
+              "label": "Recomeçar",
+              "rect": [
+                1296.0,
+                628.5,
+                498.0,
+                76.5
+              ],
+              "role": "button"
+            },
+            {
+              "action": "quit",
+              "focused": false,
+              "id": "quit",
+              "index": 1,
+              "label": "Sair",
+              "rect": [
+                1296.0,
+                714.0,
+                498.0,
+                76.5
+              ],
+              "role": "button"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "navigation",
+              "index": null,
+              "label": "Setas para navegar · Enter para confirmar",
+              "rect": [
+                1285.5,
+                936.0,
+                519.0,
+                48.0
+              ],
+              "role": "hint"
+            }
+          ],
+          "focus": 0,
+          "height": 1080,
+          "id": "hud",
+          "origin": "top_left",
+          "rect_format": "xywh",
+          "role": "screen",
+          "scale": 1.5,
+          "schema_version": 1,
+          "screen": "victory",
+          "units": "pixels",
+          "width": 1920
+        }
+      },
+      {
+        "color": "5a1fd6ba8d80a659f56af5387bff0d9633f057ad6d15dc647b8ae5ba50de00ac",
+        "layout": {
+          "actions": [
+            "start",
+            "load",
+            "quit"
+          ],
+          "children": [
+            {
+              "action": null,
+              "focused": false,
+              "id": "title",
+              "index": null,
+              "label": "Santuário do Ronin",
+              "rect": [
+                621.9851684570312,
+                240.82962036132812,
+                329.9555358886719,
+                106.19258880615234
+              ],
+              "role": "heading"
+            },
+            {
+              "action": "start",
+              "focused": true,
+              "id": "start",
+              "index": 0,
+              "label": "Iniciar jornada",
+              "rect": [
+                629.5703735351562,
+                399.17034912109375,
+                314.7851867675781,
+                48.35555648803711
+              ],
+              "role": "button"
+            },
+            {
+              "action": "load",
+              "focused": false,
+              "id": "load",
+              "index": 1,
+              "label": "Carregar partida",
+              "rect": [
+                629.5703735351562,
+                453.2148132324219,
+                314.7851867675781,
+                48.35555648803711
+              ],
+              "role": "button"
+            },
+            {
+              "action": "quit",
+              "focused": false,
+              "id": "quit",
+              "index": 2,
+              "label": "Sair",
+              "rect": [
+                629.5703735351562,
+                507.2592468261719,
+                314.7851867675781,
+                48.35555648803711
+              ],
+              "role": "button"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "navigation",
+              "index": null,
+              "label": "Setas para navegar · Enter para confirmar",
+              "rect": [
+                622.933349609375,
+                634.3110961914062,
+                328.05926513671875,
+                30.340740203857422
+              ],
+              "role": "hint"
+            }
+          ],
+          "focus": 0,
+          "height": 768,
+          "id": "hud",
+          "origin": "top_left",
+          "rect_format": "xywh",
+          "role": "screen",
+          "scale": 0.9481481313705444,
+          "schema_version": 1,
+          "screen": "start",
+          "units": "pixels",
+          "width": 1024
+        }
+      },
+      {
+        "color": "9ebf47c9f00204bf3402d6eb107090435e486261e005a817c28fe02bb5f79db1",
+        "layout": {
+          "actions": [],
+          "children": [
+            {
+              "action": null,
+              "focused": false,
+              "id": "objective",
+              "index": null,
+              "label": "Encontre a chave",
+              "rect": [
+                26.548147201538086,
+                25.600000381469727,
+                337.5407409667969,
+                73.95555114746094
+              ],
+              "role": "objective"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "inventory",
+              "index": null,
+              "label": "Sem itens",
+              "rect": [
+                824.8888549804688,
+                25.600000381469727,
+                172.56295776367188,
+                54.992591857910156
+              ],
+              "role": "inventory"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "prompt",
+              "index": null,
+              "label": "Pegar a chave",
+              "rect": [
+                368.8296203613281,
+                658.0148315429688,
+                286.3407287597656,
+                54.0444450378418
+              ],
+              "role": "prompt"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "move",
+              "index": null,
+              "label": "WASD   Mover",
+              "rect": [
+                30.340740203857422,
+                719.6444091796875,
+                151.70370483398438,
+                27.496295928955078
+              ],
+              "role": "hint"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "pause",
+              "index": null,
+              "label": "Esc   Pausar",
+              "rect": [
+                868.503662109375,
+                719.6444091796875,
+                125.15555572509766,
+                27.496295928955078
+              ],
+              "role": "hint"
+            }
+          ],
+          "focus": null,
+          "height": 768,
+          "id": "hud",
+          "origin": "top_left",
+          "rect_format": "xywh",
+          "role": "screen",
+          "scale": 0.9481481313705444,
+          "schema_version": 1,
+          "screen": "playing",
+          "units": "pixels",
+          "width": 1024
+        }
+      },
+      {
+        "color": "94a0f2cd69d3d12de177dbbd3c3859a1c98c7402fd97bedaea3a2a0b669fb4fd",
+        "layout": {
+          "actions": [
+            "resume",
+            "save",
+            "load",
+            "restart",
+            "quit"
+          ],
+          "children": [
+            {
+              "action": null,
+              "focused": false,
+              "id": "title",
+              "index": null,
+              "label": "Pausa",
+              "rect": [
+                625.7777709960938,
+                196.26666259765625,
+                322.370361328125,
+                58.78518295288086
+              ],
+              "role": "heading"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "objective",
+              "index": null,
+              "label": "Encontre a chave",
+              "rect": [
+                629.5703735351562,
+                262.63702392578125,
+                314.7851867675781,
+                33.185184478759766
+              ],
+              "role": "objective"
+            },
+            {
+              "action": "resume",
+              "focused": true,
+              "id": "resume",
+              "index": 0,
+              "label": "Continuar",
+              "rect": [
+                629.5703735351562,
+                311.94073486328125,
+                314.7851867675781,
+                48.35555648803711
+              ],
+              "role": "button"
+            },
+            {
+              "action": "save",
+              "focused": false,
+              "id": "save",
+              "index": 1,
+              "label": "Salvar partida",
+              "rect": [
+                629.5703735351562,
+                365.98516845703125,
+                314.7851867675781,
+                48.35555648803711
+              ],
+              "role": "button"
+            },
+            {
+              "action": "load",
+              "focused": false,
+              "id": "load",
+              "index": 2,
+              "label": "Carregar partida",
+              "rect": [
+                629.5703735351562,
+                420.0296325683594,
+                314.7851867675781,
+                48.35555648803711
+              ],
+              "role": "button"
+            },
+            {
+              "action": "restart",
+              "focused": false,
+              "id": "restart",
+              "index": 3,
+              "label": "Recomeçar",
+              "rect": [
+                629.5703735351562,
+                474.0740661621094,
+                314.7851867675781,
+                48.35555648803711
+              ],
+              "role": "button"
+            },
+            {
+              "action": "quit",
+              "focused": false,
+              "id": "quit",
+              "index": 4,
+              "label": "Sair",
+              "rect": [
+                629.5703735351562,
+                528.1185302734375,
+                314.7851867675781,
+                48.35555648803711
+              ],
+              "role": "button"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "navigation",
+              "index": null,
+              "label": "Setas para navegar · Enter para confirmar",
+              "rect": [
+                622.933349609375,
+                634.3110961914062,
+                328.05926513671875,
+                30.340740203857422
+              ],
+              "role": "hint"
+            }
+          ],
+          "focus": 0,
+          "height": 768,
+          "id": "hud",
+          "origin": "top_left",
+          "rect_format": "xywh",
+          "role": "screen",
+          "scale": 0.9481481313705444,
+          "schema_version": 1,
+          "screen": "paused",
+          "units": "pixels",
+          "width": 1024
+        }
+      },
+      {
+        "color": "4e259fcdbc4103184ff8b49508895e851b21ed980003d311f88dc33a7e9cbf44",
+        "layout": {
+          "actions": [
+            "restart",
+            "quit"
+          ],
+          "children": [
+            {
+              "action": null,
+              "focused": false,
+              "id": "title",
+              "index": null,
+              "label": "Vitória",
+              "rect": [
+                621.9851684570312,
+                260.74072265625,
+                329.9555358886719,
+                76.79999542236328
+              ],
+              "role": "heading"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "objective",
+              "index": null,
+              "label": "O selo repousa no altar",
+              "rect": [
+                621.0370483398438,
+                356.5036926269531,
+                331.8518371582031,
+                42.666664123535156
+              ],
+              "role": "objective"
+            },
+            {
+              "action": "restart",
+              "focused": true,
+              "id": "restart",
+              "index": 0,
+              "label": "Recomeçar",
+              "rect": [
+                629.5703735351562,
+                439.94073486328125,
+                314.7851867675781,
+                48.35555648803711
+              ],
+              "role": "button"
+            },
+            {
+              "action": "quit",
+              "focused": false,
+              "id": "quit",
+              "index": 1,
+              "label": "Sair",
+              "rect": [
+                629.5703735351562,
+                493.98516845703125,
+                314.7851867675781,
+                48.35555648803711
+              ],
+              "role": "button"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "navigation",
+              "index": null,
+              "label": "Setas para navegar · Enter para confirmar",
+              "rect": [
+                622.933349609375,
+                634.3110961914062,
+                328.05926513671875,
+                30.340740203857422
+              ],
+              "role": "hint"
+            }
+          ],
+          "focus": 0,
+          "height": 768,
+          "id": "hud",
+          "origin": "top_left",
+          "rect_format": "xywh",
+          "role": "screen",
+          "scale": 0.9481481313705444,
+          "schema_version": 1,
+          "screen": "victory",
+          "units": "pixels",
+          "width": 1024
+        }
+      }
+    ]
+  },
+  "ok": true,
+  "resumed": {
+    "adapter": "Apple M4",
+    "audio": {
+      "active_voices": 0,
+      "backend": "silent",
+      "channels": null,
+      "dropped": 0,
+      "duplicates": 0,
+      "effects": 12,
+      "fallback": null,
+      "ignored": 0,
+      "last_tick": 360,
+      "output_frames": 0,
+      "peak": 0.0,
+      "resets": 0,
+      "sample_rate": null,
+      "silent": true,
+      "spatial": 12,
+      "ui": 0,
+      "volumes": {
+        "effects": 0.800000011920929,
+        "ui": 0.6499999761581421
+      },
+      "xruns": 0
+    },
+    "backend": "Metal",
+    "frames": 123,
+    "game": {
+      "clear_width_m": 0.8999999761581421,
+      "contacts": [
+        "ground/surface"
+      ],
+      "crossing": true,
+      "digest": "fd46f63ad916529b521d971040a9fc2681206444b3a3849dfdc956360c84711e",
+      "events": [],
+      "flags": {
+        "chest_open": true,
+        "crossed": true,
+        "gate_open": true,
+        "key_taken": true,
+        "victory": true
+      },
+      "gate_ticks": 60,
+      "grounded": true,
+      "inventory": {
+        "key": 0,
+        "seal": 0
+      },
+      "lid_ticks": 60,
+      "locomotion": {
+        "cursor": 0,
+        "fade": 0
+      },
+      "pitch": 0.0,
+      "position": [
+        2.9998772144317627,
+        0.0,
+        -4.94849967956543
+      ],
+      "revision": "d7b8b904c6dfb09f041081ba3c2dcd0c045681c39eb2e281c2194ede8330bdf8",
+      "scene": "courtyard",
+      "target": null,
+      "tick": 360,
+      "vertical_velocity": 0.0,
+      "walking": false,
+      "yaw": 0.0
+    },
+    "gamepad": false,
+    "height": 540,
+    "hud": {
+      "actions": [
+        "restart",
+        "quit"
+      ],
+      "children": [
+        {
+          "action": null,
+          "focused": false,
+          "id": "title",
+          "index": null,
+          "label": "Vitória",
+          "rect": [
+            642.0,
+            172.5,
+            261.0,
+            60.75
+          ],
+          "role": "heading"
+        },
+        {
+          "action": null,
+          "focused": false,
+          "id": "objective",
+          "index": null,
+          "label": "O selo repousa no altar",
+          "rect": [
+            641.25,
+            248.25,
+            262.5,
+            33.75
+          ],
+          "role": "objective"
+        },
+        {
+          "action": "restart",
+          "focused": true,
+          "id": "restart",
+          "index": 0,
+          "label": "Recomeçar",
+          "rect": [
+            648.0,
+            314.25,
+            249.0,
+            38.25
+          ],
+          "role": "button"
+        },
+        {
+          "action": "quit",
+          "focused": false,
+          "id": "quit",
+          "index": 1,
+          "label": "Sair",
+          "rect": [
+            648.0,
+            357.0,
+            249.0,
+            38.25
+          ],
+          "role": "button"
+        },
+        {
+          "action": null,
+          "focused": false,
+          "id": "navigation",
+          "index": null,
+          "label": "Setas para navegar · Enter para confirmar",
+          "rect": [
+            642.75,
+            468.0,
+            259.5,
+            24.0
+          ],
+          "role": "hint"
+        }
+      ],
+      "focus": 0,
+      "height": 540,
+      "id": "hud",
+      "origin": "top_left",
+      "rect_format": "xywh",
+      "role": "screen",
+      "scale": 0.75,
+      "schema_version": 1,
+      "screen": "victory",
+      "units": "pixels",
+      "width": 960
+    },
+    "lag_ticks": 0,
+    "load": {
+      "migrated_from": null,
+      "ok": true,
+      "recovered": false,
+      "schema_version": 1,
+      "tick": 130
+    },
+    "max_lag_ticks": 0,
+    "ok": true,
+    "recoveries": 0,
+    "renderer": {
+      "allocations": 608,
+      "backend": "Metal",
+      "buffer_allocations": 598,
+      "buffer_reuses": 53311,
+      "device": "Apple M4",
+      "device_lost": false,
+      "device_type": "IntegratedGpu",
+      "draw_calls": 278,
+      "driver": "",
+      "driver_info": "",
+      "estimated_bytes": 29099920,
+      "frames": 123,
+      "instances": 241,
+      "recoveries": 0,
+      "reuses": 143238,
+      "shadow_resolution": 2048,
+      "texture_allocations": 10,
+      "texture_reuses": 89927,
+      "triangles": 11638
+    },
+    "resize": 0,
+    "retries": 1,
+    "save": null,
+    "tick_hz": 60,
+    "ticks": 231,
+    "width": 960
+  },
+  "version": "1.0.0-rc.1",
+  "window": {
+    "adapter": "Apple M4",
+    "audio": {
+      "active_voices": 1,
+      "backend": "cpal",
+      "channels": 2,
+      "dropped": 0,
+      "duplicates": 0,
+      "effects": 17,
+      "fallback": null,
+      "ignored": 0,
+      "last_tick": 360,
+      "output_frames": 297984,
+      "peak": 0.2617778182029724,
+      "resets": 0,
+      "sample_rate": 48000,
+      "silent": false,
+      "spatial": 17,
+      "ui": 0,
+      "volumes": {
+        "effects": 0.800000011920929,
+        "ui": 0.6499999761581421
+      },
+      "xruns": 0
+    },
+    "backend": "Metal",
+    "frames": 188,
+    "game": {
+      "clear_width_m": 0.8999999761581421,
+      "contacts": [
+        "ground/surface"
+      ],
+      "crossing": true,
+      "digest": "fd46f63ad916529b521d971040a9fc2681206444b3a3849dfdc956360c84711e",
+      "events": [],
+      "flags": {
+        "chest_open": true,
+        "crossed": true,
+        "gate_open": true,
+        "key_taken": true,
+        "victory": true
+      },
+      "gate_ticks": 60,
+      "grounded": true,
+      "inventory": {
+        "key": 0,
+        "seal": 0
+      },
+      "lid_ticks": 60,
+      "locomotion": {
+        "cursor": 0,
+        "fade": 0
+      },
+      "pitch": 0.0,
+      "position": [
+        2.9998772144317627,
+        0.0,
+        -4.94849967956543
+      ],
+      "revision": "d7b8b904c6dfb09f041081ba3c2dcd0c045681c39eb2e281c2194ede8330bdf8",
+      "scene": "courtyard",
+      "target": null,
+      "tick": 360,
+      "vertical_velocity": 0.0,
+      "walking": false,
+      "yaw": 0.0
+    },
+    "gamepad": false,
+    "height": 540,
+    "hud": {
+      "actions": [
+        "restart",
+        "quit"
+      ],
+      "children": [
+        {
+          "action": null,
+          "focused": false,
+          "id": "title",
+          "index": null,
+          "label": "Vitória",
+          "rect": [
+            642.0,
+            172.5,
+            261.0,
+            60.75
+          ],
+          "role": "heading"
+        },
+        {
+          "action": null,
+          "focused": false,
+          "id": "objective",
+          "index": null,
+          "label": "O selo repousa no altar",
+          "rect": [
+            641.25,
+            248.25,
+            262.5,
+            33.75
+          ],
+          "role": "objective"
+        },
+        {
+          "action": "restart",
+          "focused": true,
+          "id": "restart",
+          "index": 0,
+          "label": "Recomeçar",
+          "rect": [
+            648.0,
+            314.25,
+            249.0,
+            38.25
+          ],
+          "role": "button"
+        },
+        {
+          "action": "quit",
+          "focused": false,
+          "id": "quit",
+          "index": 1,
+          "label": "Sair",
+          "rect": [
+            648.0,
+            357.0,
+            249.0,
+            38.25
+          ],
+          "role": "button"
+        },
+        {
+          "action": null,
+          "focused": false,
+          "id": "navigation",
+          "index": null,
+          "label": "Setas para navegar · Enter para confirmar",
+          "rect": [
+            642.75,
+            468.0,
+            259.5,
+            24.0
+          ],
+          "role": "hint"
+        }
+      ],
+      "focus": 0,
+      "height": 540,
+      "id": "hud",
+      "origin": "top_left",
+      "rect_format": "xywh",
+      "role": "screen",
+      "scale": 0.75,
+      "schema_version": 1,
+      "screen": "victory",
+      "units": "pixels",
+      "width": 960
+    },
+    "lag_ticks": 0,
+    "load": null,
+    "max_lag_ticks": 0,
+    "ok": true,
+    "recoveries": 0,
+    "renderer": {
+      "allocations": 736,
+      "backend": "Metal",
+      "buffer_allocations": 726,
+      "buffer_reuses": 86574,
+      "device": "Apple M4",
+      "device_lost": false,
+      "device_type": "IntegratedGpu",
+      "draw_calls": 278,
+      "driver": "",
+      "driver_info": "",
+      "estimated_bytes": 29054992,
+      "frames": 188,
+      "instances": 241,
+      "recoveries": 0,
+      "reuses": 232202,
+      "shadow_resolution": 2048,
+      "texture_allocations": 10,
+      "texture_reuses": 145628,
+      "triangles": 11638
+    },
+    "resize": 0,
+    "retries": 1,
+    "save": {
+      "backup": false,
+      "blake3": "b3e27b5d137bf4c0893bdc3cd5850a98eff246f119b19322a675db23fe978a33",
+      "bytes": 5416,
+      "ok": true,
+      "scene": "courtyard",
+      "schema_version": 1,
+      "tick": 130
+    },
+    "tick_hz": 60,
+    "ticks": 361,
+    "width": 960
+  }
+}
+
+
+exit status: 0 24.502594625s
+

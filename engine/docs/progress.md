@@ -43,3 +43,9 @@ Renderização wgpu 30 no Metal (Apple M4) e janela winit com 8 apresentações 
 O novo personagem original com ciclos de repouso e caminhada foi validado no Metal. Sete poses e 176.694 posições amostradas, erro máximo de 2,39 × 10⁻⁷ m. A câmera passou pelos 360 ticks e o baú está visível ao atravessar o portão. No tick 120 os dois baús passaram de 1,20 a 1,60 m na física e na GPU conservando 60% e 0% de abertura. Quatro falhas de substituição preservaram a revisão ativa. [Prova](../../.ronin/evidence/E06/animation.json), [travessia](../../.ronin/evidence/E06/tick-184.png) e [decisões](adr/0004-animation.md).
 
 [Comandos e relatório](../../.ronin/evidence/E06/run-lmYQpZ/summary.json). Próxima ação — Integrar HUD, saves, efeitos e distribuição local do player.
+
+## E07 · Resultado comprovado
+
+Player local de desenvolvimento em engine/dist/dev/Santuario. Jornada desktop no Apple M4 com 17 efeitos espaciais originais a 48 kHz, sem perda ou duplicação. Recarga silenciosa após o tick 130 atingiu o mesmo estado e digest. Menus e HUD em 1280×720, 1920×1080 e 1024×768, áreas de clique e foco testados. Controle com entradas sintéticas, sem hardware físico. Migração v0, rollback de save e selo único passaram. [Guia](desktop.md), [partida](../../.ronin/evidence/E07/full.json), [retomada](../../.ronin/evidence/E07/load.json) e [menu](../../.ronin/evidence/E07/Start-1280.png).
+
+[Comandos e relatório](../../.ronin/evidence/E07/run-exnafL/summary.json). Próxima ação — Integrar SDK TypeScript e VM isolada e migrar a lógica do jogo.
