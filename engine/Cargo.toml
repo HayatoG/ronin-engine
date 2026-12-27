@@ -47,6 +47,13 @@ ronin-game = { path = "crates/ronin-game" }
 ronin-testkit = { path = "crates/ronin-testkit" }
 rapier3d = { version = "0.36", features = ["enhanced-determinism"] }
 
+ronin-render = { path = "crates/ronin-render" }
+ronin-platform = { path = "crates/ronin-platform" }
+wgpu = { version = "=30.0.2", default-features = false, features = ["std","wgsl","metal","vulkan","dx12"] }
+winit = "0.30"
+pollster = "=1.0.1"
+bytemuck = { version="1",features=["derive"] }
+
 [profile.dev]
 debug = 1
 

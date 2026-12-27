@@ -1,0 +1,20 @@
+[package]
+name="ronin-platform"
+version.workspace=true
+edition.workspace=true
+rust-version.workspace=true
+publish.workspace=true
+
+[lints]
+workspace=true
+
+[dependencies]
+ronin-core.workspace = true
+ronin-render.workspace = true
+wgpu.workspace = true
+winit.workspace = true
+pollster.workspace = true
+glam.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+

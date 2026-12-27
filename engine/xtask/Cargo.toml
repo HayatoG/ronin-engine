@@ -9,6 +9,9 @@ publish.workspace=true
 workspace=true
 
 [dependencies]
+ronin-render.workspace=true
+glam.workspace=true
+image.workspace=true
 ronin-testkit.workspace = true
 ronin-game.workspace = true
 ronin-forge-bridge.workspace = true

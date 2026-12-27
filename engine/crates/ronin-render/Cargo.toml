@@ -1,0 +1,28 @@
+[package]
+name="ronin-render"
+version.workspace=true
+edition.workspace=true
+rust-version.workspace=true
+publish.workspace=true
+
+[lints]
+workspace=true
+
+[dependencies]
+ronin-core.workspace = true
+ronin-asset.workspace = true
+ronin-assets.workspace = true
+ronin-game.workspace = true
+ronin-world.workspace = true
+wgpu.workspace = true
+glam.workspace = true
+pollster.workspace = true
+bytemuck.workspace = true
+image.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+blake3.workspace = true
+anyhow.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
