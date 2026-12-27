@@ -1,6 +1,6 @@
 mod ipc;
-mod qa;
 mod mcp;
+mod qa;
 mod replay;
 mod view;
 use anyhow::{Context, Result};
@@ -61,7 +61,14 @@ enum Action {
     /// Apply a batch with an expected revision
     Apply(BatchPath),
     /// Plan two edits on a private copy and report overlapping values
-    Reconcile{#[arg(long)] left:PathBuf,#[arg(long)]right:PathBuf,#[arg(long)]request_id:String},
+    Reconcile {
+        #[arg(long)]
+        left: PathBuf,
+        #[arg(long)]
+        right: PathBuf,
+        #[arg(long)]
+        request_id: String,
+    },
     /// Restore the previous authored documents
     Undo(History),
     /// Reapply the last undone batch
@@ -148,7 +155,7 @@ enum Action {
     },
     /// Evaluate a scenario or run the regression suite across a range of seeds
     Test(qa::Test),
-    #[command(hide=true)]
+    #[command(hide = true)]
     QaCase(qa::Case),
     /// Step a game or the reference world without opening devices
     Simulate {
@@ -300,9 +307,18 @@ fn run(root: &std::path::Path, action: Action) -> Result<Value> {
             }
             None => agent::inspect(seed, entity.as_deref()),
         },
-        Action::Test(test)=>test.run(root),
-        Action::QaCase(case)=>case.run(root),
-        Action::Reconcile{left,right,request_id}=>author::reconcile(root,&author::parse(author::read(&left)?,false)?,&author::parse(author::read(&right)?,false)?,&request_id),
+        Action::Test(test) => test.run(root),
+        Action::QaCase(case) => case.run(root),
+        Action::Reconcile {
+            left,
+            right,
+            request_id,
+        } => author::reconcile(
+            root,
+            &author::parse(author::read(&left)?, false)?,
+            &author::parse(author::read(&right)?, false)?,
+            &request_id,
+        ),
         Action::Simulate {
             scenario: Some(scenario),
             seed,
