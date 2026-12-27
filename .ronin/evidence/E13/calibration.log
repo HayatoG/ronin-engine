@@ -1,0 +1,8 @@
+
+running 5 tests
+....backend="Metal" device="Apple M4" player peak=0 mask_changes=0
+backend="Metal" device="Apple M4" overview peak=0 mask_changes=0
+backend="Metal" device="Apple M4" orthographic peak=0 mask_changes=0
+.
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 5.45s
+

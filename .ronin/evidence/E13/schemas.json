@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "schemas": {
+    "assets.v1.json": "8177d67d28acab9aed2fe36827ea98d72c1649a82126be119a75f0a3192ffe5c",
+    "batch.v1.json": "ad48534e952677e89385c7c10882ea459c9594f8f9211e6d3965fe7fcfe34f50",
+    "input.v1.json": "665c7e5690f4f048cd83e5b5708730bfeacb2d48879378e34e861b58035fcd48",
+    "prefab.v1.json": "2884fc8522c7db619ed0b053a8ac0e324046bece45a807a9425e3e418ebdbc4c",
+    "project.v1.json": "f51ff647ca33b3ebf8aa42ef9041e279f746b16ed0bc2ef0db1b84c7b930a850",
+    "replay.v1.json": "31af0d70fcb32216d4f82fed2bf7859cf751bc5484f33a0053654068edd00f38",
+    "scenario.v1.json": "f9f7b22fdce50b463ad7353780677db3c85e5ee1b9d3c1776ee3b2269828329d",
+    "scene.v1.json": "840483654128cb072098c40e8179892e0c98aa6cb5b220b9404914e72fffb788",
+    "sdk.v1.json": "48a74401b33e53b41f6fbea9b2fef295dd08cbcbe27a78c924393e58879b5590",
+    "sdk/README.md": "d6b5a9c5e82ce57be796ba0008b0c2f0a3fb908b68a57d593ae52532f762b8ba",
+    "sdk/example.ts": "00eab9da9d063345e6b26c8996ca60811df36a81ffea7334bc8464d86799e30a",
+    "sdk/index.ts": "f8fd9634ca0de5c9b2e7111932f2e496ae0cceb44fcb48c2972aeaae2a268320",
+    "sdk/sdk.d.ts": "c957fbeaf84f11dc1ee1cdaa7616abb3e8c56717f2b53007572a60bd1f54cc70",
+    "tools.v1.json": "cdfa803a0ff83415003a07240d222fa2bb163846f918dcb91980e19e72473553"
+  }
+}
