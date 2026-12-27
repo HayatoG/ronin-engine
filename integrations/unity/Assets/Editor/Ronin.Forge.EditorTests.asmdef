@@ -1,0 +1,16 @@
+{
+    "name": "Ronin.Forge.EditorTests",
+    "rootNamespace": "Ronin.Forge.EditorTests",
+    "references": [
+        "glTFast",
+        "Unity.Collections",
+        "Unity.Mathematics",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": ["Editor"],
+    "overrideReferences": true,
+    "precompiledReferences": ["nunit.framework.dll", "Newtonsoft.Json.dll"],
+    "autoReferenced": false,
+    "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}
