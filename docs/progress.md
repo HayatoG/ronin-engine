@@ -31,3 +31,9 @@ O teste T01, a alteração de pasta com caracteres Unicode, o conflito de public
 A escala alterou somente o token selecionado. Testes T04–T06, histórico, descarte de redo, interrupção após checkpoint e concorrência entre processos passaram. Exemplo Bash executado. Limites atuais de 256 operações no documento, 32 desfazimentos e 256 MiB de checkpoints. A aprovação estrita depende do M04.
 
 [Comandos e relatório](../.ronin/evidence/M03/run-uu6dRK/summary.json). Próxima ação — Comparar preservação e poses e validar a demonstração do capacete.
+
+## M04 · Resultado comprovado
+
+[Demonstração do capacete](../.ronin/evidence/M04/helmet/verify.json) e [controles negativos](../.ronin/evidence/M04/helmet/negative.json). Somente /nodes/3/scale mudou. 48 comparações de vértices em três poses. BIN idêntico, zero erros e avisos Khronos antes e depois. T02, T03 e T07 passaram. O avaliador inicial cobre LINEAR com um conjunto de pesos.
+
+[Comandos e relatório](../.ronin/evidence/M04/run-r4UyU0/summary.json). Próxima ação — Construir baú e kit de porta por receita incremental e geometria validada.

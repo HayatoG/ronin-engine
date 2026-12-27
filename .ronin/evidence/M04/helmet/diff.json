@@ -1,0 +1,35 @@
+{
+  "artifacts": [],
+  "changed": [
+    "/nodes/3/scale"
+  ],
+  "diagnostics": [],
+  "hash": "55801ed517f633f4736b4ae37d4ee4a4a308fb5b69a2d57cc18c9cce4e35c7f9",
+  "losses": [],
+  "metrics": {
+    "elapsed_us": 21431,
+    "image_decodes": 0,
+    "mesh_rebuilds": 0,
+    "output_bytes": 4024
+  },
+  "ok": true,
+  "preserved": [
+    "BIN",
+    "JSON outside changed paths"
+  ],
+  "published": true,
+  "revision": "rev_8c0e948768b020cc14b6040902f85098c6142f8452aacdf5f42d69fce94ef191",
+  "revision_before": "rev_8f75f89031298079308cb3af4266a270caae6a399236aa8ac23d5bf547e83f27",
+  "scales": {
+    "3": [
+      1.149999976158142,
+      1.149999976158142,
+      1.149999976158142
+    ]
+  },
+  "schema_version": 1,
+  "unverified": [
+    "between samples",
+    "Khronos"
+  ]
+}

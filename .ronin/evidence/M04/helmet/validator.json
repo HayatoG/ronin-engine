@@ -1,0 +1,21 @@
+{
+  "reports": [
+    {
+      "file": "before.glb",
+      "invalid": false,
+      "messages": [],
+      "numErrors": 0,
+      "numWarnings": 0,
+      "ok": true
+    },
+    {
+      "file": "after.glb",
+      "invalid": false,
+      "messages": [],
+      "numErrors": 0,
+      "numWarnings": 0,
+      "ok": true
+    }
+  ],
+  "validator": "2.0.0-dev.3.10"
+}

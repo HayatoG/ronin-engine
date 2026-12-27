@@ -1,0 +1,51 @@
+{
+  "body": {
+    "artifacts": [],
+    "changed": [],
+    "code": "E_SKINNED_EDIT_UNSUPPORTED",
+    "diagnostics": [
+      {
+        "code": "E_SKINNED_EDIT_UNSUPPORTED",
+        "message": "E_SKINNED_EDIT_UNSUPPORTED: operation 0, node \"node_c043dcf468a2a538cf8a21be5cec050869c9240068677c46be5b504a41fb7b47_2\", select a rigid leaf by ID"
+      }
+    ],
+    "metrics": {
+      "elapsed_us": 1307
+    },
+    "ok": false,
+    "schema_version": 1
+  },
+  "merged": {
+    "artifacts": [],
+    "changed": [],
+    "code": "E_SELECTION_REQUIRES_REGION",
+    "diagnostics": [
+      {
+        "code": "E_SELECTION_REQUIRES_REGION",
+        "message": "E_SELECTION_REQUIRES_REGION: operation 0, node \"node_a49f50bec60cd72d1919b782af713c6747d2736285407a3b7ed934ba3ba42ec8_2\", select a rigid leaf by ID"
+      }
+    ],
+    "metrics": {
+      "elapsed_us": 1205
+    },
+    "ok": false,
+    "schema_version": 1
+  },
+  "ok": true,
+  "tampered": {
+    "artifacts": [],
+    "changed": [],
+    "code": "E_PRESERVATION",
+    "diagnostics": [
+      {
+        "code": "E_PRESERVATION",
+        "message": "E_PRESERVATION: E_PRESERVATION: /nodes/4/translation/0 changed"
+      }
+    ],
+    "metrics": {
+      "elapsed_us": 2076
+    },
+    "ok": false,
+    "schema_version": 1
+  }
+}

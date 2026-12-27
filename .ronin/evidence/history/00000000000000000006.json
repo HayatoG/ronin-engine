@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "revision": 6,
+  "phase": "forge",
+  "milestone": "M05",
+  "status": "in_progress",
+  "forge_root": ".",
+  "engine_root": "engine",
+  "last_verified": {
+    "milestone": "M04",
+    "input_hash": "2294a56519fa1b1517527ca4b5d895a20942e7a6833cb262346c699dfc033c45",
+    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask demo helmet --out target/demo/helmet",
+    "evidence": ".ronin/evidence/M04/run-r4UyU0/summary.json",
+    "digest": "003494d2c4fe29eca3d159395db7c6aca2ee76576609d0d0800471e79cca4975"
+  },
+  "handoff": null,
+  "next_action": "Construir baú e kit de porta por receita incremental e geometria validada",
+  "blocked_checks": [
+    "Unity sem editor instalado"
+  ]
+}

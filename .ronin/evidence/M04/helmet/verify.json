@@ -1,0 +1,115 @@
+{
+  "artifacts": [],
+  "changed": [
+    "/nodes/3/scale"
+  ],
+  "diagnostics": [],
+  "hash": "55801ed517f633f4736b4ae37d4ee4a4a308fb5b69a2d57cc18c9cce4e35c7f9",
+  "losses": [],
+  "metrics": {
+    "elapsed_us": 4503,
+    "max_component_error_m": 1.765846491252887e-8,
+    "output_bytes": 4024,
+    "sample_count": 3,
+    "vertex_checks": 48
+  },
+  "ok": true,
+  "policy": "strict",
+  "preserved": [
+    "BIN",
+    "unlisted JSON",
+    "sampled protected vertices",
+    "pivots"
+  ],
+  "revision": "rev_8c0e948768b020cc14b6040902f85098c6142f8452aacdf5f42d69fce94ef191",
+  "revision_before": "rev_8f75f89031298079308cb3af4266a270caae6a399236aa8ac23d5bf547e83f27",
+  "samples": [
+    {
+      "clip": 0,
+      "seconds": 0.0,
+      "targets": [
+        {
+          "first_vertex": [
+            0.11500000208616257,
+            1.7000000476837158,
+            0.0
+          ],
+          "node": 3,
+          "pivot": [
+            0.0,
+            1.7000000476837158,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "clip": 0,
+      "seconds": 0.5,
+      "targets": [
+        {
+          "first_vertex": [
+            0.08131726831197739,
+            1.7000000476837158,
+            -0.08131728321313858
+          ],
+          "node": 3,
+          "pivot": [
+            0.0,
+            1.7000000476837158,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "clip": 0,
+      "seconds": 1.0,
+      "targets": [
+        {
+          "first_vertex": [
+            -1.3709068547029801e-8,
+            1.7000000476837158,
+            -0.11500000953674316
+          ],
+          "node": 3,
+          "pivot": [
+            0.0,
+            1.7000000476837158,
+            0.0
+          ]
+        }
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "source_hash": "c043dcf468a2a538cf8a21be5cec050869c9240068677c46be5b504a41fb7b47",
+  "structure": {
+    "bin_bytes": 732,
+    "bin_hash": "ee4a3703e98e5dbac755a94d4cbca093d21a5be2ae65c3f18fa58f98f416b0d1",
+    "changed": [
+      "/nodes/3/scale"
+    ],
+    "hash_after": "55801ed517f633f4736b4ae37d4ee4a4a308fb5b69a2d57cc18c9cce4e35c7f9",
+    "hash_before": "c043dcf468a2a538cf8a21be5cec050869c9240068677c46be5b504a41fb7b47",
+    "ok": true,
+    "preserved": [
+      "BIN",
+      "protected JSON",
+      "references"
+    ],
+    "readers": [
+      "ronin-gltf",
+      "gltf"
+    ]
+  },
+  "tolerances": {
+    "angle_rad": 0.0001,
+    "position_m": 0.00001,
+    "relative_scale": 0.00001
+  },
+  "unverified": [
+    "Khronos (external)",
+    "between samples"
+  ]
+}
