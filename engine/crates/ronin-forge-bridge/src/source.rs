@@ -160,11 +160,23 @@ impl AssetSource for HeroSource {
     }
 }
 
-pub fn hero() -> Result<HeroSource> {
-    let bytes = ronin_fixtures::generate()?
+/// The portable authoring source used to bake the character.
+pub fn hero_bytes() -> Result<Vec<u8>> {
+    ronin_fixtures::generate()?
         .remove("hero.glb")
-        .context("E_REFERENCE: missing hero")?;
-    HeroSource::from_glb(&bytes)
+        .context("E_REFERENCE: missing hero")
+}
+
+pub fn hero() -> Result<HeroSource> {
+    HeroSource::from_glb(&hero_bytes()?)
+}
+
+/// Create related authoring files privately and expose the directory in one
+/// exclusive rename. Reuse the same path checks as Forge publication.
+pub fn install_project(target: &Path, write: impl FnOnce(&Path) -> Result<()>) -> Result<()> {
+    let stage = ronin_forge::storage::StageDir::new(target)?;
+    write(stage.path())?;
+    stage.commit()
 }
 
 #[cfg(test)]
