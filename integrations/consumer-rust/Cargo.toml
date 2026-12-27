@@ -1,0 +1,28 @@
+[workspace]
+resolver = "3"
+
+[package]
+name = "ronin-consumer"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+publish = false
+
+[features]
+default = ["runtime"]
+runtime = ["dep:ronin-asset-io"]
+authoring = ["dep:ronin-forge", "dep:ronin-fixtures", "dep:tempfile"]
+
+[dependencies]
+anyhow = "1"
+glam = "0.30"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+ronin-asset = { path = "../../crates/ronin-asset" }
+ronin-asset-io = { path = "../../crates/ronin-asset-io", optional = true }
+ronin-forge = { path = "../../crates/ronin-forge", optional = true }
+ronin-fixtures = { path = "../../crates/ronin-fixtures", optional = true }
+tempfile = { version = "3", optional = true }
+
+[lints.rust]
+unsafe_code = "forbid"
