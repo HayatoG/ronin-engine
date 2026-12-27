@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "revision": 32,
+  "revision": 33,
   "phase": "engine",
-  "milestone": "E15",
+  "milestone": "E16",
   "status": "in_progress",
   "forge_root": ".",
   "engine_root": "engine",
   "last_verified": {
-    "milestone": "E14",
-    "input_hash": "dd88ceaf882a632cd1040857ff27ec7db99ce80b981279f2132f266ac7775c64",
-    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask test-qa",
-    "evidence": ".ronin/evidence/E14/run-mXNeER/summary.json",
-    "digest": "dfab67fe19c0c0796ff3dd27d6de443f465119b7eab0f475c7acff7a6d0c8c71"
+    "milestone": "E15",
+    "input_hash": "3f2db211bf7d1696c32245c83976bdd9f93f572b54be023d316d01c48af24812",
+    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask test-profile",
+    "evidence": ".ronin/evidence/E15/run-PRZaAw/summary.json",
+    "digest": "83c096e8c7ecbe927c1de4c6f22df1c5a99a9004a19898398d59b76276d9659b"
   },
   "handoff": {
     "milestone": "F1-F6",
@@ -20,7 +20,7 @@
     "evidence": ".ronin/evidence/forge-handoff.json",
     "digest": "8e65d2015e759eaa10b7d34a56e4e1879cd9ae549b29afaebd73e1b1ad1081d3"
   },
-  "next_action": "Instrumentar o runtime, medir cenários de referência e verificar trabalhos locais isolados",
+  "next_action": "Gerar dois pacotes de jogo autônomos e o kit de desenvolvimento externo",
   "blocked_checks": [
     "Execução nativa em Linux e Windows não verificada"
   ]
