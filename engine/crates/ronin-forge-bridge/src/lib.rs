@@ -3,7 +3,7 @@
 pub mod source;
 use anyhow::{Context, Result, ensure};
 use glam::{Mat4, Vec3};
-use ronin_asset::{AssetBundle, collision::Shape, pbr::AlphaMode};
+use ronin_asset::{AssetBundle, Material, collision::Shape, pbr::AlphaMode};
 use ronin_forge::bake::{BakeProfile, bake};
 use serde_json::{Value, json};
 use std::path::{Path, PathBuf};
@@ -74,16 +74,56 @@ pub fn runtime(name: &str) -> Result<AssetBundle> {
 
 // glTF requires an explicit alpha mode. Resolve the authoring hint before
 // comparing the effective PBR parameters, including the original image bytes.
-fn effective(bundle: &mut AssetBundle) {
-    for material in &mut bundle.materials {
-        if material.surface.alpha_mode == AlphaMode::Auto {
-            material.surface.alpha_mode = if material.base_color[3] < 1. {
-                AlphaMode::Blend
-            } else {
-                AlphaMode::Opaque
-            };
-        }
+fn effective(material: &Material) -> std::borrow::Cow<'_, Material> {
+    let mut result = std::borrow::Cow::Borrowed(material);
+    if material.surface.alpha_mode == AlphaMode::Auto {
+        result.to_mut().surface.alpha_mode = if material.base_color[3] < 1. {
+            AlphaMode::Blend
+        } else {
+            AlphaMode::Opaque
+        };
     }
+    result
+}
+
+fn mismatch(a: &AssetBundle, b: &AssetBundle) -> Option<&'static str> {
+    macro_rules! compare {
+        ($($field:ident),+) => {
+            // Exhaustive destructuring forces new fields into this comparison.
+            let AssetBundle { materials: _, $($field),+ } = a;
+            $(
+                if $field != &b.$field {
+                    return Some(stringify!($field));
+                }
+            )+
+        };
+    }
+    compare!(
+        version,
+        revision,
+        nodes,
+        meshes,
+        clips,
+        skins,
+        colliders,
+        lods,
+        diagnostics
+    );
+    if !a
+        .materials
+        .iter()
+        .map(effective)
+        .eq(b.materials.iter().map(effective))
+    {
+        return Some("materials");
+    }
+    None
+}
+
+/// Compare verified authoring and runtime bundles. Only the implicit alpha
+/// mode may differ. Neither input is mutated or copied in its entirety.
+pub fn same_content(a: &AssetBundle, b: &AssetBundle) -> bool {
+    mismatch(a, b).is_none()
 }
 
 fn node(bundle: &AssetBundle, id: &str) -> Result<usize> {
@@ -137,38 +177,18 @@ fn check_hero(bundle: &AssetBundle, pose: &[ronin_asset::Node], time: f32) -> Re
 }
 
 fn check_case(name: &str) -> Result<Value> {
-    let mut native = native(name)?;
+    let native = native(name)?;
     let (glb, manifest) = pair(name)?;
-    let mut loaded = ronin_asset_io::load(&glb, &manifest)?;
+    let loaded = ronin_asset_io::load(&glb, &manifest)?;
     let metadata: Value = serde_json::from_slice(&manifest)?;
     ensure!(metadata["profile"] == profile(name), "E_PROFILE: {name}");
-    effective(&mut native);
-    effective(&mut loaded);
+    if let Some(field) = mismatch(&native, &loaded) {
+        anyhow::bail!("E_FORGE: /{name}/{field}");
+    }
     let bounds = native.node_bounds()?;
     ensure!(bounds == loaded.node_bounds()?, "E_FORGE: /{name}/bounds");
-    ensure!(
-        native.revision == loaded.revision && !native.revision.is_empty(),
-        "E_FORGE: /{name}/revision"
-    );
-    ensure!(native.nodes == loaded.nodes, "E_FORGE: /{name}/nodes");
-    ensure!(native.meshes == loaded.meshes, "E_FORGE: /{name}/meshes");
-    ensure!(
-        native.materials == loaded.materials,
-        "E_FORGE: /{name}/materials"
-    );
-    ensure!(
-        native.colliders == loaded.colliders,
-        "E_FORGE: /{name}/colliders"
-    );
-    ensure!(
-        native.clips == loaded.clips && native.skins == loaded.skins,
-        "E_FORGE: /{name}/motion"
-    );
-    ensure!(
-        native.lods == loaded.lods && !native.lods.is_empty(),
-        "E_FORGE: /{name}/lods"
-    );
-    ensure!(native == loaded, "E_FORGE: /{name}/bundle");
+    ensure!(!native.revision.is_empty(), "E_FORGE: /{name}/revision");
+    ensure!(!native.lods.is_empty(), "E_FORGE: /{name}/lods");
     ensure!(
         native.colliders.len() == bounds.iter().flatten().count(),
         "E_FORGE: /{name}/collider coverage"
