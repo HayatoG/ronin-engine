@@ -1,0 +1,75 @@
+//! A portable imported project. The manifest is the publication point.
+use crate::{SourceAsset, read_limited, storage};
+use anyhow::{Result, ensure};
+pub use ronin_document::ForgeDocument;
+use serde_json::{Value, json};
+use std::path::Path;
+
+pub struct Project {
+    pub document: ForgeDocument,
+    pub source: SourceAsset,
+}
+
+impl Project {
+    pub fn open(path: &Path) -> Result<Self> {
+        let manifest = read_limited(path)?;
+        ronin_gltf::parse_json(&manifest)?;
+        let document = ForgeDocument::decode(&manifest)?;
+        let source = SourceAsset::parse(storage::load_source(path, &document.source_hash)?)?;
+        document.validate_source(source.hash(), source.json())?;
+        Ok(Self { document, source })
+    }
+
+    pub fn inspect(&self) -> Result<Value> {
+        let mut result = self.source.inspect()?;
+        result["revision"] = json!(self.document.revision);
+        result["generation"] = json!(self.document.generation);
+        Ok(result)
+    }
+}
+
+pub fn inspect(path: &Path) -> Result<Value> {
+    if path.extension().is_some_and(|s| s == "json") {
+        Project::open(path)?.inspect()
+    } else {
+        SourceAsset::open(path)?.inspect()
+    }
+}
+
+pub fn import(input: &Path, out: &Path) -> Result<Value> {
+    ensure!(
+        out.file_name()
+            .and_then(|s| s.to_str())
+            .is_some_and(|name| name.ends_with(".forge.json")),
+        "E_CONTRACT: project must end in .forge.json"
+    );
+    ensure!(!out.try_exists()?, "E_DESTINATION_EXISTS: project exists");
+    let source = SourceAsset::open(input)?;
+    let document = ForgeDocument::new(source.hash(), source.json())?;
+    let bytes = serde_json::to_vec_pretty(&document)?;
+    ForgeDocument::decode(&bytes)?.validate_source(source.hash(), source.json())?;
+    storage::store_source(out, source.hash(), source.bytes())?;
+    storage::publish(out, &bytes, false)?;
+    Ok(
+        json!({"revision_before":null,"revision":document.revision,"source_hash":source.hash(),
+        "changed":["/"],"preserved":["source"],"losses":[],"unverified":["external_validation"],
+        "diagnostics":[],"artifacts":[out,document.source_path]}),
+    )
+}
+
+pub fn export(project: &Path, policy: &str, out: &Path) -> Result<Value> {
+    let project = Project::open(project)?;
+    ensure!(policy == "exact", "E_CONTRACT: expected exact");
+    ensure!(
+        project.document.operations.is_empty(),
+        "E_PRESERVATION: exact prohibits edits"
+    );
+    let bytes = project.source.bytes();
+    storage::publish(out, bytes, false)?;
+    Ok(
+        json!({"revision_before":project.document.revision,"revision":project.document.revision,
+        "policy":policy,"source_hash":project.source.hash(),"hash":project.source.hash(),
+        "changed":[],"preserved":["all_bytes"],"losses":[],"unverified":["external_validation"],
+        "diagnostics":[],"artifacts":[out],"metrics":{"bytes":bytes.len()}}),
+    )
+}

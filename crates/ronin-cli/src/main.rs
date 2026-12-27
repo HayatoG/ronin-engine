@@ -21,6 +21,18 @@ struct Cli {
 enum Action {
     /// Report supported operations on this host.
     Capabilities,
+    Import {
+        input: std::path::PathBuf,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
+    Export {
+        project: std::path::PathBuf,
+        #[arg(long)]
+        policy: String,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// List rigid targets, references and rest bounds.
     Inspect {
         input: std::path::PathBuf,
@@ -37,6 +49,12 @@ enum Action {
 
 fn execute(command: Action) -> Result<Value> {
     match command {
+        Action::Import { input, out } => ronin_forge::import(&input, &out),
+        Action::Export {
+            project,
+            policy,
+            out,
+        } => ronin_forge::export(&project, &policy, &out),
         Action::Capabilities => Ok(ronin_forge::capabilities()),
         Action::Inspect {
             input,
@@ -45,7 +63,7 @@ fn execute(command: Action) -> Result<Value> {
             parent,
             eligible_only,
         } => ronin_forge::inspect_page(
-            ronin_forge::SourceAsset::open(&input)?.inspect()?,
+            ronin_forge::inspect(&input)?,
             &ronin_forge::InspectQuery {
                 offset,
                 limit,

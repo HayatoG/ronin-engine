@@ -1,5 +1,8 @@
 //! Shared, provider-independent Forge interface.
+mod project;
+pub mod storage;
 use anyhow::{Context, Result, ensure};
+pub use project::*;
 use serde_json::{Value, json};
 use std::{fs::File, io::Read, path::Path, sync::Arc};
 
@@ -76,7 +79,7 @@ impl SourceAsset {
 }
 
 pub fn capabilities() -> Value {
-    let commands = ["capabilities", "inspect"];
+    let commands = ["capabilities", "inspect", "import", "export.exact"];
     json!({"version":env!("CARGO_PKG_VERSION"),"compiled":commands,
         "available":commands, "requires_display":false,
         "limits":{"file_bytes":ronin_gltf::MAX_BYTES,"depth":256,"nodes":100000}})

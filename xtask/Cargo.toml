@@ -16,3 +16,5 @@ blake3.workspace = true
 tempfile.workspace = true
 clap.workspace = true
 ronin-fixtures = {path="../crates/ronin-fixtures"}
+schemars.workspace = true
+ronin-document = { path = "../crates/ronin-document" }

@@ -9,6 +9,7 @@ publish.workspace=true
 workspace=true
 
 [dependencies]
+ronin-document = { path = "../ronin-document" }
 anyhow.workspace = true
 serde.workspace = true
 serde_json.workspace = true
