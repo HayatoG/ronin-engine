@@ -1,0 +1,52 @@
+{
+  "arch": "aarch64",
+  "blocked_checks": [],
+  "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask check-schemas",
+  "commands": [
+    [
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    [
+      "check",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--locked",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--no-default-features",
+      "--locked"
+    ],
+    [
+      "xtask",
+      "check-schemas"
+    ]
+  ],
+  "error": null,
+  "input_hash": "f72d619399088ae2c52096e2a4814f0e5afddfd5fc674488803fb387e5bbc4b6",
+  "lockfile_hash": "f6a19f1658a7f5bed8c69cc1a5a45c54d877df338dafb2dd88540a3e4d56d306",
+  "log": ".ronin/evidence/M03/run-uu6dRK/commands.log",
+  "log_hash": "2421ba1630f11405c55dd168c9f412eab545071eaf1c293bfadc539715ee48a3",
+  "milestone": "M03",
+  "ok": true,
+  "os": "macos",
+  "schema_version": 1,
+  "source": "ad8ffff696a57b952f7be4083c771301d898e46b"
+}

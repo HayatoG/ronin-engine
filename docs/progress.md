@@ -25,3 +25,9 @@ Gerador sintético, validação limitada, inspeção por ID e filtros. Khronos a
 O teste T01, a alteração de pasta com caracteres Unicode, o conflito de publicação, a origem adulterada, a migração v0 e a recusa de versão futura passaram. O exemplo Bash confirmou igualdade byte a byte. O script PowerShell aguarda execução. O armazenamento local rejeita links simbólicos e ainda exige controle adicional contra troca hostil de diretório entre chamadas.
 
 [Comandos e relatório](../.ronin/evidence/M02/run-J2RYAC/summary.json). Próxima ação — Planejar e aplicar node.scale_local com revisão e histórico.
+
+## M03 · Resultado comprovado
+
+A escala alterou somente o token selecionado. Testes T04–T06, histórico, descarte de redo, interrupção após checkpoint e concorrência entre processos passaram. Exemplo Bash executado. Limites atuais de 256 operações no documento, 32 desfazimentos e 256 MiB de checkpoints. A aprovação estrita depende do M04.
+
+[Comandos e relatório](../.ronin/evidence/M03/run-uu6dRK/summary.json). Próxima ação — Comparar preservação e poses e validar a demonstração do capacete.

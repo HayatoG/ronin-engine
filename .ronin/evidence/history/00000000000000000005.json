@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "revision": 5,
+  "phase": "forge",
+  "milestone": "M04",
+  "status": "in_progress",
+  "forge_root": ".",
+  "engine_root": "engine",
+  "last_verified": {
+    "milestone": "M03",
+    "input_hash": "f72d619399088ae2c52096e2a4814f0e5afddfd5fc674488803fb387e5bbc4b6",
+    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask check-schemas",
+    "evidence": ".ronin/evidence/M03/run-uu6dRK/summary.json",
+    "digest": "9a4cc64c9c023e874af9fafbcee3df77a2d349b7a1bc6ba35548bb94bc043941"
+  },
+  "handoff": null,
+  "next_action": "Comparar preservação e poses e validar a demonstração do capacete",
+  "blocked_checks": [
+    "Unity sem editor instalado"
+  ]
+}

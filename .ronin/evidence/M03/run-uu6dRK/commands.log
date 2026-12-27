@@ -1,0 +1,431 @@
+$ cargo fmt --all -- --check
+
+
+exit status: 0 100.879416ms
+
+$ cargo check --workspace --locked
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.03s
+
+exit status: 0 55.6675ms
+
+$ cargo clippy --workspace --all-targets --locked -- -D warnings
+
+    Checking ronin-gltf v0.1.0 (./crates/ronin-gltf)
+    Checking ronin-forge v0.1.0 (./crates/ronin-forge)
+    Checking xtask v0.1.0 (./xtask)
+    Checking ronin-cli v0.1.0 (./crates/ronin-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.89s
+
+exit status: 0 952.678042ms
+
+$ cargo test --workspace --locked
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test bad_usage_is_one_json_document ... ok
+test headless_capabilities_match_version ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+
+running 4 tests
+test t06_skinned_second_operation_rolls_back_the_entire_batch ... ok
+test t04_ambiguous_name_reports_both_candidates_without_writing ... ok
+test t05_concurrent_clients_share_one_expected_revision ... ok
+test plan_apply_undo_redo_and_stale_batch_survive_reopening ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+
+running 4 tests
+test exact_never_replaces_an_existing_destination ... ok
+test concurrent_export_has_one_winner_and_preserves_winning_bytes ... ok
+test missing_corrupt_or_future_source_never_publishes ... ok
+test t01_exact_even_after_relocation_and_loss_of_original_input ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+
+running 1 test
+test bounded_inspection ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test schema_exposes_versioned_contract ... ok
+test import_recovers_nested_resources_and_distinct_namesakes ... ok
+test reject_incorrect_source_ids_paths_and_versions ... ok
+test v0_migrates_in_memory_without_losing_fields ... ok
+test generation_persists_and_undo_never_reuses_initial_revision ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test tests::texture_has_four_distinct_corners ... ok
+test tests::corpus_matches_manifest_and_is_repeatable ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 8 tests
+test paginated_filter_is_by_id ... ok
+test edit::tests::batch_contract_rejects_invalid_numbers_versions_and_unknown_fields ... ok
+test edit::tests::ambiguous_names_list_all_ids_and_explicit_ids_remain_usable ... ok
+test edit::tests::composes_per_axis_on_one_instance_without_writing ... ok
+test edit::tests::unsafe_or_invalid_second_target_discards_batch ... ok
+test storage::tests::refuses_symlinks_to_files_and_directories ... ok
+test storage::tests::sources_relocate_and_detect_corruption ... ok
+test storage::tests::concurrent_publish_has_one_winner_and_no_partial_file ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+
+running 2 tests
+test opaque_required_extensions_allow_only_archival_copy ... ok
+test animated_head_and_second_instance_are_distinct ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 1 test
+test interrupted_checkpoint_is_reusable_and_branch_change_discards_redo ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+
+running 3 tests
+test inspection::tests::rejects_cycles_and_unbounded_counts ... ok
+test inspection::tests::reverse_indices_and_rotated_bounds_use_original_order ... ok
+test inspection::tests::rejects_incompatible_targets_without_blocking_an_animated_parent ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test rejects_invalid_buffers_versions_and_padding ... ok
+test rejects_truncation_alignment_type_and_order_errors ... ok
+test scale_patches_preserve_literal_spelling_and_siblings ... ok
+test rejects_duplicate_keys_depth_and_trailing_data ... ok
+test refuses_opaque_data_invalid_scales_and_targets ... ok
+test typed_roundtrip_loses_unrecognized_metadata ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test interleaved_offsets_mixed_indexing_and_opaque_extension ... ok
+test unsupported_data_and_missing_targets_are_explicit ... ok
+test rejects_dangling_references_ranges_and_nonfinite_data ... ok
+test checks_dimensions_before_decoding_pixels ... ok
+test rejects_cycles_depth_and_malformed_trs ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test isolated_outputs ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test continuity::tests::input_hash_includes_recipes_but_skips_runtime_and_state ... ok
+test continuity::tests::concurrent_writers_recheck_milestone_under_lock ... ok
+test continuity::tests::transfer_rejects_incomplete_stale_and_tampered_proof ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.76s
+
+
+running 1 test
+test production_dependencies_are_acyclic_and_separate_authoring_from_runtime ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+
+running 1 test
+test pinned_tools_and_manifests ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+running 1 test
+test status_is_bound_to_execution_root_and_read_only ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+   Compiling ronin-forge v0.1.0 (./crates/ronin-forge)
+   Compiling ronin-gltf v0.1.0 (./crates/ronin-gltf)
+   Compiling ronin-cli v0.1.0 (./crates/ronin-cli)
+   Compiling xtask v0.1.0 (./xtask)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.64s
+     Running unittests src/main.rs (target/debug/deps/ronin_forge-6591ba49268dcb98)
+     Running tests/capabilities.rs (target/debug/deps/capabilities-34e0224ba06396c6)
+     Running tests/edit.rs (target/debug/deps/edit-56a53a84b54e2d9d)
+     Running tests/exact.rs (target/debug/deps/exact-b39763c95ca0566c)
+     Running tests/inspect.rs (target/debug/deps/inspect-3441e8cefb042bf4)
+     Running unittests src/lib.rs (target/debug/deps/ronin_document-4cc88cac1ea67d87)
+     Running tests/document.rs (target/debug/deps/document-38148f5c53e38801)
+     Running unittests src/lib.rs (target/debug/deps/ronin_fixtures-f77fc54675d34da0)
+     Running unittests src/lib.rs (target/debug/deps/ronin_forge-f3b9268a7eaebae2)
+     Running tests/inspect.rs (target/debug/deps/inspect-daf9041a3157058b)
+     Running tests/recovery.rs (target/debug/deps/recovery-a867ad80a5326606)
+     Running unittests src/lib.rs (target/debug/deps/ronin_gltf-9f69784fb225160f)
+     Running tests/raw.rs (target/debug/deps/raw-2308eb2b87f32a6a)
+     Running tests/validate.rs (target/debug/deps/validate-cb3f582ef5c4a320)
+     Running unittests src/lib.rs (target/debug/deps/xtask-65d1a81e186b58d4)
+     Running unittests src/main.rs (target/debug/deps/xtask-9459c6a1ee05807f)
+     Running tests/architecture.rs (target/debug/deps/architecture-f35ad25c3cc52e85)
+     Running tests/clean.rs (target/debug/deps/clean-e4b3eee684442d29)
+     Running tests/workspace.rs (target/debug/deps/workspace-17b6801bd56b8078)
+   Doc-tests ronin_document
+   Doc-tests ronin_fixtures
+   Doc-tests ronin_forge
+   Doc-tests ronin_gltf
+   Doc-tests xtask
+
+exit status: 0 7.341994958s
+
+$ cargo test --workspace --no-default-features --locked
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test bad_usage_is_one_json_document ... ok
+test headless_capabilities_match_version ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+
+running 4 tests
+test t06_skinned_second_operation_rolls_back_the_entire_batch ... ok
+test t04_ambiguous_name_reports_both_candidates_without_writing ... ok
+test t05_concurrent_clients_share_one_expected_revision ... ok
+test plan_apply_undo_redo_and_stale_batch_survive_reopening ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+
+running 4 tests
+test exact_never_replaces_an_existing_destination ... ok
+test concurrent_export_has_one_winner_and_preserves_winning_bytes ... ok
+test missing_corrupt_or_future_source_never_publishes ... ok
+test t01_exact_even_after_relocation_and_loss_of_original_input ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+
+running 1 test
+test bounded_inspection ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test schema_exposes_versioned_contract ... ok
+test import_recovers_nested_resources_and_distinct_namesakes ... ok
+test v0_migrates_in_memory_without_losing_fields ... ok
+test reject_incorrect_source_ids_paths_and_versions ... ok
+test generation_persists_and_undo_never_reuses_initial_revision ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test tests::texture_has_four_distinct_corners ... ok
+test tests::corpus_matches_manifest_and_is_repeatable ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 8 tests
+test paginated_filter_is_by_id ... ok
+test edit::tests::ambiguous_names_list_all_ids_and_explicit_ids_remain_usable ... ok
+test edit::tests::batch_contract_rejects_invalid_numbers_versions_and_unknown_fields ... ok
+test edit::tests::composes_per_axis_on_one_instance_without_writing ... ok
+test edit::tests::unsafe_or_invalid_second_target_discards_batch ... ok
+test storage::tests::refuses_symlinks_to_files_and_directories ... ok
+test storage::tests::sources_relocate_and_detect_corruption ... ok
+test storage::tests::concurrent_publish_has_one_winner_and_no_partial_file ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+
+running 2 tests
+test opaque_required_extensions_allow_only_archival_copy ... ok
+test animated_head_and_second_instance_are_distinct ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test interrupted_checkpoint_is_reusable_and_branch_change_discards_redo ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+
+running 3 tests
+test inspection::tests::rejects_cycles_and_unbounded_counts ... ok
+test inspection::tests::reverse_indices_and_rotated_bounds_use_original_order ... ok
+test inspection::tests::rejects_incompatible_targets_without_blocking_an_animated_parent ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test rejects_invalid_buffers_versions_and_padding ... ok
+test rejects_truncation_alignment_type_and_order_errors ... ok
+test refuses_opaque_data_invalid_scales_and_targets ... ok
+test typed_roundtrip_loses_unrecognized_metadata ... ok
+test scale_patches_preserve_literal_spelling_and_siblings ... ok
+test rejects_duplicate_keys_depth_and_trailing_data ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test interleaved_offsets_mixed_indexing_and_opaque_extension ... ok
+test unsupported_data_and_missing_targets_are_explicit ... ok
+test checks_dimensions_before_decoding_pixels ... ok
+test rejects_dangling_references_ranges_and_nonfinite_data ... ok
+test rejects_cycles_depth_and_malformed_trs ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test isolated_outputs ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test continuity::tests::input_hash_includes_recipes_but_skips_runtime_and_state ... ok
+test continuity::tests::concurrent_writers_recheck_milestone_under_lock ... ok
+test continuity::tests::transfer_rejects_incomplete_stale_and_tampered_proof ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.70s
+
+
+running 1 test
+test production_dependencies_are_acyclic_and_separate_authoring_from_runtime ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+
+running 1 test
+test pinned_tools_and_manifests ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 1 test
+test status_is_bound_to_execution_root_and_read_only ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.05s
+     Running unittests src/main.rs (target/debug/deps/ronin_forge-6591ba49268dcb98)
+     Running tests/capabilities.rs (target/debug/deps/capabilities-34e0224ba06396c6)
+     Running tests/edit.rs (target/debug/deps/edit-56a53a84b54e2d9d)
+     Running tests/exact.rs (target/debug/deps/exact-b39763c95ca0566c)
+     Running tests/inspect.rs (target/debug/deps/inspect-3441e8cefb042bf4)
+     Running unittests src/lib.rs (target/debug/deps/ronin_document-4cc88cac1ea67d87)
+     Running tests/document.rs (target/debug/deps/document-38148f5c53e38801)
+     Running unittests src/lib.rs (target/debug/deps/ronin_fixtures-f77fc54675d34da0)
+     Running unittests src/lib.rs (target/debug/deps/ronin_forge-f3b9268a7eaebae2)
+     Running tests/inspect.rs (target/debug/deps/inspect-daf9041a3157058b)
+     Running tests/recovery.rs (target/debug/deps/recovery-a867ad80a5326606)
+     Running unittests src/lib.rs (target/debug/deps/ronin_gltf-9f69784fb225160f)
+     Running tests/raw.rs (target/debug/deps/raw-2308eb2b87f32a6a)
+     Running tests/validate.rs (target/debug/deps/validate-cb3f582ef5c4a320)
+     Running unittests src/lib.rs (target/debug/deps/xtask-65d1a81e186b58d4)
+     Running unittests src/main.rs (target/debug/deps/xtask-9459c6a1ee05807f)
+     Running tests/architecture.rs (target/debug/deps/architecture-f35ad25c3cc52e85)
+     Running tests/clean.rs (target/debug/deps/clean-e4b3eee684442d29)
+     Running tests/workspace.rs (target/debug/deps/workspace-17b6801bd56b8078)
+   Doc-tests ronin_document
+   Doc-tests ronin_fixtures
+   Doc-tests ronin_forge
+   Doc-tests ronin_gltf
+   Doc-tests xtask
+
+exit status: 0 2.07886375s
+
+$ cargo xtask check-schemas
+{"contracts":["edit.v1.json","forge.v1.json"],"ok":true}
+
+
+exit status: 0 226.103417ms
+
