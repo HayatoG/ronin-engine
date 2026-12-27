@@ -166,3 +166,6 @@ impl<'de> Visitor<'de> for Json<'_> {
             .ok_or_else(|| E::custom("non-finite number"))
     }
 }
+
+mod validate;
+pub use validate::{Accessor, accessor, validate};
