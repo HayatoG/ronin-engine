@@ -1,0 +1,230 @@
+{
+  "$defs": {
+    "Header": {
+      "additionalProperties": false,
+      "description": "Replay facts only. No absolute paths, executable script bodies or device data.",
+      "properties": {
+        "assets": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "assets_hash": {
+          "type": "string"
+        },
+        "build_hash": {
+          "type": "string"
+        },
+        "config_hash": {
+          "type": "string"
+        },
+        "controller": true,
+        "controller_hash": {
+          "type": "string"
+        },
+        "engine_version": {
+          "type": "string"
+        },
+        "input_hash": {
+          "type": "string"
+        },
+        "input_map": true,
+        "language": {
+          "type": "string"
+        },
+        "origin_digest": {
+          "type": "string"
+        },
+        "platform": {
+          "type": "string"
+        },
+        "profile": {
+          "type": "string"
+        },
+        "project_id": {
+          "type": "string"
+        },
+        "project_revision": {
+          "type": "string"
+        },
+        "scene": {
+          "type": "string"
+        },
+        "scene_revision": {
+          "type": "string"
+        },
+        "script_hash": {
+          "type": "string"
+        },
+        "sdk_hash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sdk_major": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seed": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "source_hash": {
+          "type": "string"
+        },
+        "tick_hz": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "engine_version",
+        "build_hash",
+        "platform",
+        "profile",
+        "project_id",
+        "project_revision",
+        "scene",
+        "scene_revision",
+        "seed",
+        "tick_hz",
+        "origin_digest",
+        "config_hash",
+        "input_map",
+        "input_hash",
+        "controller",
+        "controller_hash",
+        "language",
+        "sdk_major",
+        "source_hash",
+        "script_hash",
+        "assets",
+        "assets_hash"
+      ],
+      "type": "object"
+    },
+    "InputFrame": {
+      "additionalProperties": false,
+      "properties": {
+        "held": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "look": {
+          "default": [
+            0.0,
+            0.0
+          ],
+          "description": "Per-tick view delta, independent of the movement axes.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "movement": {
+          "default": [
+            0.0,
+            0.0
+          ],
+          "description": "Signed axes. Simultaneous full-strength inputs on both axes are valid.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "Marker": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "tick": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "tick",
+        "label"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "digests": {
+      "additionalProperties": false,
+      "description": "Authoritative simulation digest after each tick, starting at one.",
+      "patternProperties": {
+        "^\\d+$": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "header": {
+      "$ref": "#/$defs/Header"
+    },
+    "inputs": {
+      "items": {
+        "$ref": "#/$defs/InputFrame"
+      },
+      "maxItems": 360000,
+      "type": "array"
+    },
+    "markers": {
+      "items": {
+        "$ref": "#/$defs/Marker"
+      },
+      "type": "array"
+    },
+    "scenes": {
+      "additionalProperties": false,
+      "description": "Enter the named scene immediately before the given global tick.",
+      "patternProperties": {
+        "^\\d+$": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "schema_version": {
+      "format": "uint32",
+      "maximum": 1,
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "header",
+    "inputs",
+    "markers",
+    "scenes",
+    "digests"
+  ],
+  "title": "Replay",
+  "type": "object"
+}

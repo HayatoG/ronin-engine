@@ -32,6 +32,7 @@ fn execute(command: &str) -> Result<Value> {
         "test-animation" => animation::verify(),
         "verify-schemas" => schemas::run(false),
         "schemas" => schemas::run(true),
+        "test-resume" => replay::check_saves(),
         "test-replay" => replay::verify(),
         "test-render" => render::verify(),
         "test-journey" => journey::verify(),

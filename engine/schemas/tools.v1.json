@@ -520,6 +520,68 @@
       "name": "ronin_capture"
     },
     {
+      "description": "Mark a live tick or export, seek, compare and inspect recordings under .ronin/runs.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "before": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "cross_revision": {
+            "type": "boolean"
+          },
+          "expected_revision": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "label": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "limit": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "other": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "project_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "recording": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "request_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "session_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "tick": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "request_id",
+          "project_id",
+          "action"
+        ],
+        "type": "object"
+      },
+      "name": "ronin_replay"
+    },
+    {
       "description": "Execute a named input-only scenario and evaluate assertions.",
       "inputSchema": {
         "additionalProperties": false,

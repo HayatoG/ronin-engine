@@ -1,5 +1,6 @@
 //! Replay v1 is an input log. Recover by replaying the prefix from the same
 //! initial world. No serialized VM heaps, physics caches or untrusted checkpoints.
+pub mod diagnosis;
 mod identity;
 
 use anyhow::{Context, Result, ensure};

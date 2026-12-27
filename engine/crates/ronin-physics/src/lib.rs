@@ -112,6 +112,12 @@ pub struct Hit {
 
 pub struct Physics {
     world: PhysicsWorld,
+    // The solver's incremental BVH has history-dependent traversal order.
+    // Rebuild the character query tree by stable body ID after pose changes,
+    // so simultaneous contacts resolve in the same order after loading.
+    character_index: Option<BroadPhaseBvh>,
+    poses_pending: bool,
+    dynamic_count: usize,
     ids: BTreeMap<String, (RigidBodyHandle, ColliderHandle)>,
     names: BTreeMap<(u32, u32), String>,
     controller: KinematicCharacterController,
@@ -139,6 +145,9 @@ impl Default for Physics {
         };
         Self {
             world,
+            character_index: None,
+            poses_pending: false,
+            dynamic_count: 0,
             ids: BTreeMap::new(),
             names: BTreeMap::new(),
             controller,
@@ -267,6 +276,10 @@ impl Physics {
             })
             .collision_groups(spec.layers.groups())
             .mass(spec.mass_kg);
+        if matches!(spec.kind, BodyKind::Dynamic) {
+            self.dynamic_count += 1;
+        }
+        self.character_index = None;
         let pair = self.world.insert(body, shape);
         self.ids.insert(id.to_owned(), pair);
         self.names.insert(pair.1.into_raw_parts(), id.to_owned());
@@ -288,6 +301,7 @@ impl Physics {
             "E_AUTHORITY: kinematic pose expected"
         );
         self.world.bodies[h].set_next_kinematic_position(pose(center, rotation)?);
+        self.poses_pending = true;
         Ok(())
     }
     pub fn set_velocity(&mut self, id: &str, velocity: [f32; 3]) -> Result<()> {
@@ -309,6 +323,10 @@ impl Physics {
     }
     pub fn remove(&mut self, id: &str) -> Result<()> {
         let (body, shape) = self.ids.remove(id).context("E_BODY: unknown ID")?;
+        if self.world.bodies[body].is_dynamic() {
+            self.dynamic_count -= 1;
+        }
+        self.character_index = None;
         self.world.remove_body(body);
         self.names.remove(&shape.into_raw_parts());
         Ok(())
@@ -319,6 +337,10 @@ impl Physics {
             .checked_add(1)
             .context("E_LIMIT: physics ticks")?;
         self.world.step();
+        if self.dynamic_count > 0 || self.poses_pending {
+            self.character_index = None;
+            self.poses_pending = false;
+        }
         ensure!(
             self.world.quarantine().is_empty(),
             "E_PHYSICS: non-finite solver state"
@@ -436,12 +458,28 @@ impl Physics {
         let speed = (self.vertical_velocity - GRAVITY * DT).max(-50.);
         requested.y += speed * DT;
         let shape = Capsule::new_y(HALF_SEGMENT, RADIUS);
-        let queries = self.world.query_pipeline_with_filter(layers.solids());
+        let index = self.character_index.get_or_insert_with(|| {
+            let mut tree = BroadPhaseBvh::new();
+            for &(_, h) in self.ids.values() {
+                tree.set_aabb(
+                    &self.world.integration_parameters,
+                    h,
+                    self.world.colliders[h].compute_aabb(),
+                );
+            }
+            tree
+        });
+        let queries = index.as_query_pipeline(
+            self.world.narrow_phase.query_dispatcher(),
+            &self.world.bodies,
+            &self.world.colliders,
+            layers.solids(),
+        );
         let mut contacts = BTreeSet::new();
         let result =
             self.controller
                 .move_shape(DT, &queries, &shape, &position, requested, |hit| {
-                    contacts.insert(self.name(hit.handle).to_owned());
+                    contacts.insert(self.names[&hit.handle.into_raw_parts()].clone());
                 });
         let mut end = Pose::from_translation(position.translation + result.translation);
         // Re-anchor a grounded capsule on a horizontal support plane. The

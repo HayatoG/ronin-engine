@@ -74,8 +74,26 @@ fn resume(root: &Path, out: &Path, transition: bool) -> Result<Value> {
     for (index, state) in expected.iter().enumerate() {
         let tick = point + index as u64;
         if index > 0 {
-            recorded.advance(root, &mut from_origin, tick, false)?;
-            recorded.advance(root, &mut from_save, tick, false)?;
+            recorded
+                .advance(root, &mut from_origin, tick, false)
+                .context("E_SEEK: origin")?;
+            if let Err(e) = recorded.advance(root, &mut from_save, tick, false) {
+                let restored = from_save.snapshot();
+                let fields = state
+                    .as_object()
+                    .unwrap()
+                    .keys()
+                    .filter(|k| state[*k] != restored[*k])
+                    .map(|k| json!({"field":k,"expected":state[k],"actual":restored[k]}))
+                    .collect::<Vec<_>>();
+                fs::write(
+                    "target/resume-failure.json",
+                    serde_json::to_vec_pretty(
+                        &json!({"saved_tick":point,"first":tick,"fields":fields,"input":recorded.inputs[tick as usize-1],"previous":expected[index-1]}),
+                    )?,
+                )?;
+                return Err(e.context(format!("E_SAVE_RESUME: {fields:?}")));
+            }
         }
         ensure!(
             &from_origin.snapshot() == state && &from_save.snapshot() == state,
@@ -133,6 +151,12 @@ fn sessions(root: &Path) -> Result<Value> {
     Ok(json!({"ok":true,"tick":184,"markers":sought["markers"]}))
 }
 
+pub fn check_saves() -> Result<Value> {
+    let tmp = tempfile::tempdir()?;
+    let collision = resume(Path::new("examples/courtyard"), tmp.path(), true)?;
+    let timer = resume(Path::new("examples/lanterns"), tmp.path(), false)?;
+    Ok(json!({"ok":true,"collision":collision,"timer":timer}))
+}
 pub fn verify() -> Result<Value> {
     crate::cargo::run(&["build", "--offline", "--locked", "-p", "ronin-cli"])?;
     let tmp = tempfile::tempdir()?;
