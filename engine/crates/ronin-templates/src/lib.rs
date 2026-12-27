@@ -127,6 +127,10 @@ pub fn create(root: &Path, template: &str) -> Result<()> {
         }
         let mut assets = Vec::new();
         if template == "courtyard" {
+            fs::write(
+                dir.join("game-spec.md"),
+                include_str!("../../../examples/courtyard/game-spec.md"),
+            )?;
             assets = assets::install(dir)?;
             scene::courtyard(dir)?;
             fs::write(

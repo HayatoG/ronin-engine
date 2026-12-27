@@ -21,6 +21,8 @@ mod swaps;
 
 fn execute(command: &str) -> Result<Value> {
     match command {
+        "test-creation-desktop" => creation::desktop(),
+        "test-creation" => creation::verify(),
         "test-guide" => creation::guide(),
         "test-agent" => agent::verify(),
         "test-authoring" => authoring::verify(),
