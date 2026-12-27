@@ -1,11 +1,11 @@
 //! Reference CPU evaluation of glTF positions in world space, in metres.
-//! Only LINEAR tracks and a single JOINTS_0/WEIGHTS_0 set are evaluated.
+//! STEP, LINEAR and CUBICSPLINE tracks and all validated joint sets are evaluated.
 //! Unsupported data fails explicitly rather than being silently discarded.
 use anyhow::{Context, Result, bail, ensure};
 use glam::{Mat4, Quat, Vec3, Vec4};
 use ronin_gltf::{Accessor, accessor, validate};
 use serde_json::Value;
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct Pose {
@@ -72,10 +72,6 @@ fn floats<'a>(doc: &Value, bin: &'a [u8], id: &Value, n: usize) -> Result<Access
 }
 
 fn track(doc: &Value, bin: &[u8], sampler: &Value) -> Result<Vec<f32>> {
-    ensure!(
-        sampler.get("interpolation").is_none_or(|v| v == "LINEAR"),
-        "E_INTERPOLATION_UNSUPPORTED: expected LINEAR"
-    );
     let input = floats(doc, bin, &sampler["input"], 1)?;
     ensure!(input.count <= 1_000_000, "E_LIMIT: key count");
     let mut keys = Vec::with_capacity(input.count);
@@ -173,61 +169,115 @@ impl Local {
     }
 }
 
-fn endpoints<const N: usize>(
-    output: &Accessor<'_>,
+struct Segment {
     lo: usize,
     hi: usize,
-) -> Result<([f32; N], [f32; N])> {
-    let read = |i| {
-        decode::<N>(
-            output
-                .rows()
-                .nth(i)
-                .context("E_ANIMATION: missing output")?,
-        )
-    };
-    Ok((read(lo)?, read(hi)?))
+    elapsed: f32,
+    u: f32,
+    cubic: bool,
+}
+
+impl Segment {
+    fn at(keys: &[f32], sampler: &Value, time: f32) -> Self {
+        // Inclusive search makes STEP jump exactly at the next key. Endpoints
+        // are read directly, avoiding extrapolation and tangent evaluation.
+        let lo = keys.partition_point(|&t| t <= time).saturating_sub(1);
+        let hi = if time <= keys[lo] || sampler["interpolation"] == "STEP" {
+            lo
+        } else {
+            (lo + 1).min(keys.len() - 1)
+        };
+        let elapsed = keys[hi] - keys[lo];
+        let u = if hi == lo {
+            0.
+        } else {
+            ((time - keys[lo]) / elapsed).clamp(0., 1.)
+        };
+        Self {
+            lo,
+            hi,
+            elapsed,
+            u,
+            cubic: sampler["interpolation"] == "CUBICSPLINE",
+        }
+    }
+
+    // Cubic blocks contain all in-tangents, then all values, then all
+    // out-tangents. A morph frame holds one scalar per target in each block.
+    fn sample<const N: usize>(
+        &self,
+        output: &Accessor<'_>,
+        width: usize,
+        slot: usize,
+    ) -> Result<[f32; N]> {
+        let stride = if self.cubic { 3 } else { 1 };
+        let row =
+            |key: usize, block: usize| output.values::<N>((stride * key + block) * width + slot);
+        let v0 = row(self.lo, stride / 2)?;
+        if self.lo == self.hi {
+            return Ok(v0);
+        }
+        let v1 = row(self.hi, stride / 2)?;
+        let u = self.u;
+        let result = if self.cubic {
+            let out0 = row(self.lo, 2)?;
+            let in1 = row(self.hi, 0)?;
+            let s = u * u * (3. - 2. * u);
+            let a = self.elapsed * u * (1. - u) * (1. - u);
+            let b = self.elapsed * u * u * (u - 1.);
+            std::array::from_fn(|i| (1. - s) * v0[i] + s * v1[i] + a * out0[i] + b * in1[i])
+        } else {
+            std::array::from_fn(|i| (1. - u) * v0[i] + u * v1[i])
+        };
+        ensure!(
+            result.iter().all(|x| x.is_finite()),
+            "E_NONFINITE: animation sample"
+        );
+        Ok(result)
+    }
+
+    fn orientation(&self, output: &Accessor<'_>) -> Result<Quat> {
+        if self.cubic || self.lo == self.hi {
+            // Cubic quaternion splines interpolate components as stored,
+            // without shortest-arc sign changes. Normalize after sampling.
+            let q = Vec4::from_array(self.sample(output, 1, 0)?);
+            let q = q
+                .try_normalize()
+                .context("E_ROTATION: singular cubic sample")?;
+            return Ok(Quat::from_array(q.to_array()));
+        }
+        let read = |i| -> Result<Quat> { Ok(Quat::from_array(output.values(i)?).normalize()) };
+        Ok(read(self.lo)?.slerp(read(self.hi)?, self.u).normalize())
+    }
 }
 
 fn animate(doc: &Value, bin: &[u8], clip: usize, time: f32, locals: &mut [Local]) -> Result<()> {
     let a = animation(doc, clip)?;
+    let mut tracks = BTreeMap::new();
     for channel in list(&a["channels"])? {
         let sampler = &a["samplers"][index(&channel["sampler"])?];
-        let keys = track(doc, bin, sampler)?;
-        let hi = keys.partition_point(|&t| t < time).min(keys.len() - 1);
-        let lo = hi.saturating_sub(1);
-        let u = if lo == hi {
-            0.
-        } else {
-            ((time - keys[lo]) / (keys[hi] - keys[lo])).clamp(0., 1.)
+        let id = index(&sampler["input"])?;
+        let keys = match tracks.entry(id) {
+            std::collections::btree_map::Entry::Vacant(e) => e.insert(track(doc, bin, sampler)?),
+            std::collections::btree_map::Entry::Occupied(e) => e.into_mut(),
         };
+        let segment = Segment::at(keys, sampler, time);
         let target = &channel["target"];
         let local = locals
             .get_mut(index(&target["node"])?)
             .context("E_REFERENCE: target")?;
-        let id = &sampler["output"];
+        let output = accessor(doc, bin, index(&sampler["output"])?)?;
         match target["path"].as_str() {
-            Some(path @ ("translation" | "scale")) => {
-                let (a, b) = endpoints::<3>(&floats(doc, bin, id, 3)?, lo, hi)?;
-                let v = Vec3::from_array(a).lerp(Vec3::from_array(b), u);
-                if path == "translation" {
-                    local.translation = v
-                } else {
-                    local.scale = v
-                }
+            Some("translation") => {
+                local.translation = Vec3::from_array(segment.sample(&output, 1, 0)?)
             }
-            Some("rotation") => {
-                let (a, b) = endpoints::<4>(&floats(doc, bin, id, 4)?, lo, hi)?;
-                local.rotation = rotation(a)?.slerp(rotation(b)?, u).normalize();
-            }
+            Some("scale") => local.scale = Vec3::from_array(segment.sample(&output, 1, 0)?),
+            Some("rotation") => local.rotation = segment.orientation(&output)?,
             Some("weights") => {
-                let output = floats(doc, bin, id, 1)?;
-                let n = output.count / keys.len();
-                let mut weights = Vec::with_capacity(n);
-                for i in 0..n {
-                    let ([a], [b]) = endpoints::<1>(&output, lo * n + i, hi * n + i)?;
-                    weights.push(a * (1. - u) + b * u);
-                }
+                let n = output.count / keys.len() / if segment.cubic { 3 } else { 1 };
+                let weights = (0..n)
+                    .map(|slot| segment.sample::<1>(&output, n, slot).map(|[w]| w))
+                    .collect::<Result<Vec<_>>>()?;
                 local.weights = Some(weights);
             }
             _ => bail!("E_ANIMATION: unsupported target"),
@@ -292,38 +342,31 @@ fn deform(
     palette: &[Mat4],
     points: &mut [Vec3],
 ) -> Result<()> {
-    for name in attrs.as_object().context("E_MESH: attributes")?.keys() {
-        if name.starts_with("JOINTS_") || name.starts_with("WEIGHTS_") {
-            ensure!(
-                name == "JOINTS_0" || name == "WEIGHTS_0",
-                "E_SKIN_UNSUPPORTED: additional influence set"
-            );
-        }
+    let count = attrs
+        .as_object()
+        .context("E_MESH: attributes")?
+        .keys()
+        .filter(|name| name.starts_with("JOINTS_"))
+        .count();
+    let mut sets = Vec::with_capacity(count);
+    for i in 0..count {
+        let joints = accessor(doc, bin, index(&attrs[format!("JOINTS_{i}")])?)?;
+        let weights = accessor(doc, bin, index(&attrs[format!("WEIGHTS_{i}")])?)?;
+        sets.push((joints, weights));
     }
-    let joints = accessor(doc, bin, index(&attrs["JOINTS_0"])?)?;
-    let weights = floats(doc, bin, &attrs["WEIGHTS_0"], 4)?;
-    ensure!(
-        points.len() == joints.count && points.len() == weights.count,
-        "E_SKIN: vertex association"
-    );
-    for ((point, indices), row) in points.iter_mut().zip(joints.rows()).zip(weights.rows()) {
-        let ids: [usize; 4] = match joints.component_type {
-            5121 => <[u8; 4]>::try_from(indices)?.map(usize::from),
-            5123 => <[[u8; 2]; 4]>::try_from(indices.as_chunks::<2>().0)?
-                .map(|v| usize::from(u16::from_le_bytes(v))),
-            _ => bail!("E_SKIN: joint format"),
-        };
-        let w = Vec4::from_array(decode(row)?);
-        ensure!(
-            w.min_element() >= 0. && (w.element_sum() - 1.).abs() <= 1e-5,
-            "E_SKIN: invalid weight sum"
-        );
+    for (i, point) in points.iter_mut().enumerate() {
         let mut p = Vec3::ZERO;
-        for (id, weight) in ids.into_iter().zip(w.to_array()) {
-            let joint = palette
-                .get(id)
-                .context("E_SKIN: joint index outside palette")?;
-            p += joint.transform_point3(*point) * weight;
+        for (joints, weights) in &sets {
+            for (id, weight) in joints
+                .values::<4>(i)?
+                .into_iter()
+                .zip(weights.values::<4>(i)?)
+            {
+                let joint = palette
+                    .get(id as usize)
+                    .context("E_SKIN: joint index outside palette")?;
+                p += joint.transform_point3(*point) * weight;
+            }
         }
         *point = p;
     }
