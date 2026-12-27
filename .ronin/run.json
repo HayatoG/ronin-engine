@@ -1,13 +1,21 @@
 {
   "schema_version": 1,
-  "revision": 1,
+  "revision": 2,
   "phase": "forge",
-  "milestone": "M00",
+  "milestone": "M01",
   "status": "in_progress",
   "forge_root": ".",
   "engine_root": "engine",
-  "last_verified": null,
+  "last_verified": {
+    "milestone": "M00",
+    "input_hash": "6d9ad9cd0677d81efffec2afce03474b6112ba880790e41fb61dcb01cadd0cde",
+    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked",
+    "evidence": ".ronin/evidence/M00/run-9LvyjM/summary.json",
+    "digest": "3308211c8a33037584c37efaeb39c6e387cbbab37751c88fcb4372e871bf25f5"
+  },
   "handoff": null,
-  "next_action": "Validar a continuidade, a leitura GLB e a CLI mínima",
-  "blocked_checks": []
+  "next_action": "Gerar e validar o herói animado e implementar inspect",
+  "blocked_checks": [
+    "Unity sem editor instalado"
+  ]
 }

@@ -1,0 +1,50 @@
+{
+  "arch": "aarch64",
+  "blocked_checks": [
+    "Unity sem editor instalado"
+  ],
+  "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked",
+  "commands": [
+    [
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    [
+      "check",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--locked",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--no-default-features",
+      "--locked"
+    ]
+  ],
+  "error": null,
+  "input_hash": "6d9ad9cd0677d81efffec2afce03474b6112ba880790e41fb61dcb01cadd0cde",
+  "lockfile_hash": "181b7ed9642d9f963eaf02bfcb2904a3763f4e55150693cfec0719aa9082e0b4",
+  "log": ".ronin/evidence/M00/run-9LvyjM/commands.log",
+  "log_hash": "6d028f7c9d4c6cd42e6fe368d4bc97c4734c22b68dd426d3b924c7f0dc4de06e",
+  "milestone": "M00",
+  "ok": true,
+  "os": "macos",
+  "schema_version": 1,
+  "source": "0aca52f025cd3e0a5fb880bf9cc113f0aa59240c"
+}

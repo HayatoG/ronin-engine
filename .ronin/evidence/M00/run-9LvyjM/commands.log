@@ -1,0 +1,180 @@
+$ cargo fmt --all -- --check
+
+
+exit status: 0 68.98475ms
+
+$ cargo check --workspace --locked
+
+    Checking xtask v0.1.0 (./xtask)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.35s
+
+exit status: 0 367.469875ms
+
+$ cargo clippy --workspace --all-targets --locked -- -D warnings
+
+    Checking serde_json v1.0.157
+    Checking xtask v0.1.0 (./xtask)
+    Checking gltf-json v1.4.1
+    Checking ronin-gltf v0.1.0 (./crates/ronin-gltf)
+    Checking ronin-cli v0.1.0 (./crates/ronin-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.26s
+
+exit status: 0 1.3468795s
+
+$ cargo test --workspace --locked
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test bad_usage_is_one_json_document ... ok
+test headless_capabilities_match_version ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test rejects_invalid_buffers_versions_and_padding ... ok
+test rejects_truncation_alignment_type_and_order_errors ... ok
+test rejects_duplicate_keys_depth_and_trailing_data ... ok
+test typed_roundtrip_loses_unrecognized_metadata ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 1 test
+test isolated_outputs ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test continuity::tests::input_hash_includes_recipes_but_skips_runtime_and_state ... ok
+test continuity::tests::concurrent_writers_recheck_milestone_under_lock ... ok
+test continuity::tests::transfer_rejects_incomplete_stale_and_tampered_proof ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.99s
+
+
+running 1 test
+test production_dependencies_are_acyclic_and_separate_authoring_from_runtime ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+
+running 1 test
+test pinned_tools_and_manifests ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+   Compiling xtask v0.1.0 (./xtask)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.01s
+     Running unittests src/main.rs (target/debug/deps/ronin_forge-074b35b96e630d56)
+     Running tests/capabilities.rs (target/debug/deps/capabilities-53d41edec2145c6c)
+     Running unittests src/lib.rs (target/debug/deps/ronin_gltf-0beb1e30cd4a31d5)
+     Running tests/raw.rs (target/debug/deps/raw-0497a3ad00000c6b)
+     Running unittests src/lib.rs (target/debug/deps/xtask-e45c7f98a84b93ac)
+     Running unittests src/main.rs (target/debug/deps/xtask-b57841c27dc0b7fc)
+     Running tests/architecture.rs (target/debug/deps/architecture-4af60e5b24a68419)
+     Running tests/clean.rs (target/debug/deps/clean-98192cffc8623425)
+   Doc-tests ronin_gltf
+   Doc-tests xtask
+
+exit status: 0 2.59617725s
+
+$ cargo test --workspace --no-default-features --locked
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test bad_usage_is_one_json_document ... ok
+test headless_capabilities_match_version ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test rejects_invalid_buffers_versions_and_padding ... ok
+test rejects_truncation_alignment_type_and_order_errors ... ok
+test typed_roundtrip_loses_unrecognized_metadata ... ok
+test rejects_duplicate_keys_depth_and_trailing_data ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test isolated_outputs ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test continuity::tests::input_hash_includes_recipes_but_skips_runtime_and_state ... ok
+test continuity::tests::concurrent_writers_recheck_milestone_under_lock ... ok
+test continuity::tests::transfer_rejects_incomplete_stale_and_tampered_proof ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.95s
+
+
+running 1 test
+test production_dependencies_are_acyclic_and_separate_authoring_from_runtime ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 1 test
+test pinned_tools_and_manifests ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running unittests src/main.rs (target/debug/deps/ronin_forge-074b35b96e630d56)
+     Running tests/capabilities.rs (target/debug/deps/capabilities-53d41edec2145c6c)
+     Running unittests src/lib.rs (target/debug/deps/ronin_gltf-0beb1e30cd4a31d5)
+     Running tests/raw.rs (target/debug/deps/raw-0497a3ad00000c6b)
+     Running unittests src/lib.rs (target/debug/deps/xtask-e45c7f98a84b93ac)
+     Running unittests src/main.rs (target/debug/deps/xtask-b57841c27dc0b7fc)
+     Running tests/architecture.rs (target/debug/deps/architecture-4af60e5b24a68419)
+     Running tests/clean.rs (target/debug/deps/clean-98192cffc8623425)
+   Doc-tests ronin_gltf
+   Doc-tests xtask
+
+exit status: 0 1.218563167s
+
