@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "author": "Ronin Forge",
+  "source": "crates/ronin-fixtures/src/lib.rs",
+  "provenance": "Original, procedurally generated geometry, rig, clip and 2 x 2 RGB texture. No third-party content.",
+  "license": "Project license pending maintainer approval. Local test corpus.",
+  "files": {
+    "hero.glb": {
+      "blake3": "c043dcf468a2a538cf8a21be5cec050869c9240068677c46be5b504a41fb7b47",
+      "expect": "Rigid Helmet under Head, static Spare sharing its mesh."
+    },
+    "helmet-merged.glb": {
+      "blake3": "a49f50bec60cd72d1919b782af713c6747d2736285407a3b7ed934ba3ba42ec8",
+      "expect": "Helmet selection requires a region on Body."
+    },
+    "duplicate-names.glb": {
+      "blake3": "b981cb2e6f1e00f3f7f37e7a53f759f023678ec9c5f8c6e6e7b1451e7b59f504",
+      "expect": "Name Helmet is ambiguous. Return both IDs."
+    },
+    "bad-range.glb": {
+      "blake3": "16ad79a3abadd11e772a2c056eae2f4986b86d421e69397e2bd0b9dac8b23d15",
+      "expect": "Reject buffer view outside buffer.",
+      "invalid": true
+    },
+    "unknown-extension.glb": {
+      "blake3": "5bcf0a862a023ad2f6ab64ada362fd80ac35449dfa47b813d80717f5a33dccf1",
+      "expect": "Copy RONIN_unknown verbatim. Block strict editing."
+    }
+  }
+}
