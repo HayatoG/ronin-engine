@@ -1,3 +1,9 @@
+mod continuity;
+
 fn main() -> anyhow::Result<()> {
-    anyhow::bail!("No task registered for {:?}", std::env::args().nth(1))
+    let args: Vec<_> = std::env::args().skip(1).collect();
+    match args.first().map(String::as_str) {
+        Some("ronin") => continuity::run(&args[1..]),
+        _ => anyhow::bail!("expected cargo xtask ronin --help"),
+    }
 }
