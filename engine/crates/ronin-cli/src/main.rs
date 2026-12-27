@@ -22,8 +22,8 @@ enum Action {
         #[arg(long)]
         entity: Option<String>,
         /// Describe a registered component and its editable fields
-        #[arg(long,conflicts_with="entity")]
-        component:Option<String>,
+        #[arg(long, conflicts_with = "entity")]
+        component: Option<String>,
         #[arg(long,default_value_t=SEED)]
         seed: u64,
     },
@@ -43,9 +43,13 @@ enum Action {
 fn run(action: Action) -> Result<Value> {
     match action {
         Action::Capabilities => Ok(agent::capabilities()),
-        Action::Inspect { entity, seed,component } =>match component{
-            Some(name)=>agent::component(&name),
-            None=>agent::inspect(seed, entity.as_deref()),
+        Action::Inspect {
+            entity,
+            seed,
+            component,
+        } => match component {
+            Some(name) => agent::component(&name),
+            None => agent::inspect(seed, entity.as_deref()),
         },
         Action::Simulate {
             ticks, seed, input, ..

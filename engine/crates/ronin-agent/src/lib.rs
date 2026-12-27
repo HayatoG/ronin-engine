@@ -16,8 +16,10 @@ pub fn capabilities() -> Value {
         "components":ronin_world::registry().as_object().unwrap().keys().collect::<Vec<_>>(),"max_input_bytes":MAX_INPUT_BYTES,"input_ticks":"one_based","headless":true})
 }
 
-pub fn component(name:&str)->Result<Value>{
-    let spec=ronin_world::registry().get(name).context("E_COMPONENT: unknown component")?;
+pub fn component(name: &str) -> Result<Value> {
+    let spec = ronin_world::registry()
+        .get(name)
+        .context("E_COMPONENT: unknown component")?;
     Ok(json!({"name":name,"definition":spec}))
 }
 

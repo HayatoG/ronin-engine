@@ -44,8 +44,11 @@ fn cpu_contract() {
             .unwrap()
             .contains(&json!("sim"))
     );
-    let description=invoke(&["inspect","--component","Transform"],0);
-    assert_eq!(description["result"]["definition"]["units"]["translation"],"m");
+    let description = invoke(&["inspect", "--component", "Transform"], 0);
+    assert_eq!(
+        description["result"]["definition"]["units"]["translation"],
+        "m"
+    );
     let initial = invoke(&["inspect", "--entity", "player"], 0);
     assert_eq!(initial["result"]["id"], "player");
     assert_eq!(

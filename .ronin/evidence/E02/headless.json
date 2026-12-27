@@ -1,0 +1,31 @@
+{
+  "determinism": {
+    "digest": "a4693142db337e984f971a54b133f39502893db5954a5d55a363c648af2e8eaa",
+    "divergence": {
+      "actual": 4.5334954261779785,
+      "entity": "player",
+      "expected": 4.497995376586914,
+      "path": "/entities/player/transform/translation/0",
+      "tick": 184
+    },
+    "first_divergent_tick": 184,
+    "ok": true,
+    "order": [
+      "begin",
+      "input",
+      "pre_physics",
+      "physics",
+      "post_physics",
+      "animation",
+      "commit"
+    ],
+    "runs": 10,
+    "same_environment_only": true,
+    "seed": 48291,
+    "ticks": 3600
+  },
+  "ok": true,
+  "profile": "sim",
+  "schema_version": 1,
+  "verification_us": 185010
+}
