@@ -42,3 +42,9 @@ O relatório identifica o nó, o accessor, os vértices autorizados e quantas no
 Um resultado `projected` contém as coordenadas baricêntricas, a posição solicitada, todos os pesos positivos agregados por junta e normalizados, e cada delta interpolado. As amostras usam matrizes de junta global multiplicada pela inversa de ligação, em ordem de colunas, e pesos de morph. O erro máximo compara o ponto transferido após deformação com a interpolação dos três vértices já deformados. No caso sintético junto à articulação, mesmo com distância inicial zero, a rotação de 90° gera erro de aproximadamente 0,27951 m. A ferramenta retorna esses dados para avaliação, sem escrever malhas ou habilitar simplificação de personagens em modo estrito.
 
 Execute `cargo test --locked -p ronin-forge --lib character::` para reproduzir os quatro testes sintéticos.
+
+## Controle por agente e edição de clipes
+
+A CLI recebe `ronin-forge edit-region hero.glb --edit pedido.json --out ajustado.glb --json`. O MCP oferece `forge_edit_region` com os campos `input`, `edit` e `out`. Envie o objeto definido em [region.v1.json](../schemas/region.v1.json) em `edit`. O destino deve ser novo.
+
+A operação transacional `recipe.set_clip` substitui as trilhas de um clipe por ID. Veja o campo `clips` do [baú](../examples/chest/chest.forge.json). Os tempos usam segundos e os quaternions seguem a ordem xyzw. Os nós de uma hierarquia explícita se tornam juntas por meio de `animation::bind`. A função calcula a inversa de ligação de cada junta a partir do repouso. `animation::attach` recebe a posição do acessório no espaço da junta. O teste `cargo test -p ronin-forge --test animation` verifica a construção e a reabertura do GLB e uma variante do herói com a mão animada.

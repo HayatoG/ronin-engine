@@ -3,6 +3,15 @@
   "title": "Recipe",
   "type": "object",
   "properties": {
+    "clips": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/Channel"
+        }
+      }
+    },
     "generation": {
       "description": "Omit zero so existing version-one imports retain their content revision.",
       "type": "integer",
@@ -153,6 +162,42 @@
         }
       ]
     },
+    "Channel": {
+      "type": "object",
+      "properties": {
+        "interpolation": {
+          "$ref": "#/$defs/Curve",
+          "default": "LINEAR"
+        },
+        "target": {
+          "type": "string"
+        },
+        "times": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "float"
+          }
+        },
+        "values": {
+          "$ref": "#/$defs/Keys"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "times",
+        "values"
+      ]
+    },
+    "Curve": {
+      "type": "string",
+      "enum": [
+        "STEP",
+        "LINEAR",
+        "CUBICSPLINE"
+      ]
+    },
     "Field": {
       "type": "string",
       "enum": [
@@ -190,6 +235,92 @@
       "required": [
         "mime_type",
         "bytes"
+      ]
+    },
+    "Keys": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "translation": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "format": "float"
+                },
+                "maxItems": 3,
+                "minItems": 3
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "translation"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "rotation": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "format": "float"
+                },
+                "maxItems": 4,
+                "minItems": 4
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "rotation"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "scale": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "format": "float"
+                },
+                "maxItems": 3,
+                "minItems": 3
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "scale"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "weights": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "format": "float"
+                }
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "weights"
+          ]
+        }
       ]
     },
     "Modifier": {
