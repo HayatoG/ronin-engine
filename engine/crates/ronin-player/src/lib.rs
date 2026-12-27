@@ -6,7 +6,7 @@ use ronin_game::{Game, save};
 use ronin_platform::DesktopInput;
 use ronin_render::{Camera, Extractor, Frame, camera::Chase};
 use ronin_ui::{Model, Screen};
-use serde_json::{Value, json};
+use serde_json::Value;
 use std::{
     cell::RefCell,
     path::{Path, PathBuf},
@@ -366,3 +366,6 @@ pub fn load_inputs(path: &Path) -> Result<Vec<InputFrame>> {
     }
     Ok(frames)
 }
+
+#[cfg(test)]
+mod tests;
