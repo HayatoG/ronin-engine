@@ -26,5 +26,5 @@ run_profile complete_run desktop control --no-readback
 for scenario in empty chests_256 hot_swap; do
     run_profile "$scenario" offscreen offscreen
 done
-RONIN_PROFILE_GPU=1 cargo xtask test-profile
+RONIN_PROFILE_GPU=1 cargo run --release --locked -q -p xtask -- test-profile
 cargo xtask test-jobs
