@@ -1,0 +1,20 @@
+   Compiling ronin-core v1.0.0-rc.1 (./engine/crates/ronin-core)
+   Compiling ronin-script v1.0.0-rc.1 (./engine/crates/ronin-script)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.78s
+     Running unittests src/lib.rs (target/debug/deps/ronin_script-199062ed3a830e26)
+
+running 1 test
+test tests::stack_budget_starts_at_vm_entry_even_with_deep_host_frames ... FAILED
+
+failures:
+
+---- tests::stack_budget_starts_at_vm_entry_even_with_deep_host_frames stdout ----
+Error: E_SCRIPT_STACK: Maximum call stack size exceeded
+
+
+failures:
+    tests::stack_budget_starts_at_vm_entry_even_with_deep_host_frames
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p ronin-script --lib`

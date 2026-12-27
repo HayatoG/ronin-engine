@@ -12,7 +12,9 @@ workspace=true
 serde.workspace = true
 serde_json.workspace = true
 anyhow.workspace = true
-rquickjs.workspace = true
+# Rebase QuickJS's stack pointer in Context::with at every host entry.
+# The game still uses one owner and synchronous callbacks.
+rquickjs = { workspace = true, features = ["parallel"] }
 sourcemap.workspace = true
 ronin-core.workspace = true
 blake3.workspace = true

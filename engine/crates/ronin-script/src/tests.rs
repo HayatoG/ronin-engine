@@ -131,6 +131,13 @@ fn budgets_apply_to_heap_stack_and_transport() -> Result<()> {
         "const a={};a.child=a;return {commands:[a]};",
         "E_SCRIPT_LIMIT",
     )?;
+    let mut boundary =
+        vm("let child=0; for(let i=0;i<23;i++)child=[child]; return {commands:[],child};")?;
+    assert!(boundary.call(&json!({}))?["child"].is_array());
+    fails(
+        "let child=0; for(let i=0;i<24;i++)child=[child]; return {commands:[],child};",
+        "E_SCRIPT_LIMIT",
+    )?;
     let mut script = vm("return {commands:[]}")?;
     for request in [
         json!(vec![0; QUEUE + 1]),
@@ -209,4 +216,22 @@ fn scheduled_wait_and_runaway_script_have_separate_limits() {
     assert!(!deadline.expired());
     deadline.wall = Instant::now();
     assert!(deadline.expired());
+}
+
+#[test]
+fn stack_budget_starts_at_vm_entry_even_with_deep_host_frames() -> Result<()> {
+    #[inline(never)]
+    fn nested(vm: &mut Vm) -> Result<Value> {
+        let host_frame = [0_u8; STACK + 64 * 1024];
+        let response = vm.call(&json!({"tick": 17}));
+        std::hint::black_box(&host_frame);
+        response
+    }
+    let mut game = vm("return {commands:[{tick:req.tick}]};")?;
+    assert_eq!(nested(&mut game)?["commands"][0]["tick"], 17);
+    let mut bad = vm("function recurse(){return 1+recurse();}recurse();")?;
+    let error = nested(&mut bad).unwrap_err().to_string();
+    assert!(error.starts_with("E_SCRIPT_STACK"), "{error}");
+    assert_eq!(game.metrics()["limits"]["stack_bytes"], 256 * 1024);
+    Ok(())
 }

@@ -1,0 +1,17 @@
+   Compiling ronin-script v1.0.0-rc.1 (./engine/crates/ronin-script)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.45s
+     Running unittests src/lib.rs (target/debug/deps/ronin_script-40e6d0dfe13f8155)
+
+running 9 tests
+test tests::stack_budget_starts_at_vm_entry_even_with_deep_host_frames ... ok
+test tests::synchronous_esbuild_export_and_serialized_tick_rng ... ok
+test tests::source_map_points_to_typescript_for_load_and_invocation ... ok
+test tests::no_ambient_authority_or_background_tasks ... ok
+test tests::reject_non_json_partial_commands_and_serializer_callbacks ... ok
+test tests::budgets_apply_to_heap_stack_and_transport ... ok
+test tests::scheduled_wait_and_runaway_script_have_separate_limits ... ok
+test tests::budgets_cover_startup_and_error_formatting_without_partial_effects ... ok
+test tests::interrupt_load_and_call_then_discard_tainted_realm ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+

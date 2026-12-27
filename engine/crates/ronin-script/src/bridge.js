@@ -36,36 +36,47 @@
                 if (!d || !own(d,"value")) throw new fail("E_SCRIPT_RESPONSE: expected own JSON data fields");
                 return d.value;
             }
-            function write(value, depth) {
-                if (depth > depthLimit) throw new fail("E_SCRIPT_LIMIT: JSON depth");
-                if (value === null || typeof value === "boolean" || (typeof value === "number" && finite(value))) {
-                    append(encode(value));
-                } else if (typeof value === "string") {
-                    if (value.length > byteLimit) throw new fail("E_SCRIPT_LIMIT: response bytes");
-                    append(encode(value));
-                } else if (array(value)) {
-                    if (value.length > listLimit) throw new fail("E_SCRIPT_LIMIT: queue length");
-                    append("[");
-                    for (let i=0; i<value.length; ++i) {
-                        if (i) append(",");
-                        write(member(value, i), depth+1);
+            // The declared JSON depth is independent of the VM's native
+            // stack budget. Use one explicit frame per open container.
+            function write(value) {
+                let frame = null;
+                let depth = 0;
+                for (;;) {
+                    if (depth > depthLimit) throw new fail("E_SCRIPT_LIMIT: JSON depth");
+                    if (value === null || typeof value === "boolean" ||
+                        (typeof value === "number" && finite(value))) {
+                        append(encode(value));
+                    } else if (typeof value === "string") {
+                        if (value.length > byteLimit) throw new fail("E_SCRIPT_LIMIT: response bytes");
+                        append(encode(value));
+                    } else {
+                        const list = array(value);
+                        if (!list && !(typeof value === "object" &&
+                            (prototype(value) === plain || prototype(value) === null))) {
+                            throw new fail("E_SCRIPT_RESPONSE: expected JSON values");
+                        }
+                        const fields = list ? null : keys(value);
+                        const length = list ? value.length : fields.length;
+                        if (length > listLimit) throw new fail("E_SCRIPT_LIMIT: container length");
+                        frame = {parent:frame, container:value, fields, length, index:0};
+                        ++depth;
+                        append(list ? "[" : "{");
                     }
-                    append("]");
-                } else if (typeof value === "object" && (prototype(value)===plain || prototype(value)===null)) {
-                    const fields = keys(value);
-                    if (fields.length > listLimit) throw new fail("E_SCRIPT_LIMIT: object fields");
-                    append("{");
-                    for (let i=0; i<fields.length; ++i) {
-                        const key=fields[i];
+                    while (frame && frame.index === frame.length) {
+                        append(frame.fields ? "}" : "]");
+                        frame = frame.parent;
+                        --depth;
+                    }
+                    if (!frame) return;
+                    const i = frame.index++;
+                    if (i) append(",");
+                    const key = frame.fields ? frame.fields[i] : i;
+                    if (frame.fields) {
                         if (key.length > byteLimit) throw new fail("E_SCRIPT_LIMIT: response bytes");
-                        if (i) append(",");
                         append(encode(key));
                         append(":");
-                        write(member(value, key), depth+1);
                     }
-                    append("}");
-                } else {
-                    throw new fail("E_SCRIPT_RESPONSE: expected JSON values");
+                    value = member(frame.container, key);
                 }
             }
             if (result===null || typeof result!=="object" || array(result))
@@ -73,7 +84,7 @@
             const commands = member(result,"commands");
             if (!array(commands)) throw new fail("E_SCRIPT_RESPONSE: expected commands array");
             if (commands.length>commandsLimit) throw new fail("E_SCRIPT_LIMIT: command count");
-            write(result,0);
+            write(result);
             return encoded;
         };
     };
