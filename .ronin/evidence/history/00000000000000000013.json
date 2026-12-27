@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "revision": 13,
+  "phase": "forge",
+  "milestone": "M12",
+  "status": "in_progress",
+  "forge_root": ".",
+  "engine_root": "engine",
+  "last_verified": {
+    "milestone": "M11",
+    "input_hash": "531279d6af600658a18e978b61a839f54d4f0e670fedb1565fbd93280229bf9b",
+    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask verify-assets",
+    "evidence": ".ronin/evidence/M11/run-qJyen4/summary.json",
+    "digest": "99dc1105a3daecab581c80f92de4f8c129c7b473186c2893e3cb16581996bdb7"
+  },
+  "handoff": null,
+  "next_action": "Validar consumidor Rust externo e preparar ensaio Unity isolado",
+  "blocked_checks": [
+    "Unity sem editor instalado"
+  ]
+}

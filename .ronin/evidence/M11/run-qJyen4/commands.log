@@ -1,0 +1,2110 @@
+$ cargo fmt --all -- --check
+
+
+exit status: 0 186.597333ms
+
+$ cargo check --workspace --locked
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s
+
+exit status: 0 59.658334ms
+
+$ cargo clippy --workspace --all-targets --locked -- -D warnings
+
+    Checking ronin-forge v0.1.0 (./crates/ronin-forge)
+    Checking ronin-mcp v0.1.0 (./crates/ronin-mcp)
+    Checking xtask v0.1.0 (./xtask)
+    Checking ronin-cli v0.1.0 (./crates/ronin-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.43s
+
+exit status: 0 1.485461083s
+
+$ cargo test --workspace --locked
+
+running 6 tests
+test pbr::tests::srgb_midpoint_is_linearized_once ... ok
+test collision::tests::rejects_bad_references_dimensions_and_degenerate_hulls ... ok
+test pbr::tests::reject_invalid_surface_factors_and_samplers ... ok
+test tests::default_trs_and_invalid_references ... ok
+test pbr::tests::schema_contains_slots_and_encoded_image_arrays ... ok
+test distribution::tests::validates_structural_integrity_independently_of_file_hashes ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test step_nonuniform_keys_and_time_scaled_cubic_spline ... ok
+test invalid_tracks_and_broken_hierarchies_fail ... ok
+test lid_rotates_one_hundred_degrees_around_its_own_origin ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test json_only_scene ... ok
+test interleaved_normalized_uvs_and_duplicate_keys ... ok
+test all_slots_multiple_uvs_influences_and_curves_roundtrip ... ok
+test authored_and_analytic_glbs_agree_at_rest_and_in_motion ... ok
+test malformed_or_out_of_profile_assets_are_rejected ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 8 tests
+test collision::tests::rounded_cap_passes_under_corner_and_bad_inputs_fail ... ok
+test collision::tests::fits_shared_local_shapes_and_removes_interior_points ... ok
+test collision::tests::t14_open_sweep_measures_the_real_gap_including_margin ... ok
+test lod::tests::t13_unsupported_and_large_inputs_keep_original ... ok
+test collision::tests::partial_rotation_lowered_lintel_and_attached_details_block ... ok
+test lod::tests::t13_geometry_and_silhouette_have_independent_limits ... ok
+test lod::tests::t13_locked_edge_stops_before_requested_quarter ... ok
+test lod::tests::t13_solid_material_boundaries_and_uv_sets ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test bad_usage_is_one_json_document ... ok
+test headless_capabilities_match_version ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+
+
+running 4 tests
+test t06_skinned_second_operation_rolls_back_the_entire_batch ... ok
+test t04_ambiguous_name_reports_both_candidates_without_writing ... ok
+test t05_concurrent_clients_share_one_expected_revision ... ok
+test plan_apply_undo_redo_and_stale_batch_survive_reopening ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+
+running 4 tests
+test exact_never_replaces_an_existing_destination ... ok
+test concurrent_export_has_one_winner_and_preserves_winning_bytes ... ok
+test missing_corrupt_or_future_source_never_publishes ... ok
+test t01_exact_even_after_relocation_and_loss_of_original_input ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+
+running 1 test
+test bounded_inspection ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 1 test
+test t11_cli_and_mcp_make_the_same_edit_and_export ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.58s
+
+
+running 2 tests
+test t03_merged_helmet_does_not_publish_a_body_edit ... ok
+test t02_strict_export_edits_only_one_shared_instance ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+
+running 4 tests
+test recipe::tests::cycles_include_cross_field_reference_path_and_invalid_inputs_fail ... ok
+test recipe::tests::sorted_graph_groups_instances_and_both_arrays ... ok
+test recipe::tests::open_gate_and_its_details_stay_out_of_the_aperture ... ok
+test recipe::tests::width_drives_lid_and_hinges_but_not_latch ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 5 tests
+test schema_exposes_versioned_contract ... ok
+test v0_migrates_in_memory_without_losing_fields ... ok
+test import_recovers_nested_resources_and_distinct_namesakes ... ok
+test generation_persists_and_undo_never_reuses_initial_revision ... ok
+test reject_incorrect_source_ids_paths_and_versions ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test tests::texture_has_four_distinct_corners ... ok
+test tests::corpus_matches_manifest_and_is_repeatable ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 30 tests
+test character::tests::projection_quantifies_pose_error_and_reports_nearby_surfaces ... ok
+test agent::summaries_keep_details_and_ensure_common_fields ... ok
+test agent::no_publication_when_cancelled_and_context_is_restored ... ok
+test edit::tests::ambiguous_names_list_all_ids_and_explicit_ids_remain_usable ... ok
+test edit::tests::batch_contract_rejects_invalid_numbers_versions_and_unknown_fields ... ok
+test edit::tests::composes_per_axis_on_one_instance_without_writing ... ok
+test external::tests::rejects_ambiguous_paths_schemes_private_storage_and_escapes ... ok
+test paginated_filter_is_by_id ... ok
+test preservation::tests::interleaved_offsets_trace_only_the_changed_attribute ... ok
+test preservation::tests::protected_json_keeps_escaped_keys_and_full_precision ... ok
+test external::tests::aligns_odd_buffers_and_preserves_metadata_and_empty_scenes ... ok
+test character::tests::stale_or_ambiguous_regions_fail_without_writes ... ok
+test external::tests::rejects_cross_buffer_ranges_invalid_images_and_oversized_files ... ok
+test external::tests::rejects_all_links_and_keeps_directory_and_file_handles_pinned ... ok
+test character::tests::normal_rebuild_requires_opt_in_and_preserves_untouched_neighborhood ... ok
+test external::tests::checks_image_payload_mime_type_and_dimensions ... ok
+test character::tests::bind_edit_preserves_other_bytes_and_world_vertices_even_with_morph_and_skin ... ok
+test edit::tests::unsafe_or_invalid_second_target_discards_batch ... ok
+test preservation::tests::t07_reports_changed_weight_and_image_bytes_before_decoding ... ok
+test preservation::tests::whitelist_checks_exact_values_including_insertions ... ok
+test verify::tolerance_boundary ... ok
+test preservation::tests::t07_removed_clip_moved_sibling_and_changed_reference ... ok
+test external::tests::external_hero_restores_the_complete_original_glb ... ok
+test storage::tests::refuses_symlinks_to_files_and_directories ... ok
+test storage::tests::sources_relocate_and_detect_corruption ... ok
+test recipe_edit::tests::invalid_second_action_cannot_publish_partial_geometry ... ok
+test storage::tests::concurrent_publish_has_one_winner_and_no_partial_file ... ok
+test recipe_edit::tests::concurrent_writers_cannot_both_publish ... ok
+test recipe_edit::tests::modifier_is_instance_local_and_material_changes_all_bound_parts ... ok
+test recipe_edit::tests::plan_is_read_only_and_restoring_an_old_value_does_not_restore_its_revision ... ok
+
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+
+running 2 tests
+test selective_edit_does_not_decode_images_rebuild_simplify_or_recopy ... ok
+test racing_cold_caches_and_one_corrupt_entry_match_a_clean_build ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+
+running 4 tests
+test hero_tool_follows_animated_hand_without_moving_the_head_or_body ... ok
+test accessory_follows_joint_and_keeps_its_mesh ... ok
+test open_about_own_pivot_without_drift ... ok
+test invalid_track_does_not_replace_open_clip ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+
+running 1 test
+test competing_directories_never_mix_artifacts ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 5 tests
+test reduced_geometry_round_trips_without_a_second_visible_mesh ... ok
+test t14_sweep_requires_open_door_and_vertical_clearance ... ok
+test game_character_is_lossless_and_profile_limits_are_enforced ... ok
+test bind_a_character_from_the_editable_revision ... ok
+test references_resolve_and_corruption_is_fatal ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+
+running 2 tests
+test opaque_required_extensions_allow_only_archival_copy ... ok
+test animated_head_and_second_instance_are_distinct ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test static_obj_resolves_two_instances_and_rejects_animated_models ... ok
+test gltf_with_local_buffer_survives_relocation_after_import ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+
+running 2 tests
+test selection_uses_original_identity_and_rejects_ambiguous_descendants ... ok
+test edits_are_instance_scoped_and_checked_before_commit ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 1 test
+test analytic_helmet_and_protected_body ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 2 tests
+test t10_four_cpu_views_have_occlusion_and_object_ids ... ok
+test compare_three_poses_with_a_fixed_camera ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.58s
+
+
+running 3 tests
+test transform_only_edits_reuse_packed_vertices_and_reject_cycles ... ok
+test t09_rebuild_uses_only_geometry_inputs ... ok
+test door_variants_are_reproducible_across_process_caches ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+
+running 1 test
+test interrupted_checkpoint_is_reusable_and_branch_change_discards_redo ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+
+running 9 tests
+
+running 1 test
+test png_dimensions_and_implicit_external_references ... ok
+test hierarchy_and_json_nesting_have_separate_limits ... ok
+test unknown_glb_chunks_are_preserved_and_sparse_accessors_are_refused ... ok
+test concurrent_same_revision_edits_only_publish_once ... ok
+test old_project_migrates_on_edit_and_future_project_is_refused ... ok
+test interrupted_writer_releases_lock_and_unpublished_files_stay_invisible ... ok
+test complete_prefix_sweep_and_chunk_lengths ... ok
+test deterministic_local_reader_fuzz ... ok
+test each_extension_is_opaque_with_or_without_a_core_fallback ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.54s
+
+
+running 11 tests
+test region::tests::t08_reject_open_or_inverted_without_mutation ... ok
+test clip::tests::incompatible_regions_do_not_modify_input ... ok
+test clip::tests::bevel_volume_and_boundary_uv ... ok
+test region::tests::reject_sweep_into_another_component ... ok
+test region::tests::t08_extrude_keeps_uv_seam_and_creates_no_internal_wall ... ok
+test clip::tests::axial_and_diagonal_cuts_are_capped_and_preserve_seams ... ok
+test region::tests::interior_vertex_reused_and_kept_inside_offset ... ok
+test region::tests::declines_collapse_holes_concavity_and_ambiguous_selection ... ok
+test region::tests::inset_has_metric_width_and_is_chainable ... ok
+test uv::seams_and_degenerate_projection ... ok
+test clip::tests::bevels_all_plate_edges_in_original_index_space ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 5 tests
+test rejects_crossings_multiple_rings_and_unbounded_expansions ... ok
+test plane_open_and_seams_preserved ... ok
+test damaged_topology_has_actionable_diagnostics ... ok
+test concave_profile_keeps_volume_winding_and_local_corner_indices ... ok
+test all_solids_outward_and_centered ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 3 tests
+test inspection::tests::rejects_cycles_and_unbounded_counts ... ok
+test inspection::tests::reverse_indices_and_rotated_bounds_use_original_order ... ok
+test inspection::tests::rejects_incompatible_targets_without_blocking_an_animated_parent ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test rejects_dropped_or_invalid_influences_and_morphs ... ok
+test optional_streams_can_be_absent_and_invalid_data_fails ... ok
+test stable_triangle_output_has_one_shared_mesh_and_local_bounds ... ok
+test embedded_surface_is_lossless_and_validates_uv_bindings ... ok
+test rig_and_cubic_morph_export_every_influence_set ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 6 tests
+test rejects_truncation_alignment_type_and_order_errors ... ok
+test rejects_invalid_buffers_versions_and_padding ... ok
+test scale_patches_preserve_literal_spelling_and_siblings ... ok
+test refuses_opaque_data_invalid_scales_and_targets ... ok
+test rejects_duplicate_keys_depth_and_trailing_data ... ok
+test typed_roundtrip_loses_unrecognized_metadata ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 5 tests
+test interleaved_offsets_mixed_indexing_and_opaque_extension ... ok
+test rejects_dangling_references_ranges_and_nonfinite_data ... ok
+test rejects_cycles_depth_and_malformed_trs ... ok
+test checks_dimensions_before_decoding_pixels ... ok
+test unsupported_data_and_missing_targets_are_explicit ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 6 tests
+test tests::symlinks_are_denied_in_inputs_outputs_cache_and_preview_files ... ok
+test tests::excess_input_does_not_desynchronize_transport ... ok
+test tests::negotiates_protocol_embeds_resources_and_recovers_after_errors ... ok
+test tests::pending_cancellation_and_deadline_do_not_publish ... ok
+test tests::inline_thumbnail_and_bounded_query_use_relative_paths ... ok
+test tests::bake_is_published_only_as_a_complete_directory ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test refuses_nonfinite_input_unknown_cameras_and_oversize_work ... ok
+test closest_opaque_id_wins_independent_of_submission_order ... ok
+test preview_clips_transparent_texels_and_highlights_only_colour ... ok
+test fixed_projection_and_masks_match_gpu_coordinates ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test nonuniform_parent_trs_reaches_the_animated_child ... ok
+test missing_inverse_binds_are_identity_and_primitives_concatenate ... ok
+test rejects_unknown_tracks_unpaired_influences_and_out_of_palette_joints ... ok
+test analytic_helmet_smile_and_transition_in_three_poses ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 3 tests
+test rejects_singular_samples_bad_times_and_corrupted_second_sets ... ok
+test t12_cubic_morph_before_skin_and_five_quantized_influences ... ok
+test step_switches_at_the_exact_key_and_clamps ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 1 test
+test isolated_outputs ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test bench::tests::nearest_rank_and_rss_units ... ok
+test bench::tests::thresholds_require_repetition_and_same_host ... ok
+test helmet::mutation_only_translates_spare ... ok
+test continuity::tests::input_hash_includes_recipes_but_skips_runtime_and_state ... ok
+test continuity::tests::concurrent_writers_recheck_milestone_under_lock ... ok
+test continuity::tests::transfer_rejects_incomplete_stale_and_tampered_proof ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.71s
+
+
+running 1 test
+test production_dependencies_are_acyclic_and_separate_authoring_from_runtime ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+
+running 1 test
+test pinned_tools_and_manifests ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+
+running 1 test
+test status_is_bound_to_execution_root_and_read_only ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+   Compiling ronin-forge v0.1.0 (./crates/ronin-forge)
+   Compiling ronin-cli v0.1.0 (./crates/ronin-cli)
+   Compiling xtask v0.1.0 (./xtask)
+   Compiling ronin-mcp v0.1.0 (./crates/ronin-mcp)
+   Compiling ronin-bake v0.1.0 (./crates/ronin-bake)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.46s
+     Running unittests src/lib.rs (target/debug/deps/ronin_asset-df8ddf854d61dc3d)
+     Running tests/animation.rs (target/debug/deps/animation-84794ffc271e1f99)
+     Running unittests src/lib.rs (target/debug/deps/ronin_asset_io-48f686de94a78d35)
+     Running tests/decode.rs (target/debug/deps/decode-be6f00e840a9ce97)
+     Running unittests src/lib.rs (target/debug/deps/ronin_bake-9372f795ddebc572)
+     Running unittests src/main.rs (target/debug/deps/ronin_forge-6f2ac1d0343322d1)
+     Running tests/capabilities.rs (target/debug/deps/capabilities-2f3a32b8290937cc)
+     Running tests/edit.rs (target/debug/deps/edit-5f3b4001875b8f20)
+     Running tests/exact.rs (target/debug/deps/exact-490116093fba07e5)
+     Running tests/inspect.rs (target/debug/deps/inspect-ce0400dc925cb549)
+     Running tests/mcp.rs (target/debug/deps/mcp-eb0dbc3de278ac84)
+     Running tests/strict.rs (target/debug/deps/strict-7985442c3df3a56a)
+     Running unittests src/lib.rs (target/debug/deps/ronin_document-03f8331ad6cd889e)
+     Running tests/document.rs (target/debug/deps/document-27f362ed794a1a3d)
+     Running unittests src/lib.rs (target/debug/deps/ronin_fixtures-f77fc54675d34da0)
+     Running unittests src/lib.rs (target/debug/deps/ronin_forge-34839df2a3c0bd89)
+     Running tests/activity.rs (target/debug/deps/activity-c1237bd543628aa1)
+     Running tests/animation.rs (target/debug/deps/animation-30e55b97e5710975)
+     Running tests/atomic_directory.rs (target/debug/deps/atomic_directory-da64560cdf896d04)
+     Running tests/bake.rs (target/debug/deps/bake-1aabc8c884fabdef)
+     Running tests/inspect.rs (target/debug/deps/inspect-4b1887c8585206f9)
+     Running tests/io.rs (target/debug/deps/io-a85ff4f3df2e90f6)
+     Running tests/modifiers.rs (target/debug/deps/modifiers-4251cab00af730dd)
+     Running tests/poses.rs (target/debug/deps/poses-5c92584e4adb2ae8)
+     Running tests/preview.rs (target/debug/deps/preview-fed1215968d118de)
+     Running tests/recipes.rs (target/debug/deps/recipes-c9469a7c81c11eb8)
+     Running tests/recovery.rs (target/debug/deps/recovery-c658170eb2deb2a9)
+     Running tests/robustness.rs (target/debug/deps/robustness-c2728a549bd0ea6c)
+     Running unittests src/lib.rs (target/debug/deps/ronin_geometry-b2e32c3804f3a17b)
+     Running tests/primitives.rs (target/debug/deps/primitives-70d9fae0892de342)
+     Running unittests src/lib.rs (target/debug/deps/ronin_gltf-fbd89e6e3f110128)
+     Running tests/encode.rs (target/debug/deps/encode-82c04e85216b1f0e)
+     Running tests/raw.rs (target/debug/deps/raw-f636b020e0740703)
+     Running tests/validate.rs (target/debug/deps/validate-c17151301df85250)
+     Running unittests src/lib.rs (target/debug/deps/ronin_mcp-1e10f821e2a5c949)
+     Running unittests src/lib.rs (target/debug/deps/ronin_preview-010d497d36fb6f9e)
+     Running tests/render.rs (target/debug/deps/render-a25127cef02398fc)
+     Running unittests src/lib.rs (target/debug/deps/ronin_preview_gpu-df0178e08b594c88)
+     Running unittests src/lib.rs (target/debug/deps/ronin_verify-b3aad38aa2b9bedc)
+     Running tests/analytic.rs (target/debug/deps/analytic-d5e1ec9c5e90b2eb)
+     Running tests/cubic.rs (target/debug/deps/cubic-fe57622007e75025)
+     Running unittests src/lib.rs (target/debug/deps/xtask-db546b3da56dfb6e)
+     Running unittests src/main.rs (target/debug/deps/xtask-4563f78145b2bbda)
+     Running tests/architecture.rs (target/debug/deps/architecture-bdf86a39143cb12b)
+     Running tests/clean.rs (target/debug/deps/clean-2abb8da34b38aa95)
+     Running tests/workspace.rs (target/debug/deps/workspace-bea5800566f27736)
+   Doc-tests ronin_asset
+   Doc-tests ronin_asset_io
+   Doc-tests ronin_bake
+   Doc-tests ronin_document
+   Doc-tests ronin_fixtures
+   Doc-tests ronin_forge
+   Doc-tests ronin_geometry
+   Doc-tests ronin_gltf
+   Doc-tests ronin_mcp
+   Doc-tests ronin_preview
+   Doc-tests ronin_preview_gpu
+   Doc-tests ronin_verify
+   Doc-tests xtask
+
+exit status: 0 30.861788291s
+
+$ cargo test --workspace --no-default-features --locked
+
+running 6 tests
+test collision::tests::rejects_bad_references_dimensions_and_degenerate_hulls ... ok
+test pbr::tests::srgb_midpoint_is_linearized_once ... ok
+test pbr::tests::reject_invalid_surface_factors_and_samplers ... ok
+test tests::default_trs_and_invalid_references ... ok
+test distribution::tests::validates_structural_integrity_independently_of_file_hashes ... ok
+test pbr::tests::schema_contains_slots_and_encoded_image_arrays ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test invalid_tracks_and_broken_hierarchies_fail ... ok
+test lid_rotates_one_hundred_degrees_around_its_own_origin ... ok
+test step_nonuniform_keys_and_time_scaled_cubic_spline ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test json_only_scene ... ok
+test interleaved_normalized_uvs_and_duplicate_keys ... ok
+test all_slots_multiple_uvs_influences_and_curves_roundtrip ... ok
+test authored_and_analytic_glbs_agree_at_rest_and_in_motion ... ok
+test malformed_or_out_of_profile_assets_are_rejected ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 8 tests
+test collision::tests::fits_shared_local_shapes_and_removes_interior_points ... ok
+test lod::tests::t13_unsupported_and_large_inputs_keep_original ... ok
+test collision::tests::rounded_cap_passes_under_corner_and_bad_inputs_fail ... ok
+test collision::tests::t14_open_sweep_measures_the_real_gap_including_margin ... ok
+test collision::tests::partial_rotation_lowered_lintel_and_attached_details_block ... ok
+test lod::tests::t13_geometry_and_silhouette_have_independent_limits ... ok
+test lod::tests::t13_locked_edge_stops_before_requested_quarter ... ok
+test lod::tests::t13_solid_material_boundaries_and_uv_sets ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test bad_usage_is_one_json_document ... ok
+test headless_capabilities_match_version ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+
+
+running 4 tests
+test t06_skinned_second_operation_rolls_back_the_entire_batch ... ok
+test t04_ambiguous_name_reports_both_candidates_without_writing ... ok
+test t05_concurrent_clients_share_one_expected_revision ... ok
+test plan_apply_undo_redo_and_stale_batch_survive_reopening ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+
+running 4 tests
+test exact_never_replaces_an_existing_destination ... ok
+test concurrent_export_has_one_winner_and_preserves_winning_bytes ... ok
+test missing_corrupt_or_future_source_never_publishes ... ok
+test t01_exact_even_after_relocation_and_loss_of_original_input ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+
+running 1 test
+test bounded_inspection ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 1 test
+test t11_cli_and_mcp_make_the_same_edit_and_export ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.82s
+
+
+running 2 tests
+test t03_merged_helmet_does_not_publish_a_body_edit ... ok
+test t02_strict_export_edits_only_one_shared_instance ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+
+running 4 tests
+test recipe::tests::cycles_include_cross_field_reference_path_and_invalid_inputs_fail ... ok
+test recipe::tests::sorted_graph_groups_instances_and_both_arrays ... ok
+test recipe::tests::open_gate_and_its_details_stay_out_of_the_aperture ... ok
+test recipe::tests::width_drives_lid_and_hinges_but_not_latch ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test schema_exposes_versioned_contract ... ok
+test import_recovers_nested_resources_and_distinct_namesakes ... ok
+test reject_incorrect_source_ids_paths_and_versions ... ok
+test v0_migrates_in_memory_without_losing_fields ... ok
+test generation_persists_and_undo_never_reuses_initial_revision ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test tests::texture_has_four_distinct_corners ... ok
+test tests::corpus_matches_manifest_and_is_repeatable ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 30 tests
+test agent::summaries_keep_details_and_ensure_common_fields ... ok
+test character::tests::projection_quantifies_pose_error_and_reports_nearby_surfaces ... ok
+test edit::tests::composes_per_axis_on_one_instance_without_writing ... ok
+test edit::tests::ambiguous_names_list_all_ids_and_explicit_ids_remain_usable ... ok
+test edit::tests::batch_contract_rejects_invalid_numbers_versions_and_unknown_fields ... ok
+test agent::no_publication_when_cancelled_and_context_is_restored ... ok
+test external::tests::rejects_ambiguous_paths_schemes_private_storage_and_escapes ... ok
+test external::tests::aligns_odd_buffers_and_preserves_metadata_and_empty_scenes ... ok
+test paginated_filter_is_by_id ... ok
+test preservation::tests::interleaved_offsets_trace_only_the_changed_attribute ... ok
+test preservation::tests::protected_json_keeps_escaped_keys_and_full_precision ... ok
+test character::tests::stale_or_ambiguous_regions_fail_without_writes ... ok
+test character::tests::normal_rebuild_requires_opt_in_and_preserves_untouched_neighborhood ... ok
+test external::tests::checks_image_payload_mime_type_and_dimensions ... ok
+test external::tests::rejects_all_links_and_keeps_directory_and_file_handles_pinned ... ok
+test external::tests::rejects_cross_buffer_ranges_invalid_images_and_oversized_files ... ok
+test character::tests::bind_edit_preserves_other_bytes_and_world_vertices_even_with_morph_and_skin ... ok
+test edit::tests::unsafe_or_invalid_second_target_discards_batch ... ok
+test preservation::tests::t07_reports_changed_weight_and_image_bytes_before_decoding ... ok
+test preservation::tests::whitelist_checks_exact_values_including_insertions ... ok
+test verify::tolerance_boundary ... ok
+test preservation::tests::t07_removed_clip_moved_sibling_and_changed_reference ... ok
+test external::tests::external_hero_restores_the_complete_original_glb ... ok
+test storage::tests::refuses_symlinks_to_files_and_directories ... ok
+test recipe_edit::tests::invalid_second_action_cannot_publish_partial_geometry ... ok
+test storage::tests::sources_relocate_and_detect_corruption ... ok
+test storage::tests::concurrent_publish_has_one_winner_and_no_partial_file ... ok
+test recipe_edit::tests::concurrent_writers_cannot_both_publish ... ok
+test recipe_edit::tests::modifier_is_instance_local_and_material_changes_all_bound_parts ... ok
+test recipe_edit::tests::plan_is_read_only_and_restoring_an_old_value_does_not_restore_its_revision ... ok
+
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+
+running 2 tests
+test selective_edit_does_not_decode_images_rebuild_simplify_or_recopy ... ok
+test racing_cold_caches_and_one_corrupt_entry_match_a_clean_build ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+
+running 4 tests
+test hero_tool_follows_animated_hand_without_moving_the_head_or_body ... ok
+test accessory_follows_joint_and_keeps_its_mesh ... ok
+test open_about_own_pivot_without_drift ... ok
+test invalid_track_does_not_replace_open_clip ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+
+running 1 test
+test competing_directories_never_mix_artifacts ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 5 tests
+test reduced_geometry_round_trips_without_a_second_visible_mesh ... ok
+test t14_sweep_requires_open_door_and_vertical_clearance ... ok
+test game_character_is_lossless_and_profile_limits_are_enforced ... ok
+test bind_a_character_from_the_editable_revision ... ok
+test references_resolve_and_corruption_is_fatal ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+
+running 2 tests
+test opaque_required_extensions_allow_only_archival_copy ... ok
+test animated_head_and_second_instance_are_distinct ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test static_obj_resolves_two_instances_and_rejects_animated_models ... ok
+test gltf_with_local_buffer_survives_relocation_after_import ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+running 2 tests
+test selection_uses_original_identity_and_rejects_ambiguous_descendants ... ok
+test edits_are_instance_scoped_and_checked_before_commit ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 1 test
+test analytic_helmet_and_protected_body ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 2 tests
+test t10_four_cpu_views_have_occlusion_and_object_ids ... ok
+test compare_three_poses_with_a_fixed_camera ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.59s
+
+
+running 3 tests
+test transform_only_edits_reuse_packed_vertices_and_reject_cycles ... ok
+test t09_rebuild_uses_only_geometry_inputs ... ok
+test door_variants_are_reproducible_across_process_caches ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+
+running 1 test
+test interrupted_checkpoint_is_reusable_and_branch_change_discards_redo ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+
+running 9 tests
+
+running 1 test
+test png_dimensions_and_implicit_external_references ... ok
+test unknown_glb_chunks_are_preserved_and_sparse_accessors_are_refused ... ok
+test hierarchy_and_json_nesting_have_separate_limits ... ok
+test concurrent_same_revision_edits_only_publish_once ... ok
+test interrupted_writer_releases_lock_and_unpublished_files_stay_invisible ... ok
+test old_project_migrates_on_edit_and_future_project_is_refused ... ok
+test complete_prefix_sweep_and_chunk_lengths ... ok
+test deterministic_local_reader_fuzz ... ok
+test each_extension_is_opaque_with_or_without_a_core_fallback ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.53s
+
+
+running 11 tests
+test region::tests::t08_reject_open_or_inverted_without_mutation ... ok
+test clip::tests::bevel_volume_and_boundary_uv ... ok
+test clip::tests::incompatible_regions_do_not_modify_input ... ok
+test region::tests::reject_sweep_into_another_component ... ok
+test region::tests::interior_vertex_reused_and_kept_inside_offset ... ok
+test clip::tests::axial_and_diagonal_cuts_are_capped_and_preserve_seams ... ok
+test region::tests::t08_extrude_keeps_uv_seam_and_creates_no_internal_wall ... ok
+test region::tests::inset_has_metric_width_and_is_chainable ... ok
+test region::tests::declines_collapse_holes_concavity_and_ambiguous_selection ... ok
+test uv::seams_and_degenerate_projection ... ok
+test clip::tests::bevels_all_plate_edges_in_original_index_space ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 5 tests
+test plane_open_and_seams_preserved ... ok
+test rejects_crossings_multiple_rings_and_unbounded_expansions ... ok
+test damaged_topology_has_actionable_diagnostics ... ok
+test concave_profile_keeps_volume_winding_and_local_corner_indices ... ok
+test all_solids_outward_and_centered ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 3 tests
+test inspection::tests::rejects_cycles_and_unbounded_counts ... ok
+test inspection::tests::reverse_indices_and_rotated_bounds_use_original_order ... ok
+test inspection::tests::rejects_incompatible_targets_without_blocking_an_animated_parent ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test rejects_dropped_or_invalid_influences_and_morphs ... ok
+test optional_streams_can_be_absent_and_invalid_data_fails ... ok
+test embedded_surface_is_lossless_and_validates_uv_bindings ... ok
+test stable_triangle_output_has_one_shared_mesh_and_local_bounds ... ok
+test rig_and_cubic_morph_export_every_influence_set ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test rejects_invalid_buffers_versions_and_padding ... ok
+test rejects_truncation_alignment_type_and_order_errors ... ok
+test typed_roundtrip_loses_unrecognized_metadata ... ok
+test refuses_opaque_data_invalid_scales_and_targets ... ok
+test scale_patches_preserve_literal_spelling_and_siblings ... ok
+test rejects_duplicate_keys_depth_and_trailing_data ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test interleaved_offsets_mixed_indexing_and_opaque_extension ... ok
+test unsupported_data_and_missing_targets_are_explicit ... ok
+test checks_dimensions_before_decoding_pixels ... ok
+test rejects_dangling_references_ranges_and_nonfinite_data ... ok
+test rejects_cycles_depth_and_malformed_trs ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test tests::symlinks_are_denied_in_inputs_outputs_cache_and_preview_files ... ok
+test tests::negotiates_protocol_embeds_resources_and_recovers_after_errors ... ok
+test tests::excess_input_does_not_desynchronize_transport ... ok
+test tests::pending_cancellation_and_deadline_do_not_publish ... ok
+test tests::inline_thumbnail_and_bounded_query_use_relative_paths ... ok
+test tests::bake_is_published_only_as_a_complete_directory ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test refuses_nonfinite_input_unknown_cameras_and_oversize_work ... ok
+test closest_opaque_id_wins_independent_of_submission_order ... ok
+test preview_clips_transparent_texels_and_highlights_only_colour ... ok
+test fixed_projection_and_masks_match_gpu_coordinates ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test nonuniform_parent_trs_reaches_the_animated_child ... ok
+test missing_inverse_binds_are_identity_and_primitives_concatenate ... ok
+test rejects_unknown_tracks_unpaired_influences_and_out_of_palette_joints ... ok
+test analytic_helmet_smile_and_transition_in_three_poses ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test rejects_singular_samples_bad_times_and_corrupted_second_sets ... ok
+test step_switches_at_the_exact_key_and_clamps ... ok
+test t12_cubic_morph_before_skin_and_five_quantized_influences ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test isolated_outputs ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test bench::tests::nearest_rank_and_rss_units ... ok
+test bench::tests::thresholds_require_repetition_and_same_host ... ok
+test helmet::mutation_only_translates_spare ... ok
+test continuity::tests::input_hash_includes_recipes_but_skips_runtime_and_state ... ok
+test continuity::tests::concurrent_writers_recheck_milestone_under_lock ... ok
+test continuity::tests::transfer_rejects_incomplete_stale_and_tampered_proof ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.64s
+
+
+running 1 test
+test production_dependencies_are_acyclic_and_separate_authoring_from_runtime ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+
+running 1 test
+test pinned_tools_and_manifests ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 1 test
+test status_is_bound_to_execution_root_and_read_only ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running unittests src/lib.rs (target/debug/deps/ronin_asset-df8ddf854d61dc3d)
+     Running tests/animation.rs (target/debug/deps/animation-84794ffc271e1f99)
+     Running unittests src/lib.rs (target/debug/deps/ronin_asset_io-48f686de94a78d35)
+     Running tests/decode.rs (target/debug/deps/decode-be6f00e840a9ce97)
+     Running unittests src/lib.rs (target/debug/deps/ronin_bake-9372f795ddebc572)
+     Running unittests src/main.rs (target/debug/deps/ronin_forge-6f2ac1d0343322d1)
+     Running tests/capabilities.rs (target/debug/deps/capabilities-2f3a32b8290937cc)
+     Running tests/edit.rs (target/debug/deps/edit-5f3b4001875b8f20)
+     Running tests/exact.rs (target/debug/deps/exact-490116093fba07e5)
+     Running tests/inspect.rs (target/debug/deps/inspect-ce0400dc925cb549)
+     Running tests/mcp.rs (target/debug/deps/mcp-eb0dbc3de278ac84)
+     Running tests/strict.rs (target/debug/deps/strict-7985442c3df3a56a)
+     Running unittests src/lib.rs (target/debug/deps/ronin_document-03f8331ad6cd889e)
+     Running tests/document.rs (target/debug/deps/document-27f362ed794a1a3d)
+     Running unittests src/lib.rs (target/debug/deps/ronin_fixtures-f77fc54675d34da0)
+     Running unittests src/lib.rs (target/debug/deps/ronin_forge-34839df2a3c0bd89)
+     Running tests/activity.rs (target/debug/deps/activity-c1237bd543628aa1)
+     Running tests/animation.rs (target/debug/deps/animation-30e55b97e5710975)
+     Running tests/atomic_directory.rs (target/debug/deps/atomic_directory-da64560cdf896d04)
+     Running tests/bake.rs (target/debug/deps/bake-1aabc8c884fabdef)
+     Running tests/inspect.rs (target/debug/deps/inspect-4b1887c8585206f9)
+     Running tests/io.rs (target/debug/deps/io-a85ff4f3df2e90f6)
+     Running tests/modifiers.rs (target/debug/deps/modifiers-4251cab00af730dd)
+     Running tests/poses.rs (target/debug/deps/poses-5c92584e4adb2ae8)
+     Running tests/preview.rs (target/debug/deps/preview-fed1215968d118de)
+     Running tests/recipes.rs (target/debug/deps/recipes-c9469a7c81c11eb8)
+     Running tests/recovery.rs (target/debug/deps/recovery-c658170eb2deb2a9)
+     Running tests/robustness.rs (target/debug/deps/robustness-c2728a549bd0ea6c)
+     Running unittests src/lib.rs (target/debug/deps/ronin_geometry-b2e32c3804f3a17b)
+     Running tests/primitives.rs (target/debug/deps/primitives-70d9fae0892de342)
+     Running unittests src/lib.rs (target/debug/deps/ronin_gltf-fbd89e6e3f110128)
+     Running tests/encode.rs (target/debug/deps/encode-82c04e85216b1f0e)
+     Running tests/raw.rs (target/debug/deps/raw-f636b020e0740703)
+     Running tests/validate.rs (target/debug/deps/validate-c17151301df85250)
+     Running unittests src/lib.rs (target/debug/deps/ronin_mcp-1e10f821e2a5c949)
+     Running unittests src/lib.rs (target/debug/deps/ronin_preview-010d497d36fb6f9e)
+     Running tests/render.rs (target/debug/deps/render-a25127cef02398fc)
+     Running unittests src/lib.rs (target/debug/deps/ronin_preview_gpu-d14ad37cb30efc06)
+     Running unittests src/lib.rs (target/debug/deps/ronin_verify-b3aad38aa2b9bedc)
+     Running tests/analytic.rs (target/debug/deps/analytic-d5e1ec9c5e90b2eb)
+     Running tests/cubic.rs (target/debug/deps/cubic-fe57622007e75025)
+     Running unittests src/lib.rs (target/debug/deps/xtask-db546b3da56dfb6e)
+     Running unittests src/main.rs (target/debug/deps/xtask-4563f78145b2bbda)
+     Running tests/architecture.rs (target/debug/deps/architecture-bdf86a39143cb12b)
+     Running tests/clean.rs (target/debug/deps/clean-2abb8da34b38aa95)
+     Running tests/workspace.rs (target/debug/deps/workspace-bea5800566f27736)
+   Doc-tests ronin_asset
+   Doc-tests ronin_asset_io
+   Doc-tests ronin_bake
+   Doc-tests ronin_document
+   Doc-tests ronin_fixtures
+   Doc-tests ronin_forge
+   Doc-tests ronin_geometry
+   Doc-tests ronin_gltf
+   Doc-tests ronin_mcp
+   Doc-tests ronin_preview
+   Doc-tests ronin_preview_gpu
+   Doc-tests ronin_verify
+   Doc-tests xtask
+
+exit status: 0 12.903042417s
+
+$ cargo xtask verify-assets
+{
+  "validator": "2.0.0-dev.3.10",
+  "reports": [
+    {
+      "file": "bad-range.glb",
+      "invalid": true,
+      "ok": true,
+      "numErrors": 1,
+      "numWarnings": 0,
+      "messages": [
+        {
+          "code": "BUFFER_VIEW_TOO_LONG",
+          "message": "BufferView does not fit buffer (0) byteLength (730).",
+          "severity": 0,
+          "pointer": "/bufferViews/0/byteOffset"
+        }
+      ]
+    },
+    {
+      "file": "duplicate-names.glb",
+      "invalid": false,
+      "ok": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "messages": []
+    },
+    {
+      "file": "helmet-merged.glb",
+      "invalid": false,
+      "ok": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "messages": []
+    },
+    {
+      "file": "hero.glb",
+      "invalid": false,
+      "ok": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "messages": []
+    },
+    {
+      "file": "unknown-extension.glb",
+      "invalid": false,
+      "ok": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "messages": [
+        {
+          "code": "UNSUPPORTED_EXTENSION",
+          "message": "Cannot validate an extension as it is not supported by the validator: 'RONIN_unknown'.",
+          "severity": 2,
+          "pointer": "/extensionsUsed/0"
+        }
+      ]
+    },
+    {
+      "file": "chest.glb",
+      "invalid": false,
+      "ok": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "messages": [
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/1/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/1/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/2/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/2/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/3/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/3/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/4/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/4/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/5/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/5/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/6/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/6/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/7/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/7/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/8/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/8/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/9/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/9/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/10/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/10/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/11/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/11/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/12/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/12/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/13/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/13/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/14/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/14/primitives/0/attributes/TEXCOORD_0"
+        }
+      ]
+    },
+    {
+      "file": "door.glb",
+      "invalid": false,
+      "ok": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "messages": [
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/1/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/1/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/2/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/2/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/3/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/3/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/4/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/4/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/5/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/5/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/6/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/6/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/7/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/7/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/8/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/8/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/9/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/9/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/10/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/10/primitives/0/attributes/TEXCOORD_0"
+        }
+      ]
+    },
+    {
+      "file": "narrow.glb",
+      "invalid": false,
+      "ok": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "messages": [
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/1/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/1/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/2/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/2/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/3/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/3/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/4/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/4/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/5/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/5/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/6/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/6/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/7/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/7/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/8/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/8/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/9/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/9/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/10/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/10/primitives/0/attributes/TEXCOORD_0"
+        }
+      ]
+    },
+    {
+      "file": "model.glb",
+      "invalid": false,
+      "ok": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "messages": [
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/1/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/1/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/2/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/2/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/3/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/3/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/4/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/4/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/5/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/5/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/6/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/6/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/7/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/7/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/8/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/8/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/9/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/9/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/10/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/10/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/11/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/11/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/12/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/12/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/13/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/13/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/14/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/14/primitives/0/attributes/TEXCOORD_0"
+        }
+      ]
+    },
+    {
+      "file": "model.glb",
+      "invalid": false,
+      "ok": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "messages": [
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/1/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/1/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/2/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/2/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/3/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/3/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/4/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/4/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/5/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/5/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/6/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/6/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/7/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/7/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/8/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/8/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/9/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/9/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/10/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/10/primitives/0/attributes/TEXCOORD_0"
+        }
+      ]
+    },
+    {
+      "file": "model.glb",
+      "invalid": false,
+      "ok": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "messages": [
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/1/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/1/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/2/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/2/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/3/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/3/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/4/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/4/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/5/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/5/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/6/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/6/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/7/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/7/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/8/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/8/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/9/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/9/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_MESH_TANGENT",
+          "message": "Tangents are not used because the material has no normal texture.",
+          "severity": 2,
+          "pointer": "/meshes/10/primitives/0/attributes/TANGENT"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/10/primitives/0/attributes/TEXCOORD_0"
+        }
+      ]
+    },
+    {
+      "file": "model.glb",
+      "invalid": false,
+      "ok": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "messages": []
+    }
+  ]
+}
+
+
+exit status: 0 1.142765917s
+

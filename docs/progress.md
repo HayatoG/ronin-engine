@@ -73,3 +73,9 @@ O avaliador independente e o contrato nativo passaram nas provas de pose e no T1
 [Bake](bake.md) entrega GLB, manifesto verificado, relatório e bundle portátil. A cena do baú usa 29 instâncias e 15 malhas. [Resultados e checksums](../examples/game/checksums.json). T13 reduziu o cubo de 24 para 12 triângulos e reteve 14 com aresta protegida. O painel reduzido foi relido com apenas uma malha visível. Nos quatro modelos de referência prevaleceu a proteção da base. T14 mediu 2,30 m de vão vertical, permitiu 0,90 m e bloqueou 0,65 m com requisito de 0,74 m. As estimativas, as limitações de simplificação e a colisão em repouso estão documentadas. O leitor de distribuição tem perfil restrito a GLB autocontido de cena única com TRS e recursos nomeados.
 
 [Comandos e relatório](../.ronin/evidence/M10/run-8D7DUn/summary.json). Próxima ação — Testar glTF local, robustez, migrações e benchmarks de assets.
+
+## M11 · Resultado comprovado
+
+A suíte completa e o validador passaram. A [matriz de formatos](format-matrix.md) registra 23 extensões e limites da cópia opaca. T15 inclui migração, rejeição de versão futura, truncamentos, 512 rodadas determinísticas, interrupção de processo e concorrência. O glTF local foi testado no macOS e exporta uma representação GLB autocontida. OBJ estático é apenas saída. [Duas séries em release](bench-results.md) incluem 43 operações cada. O preview de 1 milhão de triângulos passou de 677,6 MiB para 208,0 MiB de RSS. A verificação ampliada encontrou o Editor Unity 6000.7.1f1 no volume externo, fora do diretório padrão antes consultado. A indicação inicial de editor ausente fica corrigida. O resultado da integração será verificado em M12.
+
+[Comandos e relatório](../.ronin/evidence/M11/run-qJyen4/summary.json). Próxima ação — Validar consumidor Rust externo e preparar ensaio Unity isolado.
