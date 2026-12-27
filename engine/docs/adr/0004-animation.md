@@ -1,0 +1,9 @@
+# Animação e câmera
+
+O deslocamento da cápsula em metros é autoritativo. O clipe de caminhada de um segundo se repete a cada 40 ticks de deslocamento efetivo no chão. Os marcadores de pé ocorrem nos passos 10 e 30 e só chegam à apresentação. A transição de dez ticks interpola translação, escala e pesos no espaço local e usa SLERP para as rotações. A raiz preserva XZ de repouso e o ECS define posição e orientação. Os estados persistentes incluem a fase e o peso da transição.
+
+O contrato do Forge fornece a amostragem e a hierarquia. A colisão lê a fase normalizada antes do passo Rapier. A apresentação amostra a mesma fase confirmada. A duração em segundos do clipe converte a fase em tempo do asset. O portão e a tampa levam 60 ticks cada. Na troca ao vivo, o candidato usa uma cópia do mundo, dos relógios, das filas e da física reconstruída com a pose atual. A falha na preparação gráfica descarta essa cópia.
+
+O personagem do jogo vem de `ronin.glb`, criado pelo módulo de autoria `avatar` do adaptador. A referência analítica `hero.glb` permanece disponível para comparação. O visual usa skinning na CPU. O comando `cargo xtask test-animation` testa adicionalmente compute WGSL no dispositivo real, incluindo inversas, influência dos ossos, morphs e montagens rígidas. O erro permitido é distância euclidiana de 0,00001 m por vértice.
+
+A órbita parte do input do tick. A apresentação em janela interpola posições e suaviza a haste. Uma varredura esférica de raio 0,145 m interrompe o trajeto antes dos sólidos. Se a vista lateral estiver bloqueada, tenta-se uma posição central mais baixa. A captura reproduzível independe do histórico visual e usa o estado fixo do tick. Ambas as vistas são testadas durante a sequência congelada. A validação inclui o ID do jogador e a visibilidade do baú na passagem.

@@ -74,5 +74,6 @@ pub(super) fn install(root: &Path) -> Result<Vec<Value>> {
         }));
     }
     entries.extend(props::install(root)?);
+    entries.push(ronin_forge_bridge::avatar::install(root)?);
     Ok(entries)
 }

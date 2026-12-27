@@ -4,13 +4,13 @@
       "components": {
         "Animator": {
           "autoplay": false,
-          "clip": "turn"
+          "clip": "idle"
         },
         "Collider": {
           "source": "capsule"
         },
         "Renderable": {
-          "asset": "hero"
+          "asset": "ronin"
         },
         "RigidBody": {
           "kind": "kinematic"
@@ -19,6 +19,12 @@
           "value": "player"
         },
         "Transform": {
+          "rotation_xyzw": [
+            0,
+            1,
+            0,
+            0
+          ],
           "translation": [
             0,
             0,

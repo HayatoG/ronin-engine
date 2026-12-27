@@ -102,7 +102,7 @@ fn visibility(world:vec3f, n_dot_l:f32) -> f32 {
     if clip.z<=0.0 || clip.z>=1.0 || any(abs(clip.xy)>=vec2f(1.0)) { return 1.0; }
     let uv = clip.xy*vec2f(0.5,-0.5)+vec2f(0.5);
     let step_uv = 1.25/vec2f(textureDimensions(sun_depth));
-    let depth = clip.z - (0.000035 + (1.0-n_dot_l)*0.00007);
+    let depth = clip.z - (0.000075 + (1.0-n_dot_l)*0.00022);
     var sum = 0.0;
     for (var j:i32=-1; j<=1; j++) {
         for (var i:i32=-1; i<=1; i++) {

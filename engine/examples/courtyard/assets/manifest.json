@@ -80,6 +80,15 @@
       "profile": "game-static",
       "source": "assets/source/garden.forge.json",
       "source_hash": "c465af3ff417ab963e4f2f11f49f9e724b27410c15169e42b1884696267ddcae"
+    },
+    {
+      "glb": "assets/runtime/ronin/model.glb",
+      "id": "ronin",
+      "license": "LicenseRef-Ronin-Local",
+      "manifest": "assets/runtime/ronin/model.ronin.json",
+      "profile": "game-character",
+      "source": "assets/source/ronin.glb",
+      "source_hash": "65ed3ad4f9b9da8ea96471abf70c928a8c3ac3e9316a39005302c5cc1a13ffae"
     }
   ],
   "schema_version": 1

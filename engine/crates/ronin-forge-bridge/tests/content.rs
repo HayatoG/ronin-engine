@@ -9,7 +9,7 @@ fn courtyard_sources_match_all_runtime_fields() -> Result<()> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../examples/courtyard");
     let manifest: Value = serde_json::from_slice(&fs::read(root.join("assets/manifest.json"))?)?;
     let assets = manifest["assets"].as_array().unwrap();
-    assert_eq!(assets.len(), 9);
+    assert_eq!(assets.len(), 10);
     for entry in assets {
         let file = |key: &str| root.join(entry[key].as_str().unwrap());
         let source = prepare_input(&file("source"), entry["profile"].as_str().unwrap())?;
