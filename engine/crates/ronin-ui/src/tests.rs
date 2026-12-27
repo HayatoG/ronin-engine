@@ -155,3 +155,50 @@ fn prompts_follow_progress_and_hide_consumed_interactions() -> Result<()> {
     assert!(playing(&g).prompt.is_none());
     Ok(())
 }
+
+#[test]
+fn project_hud_uses_title_live_action_objective_and_generic_restart() -> Result<()> {
+    let mut g = game()?;
+    g.project.id = "mist".into();
+    g.project.title = Some("Ilhas de âmbar".into());
+    // A copy of the illustrated template still has the courtyard entry.
+    assert_eq!(Model::game(&g, Screen::Start).title, TITLE);
+    g.project.scene = "islands".into();
+    g.project.entry_scene = "scenes/islands.scene.json".into();
+    g.state.target = Some("key".into());
+    g.state.items.insert("luz".into(), 3);
+    let blank = Model::game(&g, Screen::Playing);
+    assert!(blank.objective.is_empty());
+    assert_eq!(blank.prompt.as_deref(), Some("pickup"));
+    assert_eq!(blank.inventory, "luz × 3");
+    g.state.objective =
+        Some("Acenda os faróis antes do anoitecer e leve o navio para o porto".into());
+    for screen in SCREENS {
+        let model = Model::game(&g, screen);
+        assert_eq!(model.title, "Ilhas de âmbar");
+        assert_eq!(model.objective, g.state.objective.as_deref().unwrap());
+        for (w, h) in [(640, 480), (1280, 720)] {
+            let layout = Layout::new(&model, w, h);
+            for node in &layout.nodes {
+                let [x, y, a, b] = layout.pixels(node);
+                assert!(x >= 0. && y >= 0. && x + a <= w as f32 && y + b <= h as f32);
+                assert_eq!(model.hit(w, h, x + a / 2., y + b / 2.), node.index);
+            }
+            if screen == Screen::Victory {
+                let restart = layout.nodes.iter().find(|n| n.id == "restart").unwrap();
+                assert!(restart.focused);
+                assert_eq!(restart.label, "Reiniciar");
+            }
+            let layer = model.render(w, h)?;
+            if screen == Screen::Playing {
+                assert_eq!(layer[(w / 2, h / 2)][3], 0);
+            }
+        }
+    }
+    g.project.title = None;
+    g.state.target = Some("missing".into());
+    let model = Model::game(&g, Screen::Playing);
+    assert_eq!(model.title, "mist");
+    assert!(model.prompt.is_none());
+    Ok(())
+}

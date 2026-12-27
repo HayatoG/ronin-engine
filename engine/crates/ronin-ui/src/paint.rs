@@ -137,6 +137,21 @@ impl Canvas {
         self.polygon(&[[x, y - r], [x + r, y], [x, y + r], [x - r, y]], color);
     }
 
+    pub fn measure(&self, s: &str, size: f32, tracking: f32) -> f32 {
+        let f = self.font.as_scaled(size);
+        let mut width = 0.;
+        let mut prev = None;
+        for ch in s.chars() {
+            let id = f.glyph_id(ch);
+            if let Some(old) = prev {
+                width += f.kern(old, id) + tracking;
+            }
+            width += f.h_advance(id);
+            prev = Some(id);
+        }
+        width
+    }
+
     /// Text is centered unless the alignment is Left. Increase the apparent
     /// weight of short labels with a second, subpixel-offset stroke.
     pub fn text(
@@ -153,20 +168,7 @@ impl Canvas {
         }
         let text = label.chars().take(256).collect::<String>();
         let font = self.font.clone();
-        let measure = |s: &str| {
-            let f = font.as_scaled(size);
-            let mut width = 0.;
-            let mut prev = None;
-            for ch in s.chars() {
-                let id = f.glyph_id(ch);
-                if let Some(old) = prev {
-                    width += f.kern(old, id) + tracking;
-                }
-                width += f.h_advance(id);
-                prev = Some(id);
-            }
-            width
-        };
+        let measure = |s: &str| self.measure(s, size, tracking);
         let mut shown = text.as_str();
         let mut shortened;
         let mut width = measure(shown);
@@ -213,7 +215,7 @@ impl Canvas {
     }
 }
 
-#[derive(PartialEq, Eq)]
+#[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Style {
     Left,
     Strong,

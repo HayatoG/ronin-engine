@@ -28,6 +28,13 @@ pub(crate) struct Header {
     pub schema_version: u32,
     #[schemars(regex(pattern = "^[a-zA-Z0-9_-]+$"))]
     pub id: String,
+    /// Window and HUD title. Omitting the title preserves existing revisions.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[schemars(
+        length(min = 1, max = 64),
+        regex(pattern = r"^[^\u0000-\u001F\u007F-\u009F]+$")
+    )]
+    pub title: Option<String>,
     #[schemars(regex(pattern = r"\.scene\.json$"))]
     pub entry_scene: String,
 }
@@ -84,4 +91,11 @@ pub struct AssetSpec {
     pub glb: String,
     #[schemars(regex(pattern = r"\.json$"))]
     pub manifest: String,
+}
+
+#[test]
+fn absent_title_keeps_legacy_header_serialization() {
+    let old = json!({"schema_version":1,"id":"shrine","entry_scene":"scenes/courtyard.scene.json"});
+    let parsed: Header = serde_json::from_value(old.clone()).unwrap();
+    assert_eq!(serde_json::to_value(parsed).unwrap(), old);
 }

@@ -2,6 +2,7 @@
 //! geometry and input/automation bounds, in physical pixels at the API edge.
 mod art;
 mod paint;
+mod project;
 use anyhow::{Result, ensure};
 use image::RgbaImage;
 use serde::Serialize;
@@ -19,6 +20,7 @@ pub enum Screen {
 #[derive(Debug, Clone, PartialEq)]
 pub struct Model {
     pub screen: Screen,
+    pub courtyard: bool,
     pub title: String,
     pub objective: String,
     pub prompt: Option<String>,
@@ -82,6 +84,10 @@ impl Layout {
             height,
             nodes: vec![],
         };
+        if model.screen == Screen::Playing && !model.courtyard {
+            project::hud(&mut out, model);
+            return out;
+        }
         if model.screen == Screen::Playing {
             out.label(
                 "objective",
@@ -126,47 +132,53 @@ impl Layout {
             return out;
         }
         let (x, y) = (width - 250., height * 0.5);
-        let first = match model.screen {
-            Screen::Start => {
-                out.label(
-                    "title",
-                    "heading",
-                    &model.title,
-                    [x - 174., y - 151., 348., 112.],
-                );
-                16.
+        let first = if !model.courtyard {
+            project::heading(&mut out, model, x, y)
+        } else {
+            match model.screen {
+                Screen::Start => {
+                    out.label(
+                        "title",
+                        "heading",
+                        &model.title,
+                        [x - 174., y - 151., 348., 112.],
+                    );
+                    16.
+                }
+                Screen::Paused => {
+                    out.label("title", "heading", "Pausa", [x - 170., y - 198., 340., 62.]);
+                    out.label(
+                        "objective",
+                        "objective",
+                        &model.objective,
+                        [x - 166., y - 128., 332., 35.],
+                    );
+                    -76.
+                }
+                Screen::Victory => {
+                    out.label(
+                        "title",
+                        "heading",
+                        "Vitória",
+                        [x - 174., y - 130., 348., 81.],
+                    );
+                    out.label(
+                        "objective",
+                        "objective",
+                        &model.objective,
+                        [x - 175., y - 29., 350., 45.],
+                    );
+                    59.
+                }
+                Screen::Playing => unreachable!(),
             }
-            Screen::Paused => {
-                out.label("title", "heading", "Pausa", [x - 170., y - 198., 340., 62.]);
-                out.label(
-                    "objective",
-                    "objective",
-                    &model.objective,
-                    [x - 166., y - 128., 332., 35.],
-                );
-                -76.
-            }
-            Screen::Victory => {
-                out.label(
-                    "title",
-                    "heading",
-                    "Vitória",
-                    [x - 174., y - 130., 348., 81.],
-                );
-                out.label(
-                    "objective",
-                    "objective",
-                    &model.objective,
-                    [x - 175., y - 29., 350., 45.],
-                );
-                59.
-            }
-            Screen::Playing => unreachable!(),
         };
         let actions = model.actions();
         let focus = model.focus.min(actions.len() - 1);
         for (index, &action) in actions.iter().enumerate() {
             let label = match action {
+                "start" if !model.courtyard => "Jogar",
+                "restart" if !model.courtyard => "Reiniciar",
                 "start" => "Iniciar jornada",
                 "load" => "Carregar partida",
                 "resume" => "Continuar",
@@ -199,6 +211,11 @@ impl Layout {
 
 impl Model {
     pub fn game(game: &ronin_game::Game, screen: Screen) -> Self {
+        // The project's entry scene selects the legacy illustrated theme.
+        // Opening an alternate scene or copying the project keeps its theme.
+        if game.project.scene != "courtyard" {
+            return project::model(game, screen);
+        }
         let state = &game.state;
         let flags = &state.flags;
         let objective = if flags.victory || screen == Screen::Victory {
@@ -232,6 +249,7 @@ impl Model {
         };
         Self {
             screen,
+            courtyard: true,
             title: TITLE.into(),
             objective: state.objective.clone().unwrap_or_else(|| objective.into()),
             prompt: prompt.map(str::to_owned),
@@ -254,7 +272,12 @@ impl Model {
             w > 0 && h > 0 && w.max(h) <= 8192 && u64::from(w) * u64::from(h) <= 1 << 25,
             "E_RESOLUTION: invalid UI size"
         );
-        art::render(w, h, self, &Layout::new(self, w, h))
+        let layout = Layout::new(self, w, h);
+        if self.courtyard {
+            art::render(w, h, self, &layout)
+        } else {
+            project::render(w, h, self, &layout)
+        }
     }
     pub fn tree(&self, w: u32, h: u32) -> Value {
         let layout = Layout::new(self, w, h);

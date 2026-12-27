@@ -307,3 +307,36 @@ fn optional_directories_and_nested_documents_never_follow_links() -> Result<()> 
     );
     Ok(())
 }
+
+#[test]
+fn optional_unicode_title_is_bounded_and_part_of_the_revision() -> Result<()> {
+    let (dir, _) = setup()?;
+    let root = dir.path();
+    let original = load(root)?;
+    assert_eq!(original.title, None);
+    let config = root.join("ronin.toml");
+    let write = |label: &str| {
+        fs::write(
+            &config,
+            CONFIG.replace("[project]", &format!("[project]\ntitle = {label}")),
+        )
+    };
+    write("\"Céu de âmbar · 北\"")?;
+    let titled = load_runtime(root)?;
+    assert_eq!(titled.title.as_deref(), Some("Céu de âmbar · 北"));
+    assert_ne!(titled.revision, original.revision);
+    for invalid in [
+        r#""""#,
+        r#""  ""#,
+        r#""bad\nname""#,
+        &format!("\"{}\"", "á".repeat(65)),
+    ] {
+        write(invalid)?;
+        assert!(load(root).unwrap_err().to_string().contains("E_TITLE"));
+    }
+    write(&format!("\"{}\"", "á".repeat(64)))?;
+    assert_eq!(load(root)?.title.unwrap().chars().count(), 64);
+    fs::write(config, CONFIG)?;
+    assert_eq!(load(root)?.revision, original.revision);
+    Ok(())
+}
