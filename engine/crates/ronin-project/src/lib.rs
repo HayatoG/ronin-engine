@@ -56,6 +56,7 @@ pub const BUNDLE: &str = "scripts/game.json";
 #[derive(Debug, Clone)]
 pub struct Project {
     pub id: String,
+    pub title: Option<String>,
     /// Logical ID of the initial scene.
     pub scene: String,
     /// Project-relative path, including the .scene.json suffix.
@@ -283,6 +284,14 @@ fn open_project(root: &Path, verify_sources: bool) -> Result<Project> {
     );
     ensure!(config.simulation.tick_hz == 60, "E_TICK_HZ: expected 60 Hz");
     check_id(&header.id)?;
+    if let Some(title) = &header.title {
+        ensure!(
+            !title.trim().is_empty()
+                && title.chars().count() <= 64
+                && !title.chars().any(char::is_control),
+            "E_TITLE: expected 1..64 characters without control characters"
+        );
+    }
     let scene = header
         .entry_scene
         .rsplit('/')
@@ -368,6 +377,7 @@ fn open_project(root: &Path, verify_sources: bool) -> Result<Project> {
         script_source_hash,
         program,
         id: header.id.clone(),
+        title: header.title.clone(),
         scene: scene.to_owned(),
         entry_scene: header.entry_scene.clone(),
         seed: config.simulation.seed,

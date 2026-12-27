@@ -64,5 +64,26 @@ fn desktop_navigation_freezes_ticks_and_reuses_cached_hud() -> Result<()> {
     rt.step(sample("restart"))?;
     assert_eq!(rt.session.game.tick(), 0);
     assert_eq!(rt.audio.metrics()["backend"], "silent");
+
+    rt.session.game.project.scene = "islands".into();
+    rt.session.game.project.title = Some("Ilhas de âmbar".into());
+    rt.session.game.state.flags.victory = true;
+    rt.step(sample(""))?;
+    assert_eq!(rt.screen, Screen::Victory);
+    assert_eq!(rt.model().title, "Ilhas de âmbar");
+    let menu = rt.model().tree(1280, 720);
+    let restart = menu["children"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|node| node["action"] == "restart")
+        .unwrap();
+    let [x, y, w, h]: [f32; 4] = serde_json::from_value(restart["rect"].clone())?;
+    let mut click = sample("");
+    click.click = Some([x + w / 2., y + h / 2.]);
+    rt.step(click)?;
+    assert_eq!(rt.session.game.tick(), 0);
+    assert_eq!(rt.screen, Screen::Playing);
+    assert!(!rt.session.game.state.flags.victory);
     Ok(())
 }
