@@ -147,6 +147,15 @@ impl Level {
             };
             level.add_asset(&id.0, instance, asset, clip)?;
         }
+        if !world.contains(&"ground".into()) && world.contains(&"player".into()) {
+            level.physics.add_box(
+                "ground/default",
+                [0., -0.1, 0.],
+                [25., 0.1, 25.],
+                [0., 0., 0., 1.],
+                false,
+            )?;
+        }
         Ok(level)
     }
 

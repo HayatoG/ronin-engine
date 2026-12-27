@@ -4,7 +4,10 @@ use std::{collections::BTreeMap, fs, path::Path};
 
 fn definitions() -> BTreeMap<String, Value> {
     let mut table = ronin_project::schemas();
-    table.insert("scenario.v1".into(),json!(schemars::schema_for!(ronin_testkit::Scenario)));
+    table.insert(
+        "scenario.v1".into(),
+        json!(schemars::schema_for!(ronin_testkit::Scenario)),
+    );
     table.extend(ronin_scene::schemas());
     table.insert(
         "input.v1".into(),

@@ -51,6 +51,6 @@ pub fn verify() -> Result<Value> {
     let start = Instant::now();
     let runs = ronin_sim::verify_determinism()?;
     Ok(
-        json!({"ok":true,"schema_version":1,"profile":"sim","verification_us":start.elapsed().as_micros(),"determinism":runs}),
+        json!({"ok":true,"schema_version":1,"profile":"sim","verification_us":start.elapsed().as_micros(),"determinism":runs,"journey":crate::journey::verify()?}),
     )
 }

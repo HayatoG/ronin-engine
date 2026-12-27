@@ -91,8 +91,14 @@ pub fn create(root: &Path, template: &str) -> Result<()> {
         if template == "courtyard" {
             assets = assets::install(dir)?;
             scene::courtyard(dir)?;
-            fs::write(dir.join("tests/complete_run.json"),include_str!("../templates/complete_run.json"))?;
-            fs::write(dir.join("tests/narrow_gate.json"),include_str!("../templates/narrow_gate.json"))?;
+            fs::write(
+                dir.join("tests/complete_run.json"),
+                include_str!("../templates/complete_run.json"),
+            )?;
+            fs::write(
+                dir.join("tests/narrow_gate.json"),
+                include_str!("../templates/narrow_gate.json"),
+            )?;
             fs::write(
                 dir.join("tests/locked_gate.json"),
                 include_str!("../templates/locked_gate.json"),

@@ -7,6 +7,7 @@ mod cargo;
 mod contract;
 mod headless;
 mod inventory;
+mod journey;
 mod schemas;
 mod swaps;
 
@@ -14,6 +15,7 @@ fn execute(command: &str) -> Result<Value> {
     match command {
         "verify-schemas" => schemas::run(false),
         "schemas" => schemas::run(true),
+        "test-journey" => journey::verify(),
         "test-headless" => headless::verify(),
         "verify-swap" => swaps::verify(),
         "inventory" => inventory::resolve(),

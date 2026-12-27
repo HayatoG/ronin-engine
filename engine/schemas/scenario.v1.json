@@ -1,0 +1,255 @@
+{
+  "$defs": {
+    "Action": {
+      "enum": [
+        "interact",
+        "move_x",
+        "move_y",
+        "look_x",
+        "look_y"
+      ],
+      "type": "string"
+    },
+    "Assertion": {
+      "description": "Ranges are inclusive. Omitted endpoints select the start or end of the run.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "equals": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "from_tick": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "kind": {
+              "const": "event_count",
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "to_tick": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "name",
+            "equals"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "equals": {
+              "type": "boolean"
+            },
+            "kind": {
+              "const": "flag_at_end",
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "name",
+            "equals"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "equals": {
+              "type": "boolean"
+            },
+            "kind": {
+              "const": "flag_at_tick",
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "tick": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "name",
+            "tick",
+            "equals"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "equals": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "kind": {
+              "const": "inventory_at_end",
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "name",
+            "equals"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "entity": {
+              "description": "Match the entity ID before the first slash of entity/part.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "equals": {
+              "type": "boolean"
+            },
+            "from_tick": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "kind": {
+              "const": "contact_seen",
+              "type": "string"
+            },
+            "name": {
+              "description": "Omit for any contact. A supplied name matches exactly.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "to_tick": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "equals"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Input": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/Action"
+        },
+        "tick": {
+          "format": "uint64",
+          "maximum": 1800,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "value": {
+          "description": "A new persistent axis value or a digital button level (0 or 1).",
+          "format": "float",
+          "type": "number"
+        }
+      },
+      "required": [
+        "tick",
+        "action",
+        "value"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "assertions": {
+      "items": {
+        "$ref": "#/$defs/Assertion"
+      },
+      "maxItems": 256,
+      "minItems": 1,
+      "type": "array"
+    },
+    "fixture": {
+      "pattern": "^[a-zA-Z0-9_-]+$",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^[a-zA-Z0-9_-]+$",
+      "type": "string"
+    },
+    "inputs": {
+      "items": {
+        "$ref": "#/$defs/Input"
+      },
+      "type": "array"
+    },
+    "max_ticks": {
+      "format": "uint64",
+      "maximum": 1800,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "schema_version": {
+      "format": "uint32",
+      "maximum": 1,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "seed": {
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "fixture",
+    "seed",
+    "max_ticks",
+    "inputs",
+    "assertions"
+  ],
+  "title": "Scenario",
+  "type": "object"
+}

@@ -76,10 +76,12 @@ pub fn inspect(seed: u64, entity: Option<&str>) -> Result<Value> {
     Ok(json!({"tick":state["tick"],"entity":value,"id":id}))
 }
 
-pub fn scenario(root:&Path,id:&str,seed:Option<u64>)->Result<Value>{
-    let mut spec=ronin_testkit::load(root,id)?;
-    if let Some(value)=seed{ spec.seed=value; }
-    Ok(ronin_testkit::Run::play(root,&spec)?.report)
+pub fn scenario(root: &Path, id: &str, seed: Option<u64>) -> Result<Value> {
+    let mut spec = ronin_testkit::load(root, id)?;
+    if let Some(value) = seed {
+        spec.seed = value;
+    }
+    Ok(ronin_testkit::Run::play(root, &spec)?.report)
 }
 
 pub fn reply(result: Result<Value>) -> (u8, Value) {
@@ -92,14 +94,15 @@ pub fn reply(result: Result<Value>) -> (u8, Value) {
                 .or(value.get("digest"))
                 .cloned()
                 .unwrap_or_default();
-            let pass=value["ok"]!=false;
-            if !pass{
-                response["code"]=value["code"].clone();
-                response["ok"]=json!(false);
-                response["diagnostics"]=json!([{"code":value["code"],"details":value["measurements"]}]);
+            let pass = value["ok"] != false;
+            if !pass {
+                response["code"] = value["code"].clone();
+                response["ok"] = json!(false);
+                response["diagnostics"] =
+                    json!([{"code":value["code"],"details":value["measurements"]}]);
             }
             response["result"] = value;
-            if pass {0}else{4}
+            if pass { 0 } else { 4 }
         }
         Err(e) => {
             let message = format!("{e:#}");
