@@ -1,0 +1,11 @@
+{
+  "final": "3b3ffb44c2de42866dc3716932f2c259b54839661e88e0664851a3515f26d5bb",
+  "frames": "inputs.json",
+  "input_hash": "43f8602f371fa64767915ffe21114acbb41b742d091d3f4b9563e6234b0a5243",
+  "revision": "24db53f36bf03407217993f8cfba2e73ea4eb3e3b7e8408432ac77bfcf2d81c2",
+  "scenario": "complete_run",
+  "scene": "main",
+  "schema_version": 1,
+  "seed": 48291,
+  "ticks": 356
+}

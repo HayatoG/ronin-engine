@@ -1,0 +1,754 @@
+{
+  "schema_version": 1,
+  "parameters": {},
+  "seed": 0,
+  "materials": {
+    "clara": [
+      0.953,
+      0.29,
+      0.149,
+      1.0
+    ],
+    "folha": [
+      0.008,
+      0.072,
+      0.073,
+      1.0
+    ],
+    "jade": [
+      0.028,
+      0.132,
+      0.094,
+      1.0
+    ],
+    "ouro": [
+      1.0,
+      0.75,
+      0.22,
+      1.0
+    ],
+    "pinho": [
+      0.006,
+      0.024,
+      0.047,
+      1.0
+    ],
+    "rosa": [
+      0.786,
+      0.077,
+      0.121,
+      1.0
+    ]
+  },
+  "nodes": {
+    "broto_0_0": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.146,
+        0.101,
+        0.151
+      ],
+      "pivot": [
+        -0.14937,
+        0.34461,
+        -1.53569
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "rosa",
+      "segments": 6,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "broto_0_1": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.146,
+        0.101,
+        0.151
+      ],
+      "pivot": [
+        -0.14384,
+        0.34461,
+        -1.48003
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "rosa",
+      "segments": 6,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "broto_1_0": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.146,
+        0.101,
+        0.151
+      ],
+      "pivot": [
+        -0.29373,
+        0.35028,
+        -1.09578
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "clara",
+      "segments": 6,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "broto_1_1": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.146,
+        0.101,
+        0.151
+      ],
+      "pivot": [
+        0.04313,
+        0.35028,
+        -1.2286
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "clara",
+      "segments": 6,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "broto_2_0": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.146,
+        0.101,
+        0.151
+      ],
+      "pivot": [
+        0.05818,
+        0.24767,
+        -0.58435
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "rosa",
+      "segments": 6,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "broto_2_1": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.146,
+        0.101,
+        0.151
+      ],
+      "pivot": [
+        -0.12182,
+        0.24767,
+        -0.59513
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "rosa",
+      "segments": 6,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "broto_3_0": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.146,
+        0.101,
+        0.151
+      ],
+      "pivot": [
+        -0.13246,
+        0.25761,
+        -0.21794
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "rosa",
+      "segments": 6,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "broto_3_1": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.146,
+        0.101,
+        0.151
+      ],
+      "pivot": [
+        0.04408,
+        0.25761,
+        -0.25029
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "rosa",
+      "segments": 6,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "broto_4_0": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.146,
+        0.101,
+        0.151
+      ],
+      "pivot": [
+        -0.22811,
+        0.27608,
+        0.11443
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "clara",
+      "segments": 6,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "broto_4_1": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.146,
+        0.101,
+        0.151
+      ],
+      "pivot": [
+        -0.23616,
+        0.27608,
+        0.19307
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "clara",
+      "segments": 6,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "broto_5_0": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.146,
+        0.101,
+        0.151
+      ],
+      "pivot": [
+        -0.07583,
+        0.37809,
+        0.64833
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "rosa",
+      "segments": 6,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "broto_5_1": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.146,
+        0.101,
+        0.151
+      ],
+      "pivot": [
+        -0.26049,
+        0.37809,
+        0.56159
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "rosa",
+      "segments": 6,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "broto_6_0": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.146,
+        0.101,
+        0.151
+      ],
+      "pivot": [
+        0.0171,
+        0.30919,
+        1.18286
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "rosa",
+      "segments": 6,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "broto_6_1": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.146,
+        0.101,
+        0.151
+      ],
+      "pivot": [
+        0.14077,
+        0.30919,
+        0.96137
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "rosa",
+      "segments": 6,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "broto_7_0": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.146,
+        0.101,
+        0.151
+      ],
+      "pivot": [
+        0.23867,
+        0.37586,
+        1.55352
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "clara",
+      "segments": 6,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "broto_7_1": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.146,
+        0.101,
+        0.151
+      ],
+      "pivot": [
+        -0.20669,
+        0.37586,
+        1.52495
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "clara",
+      "segments": 6,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "moita_0": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.905,
+        0.39724,
+        0.968
+      ],
+      "pivot": [
+        -0.02143,
+        0.17196,
+        -1.484
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.104522,
+        0.9945226
+      ],
+      "material": "folha",
+      "segments": 7,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "moita_1": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.905,
+        0.40377,
+        0.968
+      ],
+      "pivot": [
+        -0.14973,
+        0.17479,
+        -1.06
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        -0.1760788,
+        0.9843761
+      ],
+      "material": "pinho",
+      "segments": 7,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "moita_2": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.905,
+        0.28549,
+        0.968
+      ],
+      "pivot": [
+        0.00106,
+        0.12359,
+        -0.636
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.1762635,
+        0.984343
+      ],
+      "material": "jade",
+      "segments": 7,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "moita_3": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.905,
+        0.29695,
+        0.968
+      ],
+      "pivot": [
+        -0.08663,
+        0.12855,
+        -0.212
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.0489308,
+        0.9988022
+      ],
+      "material": "folha",
+      "segments": 7,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "moita_4": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.905,
+        0.31824,
+        0.968
+      ],
+      "pivot": [
+        -0.06677,
+        0.13777,
+        0.212
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        -0.0921185,
+        0.995748
+      ],
+      "material": "pinho",
+      "segments": 7,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "moita_5": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.905,
+        0.43582,
+        0.968
+      ],
+      "pivot": [
+        -0.06444,
+        0.18867,
+        0.636
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        -0.0064776,
+        0.999979
+      ],
+      "material": "jade",
+      "segments": 7,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "moita_6": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.905,
+        0.3564,
+        0.968
+      ],
+      "pivot": [
+        0.14733,
+        0.15428,
+        1.06
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.091331,
+        0.9958206
+      ],
+      "material": "folha",
+      "segments": 7,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "moita_7": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.905,
+        0.43325,
+        0.968
+      ],
+      "pivot": [
+        -0.01122,
+        0.18755,
+        1.484
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.0142045,
+        0.9998991
+      ],
+      "material": "pinho",
+      "segments": 7,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "pirilampo_1": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.026,
+        0.043,
+        0.026
+      ],
+      "pivot": [
+        -0.45773,
+        0.52558,
+        -1.06
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "ouro",
+      "segments": 6,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "pirilampo_3": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.026,
+        0.043,
+        0.026
+      ],
+      "pivot": [
+        -0.39463,
+        0.4331,
+        -0.212
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "ouro",
+      "segments": 6,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "pirilampo_5": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.026,
+        0.043,
+        0.026
+      ],
+      "pivot": [
+        -0.37244,
+        0.55334,
+        0.636
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "ouro",
+      "segments": 6,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "pirilampo_7": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.026,
+        0.043,
+        0.026
+      ],
+      "pivot": [
+        -0.31922,
+        0.55111,
+        1.484
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "ouro",
+      "segments": 6,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    }
+  },
+  "surfaces": {
+    "clara": {
+      "emissive": [
+        0.3,
+        0.058,
+        0.029
+      ],
+      "alpha_mode": "auto",
+      "alpha_cutoff": 0.5,
+      "double_sided": false,
+      "normal_scale": 1.0,
+      "occlusion_strength": 1.0,
+      "base_color_texture": null,
+      "metallic_roughness_texture": null,
+      "normal_texture": null,
+      "occlusion_texture": null,
+      "emissive_texture": null
+    },
+    "ouro": {
+      "emissive": [
+        1.0,
+        0.61,
+        0.078
+      ],
+      "alpha_mode": "auto",
+      "alpha_cutoff": 0.5,
+      "double_sided": false,
+      "normal_scale": 1.0,
+      "occlusion_strength": 1.0,
+      "base_color_texture": null,
+      "metallic_roughness_texture": null,
+      "normal_texture": null,
+      "occlusion_texture": null,
+      "emissive_texture": null
+    },
+    "rosa": {
+      "emissive": [
+        0.15,
+        0.015,
+        0.014
+      ],
+      "alpha_mode": "auto",
+      "alpha_cutoff": 0.5,
+      "double_sided": false,
+      "normal_scale": 1.0,
+      "occlusion_strength": 1.0,
+      "base_color_texture": null,
+      "metallic_roughness_texture": null,
+      "normal_texture": null,
+      "occlusion_texture": null,
+      "emissive_texture": null
+    }
+  }
+}

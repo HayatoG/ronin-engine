@@ -1,0 +1,4500 @@
+{
+  "schema_version": 1,
+  "generation": 1,
+  "parameters": {},
+  "seed": 0,
+  "materials": {
+    "bark": [
+      0.072,
+      0.033,
+      0.03,
+      1.0
+    ],
+    "blue": [
+      0.045,
+      0.046,
+      0.102,
+      1.0
+    ],
+    "coral": [
+      0.353,
+      0.038,
+      0.072,
+      1.0
+    ],
+    "cream": [
+      0.153,
+      0.101,
+      0.159,
+      1.0
+    ],
+    "gold": [
+      0.95,
+      0.57,
+      0.085,
+      1.0
+    ],
+    "jade": [
+      0.017,
+      0.138,
+      0.151,
+      1.0
+    ],
+    "leaf": [
+      0.064,
+      0.195,
+      0.12,
+      1.0
+    ],
+    "paper": [
+      1.0,
+      0.52,
+      0.14,
+      1.0
+    ],
+    "pearl": [
+      0.3,
+      0.32,
+      0.33,
+      1.0
+    ],
+    "pine": [
+      0.006,
+      0.03,
+      0.045,
+      1.0
+    ],
+    "red": [
+      0.21,
+      0.019,
+      0.025,
+      1.0
+    ],
+    "sakura": [
+      0.614,
+      0.108,
+      0.243,
+      1.0
+    ],
+    "slate": [
+      0.018,
+      0.026,
+      0.06,
+      1.0
+    ],
+    "stone": [
+      0.44,
+      0.4,
+      0.35,
+      1.0
+    ],
+    "tile": [
+      0.015,
+      0.015,
+      0.035,
+      1.0
+    ],
+    "white": [
+      1.0,
+      0.92,
+      0.84,
+      1.0
+    ],
+    "wine": [
+      0.43,
+      0.044,
+      0.092,
+      1.0
+    ],
+    "wood": [
+      0.13,
+      0.043,
+      0.019,
+      1.0
+    ]
+  },
+  "nodes": {
+    "crossbar": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        7.4,
+        0.33,
+        0.42
+      ],
+      "pivot": [
+        0.0,
+        3.85,
+        -12.25
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "red",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "edge_0_ledge": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        12.3,
+        0.14,
+        0.38
+      ],
+      "pivot": [
+        0.0,
+        1.43,
+        -10.19
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "material": "wood",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "edge_0_plaster": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        12.3,
+        1.58,
+        0.3
+      ],
+      "pivot": [
+        0.0,
+        0.78,
+        -10.19
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "material": "cream",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "edge_0_ridge": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        12.3,
+        0.14,
+        0.34
+      ],
+      "pivot": [
+        0.0,
+        1.81,
+        -10.19
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "material": "blue",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "edge_0_roof": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        12.3,
+        0.18,
+        0.71
+      ],
+      "pivot": [
+        0.0,
+        1.66,
+        -10.19
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "material": "tile",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "edge_0_skirt": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        12.3,
+        0.46,
+        0.37
+      ],
+      "pivot": [
+        0.0,
+        0.22,
+        -10.19
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "material": "slate",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "edge_1_ledge": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        18.5,
+        0.14,
+        0.38
+      ],
+      "pivot": [
+        6.19,
+        1.43,
+        -1.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.70710677,
+        0.0,
+        0.70710677
+      ],
+      "material": "wood",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "edge_1_plaster": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        18.5,
+        1.58,
+        0.3
+      ],
+      "pivot": [
+        6.19,
+        0.78,
+        -1.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.70710677,
+        0.0,
+        0.70710677
+      ],
+      "material": "cream",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "edge_1_ridge": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        18.5,
+        0.14,
+        0.34
+      ],
+      "pivot": [
+        6.19,
+        1.81,
+        -1.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.70710677,
+        0.0,
+        0.70710677
+      ],
+      "material": "blue",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "edge_1_roof": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        18.5,
+        0.18,
+        0.71
+      ],
+      "pivot": [
+        6.19,
+        1.66,
+        -1.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.70710677,
+        0.0,
+        0.70710677
+      ],
+      "material": "tile",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "edge_1_skirt": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        18.5,
+        0.46,
+        0.37
+      ],
+      "pivot": [
+        6.19,
+        0.22,
+        -1.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.70710677,
+        0.0,
+        0.70710677
+      ],
+      "material": "slate",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "edge_2_ledge": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        12.3,
+        0.14,
+        0.38
+      ],
+      "pivot": [
+        0.0,
+        1.43,
+        8.19
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -1.0,
+        0.0,
+        -4.371139e-8
+      ],
+      "material": "wood",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "edge_2_plaster": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        12.3,
+        1.58,
+        0.3
+      ],
+      "pivot": [
+        0.0,
+        0.78,
+        8.19
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -1.0,
+        0.0,
+        -4.371139e-8
+      ],
+      "material": "cream",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "edge_2_ridge": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        12.3,
+        0.14,
+        0.34
+      ],
+      "pivot": [
+        0.0,
+        1.81,
+        8.19
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -1.0,
+        0.0,
+        -4.371139e-8
+      ],
+      "material": "blue",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "edge_2_roof": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        12.3,
+        0.18,
+        0.71
+      ],
+      "pivot": [
+        0.0,
+        1.66,
+        8.19
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -1.0,
+        0.0,
+        -4.371139e-8
+      ],
+      "material": "tile",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "edge_2_skirt": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        12.3,
+        0.46,
+        0.37
+      ],
+      "pivot": [
+        0.0,
+        0.22,
+        8.19
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -1.0,
+        0.0,
+        -4.371139e-8
+      ],
+      "material": "slate",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "edge_3_ledge": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        18.5,
+        0.14,
+        0.38
+      ],
+      "pivot": [
+        -6.19,
+        1.43,
+        -1.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.70710677,
+        0.0,
+        -0.70710677
+      ],
+      "material": "wood",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "edge_3_plaster": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        18.5,
+        1.58,
+        0.3
+      ],
+      "pivot": [
+        -6.19,
+        0.78,
+        -1.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.70710677,
+        0.0,
+        -0.70710677
+      ],
+      "material": "cream",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "edge_3_ridge": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        18.5,
+        0.14,
+        0.34
+      ],
+      "pivot": [
+        -6.19,
+        1.81,
+        -1.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.70710677,
+        0.0,
+        -0.70710677
+      ],
+      "material": "blue",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "edge_3_roof": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        18.5,
+        0.18,
+        0.71
+      ],
+      "pivot": [
+        -6.19,
+        1.66,
+        -1.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.70710677,
+        0.0,
+        -0.70710677
+      ],
+      "material": "tile",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "edge_3_skirt": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        18.5,
+        0.46,
+        0.37
+      ],
+      "pivot": [
+        -6.19,
+        0.22,
+        -1.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.70710677,
+        0.0,
+        -0.70710677
+      ],
+      "material": "slate",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "lacquer": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        7.98,
+        0.54,
+        0.95
+      ],
+      "pivot": [
+        0.0,
+        5.08,
+        -12.25
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "red",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "left": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        1.75,
+        0.32,
+        1.24
+      ],
+      "pivot": [
+        -4.81,
+        5.59,
+        -12.25
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        -0.08489768,
+        0.9963897
+      ],
+      "material": "tile",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "medallion": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.36,
+        0.36,
+        0.05
+      ],
+      "pivot": [
+        0.0,
+        4.31,
+        -11.61
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.38268346,
+        0.9238795
+      ],
+      "material": "gold",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "paper": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.19,
+        0.5,
+        0.035
+      ],
+      "pivot": [
+        -1.75,
+        3.11,
+        -12.22
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.10480717,
+        0.9944926
+      ],
+      "material": "white",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": {
+        "kind": "linear",
+        "count": 6,
+        "step": [
+          0.7,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "plate": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.78,
+        1.32,
+        0.09
+      ],
+      "pivot": [
+        0.0,
+        4.31,
+        -11.69
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "tile",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "pole": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.47,
+        1.1,
+        0.38
+      ],
+      "pivot": [
+        0.0,
+        4.4,
+        -12.25
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "red",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "post_0_0": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.15,
+        1.59,
+        0.42
+      ],
+      "pivot": [
+        0.0,
+        0.79,
+        -10.19
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "material": "red",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "post_0_1": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.15,
+        1.59,
+        0.42
+      ],
+      "pivot": [
+        1.7571429,
+        0.79,
+        -10.19
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "material": "red",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "post_0_2": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.15,
+        1.59,
+        0.42
+      ],
+      "pivot": [
+        3.5142858,
+        0.79,
+        -10.19
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "material": "red",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "post_0_3": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.15,
+        1.59,
+        0.42
+      ],
+      "pivot": [
+        5.2714286,
+        0.79,
+        -10.19
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "material": "red",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "post_0_m1": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.15,
+        1.59,
+        0.42
+      ],
+      "pivot": [
+        -1.7571429,
+        0.79,
+        -10.19
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "material": "red",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "post_0_m2": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.15,
+        1.59,
+        0.42
+      ],
+      "pivot": [
+        -3.5142858,
+        0.79,
+        -10.19
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "material": "red",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "post_0_m3": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.15,
+        1.59,
+        0.42
+      ],
+      "pivot": [
+        -5.2714286,
+        0.79,
+        -10.19
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "material": "red",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "post_1_0": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.15,
+        1.59,
+        0.42
+      ],
+      "pivot": [
+        6.19,
+        0.79,
+        -1.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.70710677,
+        0.0,
+        0.70710677
+      ],
+      "material": "red",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "post_1_1": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.15,
+        1.59,
+        0.42
+      ],
+      "pivot": [
+        6.19,
+        0.79,
+        1.6428568
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.70710677,
+        0.0,
+        0.70710677
+      ],
+      "material": "red",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "post_1_2": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.15,
+        1.59,
+        0.42
+      ],
+      "pivot": [
+        6.19,
+        0.79,
+        4.2857137
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.70710677,
+        0.0,
+        0.70710677
+      ],
+      "material": "red",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "post_1_3": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.15,
+        1.59,
+        0.42
+      ],
+      "pivot": [
+        6.19,
+        0.79,
+        6.9285707
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.70710677,
+        0.0,
+        0.70710677
+      ],
+      "material": "red",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "post_1_m1": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.15,
+        1.59,
+        0.42
+      ],
+      "pivot": [
+        6.19,
+        0.79,
+        -3.6428568
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.70710677,
+        0.0,
+        0.70710677
+      ],
+      "material": "red",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "post_1_m2": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.15,
+        1.59,
+        0.42
+      ],
+      "pivot": [
+        6.19,
+        0.79,
+        -6.2857137
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.70710677,
+        0.0,
+        0.70710677
+      ],
+      "material": "red",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "post_1_m3": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.15,
+        1.59,
+        0.42
+      ],
+      "pivot": [
+        6.19,
+        0.79,
+        -8.928571
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.70710677,
+        0.0,
+        0.70710677
+      ],
+      "material": "red",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "post_2_0": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.15,
+        1.59,
+        0.42
+      ],
+      "pivot": [
+        0.0,
+        0.79,
+        8.19
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -1.0,
+        0.0,
+        -4.371139e-8
+      ],
+      "material": "red",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "post_2_1": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.15,
+        1.59,
+        0.42
+      ],
+      "pivot": [
+        -1.7571429,
+        0.79,
+        8.19
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -1.0,
+        0.0,
+        -4.371139e-8
+      ],
+      "material": "red",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "post_2_2": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.15,
+        1.59,
+        0.42
+      ],
+      "pivot": [
+        -3.5142858,
+        0.79,
+        8.19
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -1.0,
+        0.0,
+        -4.371139e-8
+      ],
+      "material": "red",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "post_2_3": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.15,
+        1.59,
+        0.42
+      ],
+      "pivot": [
+        -5.2714286,
+        0.79,
+        8.19
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -1.0,
+        0.0,
+        -4.371139e-8
+      ],
+      "material": "red",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "post_2_m1": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.15,
+        1.59,
+        0.42
+      ],
+      "pivot": [
+        1.7571429,
+        0.79,
+        8.19
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -1.0,
+        0.0,
+        -4.371139e-8
+      ],
+      "material": "red",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "post_2_m2": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.15,
+        1.59,
+        0.42
+      ],
+      "pivot": [
+        3.5142858,
+        0.79,
+        8.19
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -1.0,
+        0.0,
+        -4.371139e-8
+      ],
+      "material": "red",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "post_2_m3": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.15,
+        1.59,
+        0.42
+      ],
+      "pivot": [
+        5.2714286,
+        0.79,
+        8.19
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -1.0,
+        0.0,
+        -4.371139e-8
+      ],
+      "material": "red",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "post_3_0": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.15,
+        1.59,
+        0.42
+      ],
+      "pivot": [
+        -6.19,
+        0.79,
+        -1.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.70710677,
+        0.0,
+        -0.70710677
+      ],
+      "material": "red",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "post_3_1": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.15,
+        1.59,
+        0.42
+      ],
+      "pivot": [
+        -6.19,
+        0.79,
+        -3.6428568
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.70710677,
+        0.0,
+        -0.70710677
+      ],
+      "material": "red",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "post_3_2": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.15,
+        1.59,
+        0.42
+      ],
+      "pivot": [
+        -6.19,
+        0.79,
+        -6.2857137
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.70710677,
+        0.0,
+        -0.70710677
+      ],
+      "material": "red",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "post_3_3": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.15,
+        1.59,
+        0.42
+      ],
+      "pivot": [
+        -6.19,
+        0.79,
+        -8.928571
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.70710677,
+        0.0,
+        -0.70710677
+      ],
+      "material": "red",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "post_3_m1": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.15,
+        1.59,
+        0.42
+      ],
+      "pivot": [
+        -6.19,
+        0.79,
+        1.6428568
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.70710677,
+        0.0,
+        -0.70710677
+      ],
+      "material": "red",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "post_3_m2": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.15,
+        1.59,
+        0.42
+      ],
+      "pivot": [
+        -6.19,
+        0.79,
+        4.2857137
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.70710677,
+        0.0,
+        -0.70710677
+      ],
+      "material": "red",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "post_3_m3": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.15,
+        1.59,
+        0.42
+      ],
+      "pivot": [
+        -6.19,
+        0.79,
+        6.9285707
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        -0.70710677,
+        0.0,
+        -0.70710677
+      ],
+      "material": "red",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "right": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        1.75,
+        0.32,
+        1.24
+      ],
+      "pivot": [
+        4.81,
+        5.59,
+        -12.25
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.08489768,
+        0.9963897
+      ],
+      "material": "tile",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "roof": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        8.0,
+        0.32,
+        1.24
+      ],
+      "pivot": [
+        0.0,
+        5.45,
+        -12.25
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "tile",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "rope": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        5.0,
+        0.07,
+        0.08
+      ],
+      "pivot": [
+        0.0,
+        3.31,
+        -12.25
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "gold",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "temple_columns": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.55,
+        5.5,
+        0.55
+      ],
+      "pivot": [
+        -2.5,
+        2.75,
+        -12.25
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "red",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": {
+        "kind": "linear",
+        "count": 2,
+        "step": [
+          5.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "tree_0_b0": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.42,
+        2.744959,
+        0.42
+      ],
+      "pivot": [
+        -6.66,
+        1.35,
+        -5.94
+      ],
+      "offset": null,
+      "rotation": [
+        0.021948284,
+        0.0,
+        -0.08779322,
+        0.9958969
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_0_b1": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.21,
+        2.7033315,
+        0.21
+      ],
+      "pivot": [
+        -7.59,
+        3.3000002,
+        -5.85
+      ],
+      "offset": null,
+      "rotation": [
+        0.06432266,
+        -0.0,
+        0.50171643,
+        0.86263734
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_0_b2": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.25,
+        2.1649282,
+        0.25
+      ],
+      "pivot": [
+        -5.58,
+        3.0360003,
+        -6.144
+      ],
+      "offset": null,
+      "rotation": [
+        -0.07465702,
+        0.0,
+        -0.44794214,
+        0.89094
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_0_b3": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.32,
+        2.4828408,
+        0.32
+      ],
+      "pivot": [
+        -6.87,
+        3.6720002,
+        -6.336
+      ],
+      "offset": null,
+      "rotation": [
+        -0.13783367,
+        0.0,
+        0.13044976,
+        0.98182726
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_0_c0": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -9.036,
+        3.984,
+        -5.736
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        -0.07991469,
+        0.99680173
+      ],
+      "material": "pine",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_0_c1": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -4.8599997,
+        3.624,
+        -6.42
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        -0.014999438,
+        0.9998875
+      ],
+      "material": "pine",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_0_c2": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -6.264,
+        4.1400003,
+        -5.256
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.049979165,
+        0.99875027
+      ],
+      "material": "pine",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_0_c3": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -5.184,
+        4.3560004,
+        -6.66
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        -0.07991469,
+        0.99680173
+      ],
+      "material": "jade",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_0_c4": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -7.512,
+        4.7520003,
+        -6.66
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        -0.014999438,
+        0.9998875
+      ],
+      "material": "jade",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_0_c5": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -8.952,
+        4.4880004,
+        -5.484
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.049979165,
+        0.99875027
+      ],
+      "material": "jade",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_0_c6": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -7.668,
+        5.2560005,
+        -6.3
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        -0.07991469,
+        0.99680173
+      ],
+      "material": "leaf",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_0_c7": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -6.0360003,
+        4.9560003,
+        -6.996
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        -0.014999438,
+        0.9998875
+      ],
+      "material": "leaf",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_0_c8": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -6.1800003,
+        4.6920004,
+        -4.512
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.049979165,
+        0.99875027
+      ],
+      "material": "jade",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_1_b0": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.42,
+        3.088079,
+        0.42
+      ],
+      "pivot": [
+        7.271903,
+        1.5187501,
+        -3.8188732
+      ],
+      "offset": null,
+      "rotation": [
+        -0.07116885,
+        0.0,
+        -0.05589604,
+        0.99589694
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_1_b1": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.21,
+        3.0412476,
+        0.21
+      ],
+      "pivot": [
+        6.9369407,
+        3.7125006,
+        -2.8225348
+      ],
+      "offset": null,
+      "rotation": [
+        0.48422366,
+        -0.0,
+        0.14623348,
+        0.8626373
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_1_b2": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.25,
+        2.4355438,
+        0.25
+      ],
+      "pivot": [
+        7.558736,
+        3.4155004,
+        -5.0216293
+      ],
+      "offset": null,
+      "rotation": [
+        -0.4393618,
+        0.0,
+        -0.11483446,
+        0.8909401
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_1_b3": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.32,
+        2.7931957,
+        0.32
+      ],
+      "pivot": [
+        6.7687616,
+        4.1310005,
+        -3.785214
+      ],
+      "offset": null,
+      "rotation": [
+        0.062766455,
+        -0.0,
+        0.17909676,
+        0.98182726
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_1_c0": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        6.3894954,
+        4.4820004,
+        -1.2853074
+      ],
+      "offset": null,
+      "rotation": [
+        -0.043460388,
+        0.5420955,
+        -0.06706379,
+        0.8365084
+      ],
+      "material": "wine",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_1_c1": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        7.606198,
+        4.077,
+        -5.8878036
+      ],
+      "offset": null,
+      "rotation": [
+        -0.008157217,
+        0.54377365,
+        -0.012587413,
+        0.8390979
+      ],
+      "material": "wine",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_1_c2": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        8.156256,
+        4.6575003,
+        -3.9111786
+      ],
+      "offset": null,
+      "rotation": [
+        0.027180409,
+        0.54315513,
+        0.04194213,
+        0.8381436
+      ],
+      "material": "wine",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_1_c3": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        7.210858,
+        4.900501,
+        -5.665393
+      ],
+      "offset": null,
+      "rotation": [
+        -0.043460388,
+        0.5420955,
+        -0.06706379,
+        0.8365084
+      ],
+      "material": "coral",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_1_c4": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        6.141029,
+        5.3460007,
+        -3.2748637
+      ],
+      "offset": null,
+      "rotation": [
+        -0.008157217,
+        0.54377365,
+        -0.012587413,
+        0.8390979
+      ],
+      "material": "coral",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_1_c5": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        6.6868663,
+        5.0490003,
+        -1.2557571
+      ],
+      "offset": null,
+      "rotation": [
+        0.027180409,
+        0.54315513,
+        0.04194213,
+        0.8381436
+      ],
+      "material": "coral",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_1_c6": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        6.4390087,
+        5.913,
+        -2.9492364
+      ],
+      "offset": null,
+      "rotation": [
+        -0.043460388,
+        0.5420955,
+        -0.06706379,
+        0.8365084
+      ],
+      "material": "sakura",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_1_c7": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        6.4742975,
+        5.5755005,
+        -4.9449167
+      ],
+      "offset": null,
+      "rotation": [
+        -0.008157217,
+        0.54377365,
+        -0.012587413,
+        0.8390979
+      ],
+      "material": "sakura",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_1_c8": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        8.958841,
+        5.2785006,
+        -3.6555307
+      ],
+      "offset": null,
+      "rotation": [
+        0.027180409,
+        0.54315513,
+        0.04194213,
+        0.8381436
+      ],
+      "material": "coral",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_2_b0": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.42,
+        3.019455,
+        0.42
+      ],
+      "pivot": [
+        -4.7266803,
+        1.485,
+        -12.04084
+      ],
+      "offset": null,
+      "rotation": [
+        -0.080091506,
+        0.0,
+        0.042127572,
+        0.9958969
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_2_b1": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.21,
+        2.9736645,
+        0.21
+      ],
+      "pivot": [
+        -3.971255,
+        3.6300006,
+        -11.343945
+      ],
+      "offset": null,
+      "rotation": [
+        0.331276,
+        0.0,
+        -0.38224733,
+        0.86263734
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_2_b2": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.25,
+        2.3814213,
+        0.25
+      ],
+      "pivot": [
+        -5.6855526,
+        3.3396006,
+        -12.7772255
+      ],
+      "offset": null,
+      "rotation": [
+        -0.28429058,
+        0.0,
+        0.35412508,
+        0.8909401
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_2_b3": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.32,
+        2.7311246,
+        0.32
+      ],
+      "pivot": [
+        -4.8975997,
+        4.0392003,
+        -11.578352
+      ],
+      "offset": null,
+      "rotation": [
+        0.18911238,
+        -0.0,
+        0.015867705,
+        0.98182726
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_2_c0": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -2.817965,
+        4.3824,
+        -10.241378
+      ],
+      "offset": null,
+      "rotation": [
+        -0.07294325,
+        0.9098447,
+        -0.03264415,
+        0.40718102
+      ],
+      "material": "wine",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_2_c1": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -6.439639,
+        3.9864008,
+        -13.165544
+      ],
+      "offset": null,
+      "rotation": [
+        -0.013690947,
+        0.9126613,
+        -0.0061270823,
+        0.4084415
+      ],
+      "material": "wine",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_2_c2": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -4.4558415,
+        4.5540004,
+        -12.866976
+      ],
+      "offset": null,
+      "rotation": [
+        0.04561918,
+        0.91162324,
+        0.020415863,
+        0.40797696
+      ],
+      "material": "wine",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_2_c3": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -6.3990445,
+        4.7916007,
+        -12.723877
+      ],
+      "offset": null,
+      "rotation": [
+        -0.07294325,
+        0.9098447,
+        -0.03264415,
+        0.40718102
+      ],
+      "material": "coral",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_2_c4": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -4.692845,
+        5.2272005,
+        -10.814275
+      ],
+      "offset": null,
+      "rotation": [
+        -0.013690947,
+        0.9126613,
+        -0.0061270823,
+        0.4084415
+      ],
+      "material": "coral",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_2_c5": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -2.6728191,
+        4.9368005,
+        -10.494972
+      ],
+      "offset": null,
+      "rotation": [
+        0.04561918,
+        0.91162324,
+        0.020415863,
+        0.40797696
+      ],
+      "material": "coral",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_2_c6": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -4.2832127,
+        5.7816005,
+        -10.950157
+      ],
+      "offset": null,
+      "rotation": [
+        -0.07294325,
+        0.9098447,
+        -0.03264415,
+        0.40718102
+      ],
+      "material": "sakura",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_2_c7": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -6.0502234,
+        5.4516006,
+        -11.778747
+      ],
+      "offset": null,
+      "rotation": [
+        -0.013690947,
+        0.9126613,
+        -0.0061270823,
+        0.4084415
+      ],
+      "material": "sakura",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_2_c8": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -3.9071202,
+        5.1612005,
+        -13.481159
+      ],
+      "offset": null,
+      "rotation": [
+        0.04561918,
+        0.91162324,
+        0.020415863,
+        0.40797696
+      ],
+      "material": "coral",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_3_b0": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.42,
+        2.2874656,
+        0.42
+      ],
+      "pivot": [
+        4.1942596,
+        1.1249999,
+        -11.586933
+      ],
+      "offset": null,
+      "rotation": [
+        0.0057360786,
+        -0.0,
+        0.0903132,
+        0.9958969
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_3_b1": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.21,
+        2.252776,
+        0.21
+      ],
+      "pivot": [
+        4.909928,
+        2.7499995,
+        -11.893639
+      ],
+      "offset": null,
+      "rotation": [
+        -0.21357933,
+        0.0,
+        -0.45852005,
+        0.8626374
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_3_b2": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.25,
+        1.8041061,
+        0.25
+      ],
+      "pivot": [
+        3.388325,
+        2.53,
+        -11.151767
+      ],
+      "offset": null,
+      "rotation": [
+        0.20710333,
+        -0.0,
+        0.40414587,
+        0.89094007
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_3_b3": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.32,
+        2.0690343,
+        0.32
+      ],
+      "pivot": [
+        4.461171,
+        3.06,
+        -11.325623
+      ],
+      "offset": null,
+      "rotation": [
+        0.09173362,
+        0.0,
+        -0.16613306,
+        0.98182726
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_3_c0": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        6.0292373,
+        3.3200002,
+        -12.349924
+      ],
+      "offset": null,
+      "rotation": [
+        -0.07896643,
+        0.98497385,
+        0.012274351,
+        -0.15310195
+      ],
+      "material": "pine",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_3_c1": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        2.8864484,
+        3.02,
+        -10.750494
+      ],
+      "offset": null,
+      "rotation": [
+        -0.014821457,
+        0.988023,
+        0.0023038115,
+        -0.15357591
+      ],
+      "material": "pine",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_3_c2": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        3.706811,
+        3.4499998,
+        -12.029871
+      ],
+      "offset": null,
+      "rotation": [
+        0.04938612,
+        0.98689926,
+        -0.007676459,
+        -0.15340123
+      ],
+      "material": "pine",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_3_c3": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        3.2044177,
+        3.63,
+        -10.641886
+      ],
+      "offset": null,
+      "rotation": [
+        -0.07896643,
+        0.98497385,
+        0.012274351,
+        -0.15310195
+      ],
+      "material": "jade",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_3_c4": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        5.052885,
+        3.9599998,
+        -11.230757
+      ],
+      "offset": null,
+      "rotation": [
+        -0.014821457,
+        0.988023,
+        0.0023038115,
+        -0.15357591
+      ],
+      "material": "jade",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_3_c5": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        5.8987966,
+        3.74,
+        -12.528768
+      ],
+      "offset": null,
+      "rotation": [
+        0.04938612,
+        0.98689926,
+        -0.007676459,
+        -0.15340123
+      ],
+      "material": "jade",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_3_c6": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        5.085689,
+        4.38,
+        -11.556063
+      ],
+      "offset": null,
+      "rotation": [
+        -0.07896643,
+        0.98497385,
+        0.012274351,
+        -0.15310195
+      ],
+      "material": "leaf",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_3_c7": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        3.9659102,
+        4.13,
+        -10.590611
+      ],
+      "offset": null,
+      "rotation": [
+        -0.014821457,
+        0.988023,
+        0.0023038115,
+        -0.15357591
+      ],
+      "material": "leaf",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_3_c8": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        3.451918,
+        3.9099996,
+        -12.59937
+      ],
+      "offset": null,
+      "rotation": [
+        0.04938612,
+        0.98689926,
+        -0.007676459,
+        -0.15340123
+      ],
+      "material": "jade",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_4_b0": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.42,
+        2.2874658,
+        0.42
+      ],
+      "pivot": [
+        -7.0221148,
+        1.125,
+        2.5931306
+      ],
+      "offset": null,
+      "rotation": [
+        0.084777795,
+        -0.0,
+        0.031656124,
+        0.9958969
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_4_b1": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.21,
+        2.2527761,
+        0.21
+      ],
+      "pivot": [
+        -7.0097237,
+        2.75,
+        1.8146087
+      ],
+      "offset": null,
+      "rotation": [
+        -0.505765,
+        0.0,
+        0.0076481,
+        0.86263734
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_4_b2": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.25,
+        1.8041065,
+        0.25
+      ],
+      "pivot": [
+        -6.9541245,
+        2.53,
+        3.5065186
+      ],
+      "offset": null,
+      "rotation": [
+        0.45348898,
+        0.0,
+        -0.023948047,
+        0.89094
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_4_b3": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.32,
+        2.0690336,
+        0.32
+      ],
+      "pivot": [
+        -6.67457,
+        3.06,
+        2.456245
+      ],
+      "offset": null,
+      "rotation": [
+        -0.11416833,
+        0.0,
+        -0.15159436,
+        0.98182726
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_4_c0": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -6.9689803,
+        3.32,
+        0.60655665
+      ],
+      "offset": null,
+      "rotation": [
+        -0.059592802,
+        0.7433203,
+        0.05324524,
+        -0.66414505
+      ],
+      "material": "wine",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_4_c1": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -6.7928677,
+        3.0200002,
+        4.128528
+      ],
+      "offset": null,
+      "rotation": [
+        -0.01118516,
+        0.7456214,
+        0.0099937655,
+        -0.66620106
+      ],
+      "material": "wine",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_4_c2": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -7.6255293,
+        3.45,
+        2.8571217
+      ],
+      "offset": null,
+      "rotation": [
+        0.037269726,
+        0.7447733,
+        -0.033299915,
+        -0.6654433
+      ],
+      "material": "wine",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_4_c3": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -6.563848,
+        3.63,
+        3.882662
+      ],
+      "offset": null,
+      "rotation": [
+        -0.059592802,
+        0.7433203,
+        0.05324524,
+        -0.66414505
+      ],
+      "material": "coral",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_4_c4": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -6.346272,
+        3.9600005,
+        1.9549016
+      ],
+      "offset": null,
+      "rotation": [
+        -0.01118516,
+        0.7456214,
+        0.0099937655,
+        -0.66620106
+      ],
+      "material": "coral",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_4_c5": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -7.185506,
+        3.7399998,
+        0.65256286
+      ],
+      "offset": null,
+      "rotation": [
+        0.037269726,
+        0.7447733,
+        -0.033299915,
+        -0.6654433
+      ],
+      "material": "coral",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_4_c6": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -6.6297994,
+        4.38,
+        1.792076
+      ],
+      "offset": null,
+      "rotation": [
+        -0.059592802,
+        0.7433203,
+        0.05324524,
+        -0.66414505
+      ],
+      "material": "sakura",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_4_c7": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -6.205986,
+        4.13,
+        3.2085443
+      ],
+      "offset": null,
+      "rotation": [
+        -0.01118516,
+        0.7456214,
+        0.0099937655,
+        -0.66620106
+      ],
+      "material": "sakura",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_4_c8": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -8.249468,
+        3.9100003,
+        2.8571455
+      ],
+      "offset": null,
+      "rotation": [
+        0.037269726,
+        0.7447733,
+        -0.033299915,
+        -0.6654433
+      ],
+      "material": "coral",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_5_b0": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.42,
+        2.7449594,
+        0.42
+      ],
+      "pivot": [
+        7.4261894,
+        1.3500001,
+        4.2736588
+      ],
+      "offset": null,
+      "rotation": [
+        0.0635252,
+        0.0,
+        -0.06445099,
+        0.9958969
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_5_b1": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.21,
+        2.7033317,
+        0.21
+      ],
+      "pivot": [
+        6.5795355,
+        3.3000002,
+        3.8784664
+      ],
+      "offset": null,
+      "rotation": [
+        -0.19961785,
+        0.0,
+        0.46476832,
+        0.8626374
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_5_b2": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.25,
+        2.1649282,
+        0.25
+      ],
+      "pivot": [
+        8.459967,
+        3.0360003,
+        4.6469164
+      ],
+      "offset": null,
+      "rotation": [
+        0.1633855,
+        0.0,
+        -0.4237109,
+        0.8909401
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_5_b3": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.32,
+        2.482841,
+        0.32
+      ],
+      "pivot": [
+        7.4466176,
+        3.6720004,
+        3.8258877
+      ],
+      "offset": null,
+      "rotation": [
+        -0.18500622,
+        0.0,
+        0.042284336,
+        0.98182726
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_5_c0": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        5.276307,
+        3.9840004,
+        3.2416706
+      ],
+      "offset": null,
+      "rotation": [
+        -0.021053206,
+        0.26260343,
+        0.077091634,
+        -0.9615889
+      ],
+      "material": "wine",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_5_c1": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        9.22031,
+        3.6240003,
+        4.7751884
+      ],
+      "offset": null,
+      "rotation": [
+        -0.003951542,
+        0.26341638,
+        0.0144695705,
+        -0.9645657
+      ],
+      "material": "wine",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_5_c2": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        7.4195585,
+        4.1400003,
+        5.0639925
+      ],
+      "offset": null,
+      "rotation": [
+        0.013166811,
+        0.26311678,
+        -0.04821361,
+        -0.9634686
+      ],
+      "material": "wine",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_5_c3": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        9.063271,
+        4.3560004,
+        4.4038196
+      ],
+      "offset": null,
+      "rotation": [
+        -0.021053206,
+        0.26260343,
+        0.077091634,
+        -0.9615889
+      ],
+      "material": "coral",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_5_c4": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        7.0584145,
+        4.7520003,
+        3.220546
+      ],
+      "offset": null,
+      "rotation": [
+        -0.003951542,
+        0.26341638,
+        0.0144695705,
+        -0.9645657
+      ],
+      "material": "coral",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_5_c5": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        5.220561,
+        4.4880004,
+        3.5013864
+      ],
+      "offset": null,
+      "rotation": [
+        0.013166811,
+        0.26311678,
+        -0.04821361,
+        -0.9634686
+      ],
+      "material": "coral",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_5_c6": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        6.741088,
+        5.256001,
+        3.451284
+      ],
+      "offset": null,
+      "rotation": [
+        -0.021053206,
+        0.26260343,
+        0.077091634,
+        -0.9615889
+      ],
+      "material": "sakura",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_5_c7": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        8.500317,
+        4.956001,
+        3.6814053
+      ],
+      "offset": null,
+      "rotation": [
+        -0.003951542,
+        0.26341638,
+        0.0144695705,
+        -0.9645657
+      ],
+      "material": "sakura",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_5_c8": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        7.1137395,
+        4.6920004,
+        5.7474155
+      ],
+      "offset": null,
+      "rotation": [
+        0.013166811,
+        0.26311678,
+        -0.04821361,
+        -0.9634686
+      ],
+      "material": "coral",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_6_b0": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.42,
+        2.744959,
+        0.42
+      ],
+      "pivot": [
+        -2.0695195,
+        1.35,
+        9.610118
+      ],
+      "offset": null,
+      "rotation": [
+        -0.032879256,
+        0.0,
+        -0.08431092,
+        0.9958969
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_6_b1": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.21,
+        2.7033312,
+        0.21
+      ],
+      "pivot": [
+        -2.7760844,
+        3.3000002,
+        10.221481
+      ],
+      "offset": null,
+      "rotation": [
+        0.34268215,
+        -0.0,
+        0.37205613,
+        0.86263746
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_6_b2": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.25,
+        2.1649277,
+        0.25
+      ],
+      "pivot": [
+        -1.3065377,
+        3.0360003,
+        8.818995
+      ],
+      "offset": null,
+      "rotation": [
+        -0.320007,
+        0.0,
+        -0.32221314,
+        0.8909401
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_6_b3": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.32,
+        2.4828408,
+        0.32
+      ],
+      "pivot": [
+        -2.469884,
+        3.6720002,
+        9.408564
+      ],
+      "offset": null,
+      "rotation": [
+        -0.03697711,
+        0.0,
+        0.18613958,
+        0.98182726
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_6_c0": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -3.8896813,
+        3.984,
+        11.150898
+      ],
+      "offset": null,
+      "rotation": [
+        0.02425741,
+        -0.30257052,
+        0.076144174,
+        -0.9497709
+      ],
+      "material": "pine",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_6_c1": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -0.8788649,
+        3.624,
+        8.177379
+      ],
+      "offset": null,
+      "rotation": [
+        0.004552949,
+        -0.30350718,
+        0.014291739,
+        -0.9527111
+      ],
+      "material": "pine",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_6_c2": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -1.3508396,
+        4.1400003,
+        9.939012
+      ],
+      "offset": null,
+      "rotation": [
+        -0.015170743,
+        -0.30316198,
+        -0.04762106,
+        -0.9516275
+      ],
+      "material": "pine",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_6_c3": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -1.2819853,
+        4.3560004,
+        8.169019
+      ],
+      "offset": null,
+      "rotation": [
+        0.02425741,
+        -0.30257052,
+        0.076144174,
+        -0.9497709
+      ],
+      "material": "jade",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_6_c4": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -3.180994,
+        4.7520003,
+        9.515626
+      ],
+      "offset": null,
+      "rotation": [
+        0.004552949,
+        -0.30350718,
+        0.014291739,
+        -0.9527111
+      ],
+      "material": "jade",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_6_c5": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -3.6753936,
+        4.4880004,
+        11.307872
+      ],
+      "offset": null,
+      "rotation": [
+        -0.015170743,
+        -0.30316198,
+        -0.04762106,
+        -0.9516275
+      ],
+      "material": "jade",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_6_c6": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -3.100009,
+        5.2560005,
+        9.899524
+      ],
+      "offset": null,
+      "rotation": [
+        0.02425741,
+        -0.30257052,
+        0.076144174,
+        -0.9497709
+      ],
+      "material": "leaf",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_6_c7": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -2.171339,
+        4.9560003,
+        8.387766
+      ],
+      "offset": null,
+      "rotation": [
+        0.004552949,
+        -0.30350718,
+        0.014291739,
+        -0.9527111
+      ],
+      "material": "leaf",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_6_c8": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        -0.8519597,
+        4.6920004,
+        10.497323
+      ],
+      "offset": null,
+      "rotation": [
+        -0.015170743,
+        -0.30316198,
+        -0.04762106,
+        -0.9516275
+      ],
+      "material": "jade",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_7_b0": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.42,
+        2.6305857,
+        0.42
+      ],
+      "pivot": [
+        5.411603,
+        1.2937499,
+        9.363206
+      ],
+      "offset": null,
+      "rotation": [
+        -0.09038675,
+        0.0,
+        -0.0044288402,
+        0.9958969
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_7_b1": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.21,
+        2.5906923,
+        0.21
+      ],
+      "pivot": [
+        5.669786,
+        3.1625,
+        10.22059
+      ],
+      "offset": null,
+      "rotation": [
+        0.47958067,
+        0.0,
+        -0.16080807,
+        0.8626374
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_7_b2": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.25,
+        2.0747225,
+        0.25
+      ],
+      "pivot": [
+        5.0182643,
+        2.9095,
+        8.386104
+      ],
+      "offset": null,
+      "rotation": [
+        -0.4248233,
+        0.0,
+        0.16047102,
+        0.89094
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_7_b3": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.32,
+        2.3793886,
+        0.32
+      ],
+      "pivot": [
+        5.078567,
+        3.5189996,
+        9.634516
+      ],
+      "offset": null,
+      "rotation": [
+        0.1547969,
+        -0.0,
+        0.10978703,
+        0.98182726
+      ],
+      "material": "bark",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_7_c0": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        6.0468407,
+        3.8179996,
+        11.558524
+      ],
+      "offset": null,
+      "rotation": [
+        0.0617665,
+        -0.7704335,
+        0.050707564,
+        -0.6324918
+      ],
+      "material": "wine",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_7_c1": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        4.624441,
+        3.4729996,
+        7.7608323
+      ],
+      "offset": null,
+      "rotation": [
+        0.011593148,
+        -0.77281857,
+        0.009517461,
+        -0.63444984
+      ],
+      "material": "wine",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_7_c2": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        5.980636,
+        3.9675002,
+        8.863304
+      ],
+      "offset": null,
+      "rotation": [
+        -0.03862917,
+        -0.7719395,
+        -0.031712838,
+        -0.6337282
+      ],
+      "material": "wine",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_7_c3": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        4.4593205,
+        4.1745005,
+        8.110182
+      ],
+      "offset": null,
+      "rotation": [
+        0.0617665,
+        -0.7704335,
+        0.050707564,
+        -0.6324918
+      ],
+      "material": "coral",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_7_c4": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        4.8938427,
+        4.554,
+        10.298458
+      ],
+      "offset": null,
+      "rotation": [
+        0.011593148,
+        -0.77281857,
+        0.009517461,
+        -0.63444984
+      ],
+      "material": "coral",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_7_c5": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        6.268037,
+        4.301,
+        11.432529
+      ],
+      "offset": null,
+      "rotation": [
+        -0.03862917,
+        -0.7719395,
+        -0.031712838,
+        -0.6337282
+      ],
+      "material": "coral",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_7_c6": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        5.2613535,
+        5.037,
+        10.377901
+      ],
+      "offset": null,
+      "rotation": [
+        0.0617665,
+        -0.7704335,
+        0.050707564,
+        -0.6324918
+      ],
+      "material": "sakura",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_7_c7": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        4.302513,
+        4.7495,
+        8.973761
+      ],
+      "offset": null,
+      "rotation": [
+        0.011593148,
+        -0.77281857,
+        0.009517461,
+        -0.63444984
+      ],
+      "material": "sakura",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tree_7_c8": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.8,
+        1.35,
+        2.55
+      ],
+      "pivot": [
+        6.664304,
+        4.4965,
+        8.645478
+      ],
+      "offset": null,
+      "rotation": [
+        -0.03862917,
+        -0.7719395,
+        -0.031712838,
+        -0.6337282
+      ],
+      "material": "coral",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    }
+  }
+}

@@ -1,0 +1,637 @@
+{
+  "asset_instances": {
+    "arandela": 8,
+    "canteiro": 8,
+    "floor": 1,
+    "garden": 1,
+    "lanterna_de_seda": 3,
+    "loto": 3,
+    "petalas": 2,
+    "poente": 1,
+    "portico": 1,
+    "ronin": 1,
+    "tampa": 3
+  },
+  "complete": {
+    "assertions": [
+      {
+        "actual": true,
+        "entity": "ground",
+        "equals": true,
+        "first_contact": {
+          "name": "ground/surface",
+          "position": [
+            -0.03538546338677406,
+            0.0,
+            2.9646191596984863
+          ],
+          "tick": 1
+        },
+        "from_tick": 1,
+        "kind": "contact_seen",
+        "ok": true,
+        "to_tick": 356
+      },
+      {
+        "actual": false,
+        "entity": "boundary",
+        "equals": false,
+        "from_tick": 1,
+        "kind": "contact_seen",
+        "ok": true,
+        "to_tick": 356
+      },
+      {
+        "actual": 3,
+        "equals": 3,
+        "from_tick": 356,
+        "kind": "item_at_end",
+        "name": "lanterna",
+        "ok": true,
+        "to_tick": 356
+      },
+      {
+        "actual": 3,
+        "equals": 3,
+        "from_tick": 1,
+        "kind": "event_count",
+        "name": "lanterna_recolhida",
+        "ok": true,
+        "to_tick": 356
+      },
+      {
+        "actual": true,
+        "equals": true,
+        "from_tick": 356,
+        "kind": "custom_flag_at_end",
+        "name": "luz_flor",
+        "ok": true,
+        "to_tick": 356
+      },
+      {
+        "actual": true,
+        "equals": true,
+        "from_tick": 356,
+        "kind": "custom_flag_at_end",
+        "name": "luz_mare",
+        "ok": true,
+        "to_tick": 356
+      },
+      {
+        "actual": true,
+        "equals": true,
+        "from_tick": 356,
+        "kind": "custom_flag_at_end",
+        "name": "luz_lua",
+        "ok": true,
+        "to_tick": 356
+      },
+      {
+        "actual": 1,
+        "equals": 1,
+        "from_tick": 68,
+        "kind": "event_count",
+        "name": "lanterna_recolhida",
+        "ok": true,
+        "to_tick": 68
+      },
+      {
+        "actual": 1,
+        "equals": 1,
+        "from_tick": 211,
+        "kind": "event_count",
+        "name": "lanterna_recolhida",
+        "ok": true,
+        "to_tick": 211
+      },
+      {
+        "actual": 1,
+        "equals": 1,
+        "from_tick": 329,
+        "kind": "event_count",
+        "name": "lanterna_recolhida",
+        "ok": true,
+        "to_tick": 329
+      },
+      {
+        "actual": 0,
+        "equals": 0,
+        "from_tick": 1,
+        "kind": "event_count",
+        "name": "sem_luz",
+        "ok": true,
+        "to_tick": 356
+      },
+      {
+        "actual": false,
+        "equals": false,
+        "from_tick": 67,
+        "kind": "flag_at_tick",
+        "name": "victory",
+        "ok": true,
+        "tick": 67,
+        "to_tick": 67
+      },
+      {
+        "actual": false,
+        "equals": false,
+        "from_tick": 210,
+        "kind": "flag_at_tick",
+        "name": "victory",
+        "ok": true,
+        "tick": 210,
+        "to_tick": 210
+      },
+      {
+        "actual": false,
+        "equals": false,
+        "from_tick": 328,
+        "kind": "flag_at_tick",
+        "name": "victory",
+        "ok": true,
+        "tick": 328,
+        "to_tick": 328
+      },
+      {
+        "actual": 0,
+        "equals": 0,
+        "from_tick": 1,
+        "kind": "event_count",
+        "name": "victory",
+        "ok": true,
+        "to_tick": 328
+      },
+      {
+        "actual": 1,
+        "equals": 1,
+        "from_tick": 329,
+        "kind": "event_count",
+        "name": "victory",
+        "ok": true,
+        "to_tick": 329
+      },
+      {
+        "actual": 1,
+        "equals": 1,
+        "from_tick": 1,
+        "kind": "event_count",
+        "name": "victory",
+        "ok": true,
+        "to_tick": 356
+      },
+      {
+        "actual": true,
+        "equals": true,
+        "from_tick": 356,
+        "kind": "flag_at_end",
+        "name": "victory",
+        "ok": true,
+        "to_tick": 356
+      }
+    ],
+    "code": "OK",
+    "events": [
+      {
+        "events": [
+          "lanterna_recolhida"
+        ],
+        "position": [
+          -2.085928201675415,
+          5.960464477539063e-8,
+          0.9138314127922058
+        ],
+        "tick": 68
+      },
+      {
+        "events": [
+          "lanterna_recolhida"
+        ],
+        "position": [
+          1.732517123222351,
+          0.0,
+          -2.904261589050293
+        ],
+        "tick": 211
+      },
+      {
+        "events": [
+          "lanterna_recolhida",
+          "victory"
+        ],
+        "position": [
+          -0.7783726453781128,
+          0.0,
+          -6.464229583740234
+        ],
+        "tick": 329
+      }
+    ],
+    "final": {
+      "clear_width_m": 0.0,
+      "clips": {},
+      "contacts": [
+        "ground/surface"
+      ],
+      "crossing": false,
+      "custom_flags": {
+        "luz_flor": true,
+        "luz_lua": true,
+        "luz_mare": true
+      },
+      "digest": "3b3ffb44c2de42866dc3716932f2c259b54839661e88e0664851a3515f26d5bb",
+      "event_data": {},
+      "events": [],
+      "flags": {
+        "chest_open": false,
+        "crossed": false,
+        "gate_open": false,
+        "key_taken": false,
+        "victory": true
+      },
+      "gate_ticks": 0,
+      "grounded": true,
+      "inventory": {
+        "key": 0,
+        "seal": 0
+      },
+      "items": {
+        "lanterna": 3
+      },
+      "lid_ticks": 0,
+      "locomotion": {
+        "cursor": 0,
+        "fade": 0
+      },
+      "objective": "3/3  |  O pórtico voltou a brilhar!",
+      "pitch": 0.0,
+      "position": [
+        -0.7783726453781128,
+        0.0,
+        -6.464229583740234
+      ],
+      "revision": "d087add656bbbceb9790e02c1cd8627612ca308bc5d797ed03e88af690097766",
+      "scene": "main",
+      "script_state": {
+        "aviso": "3/3  |  O pórtico voltou a brilhar!",
+        "mensagem_ate": 277
+      },
+      "target": null,
+      "tick": 356,
+      "vertical_velocity": 0.0,
+      "walking": false,
+      "yaw": 0.0
+    },
+    "input_hash": "43f8602f371fa64767915ffe21114acbb41b742d091d3f4b9563e6234b0a5243",
+    "measurements": {
+      "capsule_radius_m": 0.35,
+      "clear_width_m": 0.0,
+      "first_gate_contact": null,
+      "margin_per_side_m": 0.02,
+      "passage_blocked": false,
+      "required_width_m": 0.74
+    },
+    "ok": true,
+    "revision": "d087add656bbbceb9790e02c1cd8627612ca308bc5d797ed03e88af690097766",
+    "scenario": "complete_run",
+    "scene": "main",
+    "seed": 48291
+  },
+  "docs": {
+    "edited": "006c296bd910c7206cf78cc5ad836ab00294c5b64c98f4a981c6bb437df9ff07",
+    "focused": "south",
+    "gate": "rev_875d06722f7b5143f0d3200625af97b5fc26055e92f170d0b4e9e4e8049dd32c",
+    "ok": true,
+    "shrine": "469aa0663ab5f6d2780fb31948f91a688fa9b0b752de2f90ac8a1f5200ffb87e",
+    "template": "54e1e6eb7831c64dda78fbf4d42e4b34cce3f99dad99cf0c6a4c4977d77d59ff"
+  },
+  "independent": true,
+  "negative": {
+    "assertions": [
+      {
+        "actual": true,
+        "entity": "ground",
+        "equals": true,
+        "first_contact": {
+          "name": "ground/surface",
+          "position": [
+            -0.03538546338677406,
+            0.0,
+            2.9646191596984863
+          ],
+          "tick": 1
+        },
+        "from_tick": 1,
+        "kind": "contact_seen",
+        "ok": true,
+        "to_tick": 274
+      },
+      {
+        "actual": false,
+        "entity": "boundary",
+        "equals": false,
+        "from_tick": 1,
+        "kind": "contact_seen",
+        "ok": true,
+        "to_tick": 274
+      },
+      {
+        "actual": 2,
+        "equals": 2,
+        "from_tick": 274,
+        "kind": "item_at_end",
+        "name": "lanterna",
+        "ok": true,
+        "to_tick": 274
+      },
+      {
+        "actual": 2,
+        "equals": 2,
+        "from_tick": 1,
+        "kind": "event_count",
+        "name": "lanterna_recolhida",
+        "ok": true,
+        "to_tick": 274
+      },
+      {
+        "actual": true,
+        "equals": true,
+        "from_tick": 274,
+        "kind": "custom_flag_at_end",
+        "name": "luz_flor",
+        "ok": true,
+        "to_tick": 274
+      },
+      {
+        "actual": true,
+        "equals": true,
+        "from_tick": 274,
+        "kind": "custom_flag_at_end",
+        "name": "luz_mare",
+        "ok": true,
+        "to_tick": 274
+      },
+      {
+        "actual": false,
+        "equals": false,
+        "from_tick": 274,
+        "kind": "custom_flag_at_end",
+        "name": "luz_lua",
+        "ok": true,
+        "to_tick": 274
+      },
+      {
+        "actual": 3,
+        "equals": 3,
+        "from_tick": 1,
+        "kind": "event_count",
+        "name": "sem_luz",
+        "ok": true,
+        "to_tick": 274
+      },
+      {
+        "actual": 0,
+        "equals": 0,
+        "from_tick": 1,
+        "kind": "event_count",
+        "name": "lanterna_recolhida",
+        "ok": true,
+        "to_tick": 67
+      },
+      {
+        "actual": 1,
+        "equals": 1,
+        "from_tick": 68,
+        "kind": "event_count",
+        "name": "lanterna_recolhida",
+        "ok": true,
+        "to_tick": 68
+      },
+      {
+        "actual": 0,
+        "equals": 0,
+        "from_tick": 69,
+        "kind": "event_count",
+        "name": "lanterna_recolhida",
+        "ok": true,
+        "to_tick": 210
+      },
+      {
+        "actual": 1,
+        "equals": 1,
+        "from_tick": 211,
+        "kind": "event_count",
+        "name": "lanterna_recolhida",
+        "ok": true,
+        "to_tick": 211
+      },
+      {
+        "actual": 0,
+        "equals": 0,
+        "from_tick": 1,
+        "kind": "event_count",
+        "name": "victory",
+        "ok": true,
+        "to_tick": 274
+      },
+      {
+        "actual": false,
+        "equals": false,
+        "from_tick": 1,
+        "kind": "flag_throughout",
+        "name": "victory",
+        "ok": true,
+        "to_tick": 274
+      },
+      {
+        "actual": false,
+        "equals": false,
+        "from_tick": 274,
+        "kind": "flag_at_end",
+        "name": "victory",
+        "ok": true,
+        "to_tick": 274
+      }
+    ],
+    "code": "OK",
+    "events": [
+      {
+        "events": [
+          "sem_luz"
+        ],
+        "position": [
+          -0.07074080407619476,
+          0.0,
+          2.929248809814453
+        ],
+        "tick": 2
+      },
+      {
+        "events": [
+          "lanterna_recolhida"
+        ],
+        "position": [
+          -2.085928201675415,
+          5.960464477539063e-8,
+          0.9138314127922058
+        ],
+        "tick": 68
+      },
+      {
+        "events": [
+          "sem_luz"
+        ],
+        "position": [
+          -2.085928201675415,
+          5.960464477539063e-8,
+          0.9138314127922058
+        ],
+        "tick": 83
+      },
+      {
+        "events": [
+          "lanterna_recolhida"
+        ],
+        "position": [
+          1.732517123222351,
+          0.0,
+          -2.904261589050293
+        ],
+        "tick": 211
+      },
+      {
+        "events": [
+          "sem_luz"
+        ],
+        "position": [
+          1.732517123222351,
+          0.0,
+          -2.904261589050293
+        ],
+        "tick": 237
+      }
+    ],
+    "final": {
+      "clear_width_m": 0.0,
+      "clips": {},
+      "contacts": [
+        "ground/surface"
+      ],
+      "crossing": false,
+      "custom_flags": {
+        "luz_flor": true,
+        "luz_mare": true
+      },
+      "digest": "e34b5ac093211cca97a745fbe434cc969e311f5768333fa896f9fae0c4a647ad",
+      "event_data": {},
+      "events": [],
+      "flags": {
+        "chest_open": false,
+        "crossed": false,
+        "gate_open": false,
+        "key_taken": false,
+        "victory": false
+      },
+      "gate_ticks": 0,
+      "grounded": true,
+      "inventory": {
+        "key": 0,
+        "seal": 0
+      },
+      "items": {
+        "lanterna": 2
+      },
+      "lid_ticks": 0,
+      "locomotion": {
+        "cursor": 0,
+        "fade": 0
+      },
+      "objective": "2/3  |  Chegue mais perto da luz de Lua (6 m)",
+      "pitch": 0.0,
+      "position": [
+        1.732517123222351,
+        0.0,
+        -2.904261589050293
+      ],
+      "revision": "d087add656bbbceb9790e02c1cd8627612ca308bc5d797ed03e88af690097766",
+      "scene": "main",
+      "script_state": {
+        "aviso": "2/3  |  Chegue mais perto da luz de Lua (6 m)",
+        "mensagem_ate": 285
+      },
+      "target": null,
+      "tick": 274,
+      "vertical_velocity": 0.0,
+      "walking": false,
+      "yaw": 0.0
+    },
+    "input_hash": "a48283c4560e87e46d01e07488c794c5f3221093b7abdb88c9eae40e6aac624f",
+    "measurements": {
+      "capsule_radius_m": 0.35,
+      "clear_width_m": 0.0,
+      "first_gate_contact": null,
+      "margin_per_side_m": 0.02,
+      "passage_blocked": false,
+      "required_width_m": 0.74
+    },
+    "ok": true,
+    "revision": "d087add656bbbceb9790e02c1cd8627612ca308bc5d797ed03e88af690097766",
+    "scenario": "negative",
+    "scene": "main",
+    "seed": 48291
+  },
+  "ok": true,
+  "project": {
+    "assets": 11,
+    "migrated": [],
+    "project_id": "lanterns",
+    "revision": "145e0f20776151bcb4c32fefc88bc08fe99cb686e52a8f48e891235b398a9997",
+    "scene": "main",
+    "scenes": {
+      "main": {
+        "entities": 34,
+        "revision": "d087add656bbbceb9790e02c1cd8627612ca308bc5d797ed03e88af690097766"
+      }
+    },
+    "seed": 48291,
+    "tick_hz": 60
+  },
+  "rebuild": {
+    "batches": [
+      {
+        "id": "jardim02",
+        "operations": 19,
+        "revision": "79af9c5cf0598aa70d759a08f355fe2783c4a9a6806318ae21290274b7b3c694"
+      },
+      {
+        "id": "poente01",
+        "operations": 26,
+        "revision": "6028d746e884435c8a5929b3e15ccc92ed8d6dd4203a249d8c71441ef0220281"
+      },
+      {
+        "id": "poente02",
+        "operations": 1,
+        "revision": "f32487b68b71b73d554192a49009e075aef1a23b73272ac97bc2c94574b3ef35"
+      },
+      {
+        "id": "poente03",
+        "operations": 1,
+        "revision": "8ceadc75af0ae384a5d415c8dd3906c2c3b78d3c27741ef677d72d81abaf02a6"
+      }
+    ],
+    "content": "24db53f36bf03407217993f8cfba2e73ea4eb3e3b7e8408432ac77bfcf2d81c2",
+    "digest": "3b3ffb44c2de42866dc3716932f2c259b54839661e88e0664851a3515f26d5bb"
+  },
+  "record": {
+    "final": "3b3ffb44c2de42866dc3716932f2c259b54839661e88e0664851a3515f26d5bb",
+    "frames": "inputs.json",
+    "input_hash": "43f8602f371fa64767915ffe21114acbb41b742d091d3f4b9563e6234b0a5243",
+    "revision": "24db53f36bf03407217993f8cfba2e73ea4eb3e3b7e8408432ac77bfcf2d81c2",
+    "scenario": "complete_run",
+    "scene": "main",
+    "schema_version": 1,
+    "seed": 48291,
+    "ticks": 356
+  },
+  "stationary_win": false,
+  "walking_only_win": false
+}

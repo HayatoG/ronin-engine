@@ -1,0 +1,218 @@
+{
+  "buffers_blake3": {
+    "color": "b28a65955abfbc23f2df7b7e05add8f8b4699f81fddb945c30d465aa3330e6e6",
+    "depth": "1857e9d85812ea0844129cec3a73d0faf6a48018abbc8acef261dc8a9abab414",
+    "ids": "8552b836d980aa8fcf70ed4673381f786826a068d5dcbf6c7fc373f4b5e6dedf"
+  },
+  "camera": {
+    "eye": [
+      0.6916272640228271,
+      2.3600001335144043,
+      -2.9042296409606934
+    ],
+    "far_m": 100.0,
+    "near_m": 0.04500000178813934,
+    "orthographic": false,
+    "target": [
+      -0.018372654914855957,
+      1.0399999618530273,
+      -7.364229679107666
+    ],
+    "view_projection_columns": [
+      1.1389544010162354,
+      -0.09042967110872269,
+      -0.1509675234556198,
+      -0.15089960396289825,
+      0.0,
+      1.9679651260375977,
+      -0.2806720733642578,
+      -0.28054580092430115,
+      -0.18131333589553833,
+      -0.568051278591156,
+      -0.9483314156532288,
+      -0.9479047060012817,
+      -1.314307451248169,
+      -6.231605529785156,
+      -2.032392978668213,
+      -1.986478567123413
+    ]
+  },
+  "culled": 673,
+  "depth_encoding": "device_z_0_to_1_f32le",
+  "digest": "4dda346f022d21941e7e64231f7862815636d7091bd4f51974cf614b8466622d",
+  "entities": {
+    "10826623": "le_0",
+    "11185642": "player",
+    "12476926": "direita_2",
+    "13530697": "le_1",
+    "1388405": "direita_1",
+    "16424833": "loto_flor",
+    "2018116": "loto_mare",
+    "202701": "le_3",
+    "2422170": "esquerda_0",
+    "2764406": "esquerda_1",
+    "3580331": "le_2",
+    "3850144": "ld_2",
+    "4198768": "horizonte",
+    "4404850": "portico",
+    "4428905": "garden",
+    "4994489": "loto_lua",
+    "5198019": "norte_b",
+    "5747072": "folhas_e",
+    "5915404": "ld_1",
+    "6317997": "ld_0",
+    "6624699": "norte_a",
+    "8596496": "folhas_d",
+    "8639351": "esquerda_2",
+    "909837": "ground",
+    "9306462": "direita_0",
+    "9723199": "ld_3"
+  },
+  "height": 720,
+  "hud": {
+    "actions": [
+      "restart",
+      "quit"
+    ],
+    "children": [
+      {
+        "action": null,
+        "focused": false,
+        "id": "project",
+        "index": null,
+        "label": "A Vigília das Lanternas",
+        "rect": [
+          849.0,
+          238.0,
+          362.0,
+          30.0
+        ],
+        "role": "caption"
+      },
+      {
+        "action": null,
+        "focused": false,
+        "id": "title",
+        "index": null,
+        "label": "Vitória",
+        "rect": [
+          844.0,
+          271.0,
+          372.0,
+          64.0
+        ],
+        "role": "heading"
+      },
+      {
+        "action": null,
+        "focused": false,
+        "id": "objective",
+        "index": null,
+        "label": "3/3  |  O pórtico voltou a brilhar!",
+        "rect": [
+          845.0,
+          338.0,
+          370.0,
+          61.0
+        ],
+        "role": "objective"
+      },
+      {
+        "action": "restart",
+        "focused": true,
+        "id": "restart",
+        "index": 0,
+        "label": "Reiniciar",
+        "rect": [
+          864.0,
+          414.0,
+          332.0,
+          51.0
+        ],
+        "role": "button"
+      },
+      {
+        "action": "quit",
+        "focused": false,
+        "id": "quit",
+        "index": 1,
+        "label": "Sair",
+        "rect": [
+          864.0,
+          471.0,
+          332.0,
+          51.0
+        ],
+        "role": "button"
+      },
+      {
+        "action": null,
+        "focused": false,
+        "id": "navigation",
+        "index": null,
+        "label": "Setas para navegar · Enter para confirmar",
+        "rect": [
+          857.0,
+          624.0,
+          346.0,
+          32.0
+        ],
+        "role": "hint"
+      }
+    ],
+    "focus": 0,
+    "height": 720,
+    "id": "hud",
+    "origin": "top_left",
+    "rect_format": "xywh",
+    "role": "screen",
+    "scale": 1.0,
+    "schema_version": 1,
+    "screen": "victory",
+    "units": "pixels",
+    "width": 1280
+  },
+  "id_encoding": "rgb_le_u24_zero_is_background",
+  "origin": "top_left",
+  "pixels": {
+    "10826623": 9155,
+    "11185642": 27964,
+    "4198768": 102768,
+    "4404850": 150655,
+    "4428905": 227909,
+    "4994489": 10931,
+    "5198019": 3462,
+    "5747072": 566,
+    "6317997": 10,
+    "6624699": 5353,
+    "8596496": 1174,
+    "909837": 381653
+  },
+  "renderer": {
+    "allocations": 452,
+    "backend": "Metal",
+    "buffer_allocations": 442,
+    "buffer_reuses": 150,
+    "device": "Apple M4",
+    "device_lost": false,
+    "device_type": "IntegratedGpu",
+    "draw_calls": 394,
+    "driver": "",
+    "driver_info": "",
+    "estimated_bytes": 33092096,
+    "frames": 1,
+    "instances": 353,
+    "recoveries": 0,
+    "reuses": 1129,
+    "shadow_resolution": 2048,
+    "texture_allocations": 10,
+    "texture_reuses": 979,
+    "triangles": 13626
+  },
+  "revision": "d087add656bbbceb9790e02c1cd8627612ca308bc5d797ed03e88af690097766",
+  "scene": "main",
+  "schema_version": 1,
+  "shadows": true,
+  "tick": 347,
+  "width": 1280
+}

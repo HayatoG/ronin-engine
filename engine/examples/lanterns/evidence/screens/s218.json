@@ -1,0 +1,209 @@
+{
+  "buffers_blake3": {
+    "color": "37829b3f284130a992b373c26fb40d3213f66611f5f9fa99fc0df8101c4f33e1",
+    "depth": "577f03f99932785266ca5c1b0ba221f81cc88ef5a94ce38fc461b1930f52ddff",
+    "ids": "266fe8b070b0112cb48f599bbff789658d732cdbcd1afe4ec0cd9dfe71ea80dc"
+  },
+  "camera": {
+    "eye": [
+      3.202517032623291,
+      2.3600001335144043,
+      0.655738353729248
+    ],
+    "far_m": 100.0,
+    "near_m": 0.04500000178813934,
+    "orthographic": false,
+    "target": [
+      2.4925169944763184,
+      1.0399999618530273,
+      -3.8042616844177246
+    ],
+    "view_projection_columns": [
+      1.1389544010162354,
+      -0.09042969346046448,
+      -0.1509675532579422,
+      -0.15089963376522064,
+      0.0,
+      1.9679651260375977,
+      -0.2806720733642578,
+      -0.28054580092430115,
+      -0.18131336569786072,
+      -0.568051278591156,
+      -0.9483314156532288,
+      -0.9479047060012817,
+      -3.5286266803741455,
+      -3.982301950454712,
+      1.7226992845535278,
+      1.7669241428375244
+    ]
+  },
+  "culled": 507,
+  "depth_encoding": "device_z_0_to_1_f32le",
+  "digest": "88079c8b80f9589a9443961266ef46bf6f2725bf1c16005095d43acd1f4e319f",
+  "entities": {
+    "10826623": "le_0",
+    "11185642": "player",
+    "12476926": "direita_2",
+    "1253622": "selo_lua",
+    "13530697": "le_1",
+    "1388405": "direita_1",
+    "15674485": "lua",
+    "16424833": "loto_flor",
+    "2018116": "loto_mare",
+    "202701": "le_3",
+    "2422170": "esquerda_0",
+    "2764406": "esquerda_1",
+    "3580331": "le_2",
+    "3850144": "ld_2",
+    "4198768": "horizonte",
+    "4404850": "portico",
+    "4428905": "garden",
+    "4994489": "loto_lua",
+    "5198019": "norte_b",
+    "5747072": "folhas_e",
+    "5915404": "ld_1",
+    "6317997": "ld_0",
+    "6624699": "norte_a",
+    "8596496": "folhas_d",
+    "8639351": "esquerda_2",
+    "909837": "ground",
+    "9306462": "direita_0",
+    "9723199": "ld_3"
+  },
+  "height": 720,
+  "hud": {
+    "actions": [],
+    "children": [
+      {
+        "action": null,
+        "focused": false,
+        "id": "title",
+        "index": null,
+        "label": "A Vigília das Lanternas",
+        "rect": [
+          33.0,
+          26.0,
+          490.0,
+          28.0
+        ],
+        "role": "heading"
+      },
+      {
+        "action": null,
+        "focused": false,
+        "id": "objective",
+        "index": null,
+        "label": "2/3  |  Luz de Maré guardada. Medalhão aceso!",
+        "rect": [
+          33.0,
+          56.0,
+          490.0,
+          61.0
+        ],
+        "role": "objective"
+      },
+      {
+        "action": null,
+        "focused": false,
+        "id": "inventory",
+        "index": null,
+        "label": "lanterna × 2",
+        "rect": [
+          1040.0,
+          26.0,
+          208.0,
+          44.0
+        ],
+        "role": "inventory"
+      },
+      {
+        "action": null,
+        "focused": false,
+        "id": "move",
+        "index": null,
+        "label": "WASD   Mover",
+        "rect": [
+          32.0,
+          669.0,
+          160.0,
+          29.0
+        ],
+        "role": "hint"
+      },
+      {
+        "action": null,
+        "focused": false,
+        "id": "pause",
+        "index": null,
+        "label": "Esc   Pausar",
+        "rect": [
+          1116.0,
+          669.0,
+          132.0,
+          29.0
+        ],
+        "role": "hint"
+      }
+    ],
+    "focus": null,
+    "height": 720,
+    "id": "hud",
+    "origin": "top_left",
+    "rect_format": "xywh",
+    "role": "screen",
+    "scale": 1.0,
+    "schema_version": 1,
+    "screen": "playing",
+    "units": "pixels",
+    "width": 1280
+  },
+  "id_encoding": "rgb_le_u24_zero_is_background",
+  "origin": "top_left",
+  "pixels": {
+    "0": 69,
+    "10826623": 7024,
+    "11185642": 22701,
+    "1253622": 2116,
+    "15674485": 3594,
+    "2018116": 24205,
+    "4198768": 122193,
+    "4404850": 61349,
+    "4428905": 236758,
+    "4994489": 2784,
+    "5198019": 2945,
+    "5747072": 353,
+    "5915404": 42987,
+    "6317997": 10873,
+    "6624699": 2478,
+    "8596496": 1858,
+    "909837": 370416,
+    "9306462": 6897
+  },
+  "renderer": {
+    "allocations": 552,
+    "backend": "Metal",
+    "buffer_allocations": 542,
+    "buffer_reuses": 194,
+    "device": "Apple M4",
+    "device_lost": false,
+    "device_type": "IntegratedGpu",
+    "draw_calls": 490,
+    "driver": "",
+    "driver_info": "",
+    "estimated_bytes": 33234656,
+    "frames": 1,
+    "instances": 553,
+    "recoveries": 0,
+    "reuses": 1413,
+    "shadow_resolution": 2048,
+    "texture_allocations": 10,
+    "texture_reuses": 1219,
+    "triangles": 19386
+  },
+  "revision": "d087add656bbbceb9790e02c1cd8627612ca308bc5d797ed03e88af690097766",
+  "scene": "main",
+  "schema_version": 1,
+  "shadows": true,
+  "tick": 218,
+  "width": 1280
+}

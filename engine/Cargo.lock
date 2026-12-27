@@ -3137,6 +3137,7 @@ dependencies = [
  "ronin-project",
  "ronin-render",
  "ronin-sim",
+ "ronin-testkit",
  "ronin-ui",
  "ronin-world",
  "serde",

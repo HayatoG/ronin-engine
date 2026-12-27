@@ -1,0 +1,11 @@
+{
+  "final": "e34b5ac093211cca97a745fbe434cc969e311f5768333fa896f9fae0c4a647ad",
+  "frames": "inputs.json",
+  "input_hash": "a48283c4560e87e46d01e07488c794c5f3221093b7abdb88c9eae40e6aac624f",
+  "revision": "24db53f36bf03407217993f8cfba2e73ea4eb3e3b7e8408432ac77bfcf2d81c2",
+  "scenario": "negative",
+  "scene": "main",
+  "schema_version": 1,
+  "seed": 48291,
+  "ticks": 274
+}

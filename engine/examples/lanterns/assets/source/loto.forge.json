@@ -1,0 +1,428 @@
+{
+  "schema_version": 1,
+  "parameters": {},
+  "seed": 0,
+  "materials": {
+    "ameixa": [
+      0.086,
+      0.025,
+      0.054,
+      1.0
+    ],
+    "azul": [
+      0.028,
+      0.044,
+      0.104,
+      1.0
+    ],
+    "laca": [
+      0.31,
+      0.019,
+      0.019,
+      1.0
+    ],
+    "mel": [
+      0.85,
+      0.29,
+      0.045,
+      1.0
+    ],
+    "tinta": [
+      0.012,
+      0.008,
+      0.029,
+      1.0
+    ]
+  },
+  "nodes": {
+    "circulo_0": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        1.62,
+        0.012,
+        1.62
+      ],
+      "pivot": [
+        0.0,
+        0.006,
+        0.0
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "azul",
+      "segments": 24,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "circulo_1": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        1.475,
+        0.018,
+        1.475
+      ],
+      "pivot": [
+        0.0,
+        0.009,
+        0.0
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "mel",
+      "segments": 24,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "circulo_2": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        1.434,
+        0.024,
+        1.434
+      ],
+      "pivot": [
+        0.0,
+        0.012,
+        0.0
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "ameixa",
+      "segments": 24,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "circulo_3": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        1.34,
+        0.034,
+        1.34
+      ],
+      "pivot": [
+        0.0,
+        0.017,
+        0.0
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "tinta",
+      "segments": 24,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "circulo_4": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.667,
+        0.047,
+        0.667
+      ],
+      "pivot": [
+        0.0,
+        0.0235,
+        0.0
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "mel",
+      "segments": 24,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "circulo_5": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.576,
+        0.054,
+        0.576
+      ],
+      "pivot": [
+        0.0,
+        0.027,
+        0.0
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "laca",
+      "segments": 24,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "circulo_6": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.42,
+        0.068,
+        0.42
+      ],
+      "pivot": [
+        0.0,
+        0.034,
+        0.0
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "ameixa",
+      "segments": 24,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "petala_0": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.086,
+        0.01,
+        0.198
+      ],
+      "pivot": [
+        0.0,
+        0.024,
+        0.482
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "material": "mel",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "petala_1": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.086,
+        0.01,
+        0.198
+      ],
+      "pivot": [
+        0.34083,
+        0.024,
+        0.34083
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.3826834,
+        0.0,
+        0.9238795
+      ],
+      "material": "mel",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "petala_2": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.086,
+        0.01,
+        0.198
+      ],
+      "pivot": [
+        0.482,
+        0.024,
+        0.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.7071068,
+        0.0,
+        0.7071068
+      ],
+      "material": "mel",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "petala_3": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.086,
+        0.01,
+        0.198
+      ],
+      "pivot": [
+        0.34083,
+        0.024,
+        -0.34083
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.9238795,
+        0.0,
+        0.3826834
+      ],
+      "material": "mel",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "petala_4": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.086,
+        0.01,
+        0.198
+      ],
+      "pivot": [
+        0.0,
+        0.024,
+        -0.482
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "material": "mel",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "petala_5": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.086,
+        0.01,
+        0.198
+      ],
+      "pivot": [
+        -0.34083,
+        0.024,
+        -0.34083
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.9238795,
+        0.0,
+        -0.3826834
+      ],
+      "material": "mel",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "petala_6": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.086,
+        0.01,
+        0.198
+      ],
+      "pivot": [
+        -0.482,
+        0.024,
+        -0.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.7071068,
+        0.0,
+        -0.7071068
+      ],
+      "material": "mel",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "petala_7": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.086,
+        0.01,
+        0.198
+      ],
+      "pivot": [
+        -0.34083,
+        0.024,
+        0.34083
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.3826834,
+        0.0,
+        -0.9238795
+      ],
+      "material": "mel",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    }
+  },
+  "surfaces": {
+    "mel": {
+      "emissive": [
+        0.16,
+        0.029,
+        0.003
+      ],
+      "alpha_mode": "auto",
+      "alpha_cutoff": 0.5,
+      "double_sided": false,
+      "normal_scale": 1.0,
+      "occlusion_strength": 1.0,
+      "base_color_texture": null,
+      "metallic_roughness_texture": null,
+      "normal_texture": null,
+      "occlusion_texture": null,
+      "emissive_texture": null
+    }
+  }
+}

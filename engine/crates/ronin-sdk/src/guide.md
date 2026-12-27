@@ -61,6 +61,10 @@ Use `ctx.state.set(chave, valor)` para armazenar JSON finito. A escrita copia o 
 
 Os comandos do protocolo são `flag`, `item`, `emit`, `play`, `hide`, `set`, `objective` e `sound`. O schema JSON descreve `Request` e `Response`. A declaração TypeScript do SDK e o schema partem da mesma lista de campos e variantes.
 
+## Efeitos disponíveis
+
+O banco de áudio do player v1 reproduz `foot_left`, `foot_right`, `key_collected`, `gate_denied`, `gate_opened`, `gate_crossed`, `seal_collected`, `victory` e `interaction_denied`. Use esses identificadores em `ctx.audio.play(nome, entidade)` para disparar um som espacial, por exemplo `ctx.audio.play("key_collected", ctx.actor)`. O efeito sonoro por si só não concede itens. Eventos de domínio com esses nomes já emitem o respectivo som automaticamente. Outros nomes são ignorados pelo banco de áudio do player. Confira o total de efeitos no relatório do player.
+
 ## Limites
 
 Use de 1 a 64 caracteres ASCII entre letras, dígitos, hífen e sublinhado para chaves, itens, eventos, efeitos e clipes. São reservados `constructor`, `__proto__` e `prototype`. Preserve o ID original da entidade, inclusive caminhos de instâncias de prefab.

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "prefab_id": "vigia",
+  "components": {
+    "Interaction": {
+      "action": "recolher",
+      "range_m": 1.75
+    },
+    "Renderable": {
+      "asset": "lanterna_de_seda"
+    },
+    "Tag": {
+      "value": "lanterna"
+    }
+  }
+}

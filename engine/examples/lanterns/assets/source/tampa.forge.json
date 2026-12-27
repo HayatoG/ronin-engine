@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "parameters": {},
+  "seed": 0,
+  "materials": {
+    "azul": [
+      0.028,
+      0.044,
+      0.104,
+      1.0
+    ],
+    "mel": [
+      0.85,
+      0.29,
+      0.045,
+      1.0
+    ],
+    "tinta": [
+      0.012,
+      0.008,
+      0.029,
+      1.0
+    ]
+  },
+  "nodes": {
+    "centro": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.121,
+        0.121,
+        0.015
+      ],
+      "pivot": [
+        0.0,
+        0.0,
+        0.028
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.3826834,
+        0.9238795
+      ],
+      "material": "azul",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "marca": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.171,
+        0.171,
+        0.018
+      ],
+      "pivot": [
+        0.0,
+        0.0,
+        0.019
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.3826834,
+        0.9238795
+      ],
+      "material": "mel",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "medalhao": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.636,
+        0.034,
+        0.636
+      ],
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.7071068,
+        0.0,
+        0.0,
+        0.7071068
+      ],
+      "material": "tinta",
+      "segments": 12,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    }
+  },
+  "surfaces": {
+    "mel": {
+      "emissive": [
+        0.16,
+        0.029,
+        0.003
+      ],
+      "alpha_mode": "auto",
+      "alpha_cutoff": 0.5,
+      "double_sided": false,
+      "normal_scale": 1.0,
+      "occlusion_strength": 1.0,
+      "base_color_texture": null,
+      "metallic_roughness_texture": null,
+      "normal_texture": null,
+      "occlusion_texture": null,
+      "emissive_texture": null
+    }
+  }
+}

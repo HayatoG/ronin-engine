@@ -1,0 +1,619 @@
+{
+  "schema_version": 1,
+  "scene_id": "main",
+  "entities": [
+    {
+      "id": "player",
+      "components": {
+        "Animator": {
+          "autoplay": false,
+          "clip": "idle"
+        },
+        "Collider": {
+          "source": "capsule"
+        },
+        "Renderable": {
+          "asset": "ronin"
+        },
+        "RigidBody": {
+          "kind": "kinematic"
+        },
+        "Tag": {
+          "value": "player"
+        },
+        "Transform": {
+          "rotation_xyzw": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "translation": [
+            0,
+            0,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "id": "player_camera",
+      "components": {
+        "Camera": {
+          "follow": "player",
+          "fov_deg": 60
+        },
+        "Transform": {
+          "translation": [
+            0,
+            2.5,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "id": "sun",
+      "components": {
+        "Light": {
+          "color": [
+            0.92,
+            0.54,
+            0.6
+          ],
+          "intensity": 0.68
+        },
+        "Transform": {
+          "rotation_xyzw": [
+            -0.2419219,
+            0.0,
+            0.0,
+            0.9702957
+          ]
+        }
+      }
+    },
+    {
+      "id": "garden",
+      "components": {
+        "Renderable": {
+          "asset": "garden"
+        },
+        "Transform": {
+          "translation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "Collider": {
+          "source": "asset"
+        },
+        "Renderable": {
+          "asset": "floor"
+        },
+        "Transform": {
+          "translation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "flor",
+      "prefab": "vigia",
+      "components": {
+        "Transform": {
+          "translation": [
+            -2.7,
+            0.985,
+            0.1
+          ]
+        }
+      }
+    },
+    {
+      "id": "mare",
+      "prefab": "vigia",
+      "components": {
+        "Transform": {
+          "translation": [
+            2.4,
+            0.985,
+            -3.6
+          ]
+        }
+      }
+    },
+    {
+      "id": "lua",
+      "prefab": "vigia",
+      "components": {
+        "Transform": {
+          "translation": [
+            -1.1,
+            0.985,
+            -7.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "loto_flor",
+      "components": {
+        "Renderable": {
+          "asset": "loto"
+        },
+        "Transform": {
+          "translation": [
+            -2.7,
+            0,
+            0.1
+          ]
+        }
+      }
+    },
+    {
+      "id": "loto_mare",
+      "components": {
+        "Renderable": {
+          "asset": "loto"
+        },
+        "Transform": {
+          "translation": [
+            2.4,
+            0,
+            -3.6
+          ]
+        }
+      }
+    },
+    {
+      "id": "loto_lua",
+      "components": {
+        "Renderable": {
+          "asset": "loto"
+        },
+        "Transform": {
+          "translation": [
+            -1.1,
+            0,
+            -7.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "portico",
+      "components": {
+        "Collider": {
+          "source": "asset"
+        },
+        "Renderable": {
+          "asset": "portico"
+        },
+        "Transform": {
+          "translation": [
+            0,
+            0,
+            -9.337
+          ]
+        }
+      }
+    },
+    {
+      "id": "selo_flor",
+      "components": {
+        "Renderable": {
+          "asset": "tampa"
+        },
+        "Transform": {
+          "translation": [
+            -1.65,
+            2.874,
+            -8.84
+          ]
+        }
+      }
+    },
+    {
+      "id": "selo_mare",
+      "components": {
+        "Renderable": {
+          "asset": "tampa"
+        },
+        "Transform": {
+          "translation": [
+            0.0,
+            2.874,
+            -8.84
+          ]
+        }
+      }
+    },
+    {
+      "id": "selo_lua",
+      "components": {
+        "Renderable": {
+          "asset": "tampa"
+        },
+        "Transform": {
+          "translation": [
+            1.65,
+            2.874,
+            -8.84
+          ]
+        }
+      }
+    },
+    {
+      "id": "horizonte",
+      "components": {
+        "Renderable": {
+          "asset": "poente"
+        },
+        "Transform": {
+          "scale": [
+            0.659,
+            0.659,
+            0.659
+          ],
+          "translation": [
+            2.28,
+            0.764,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "esquerda_0",
+      "components": {
+        "Renderable": {
+          "asset": "arandela"
+        },
+        "Transform": {
+          "rotation_xyzw": [
+            0.0,
+            0.7071068,
+            0.0,
+            0.7071068
+          ],
+          "translation": [
+            -5.91,
+            0,
+            -6.29
+          ]
+        }
+      }
+    },
+    {
+      "id": "direita_0",
+      "components": {
+        "Renderable": {
+          "asset": "arandela"
+        },
+        "Transform": {
+          "rotation_xyzw": [
+            0.0,
+            -0.7071068,
+            0.0,
+            0.7071068
+          ],
+          "translation": [
+            5.91,
+            0,
+            -6.29
+          ]
+        }
+      }
+    },
+    {
+      "id": "esquerda_1",
+      "components": {
+        "Renderable": {
+          "asset": "arandela"
+        },
+        "Transform": {
+          "rotation_xyzw": [
+            0.0,
+            0.7071068,
+            0.0,
+            0.7071068
+          ],
+          "translation": [
+            -5.91,
+            0,
+            -1.005
+          ]
+        }
+      }
+    },
+    {
+      "id": "direita_1",
+      "components": {
+        "Renderable": {
+          "asset": "arandela"
+        },
+        "Transform": {
+          "rotation_xyzw": [
+            0.0,
+            -0.7071068,
+            0.0,
+            0.7071068
+          ],
+          "translation": [
+            5.91,
+            0,
+            -1.005
+          ]
+        }
+      }
+    },
+    {
+      "id": "esquerda_2",
+      "components": {
+        "Renderable": {
+          "asset": "arandela"
+        },
+        "Transform": {
+          "rotation_xyzw": [
+            0.0,
+            0.7071068,
+            0.0,
+            0.7071068
+          ],
+          "translation": [
+            -5.91,
+            0,
+            4.28
+          ]
+        }
+      }
+    },
+    {
+      "id": "direita_2",
+      "components": {
+        "Renderable": {
+          "asset": "arandela"
+        },
+        "Transform": {
+          "rotation_xyzw": [
+            0.0,
+            -0.7071068,
+            0.0,
+            0.7071068
+          ],
+          "translation": [
+            5.91,
+            0,
+            4.28
+          ]
+        }
+      }
+    },
+    {
+      "id": "norte_a",
+      "components": {
+        "Renderable": {
+          "asset": "arandela"
+        },
+        "Transform": {
+          "translation": [
+            -5.26,
+            0.0,
+            -9.97
+          ]
+        }
+      }
+    },
+    {
+      "id": "norte_b",
+      "components": {
+        "Renderable": {
+          "asset": "arandela"
+        },
+        "Transform": {
+          "translation": [
+            5.26,
+            0.0,
+            -9.97
+          ]
+        }
+      }
+    },
+    {
+      "id": "le_0",
+      "components": {
+        "Renderable": {
+          "asset": "canteiro"
+        },
+        "Transform": {
+          "translation": [
+            -5.32,
+            0,
+            -7.42
+          ]
+        }
+      }
+    },
+    {
+      "id": "ld_0",
+      "components": {
+        "Renderable": {
+          "asset": "canteiro"
+        },
+        "Transform": {
+          "translation": [
+            5.32,
+            0,
+            -7.42
+          ]
+        }
+      }
+    },
+    {
+      "id": "le_1",
+      "components": {
+        "Renderable": {
+          "asset": "canteiro"
+        },
+        "Transform": {
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "translation": [
+            -5.32,
+            0,
+            -3.1399999999999997
+          ]
+        }
+      }
+    },
+    {
+      "id": "ld_1",
+      "components": {
+        "Renderable": {
+          "asset": "canteiro"
+        },
+        "Transform": {
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "translation": [
+            5.32,
+            0,
+            -3.1399999999999997
+          ]
+        }
+      }
+    },
+    {
+      "id": "le_2",
+      "components": {
+        "Renderable": {
+          "asset": "canteiro"
+        },
+        "Transform": {
+          "translation": [
+            -5.32,
+            0,
+            1.1400000000000006
+          ]
+        }
+      }
+    },
+    {
+      "id": "ld_2",
+      "components": {
+        "Renderable": {
+          "asset": "canteiro"
+        },
+        "Transform": {
+          "translation": [
+            5.32,
+            0,
+            1.1400000000000006
+          ]
+        }
+      }
+    },
+    {
+      "id": "le_3",
+      "components": {
+        "Renderable": {
+          "asset": "canteiro"
+        },
+        "Transform": {
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "translation": [
+            -5.32,
+            0,
+            5.42
+          ]
+        }
+      }
+    },
+    {
+      "id": "ld_3",
+      "components": {
+        "Renderable": {
+          "asset": "canteiro"
+        },
+        "Transform": {
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "translation": [
+            5.32,
+            0,
+            5.42
+          ]
+        }
+      }
+    },
+    {
+      "id": "folhas_e",
+      "components": {
+        "Renderable": {
+          "asset": "petalas"
+        },
+        "Transform": {
+          "rotation_xyzw": [
+            0.0,
+            -0.0436194,
+            0.0,
+            0.9990482
+          ],
+          "translation": [
+            -3.95,
+            0,
+            -1.011
+          ]
+        }
+      }
+    },
+    {
+      "id": "folhas_d",
+      "components": {
+        "Renderable": {
+          "asset": "petalas"
+        },
+        "Transform": {
+          "rotation_xyzw": [
+            0.0,
+            0.0436194,
+            0.0,
+            0.9990482
+          ],
+          "translation": [
+            3.95,
+            0,
+            -1.011
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -37,5 +37,33 @@
     "tools/ts/package.json": "c213dabe944c8aa4c60160cb5c5c8e9abfcf05f6368f6eb177662e9bbb8add37",
     "tools/ts/tsconfig.json": "91993543665573db6dcabfb6caf50a9b6068637e892f8deae634f3f93aea1202"
   },
-  "algorithm": "SHA256"
+  "algorithm": "SHA256",
+  "public_guide_supplement": {
+    "path": "docs/feedback.md",
+    "sha256": "27a16b399ca0182e19a156e0dcb1d462eef72ddf251d4c95f097839cbae44440",
+    "reason": "Documented the existing player sound bank. The agent received a notice that the guide was available."
+  },
+  "first_desktop_sound": {
+    "active_voices": 1,
+    "backend": "cpal",
+    "channels": 2,
+    "dropped": 0,
+    "duplicates": 0,
+    "effects": 14,
+    "fallback": null,
+    "ignored": 6,
+    "last_tick": 356,
+    "output_frames": 310784,
+    "peak": 0.2516744136810303,
+    "resets": 0,
+    "sample_rate": 48000,
+    "silent": false,
+    "spatial": 14,
+    "ui": 0,
+    "volumes": {
+      "effects": 0.800000011920929,
+      "ui": 0.6499999761581421
+    },
+    "xruns": 0
+  }
 }

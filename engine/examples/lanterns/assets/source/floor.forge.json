@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "generation": 2,
+  "parameters": {},
+  "seed": 0,
+  "materials": {
+    "bark": [
+      0.072,
+      0.033,
+      0.03,
+      1.0
+    ],
+    "blue": [
+      0.016,
+      0.023,
+      0.056,
+      1.0
+    ],
+    "coral": [
+      0.85,
+      0.145,
+      0.19,
+      1.0
+    ],
+    "cream": [
+      0.67,
+      0.56,
+      0.4,
+      1.0
+    ],
+    "gold": [
+      0.95,
+      0.57,
+      0.085,
+      1.0
+    ],
+    "jade": [
+      0.007,
+      0.024,
+      0.03,
+      1.0
+    ],
+    "leaf": [
+      0.17,
+      0.47,
+      0.27,
+      1.0
+    ],
+    "paper": [
+      1.0,
+      0.52,
+      0.14,
+      1.0
+    ],
+    "pearl": [
+      0.038,
+      0.042,
+      0.094,
+      1.0
+    ],
+    "pine": [
+      0.015,
+      0.088,
+      0.055,
+      1.0
+    ],
+    "red": [
+      0.47,
+      0.044,
+      0.021,
+      1.0
+    ],
+    "sakura": [
+      1.0,
+      0.42,
+      0.4,
+      1.0
+    ],
+    "slate": [
+      0.012,
+      0.012,
+      0.039,
+      1.0
+    ],
+    "stone": [
+      0.061,
+      0.05,
+      0.096,
+      1.0
+    ],
+    "tile": [
+      0.03,
+      0.058,
+      0.082,
+      1.0
+    ],
+    "white": [
+      1.0,
+      0.92,
+      0.84,
+      1.0
+    ],
+    "wine": [
+      0.43,
+      0.044,
+      0.092,
+      1.0
+    ],
+    "wood": [
+      0.13,
+      0.043,
+      0.019,
+      1.0
+    ]
+  },
+  "nodes": {
+    "base": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        12.0,
+        0.28,
+        18.0
+      ],
+      "pivot": [
+        0.0,
+        -0.154,
+        -1.0
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "slate",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "paving_0": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        1.305,
+        0.024,
+        0.976
+      ],
+      "pivot": [
+        -5.32,
+        -0.012,
+        -9.5
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "jade",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": {
+        "kind": "linear",
+        "count": 18,
+        "step": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    "paving_1": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        1.305,
+        0.024,
+        0.976
+      ],
+      "pivot": [
+        -3.9900002,
+        -0.012,
+        -9.5
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "blue",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": {
+        "kind": "linear",
+        "count": 18,
+        "step": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    "paving_2": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        1.305,
+        0.024,
+        0.976
+      ],
+      "pivot": [
+        -2.66,
+        -0.012,
+        -9.5
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "blue",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": {
+        "kind": "linear",
+        "count": 18,
+        "step": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    "paving_3": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        1.305,
+        0.024,
+        0.976
+      ],
+      "pivot": [
+        -1.33,
+        -0.012,
+        -9.5
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "pearl",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": {
+        "kind": "linear",
+        "count": 18,
+        "step": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    "paving_4": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        1.305,
+        0.024,
+        0.976
+      ],
+      "pivot": [
+        0.0,
+        -0.012,
+        -9.5
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "stone",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": {
+        "kind": "linear",
+        "count": 18,
+        "step": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    "paving_5": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        1.305,
+        0.024,
+        0.976
+      ],
+      "pivot": [
+        1.33,
+        -0.012,
+        -9.5
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "pearl",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": {
+        "kind": "linear",
+        "count": 18,
+        "step": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    "paving_6": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        1.305,
+        0.024,
+        0.976
+      ],
+      "pivot": [
+        2.66,
+        -0.012,
+        -9.5
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "blue",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": {
+        "kind": "linear",
+        "count": 18,
+        "step": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    "paving_7": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        1.305,
+        0.024,
+        0.976
+      ],
+      "pivot": [
+        3.9900002,
+        -0.012,
+        -9.5
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "blue",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": {
+        "kind": "linear",
+        "count": 18,
+        "step": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    "paving_8": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        1.305,
+        0.024,
+        0.976
+      ],
+      "pivot": [
+        5.32,
+        -0.012,
+        -9.5
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "jade",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": {
+        "kind": "linear",
+        "count": 18,
+        "step": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    }
+  }
+}

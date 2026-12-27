@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "project_id": "lanterns",
+  "expected_revision": "86ac277820d67bad687fe7a15517134a9b67fe4e7d3ca2fed257ca30224ce0c8",
+  "request_id": "poente03",
+  "operations": [
+    {
+      "op": "component.set",
+      "scene": "main",
+      "entity_id": "horizonte",
+      "component": "Transform",
+      "value": {
+        "scale": [
+          0.659,
+          0.659,
+          0.659
+        ],
+        "translation": [
+          2.28,
+          0.764,
+          0
+        ]
+      }
+    }
+  ]
+}

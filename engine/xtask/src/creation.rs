@@ -97,6 +97,7 @@ pub fn verify() -> Result<Value> {
     let docs = guide()?;
     let root = Path::new("examples/lanterns");
     let info = ronin(root, &["check"])?;
+    let reconstructed = rebuild(root)?;
     ensure!(
         root.join("game-spec.md").exists() && root.join("development.md").exists(),
         "E_CHALLENGE: missing log"
@@ -135,6 +136,10 @@ pub fn verify() -> Result<Value> {
     let pass = ronin(root, &["test", "--scenario", "complete_run", "--headless"])?;
     let final_state = &pass["result"]["final"];
     ensure!(
+        final_state["digest"] == reconstructed["digest"],
+        "E_REBUILD: gameplay differs"
+    );
+    ensure!(
         miss["result"]["final"]["flags"]["victory"] == false
             && final_state["flags"]["victory"] == true
             && final_state["objective"].is_string(),
@@ -154,6 +159,20 @@ pub fn verify() -> Result<Value> {
         restart.step(input)?;
     }
     ensure!(&restart.snapshot() == final_state, "E_REPEAT");
+    let mut without = ronin_game::Game::open(root, &restart.scene, restart.seed)?;
+    let mut stationary = ronin_game::Game::open(root, &restart.scene, restart.seed)?;
+    for input in &frames {
+        let mut walking = input.clone();
+        walking.held.clear();
+        without.step(&walking)?;
+        let mut buttons = input.clone();
+        buttons.movement = [0.; 2];
+        stationary.step(&buttons)?;
+        ensure!(
+            !without.state.flags.victory && !stationary.state.flags.victory,
+            "E_BYPASS: victory without collecting"
+        );
+    }
     let tmp = tempfile::tempdir()?;
     let out = tmp.path().join("Prévia móvel");
     let preview = ronin(root, &["preview", "--out", out.to_str().context("E_PATH")?])?;
@@ -182,8 +201,8 @@ pub fn verify() -> Result<Value> {
         "E_REPLAY: independent player"
     );
     Ok(
-        json!({"ok":true,"docs":docs,"project":info["result"],"asset_instances":counts,
-   "negative":miss["result"],"complete":pass["result"],"record":preview["result"]["record"],"independent":true}),
+        json!({"ok":true,"docs":docs,"project":info["result"],"asset_instances":counts,"rebuild":reconstructed,
+   "negative":miss["result"],"complete":pass["result"],"record":preview["result"]["record"],"independent":true,"walking_only_win":false,"stationary_win":false}),
     )
 }
 
@@ -273,4 +292,54 @@ pub fn desktop() -> Result<Value> {
         captures.push(json!({"file":format!("{file}.png"),"tick":tick,"tree":tree,"hash":capture.metadata["buffers_blake3"]["color"]}));
     }
     Ok(json!({"ok":true,"window":played,"captures":captures,"preview":preview}))
+}
+
+/// Rebuild the authored world in order. Only the project revision is
+/// refreshed because script edits and generation counters are local.
+fn rebuild(source: &Path) -> Result<Value> {
+    let work = tempfile::tempdir()?;
+    ronin(
+        work.path(),
+        &["new", "lanterns", "--template", "third-person"],
+    )?;
+    let target = work.path().join("lanterns");
+    for key in [
+        "ronin.toml",
+        "src/main.ts",
+        "tests/negative.json",
+        "tests/complete_run.json",
+    ] {
+        fs::copy(source.join(key), target.join(key))?;
+    }
+    let mut rev = ronin(&target, &["check"])?["revision"].take();
+    let mut batches = fs::read_dir(source.join("authoring"))?
+        .map(|entry| entry.map(|e| e.path()))
+        .collect::<std::io::Result<Vec<_>>>()?;
+    batches.sort();
+    let mut log = Vec::new();
+    for path in batches {
+        if path.extension().is_none_or(|s| s != "json") {
+            continue;
+        }
+        let mut batch: Value = serde_json::from_slice(&fs::read(path)?)?;
+        batch["expected_revision"] = rev;
+        fs::write(target.join("edit.json"), serde_json::to_vec(&batch)?)?;
+        let plan = ronin(&target, &["plan", "--batch", "edit.json"])?;
+        let result = ronin(&target, &["apply", "--batch", "edit.json"])?;
+        ensure!(plan["changed"] == result["changed"], "E_DIFF: edit plan");
+        rev = result["revision"].clone();
+        log.push(json!({"id":batch["request_id"],"revision":rev,"operations":batch["operations"].as_array().unwrap().len()}));
+    }
+    let original = ronin_project::load(source)?;
+    let rebuilt = ronin_project::load(&target)?;
+    ensure!(
+        original.revision == rebuilt.revision,
+        "E_REBUILD: project content differs {} != {}",
+        original.revision,
+        rebuilt.revision
+    );
+    let replay = ronin(&target, &["test", "--scenario", "complete_run"])?;
+    Ok(
+        json!({"content":rebuilt.revision,"batches":log,"digest":replay["result"]["final"]["digest"]}),
+    )
 }

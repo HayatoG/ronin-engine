@@ -27,6 +27,9 @@ clap.workspace = true
 blake3.workspace = true
 
 
+[dev-dependencies]
+ronin-testkit.workspace = true
+
 [features]
 default=["desktop"]
 desktop=[]
