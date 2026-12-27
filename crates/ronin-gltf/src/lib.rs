@@ -73,6 +73,12 @@ pub fn split(bytes: &[u8]) -> Result<RawGlb<'_>> {
 /// Read GLB without discarding unrecognized JSON members. This checks the
 /// container and embedded buffer only, not the validity of a glTF scene.
 pub fn parse(bytes: &[u8]) -> Result<(Value, Vec<u8>)> {
+    let (doc, raw) = borrowed(bytes)?;
+    Ok((doc, raw.bin.to_vec()))
+}
+
+/// Retain a slice into the immutable source, even for large embedded images.
+pub fn borrowed(bytes: &[u8]) -> Result<(Value, RawGlb<'_>)> {
     let raw = split(bytes)?;
     let doc = parse_json(raw.json)?;
     ensure!(
@@ -96,7 +102,7 @@ pub fn parse(bytes: &[u8]) -> Result<(Value, Vec<u8>)> {
             "E_BIN: invalid padding"
         );
     }
-    Ok((doc, raw.bin.to_vec()))
+    Ok((doc, raw))
 }
 
 /// Reject duplicate keys even in nested extension payloads. Keep serde_json's

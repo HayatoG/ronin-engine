@@ -31,19 +31,48 @@ pub struct SourceAsset {
     hash: String,
     json: Value,
     opaque_chunks: bool,
+    opaque_extension: bool,
 }
 
 impl SourceAsset {
     pub fn parse(bytes: impl Into<Arc<[u8]>>) -> Result<Self> {
         let bytes = bytes.into();
-        let (json, bin) = ronin_gltf::parse(&bytes)?;
-        ronin_gltf::validate(&json, &bin)?;
-        let opaque_chunks = ronin_gltf::split(&bytes)?.extra_chunks;
+        let (json, raw) = ronin_gltf::borrowed(&bytes)?;
+        let opaque_chunks = raw.extra_chunks;
+        let opaque_extension = json["extensionsRequired"]
+            .as_array()
+            .is_some_and(|a| !a.is_empty());
+        if opaque_extension {
+            // Only permit opaque preservation. Never resolve an external resource or decode
+            // compressed data with the core-profile decoder.
+            for table in ["buffers", "images"] {
+                ensure!(
+                    !json[table]
+                        .as_array()
+                        .is_some_and(|items| items.iter().any(|v| v.get("uri").is_some())),
+                    "E_EXTERNAL_UNSUPPORTED: opaque external dependency"
+                );
+            }
+            ensure!(
+                json["extensionsRequired"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .all(|key| key.is_string()
+                        && json["extensionsUsed"]
+                            .as_array()
+                            .is_some_and(|used| used.contains(key))),
+                "E_EXTENSION: invalid required extensions"
+            );
+        } else {
+            ronin_gltf::validate(&json, raw.bin)?;
+        }
         Ok(Self {
             hash: hash(&bytes),
             bytes,
             json,
             opaque_chunks,
+            opaque_extension,
         })
     }
 
@@ -61,6 +90,13 @@ impl SourceAsset {
     }
 
     pub fn inspect(&self) -> Result<Value> {
+        if self.opaque_extension {
+            return Ok(
+                json!({"nodes":[],"source_hash":self.hash,"source_bytes":self.bytes.len(),
+                "exact_only":true,"extensions_required":self.json["extensionsRequired"],
+                "unverified":["scene","extension semantics"]}),
+            );
+        }
         let mut info = ronin_gltf::inspection::inspect(&self.json, &self.hash)?;
         info["source_hash"] = json!(&self.hash);
         info["source_bytes"] = json!(self.bytes.len());
