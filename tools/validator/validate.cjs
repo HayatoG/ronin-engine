@@ -13,7 +13,7 @@ async function main(files) {
     });
     const {numErrors, numWarnings, messages} = report.issues;
     const ok = invalid ? numErrors > 0 : numErrors === 0 && numWarnings === 0;
-    reports.push({file, invalid, ok, numErrors, numWarnings, messages});
+    reports.push({file: path.basename(file), invalid, ok, numErrors, numWarnings, messages});
     if (!ok) process.exitCode = 4;
   }
   console.log(JSON.stringify({validator: validator.version(), reports}, null, 2));

@@ -29,3 +29,14 @@ node tools/validator/validate.cjs fixtures/generated/hero.glb fixtures/generated
 ```
 
 O validador 2.0.0-dev.3.10 registrou zero erros e zero avisos nas quatro entradas válidas. A extensão emitiu uma informação `UNSUPPORTED_EXTENSION`. O controle negativo retornou `BUFFER_VIEW_TOO_LONG`.
+
+## Executar
+
+```sh
+npm ci --prefix tools/validator --offline --ignore-scripts --no-audit
+cargo xtask fixtures
+cargo xtask verify-assets
+cargo run -p ronin-cli --locked -- inspect fixtures/generated/hero.glb --json
+```
+
+A instalação offline exige o cache npm preparado na primeira instalação. Para repetir use o diretório indicado no campo directory. A inspeção fornece parent como índice original, id como identificador para seleção e path como ponteiro JSON. Filtre por ID do pai com `--parent ID --eligible-only`. Use `--offset` e `--limit` para paginar. Limites espaciais de inspeção são da geometria declarada em repouso, sem as deformações de animação.

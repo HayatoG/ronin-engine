@@ -1,0 +1,59 @@
+{
+  "validator": "2.0.0-dev.3.10",
+  "reports": [
+    {
+      "file": "bad-range.glb",
+      "invalid": true,
+      "ok": true,
+      "numErrors": 1,
+      "numWarnings": 0,
+      "messages": [
+        {
+          "code": "BUFFER_VIEW_TOO_LONG",
+          "message": "BufferView does not fit buffer (0) byteLength (730).",
+          "severity": 0,
+          "pointer": "/bufferViews/0/byteOffset"
+        }
+      ]
+    },
+    {
+      "file": "duplicate-names.glb",
+      "invalid": false,
+      "ok": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "messages": []
+    },
+    {
+      "file": "helmet-merged.glb",
+      "invalid": false,
+      "ok": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "messages": []
+    },
+    {
+      "file": "hero.glb",
+      "invalid": false,
+      "ok": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "messages": []
+    },
+    {
+      "file": "unknown-extension.glb",
+      "invalid": false,
+      "ok": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "messages": [
+        {
+          "code": "UNSUPPORTED_EXTENSION",
+          "message": "Cannot validate an extension as it is not supported by the validator: 'RONIN_unknown'.",
+          "severity": 2,
+          "pointer": "/extensionsUsed/0"
+        }
+      ]
+    }
+  ]
+}
