@@ -1,0 +1,33 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.18s
+     Running unittests src/lib.rs (target/debug/deps/xtask-b57c9dea079ec817)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/xtask-ccf619f6b666da6a)
+
+running 3 tests
+test continuity::tests::input_hash_includes_recipes_but_skips_runtime_and_state ... ok
+test continuity::tests::concurrent_writers_recheck_milestone_under_lock ... ok
+test continuity::tests::transfer_rejects_incomplete_stale_and_tampered_proof ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.59s
+
+     Running tests/architecture.rs (target/debug/deps/architecture-8f34868be2e9572e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/clean.rs (target/debug/deps/clean-9b1c48bc4b6fad24)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/workspace.rs (target/debug/deps/workspace-8ea48a1247fb788c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s

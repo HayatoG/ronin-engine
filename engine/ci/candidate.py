@@ -72,7 +72,12 @@ def verify(work):
         replay = PROOF / title / "victory.replay.json"
         shutil.copy(replay, work / "play.json")
         (work / "inputs.json").write_text(json.dumps(load(replay)["inputs"]))
-        project = shutil.copytree(kit / "examples" / title, work / ("example-" + title))
+        if title == "courtyard":
+            project = work / title
+            installed(kit / "bin/ronin", "example", "copy", "shrine", "--out", project,
+                      "--json", authoring=True)
+        else:
+            project = shutil.copytree(kit / "examples" / title, work / ("example-" + title))
         match = installed(kit / "bin/ronin", "--root", project, "replay", "play.json",
                           "--json", authoring=True)["result"]
         require(match["strict"] and match["state"]["digest"] ==
@@ -92,6 +97,7 @@ def verify(work):
         require(sessions[1]["backend"] == "Metal", f"no Metal {name}")
         output["games"][name] = {
             "verified": True, "strict_authoring_replay": True,
+            "authoring": "example copy shrine" if title == "courtyard" else "sdk example",
             "desktop_equals_headless": True, "backend": sessions[1]["backend"],
             "frames": sessions[1]["frames"], "tick": state["tick"],
             "digest": state["digest"], "victory": state["flags"]["victory"]}

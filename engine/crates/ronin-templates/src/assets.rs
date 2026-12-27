@@ -74,6 +74,11 @@ pub(super) fn install(root: &Path) -> Result<Vec<Value>> {
         }));
     }
     entries.extend(props::install(root)?);
-    entries.push(ronin_forge_bridge::avatar::install(root)?);
+    // The generator is for new projects. Optimized builds may round its
+    // trigonometry differently, invalidating the recorded asset revision.
+    entries.push(ronin_forge_bridge::avatar::install_source(
+        root,
+        include_bytes!("../../../examples/courtyard/assets/source/ronin.glb"),
+    )?);
     Ok(entries)
 }

@@ -1,0 +1,13 @@
+{
+  "example": "courtyard",
+  "asset": "ronin",
+  "source": "7c4248ef04c045f85b42c9bcf56adc718320f38569bd377d77be9abc90add1ae",
+  "regenerated": "eb9bbd25a17f643bef1f342b0938ba8530e114466b9c8d4d763b08fce0b0f01d",
+  "changed_accessors": 71,
+  "different_float_components": 3012,
+  "max_abs_difference": 3.3974647521972656e-06,
+  "json_keys_changed": [
+    "extras"
+  ],
+  "cli": "33299ec03f6605ddcc46c340931b1e385c18e051be5b1b1f92d2b2b493bc744d"
+}

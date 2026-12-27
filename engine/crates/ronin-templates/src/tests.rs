@@ -128,6 +128,8 @@ fn relocated_courtyard_has_valid_sources_and_sealed_runtime_pairs() -> Result<()
     let relocated = tmp.path().join("relocated");
     fs::rename(root, &relocated)?;
     let inventory = read(&relocated, "assets/manifest.json")?;
+    let original = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../examples/courtyard");
+    assert_eq!(inventory, read(&original, "assets/manifest.json")?);
     let mut ids = BTreeSet::new();
     for item in inventory["assets"].as_array().unwrap() {
         let id = item["id"].as_str().unwrap();
@@ -135,6 +137,10 @@ fn relocated_courtyard_has_valid_sources_and_sealed_runtime_pairs() -> Result<()
         assert_eq!(item.as_object().unwrap().len(), 7);
         for field in ["source", "glb", "manifest"] {
             let relative = Path::new(item[field].as_str().unwrap());
+            assert!(
+                fs::read(original.join(relative))? == fs::read(relocated.join(relative))?,
+                "copied asset differs from the recorded example: {id}/{field}"
+            );
             assert!(
                 relative
                     .components()

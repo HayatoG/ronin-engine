@@ -716,6 +716,13 @@ pub fn verify() -> Result<Value> {
     installed.run(work, &["example", "copy", "shrine", "--out", "santuario"])?;
     let shrine = work.join("santuario");
     installed.run(&shrine, &["check"])?;
+    // The destination name changes the project ID, but the copied assets
+    // must retain their exact identities even with an optimized CLI.
+    ensure!(
+        read_json(&shrine, "assets/manifest.json")?
+            == read_json(&installed.kit, "examples/courtyard/assets/manifest.json")?,
+        "E_SDK: example copy changed asset identity"
+    );
     let forge = installed.run(&shrine, &["forge", "inspect", "--asset", "gate_frame"])?;
     ensure!(
         forge["result"]["asset_revision"].is_string(),

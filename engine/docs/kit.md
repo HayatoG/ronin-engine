@@ -46,6 +46,8 @@ ronin --root lanternas test --scenario complete_run --headless --json
 ronin --root lanternas build --target host --release --out dist --json
 ```
 
+O comando `example copy` preserva o personagem e os demais recursos do Santuário. O nome da pasta de destino define o ID no projeto gerado. Para usar um replay gravado no projeto original, use `ronin example copy shrine --out courtyard` em uma pasta nova e mantenha o mesmo executável, a mesma configuração e a mesma revisão do conteúdo. Para editar outra cópia sem compartilhar o slot de save, prefira um nome novo como `santuario`.
+
 O kit também contém as fontes, receitas, cenas, testes e dados preparados dos projetos `examples/courtyard` e `examples/lanterns`. Edite uma cópia. Consulte o [primeiro projeto](making-games.md), a [API TypeScript](../sdk/README.md), a [autoria no Forge](authoring.md) e os [contratos de agentes](agents.md). As definições da Engine ficam em `schemas/` e as do Forge em `schemas/forge/`.
 
 Para MCP, configure o cliente local para executar o caminho absoluto de `bin/ronin` com `--root` seguido da pasta absoluta do projeto e `mcp --stdio`. Acrescente `--read-only` para consultas. O transporte termina quando a entrada fecha. O comando `ronin codex-config --root . --json` mostra uma configuração de exemplo. Os comandos de autoria e compilação pressupõem projetos confiáveis.

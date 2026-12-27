@@ -38,7 +38,7 @@ O grupo `ronin example` oferece uma cópia pronta para edição. Para usar outro
 | Comando | Argumentos e resultado |
 | --- | --- |
 | `ronin new` | `DIRETÓRIO [--template MODELO]` cria um projeto em destino novo. O padrão `empty` usa Rust. `third-person` traz uma cena jogável com TypeScript. `courtyard` prepara o Santuário. |
-| `ronin example copy` | `shrine --out DIRETÓRIO` cria uma cópia do Santuário para testes. |
+| `ronin example copy` | `shrine --out DIRETÓRIO` cria uma cópia do Santuário com o ID derivado do destino. Use um diretório novo chamado `courtyard` para preservar o ID original. |
 | `ronin check` | Valida arquivos, scripts, cenas, referências e assets. Devolve `result.project_id` e a revisão. |
 | `ronin inspect` | `[--scene CENA] [--entity ID] [--offset N] [--limit N]` consulta o estado inicial. Sem projeto nem cena usa a simulação de referência e aceita `--seed N`. Use `--component TIPO` sozinho para consultar a definição de um componente. |
 | `ronin compile` | Verifica tipos e recompila o script. Para erros de ferramentas, confirme Node no PATH e o SDK completo. |

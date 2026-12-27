@@ -206,21 +206,26 @@ pub fn glb() -> Result<Vec<u8>> {
 
 /// Install inside the new project's private staging directory.
 pub fn install(root: &Path) -> Result<Value> {
+    install_source(root, &glb()?)
+}
+
+/// Bake the supplied avatar in the same private project staging area.
+/// Copies of a recorded example must use its exact authored source bytes.
+pub fn install_source(root: &Path, bytes: &[u8]) -> Result<Value> {
     let source = "assets/source/ronin.glb";
     let out = "assets/runtime/ronin";
     ensure!(
         fs::symlink_metadata(root.join(out)).is_err(),
         "E_CONFLICT: existing avatar"
     );
-    let bytes = glb()?;
-    storage::publish(&root.join(source), &bytes, false)?;
+    storage::publish(&root.join(source), bytes, false)?;
     bake::publish(
         &root.join(source),
         &BakeProfile::named("game-character")?,
         &root.join(out),
     )?;
     Ok(
-        json!({"id":"ronin","source":source,"source_hash":ronin_forge::hash(&bytes),
+        json!({"id":"ronin","source":source,"source_hash":ronin_forge::hash(bytes),
         "profile":"game-character","license":"LicenseRef-Ronin-Local",
         "glb":format!("{out}/model.glb"),"manifest":format!("{out}/model.ronin.json")}),
     )
