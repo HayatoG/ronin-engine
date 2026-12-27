@@ -14,6 +14,8 @@ mod headless;
 mod inventory;
 mod journey;
 mod live_swap;
+mod regression;
+mod regression_c;
 mod render;
 mod replay;
 mod schemas;
@@ -34,6 +36,8 @@ fn execute(command: &str) -> Result<Value> {
         "verify-schemas" => schemas::run(false),
         "schemas" => schemas::run(true),
         "test-resume" => replay::check_saves(),
+        "test-qa" => regression::verify(),
+        "test-reconcile" => ronin_authoring::reconcile::verify(Path::new("examples/courtyard")),
         "test-replay" => replay::verify(),
         "test-spatial" => spatial::verify(),
         "test-render" => render::verify(),

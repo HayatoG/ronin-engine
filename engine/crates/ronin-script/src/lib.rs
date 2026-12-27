@@ -30,6 +30,37 @@ const COMMANDS: usize = 128;
 const LOAD: Duration = Duration::from_millis(100);
 const CALL: Duration = Duration::from_millis(25);
 
+// A preempted worker consumes no VM budget. Keep a separate wall deadline
+// so a suspended worker cannot resume with an unlimited budget.
+#[derive(Clone, Copy)]
+struct Deadline {
+    wall: Instant,
+    #[cfg(any(target_os = "macos", target_os = "linux"))]
+    cpu: Duration,
+}
+impl Deadline {
+    #[cfg(any(target_os = "macos", target_os = "linux"))]
+    fn thread_cpu() -> Duration {
+        use rustix::time::{ClockId, clock_gettime};
+        let t = clock_gettime(ClockId::ThreadCPUTime);
+        Duration::new(t.tv_sec as u64, t.tv_nsec as u32)
+    }
+    const HAS_CPU: bool = cfg!(any(target_os = "macos", target_os = "linux"));
+    fn new(limit: Duration) -> Self {
+        Self {
+            wall: Instant::now() + limit * if Self::HAS_CPU { 10 } else { 1 },
+            #[cfg(any(target_os = "macos", target_os = "linux"))]
+            cpu: Self::thread_cpu() + limit,
+        }
+    }
+    fn expired(self) -> bool {
+        #[cfg(any(target_os = "macos", target_os = "linux"))]
+        if Self::thread_cpu() >= self.cpu {
+            return true;
+        }
+        Instant::now() >= self.wall
+    }
+}
 struct Request(Vec<u8>);
 impl io::Write for Request {
     fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
@@ -82,17 +113,17 @@ struct Realm {
     asynchronous: Arc<AtomicBool>,
 }
 
-fn arm(runtime: &Runtime, deadline: Instant, asynchronous: &Arc<AtomicBool>) {
+fn arm(runtime: &Runtime, deadline: Deadline, asynchronous: &Arc<AtomicBool>) {
     let pending = asynchronous.clone();
     runtime.set_interrupt_handler(Some(Box::new(move || {
-        pending.load(Ordering::Relaxed) || Instant::now() >= deadline
+        pending.load(Ordering::Relaxed) || deadline.expired()
     })));
 }
 
 fn complete<T>(
     runtime: &Runtime,
     asynchronous: &AtomicBool,
-    deadline: Instant,
+    deadline: Deadline,
     result: Result<T>,
 ) -> Result<T> {
     ensure!(
@@ -100,14 +131,14 @@ fn complete<T>(
         "E_SCRIPT_ASYNC: promises and dynamic imports are not supported"
     );
     ensure!(
-        Instant::now() < deadline,
+        !deadline.expired(),
         "E_SCRIPT_TIMEOUT: execution deadline exceeded"
     );
     result
 }
 
 impl Realm {
-    fn new(js: &str, map: Option<&SourceMap>, deadline: Instant) -> Result<Self> {
+    fn new(js: &str, map: Option<&SourceMap>, deadline: Deadline) -> Result<Self> {
         let runtime = Runtime::new()?;
         runtime.set_memory_limit(HEAP);
         runtime.set_max_stack_size(STACK);
@@ -155,7 +186,7 @@ impl Realm {
         &self,
         input: Vec<u8>,
         map: Option<&SourceMap>,
-        deadline: Instant,
+        deadline: Deadline,
     ) -> Result<(Value, usize)> {
         let runtime = self.context.runtime();
         arm(runtime, deadline, &self.asynchronous);
@@ -213,7 +244,7 @@ impl Vm {
             "E_SCRIPT_LIMIT: script or source map bytes"
         );
         let map = diagnostic::parse_map(source_map)?;
-        let realm = Realm::new(js, map.as_ref(), start + LOAD)?;
+        let realm = Realm::new(js, map.as_ref(), Deadline::new(LOAD))?;
         Ok(Self {
             source: js.into(),
             map,
@@ -244,11 +275,15 @@ impl Vm {
     fn execute(&mut self, request: &Value) -> Result<Value> {
         if self.realm.is_none() {
             let start = Instant::now();
-            self.realm = Some(Realm::new(&self.source, self.map.as_ref(), start + LOAD)?);
+            self.realm = Some(Realm::new(
+                &self.source,
+                self.map.as_ref(),
+                Deadline::new(LOAD),
+            )?);
             self.stats.reloads += 1;
             self.stats.load += start.elapsed();
         }
-        let deadline = Instant::now() + CALL;
+        let deadline = Deadline::new(CALL);
         let mut budget = INPUT;
         check(request, 0, &mut budget)?;
         let mut bytes = Request(vec![]);
@@ -275,7 +310,7 @@ impl Vm {
             "last_call_us":s.last.as_micros(),
             "limits":{"heap_bytes":HEAP,"stack_bytes":STACK,"depth":DEPTH,"commands":COMMANDS,"queue":QUEUE,
                 "bundle_bytes":BUNDLE_BYTES,"source_map_bytes":MAP_BYTES,"request_bytes":INPUT,"response_bytes":OUTPUT,
-                "load_ms":LOAD.as_millis(),"call_ms":CALL.as_millis()}
+                "load_ms":LOAD.as_millis(),"call_ms":CALL.as_millis(),"clock":if Deadline::HAS_CPU {"thread_cpu"} else {"wall"},"wall_factor":if Deadline::HAS_CPU {10}else{1}}
         })
     }
 }

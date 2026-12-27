@@ -1,0 +1,209 @@
+{
+  "cases": 300,
+  "code": "E_REGRESSION",
+  "counts": {
+    "inconclusive": 3,
+    "pass": 297
+  },
+  "incidents": [
+    {
+      "classification": "inconclusive",
+      "code": "E_SCRIPT_TIMEOUT",
+      "index": 28,
+      "reproduced": false,
+      "scenario": "complete_run",
+      "seed": 48319
+    },
+    {
+      "classification": "inconclusive",
+      "code": "E_SCRIPT_TIMEOUT",
+      "index": 98,
+      "reproduced": false,
+      "scenario": "complete_run",
+      "seed": 48389
+    },
+    {
+      "classification": "inconclusive",
+      "code": "E_SCRIPT_TIMEOUT",
+      "index": 99,
+      "reproduced": false,
+      "scenario": "complete_run",
+      "seed": 48390
+    }
+  ],
+  "metrics": {
+    "budget_mib": 2048,
+    "estimated_mib_per_worker": 280,
+    "timeout_ms": 30000,
+    "workers": 4
+  },
+  "mutate": false,
+  "ok": false,
+  "reproduced": 0,
+  "results": [
+    {
+      "assertion": "step.E_SCRIPT_TIMEOUT",
+      "classification": "inconclusive",
+      "code": "E_SCRIPT_TIMEOUT",
+      "diagnosis": {
+        "capsule_radius_m": 0.35,
+        "clear_width_m": 0.8999999761581421,
+        "crossed": true,
+        "first_failed": null,
+        "first_gate_contact": null,
+        "gate_open": true,
+        "gate_ticks": 60,
+        "invariant": {
+          "reason": "E_SCRIPT_TIMEOUT: execution deadline exceeded",
+          "tick": 308
+        },
+        "inventory": {
+          "key": 0,
+          "seal": 1
+        },
+        "last_progress_tick": 307,
+        "loop": {
+          "from_tick": 22,
+          "suspected": false,
+          "threshold": 30,
+          "ticks": 1,
+          "to_tick": 22
+        },
+        "margin_per_side_m": 0.02,
+        "passage_blocked": false,
+        "position": [
+          2.4002175331115723,
+          0.0,
+          -4.947844982147217
+        ],
+        "required_width_m": 0.74,
+        "victory": false
+      },
+      "digest": "1acc0bf36258597f2c3f49620d9b10d512c3287dba965b06722c2be3e8cd3510",
+      "fixture": "courtyard",
+      "index": 28,
+      "input_hash": "fbb9d4de605d1cf59c3f0714b669ac3589290947302fad1cb122ed261b9799d5",
+      "mutate": false,
+      "mutations": [],
+      "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+      "reproduced": false,
+      "retry_code": "OK",
+      "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+      "scenario": "complete_run",
+      "seed": 48319,
+      "ticks": 307,
+      "victory": false
+    },
+    {
+      "assertion": "step.E_SCRIPT_TIMEOUT",
+      "classification": "inconclusive",
+      "code": "E_SCRIPT_TIMEOUT",
+      "diagnosis": {
+        "capsule_radius_m": 0.35,
+        "clear_width_m": 0.8999999761581421,
+        "crossed": true,
+        "first_failed": null,
+        "first_gate_contact": null,
+        "gate_open": true,
+        "gate_ticks": 60,
+        "invariant": {
+          "reason": "E_SCRIPT_TIMEOUT: execution deadline exceeded",
+          "tick": 192
+        },
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "last_progress_tick": 157,
+        "loop": {
+          "from_tick": 22,
+          "suspected": false,
+          "threshold": 30,
+          "ticks": 1,
+          "to_tick": 22
+        },
+        "margin_per_side_m": 0.02,
+        "passage_blocked": false,
+        "position": [
+          -0.00012175682059023529,
+          5.960464477539063e-08,
+          -2.2497646808624268
+        ],
+        "required_width_m": 0.74,
+        "victory": false
+      },
+      "digest": "805f9fbdf67b89d3772a6faacffc4451100bf2cb91c7c3c95951486debfae7df",
+      "fixture": "courtyard",
+      "index": 98,
+      "input_hash": "fbb9d4de605d1cf59c3f0714b669ac3589290947302fad1cb122ed261b9799d5",
+      "mutate": false,
+      "mutations": [],
+      "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+      "reproduced": false,
+      "retry_code": "OK",
+      "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+      "scenario": "complete_run",
+      "seed": 48389,
+      "ticks": 191,
+      "victory": false
+    },
+    {
+      "assertion": "step.E_SCRIPT_TIMEOUT",
+      "classification": "inconclusive",
+      "code": "E_SCRIPT_TIMEOUT",
+      "diagnosis": {
+        "capsule_radius_m": 0.35,
+        "clear_width_m": 0.8999999761581421,
+        "crossed": true,
+        "first_failed": null,
+        "first_gate_contact": null,
+        "gate_open": true,
+        "gate_ticks": 60,
+        "invariant": {
+          "reason": "E_SCRIPT_TIMEOUT: execution deadline exceeded",
+          "tick": 350
+        },
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "last_progress_tick": 322,
+        "loop": {
+          "from_tick": 22,
+          "suspected": false,
+          "threshold": 30,
+          "ticks": 1,
+          "to_tick": 22
+        },
+        "margin_per_side_m": 0.02,
+        "passage_blocked": false,
+        "position": [
+          2.9502243995666504,
+          0.0,
+          -4.947813987731934
+        ],
+        "required_width_m": 0.74,
+        "victory": true
+      },
+      "digest": "34efe0581180d34b40720aba2af1907633f7d5c6bb76b89c9e061911fe5cb3ac",
+      "fixture": "courtyard",
+      "index": 99,
+      "input_hash": "fbb9d4de605d1cf59c3f0714b669ac3589290947302fad1cb122ed261b9799d5",
+      "mutate": false,
+      "mutations": [],
+      "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+      "reproduced": false,
+      "retry_code": "OK",
+      "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+      "scenario": "complete_run",
+      "seed": 48390,
+      "ticks": 349,
+      "victory": true
+    }
+  ],
+  "revision": "a5e97f7991f27d034271de43c99cd4cc90c634ecb84d641ac695eb0c372cd368",
+  "scenarios": 3,
+  "schema_version": 1,
+  "seeds": 100,
+  "suite": "regression"
+}

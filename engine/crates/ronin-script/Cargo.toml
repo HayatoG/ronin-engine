@@ -17,3 +17,5 @@ sourcemap.workspace = true
 ronin-core.workspace = true
 blake3.workspace = true
 
+[target.'cfg(any(target_os = "macos", target_os = "linux"))'.dependencies]
+rustix = { version = "1.1", features = ["time"] }

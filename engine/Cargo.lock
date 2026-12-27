@@ -3233,6 +3233,7 @@ dependencies = [
  "blake3",
  "ronin-core",
  "rquickjs",
+ "rustix 1.1.7",
  "serde",
  "serde_json",
  "sourcemap",
