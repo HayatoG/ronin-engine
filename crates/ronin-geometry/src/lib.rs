@@ -85,3 +85,4 @@ pub mod boolean;
 
 pub mod clip;
 pub mod region;
+pub mod uv;
