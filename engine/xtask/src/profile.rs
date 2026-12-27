@@ -144,9 +144,11 @@ pub fn verify() -> Result<Value> {
     } else {
         Value::Null
     };
-    Ok(json!({"ok":true,"smoke":stats,"agent":requests(root)?,"transform":transform,
+    Ok(
+        json!({"ok":true,"smoke":stats,"agent":requests(root)?,"transform":transform,
             "measurement_build": if cfg!(debug_assertions) {"debug"} else {"release"},
-            "cli_smoke_build":"debug"}))
+            "cli_smoke_build":"debug"}),
+    )
 }
 
 /// Move a single rigid instance in a 256-object world. Require both shared
