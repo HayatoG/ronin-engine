@@ -1,0 +1,362 @@
+$ cargo fmt --all -- --check
+
+
+exit status: 0 87.446958ms
+
+$ cargo check --workspace --locked
+
+    Checking ronin-fixtures v0.1.0 (./crates/ronin-fixtures)
+    Checking ronin-gltf v0.1.0 (./crates/ronin-gltf)
+    Checking xtask v0.1.0 (./xtask)
+    Checking ronin-forge v0.1.0 (./crates/ronin-forge)
+    Checking ronin-cli v0.1.0 (./crates/ronin-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.42s
+
+exit status: 0 449.082375ms
+
+$ cargo clippy --workspace --all-targets --locked -- -D warnings
+
+    Checking ronin-fixtures v0.1.0 (./crates/ronin-fixtures)
+    Checking ronin-gltf v0.1.0 (./crates/ronin-gltf)
+    Checking xtask v0.1.0 (./xtask)
+    Checking ronin-forge v0.1.0 (./crates/ronin-forge)
+    Checking ronin-cli v0.1.0 (./crates/ronin-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.64s
+
+exit status: 0 706.432667ms
+
+$ cargo test --workspace --locked
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test bad_usage_is_one_json_document ... ok
+test headless_capabilities_match_version ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+
+running 1 test
+test bounded_inspection ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 2 tests
+test tests::texture_has_four_distinct_corners ... ok
+test tests::corpus_matches_manifest_and_is_repeatable ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 1 test
+test paginated_filter_is_by_id ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test animated_head_and_second_instance_are_distinct ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 3 tests
+test inspection::tests::rejects_cycles_and_unbounded_counts ... ok
+test inspection::tests::reverse_indices_and_rotated_bounds_use_original_order ... ok
+test inspection::tests::rejects_incompatible_targets_without_blocking_an_animated_parent ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test rejects_truncation_alignment_type_and_order_errors ... ok
+test rejects_invalid_buffers_versions_and_padding ... ok
+test rejects_duplicate_keys_depth_and_trailing_data ... ok
+test typed_roundtrip_loses_unrecognized_metadata ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test interleaved_offsets_mixed_indexing_and_opaque_extension ... ok
+test unsupported_data_and_missing_targets_are_explicit ... ok
+test rejects_dangling_references_ranges_and_nonfinite_data ... ok
+test checks_dimensions_before_decoding_pixels ... ok
+test rejects_cycles_depth_and_malformed_trs ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test isolated_outputs ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test continuity::tests::input_hash_includes_recipes_but_skips_runtime_and_state ... ok
+test continuity::tests::concurrent_writers_recheck_milestone_under_lock ... ok
+test continuity::tests::transfer_rejects_incomplete_stale_and_tampered_proof ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.73s
+
+
+running 1 test
+test production_dependencies_are_acyclic_and_separate_authoring_from_runtime ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+
+running 1 test
+test pinned_tools_and_manifests ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+   Compiling ronin-fixtures v0.1.0 (./crates/ronin-fixtures)
+   Compiling ronin-gltf v0.1.0 (./crates/ronin-gltf)
+   Compiling xtask v0.1.0 (./xtask)
+   Compiling ronin-forge v0.1.0 (./crates/ronin-forge)
+   Compiling ronin-cli v0.1.0 (./crates/ronin-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.35s
+     Running unittests src/main.rs (target/debug/deps/ronin_forge-c1d9069926c0ee4b)
+     Running tests/capabilities.rs (target/debug/deps/capabilities-5925de53ad8dd90d)
+     Running tests/inspect.rs (target/debug/deps/inspect-1145c2880be309f2)
+     Running unittests src/lib.rs (target/debug/deps/ronin_fixtures-7a0e2201c509935a)
+     Running unittests src/lib.rs (target/debug/deps/ronin_forge-91ea56d7fcc8e4b3)
+     Running tests/inspect.rs (target/debug/deps/inspect-54e7a66ef3cd5be8)
+     Running unittests src/lib.rs (target/debug/deps/ronin_gltf-8544557ecf25e7d3)
+     Running tests/raw.rs (target/debug/deps/raw-631ed4d34d1c18ec)
+     Running tests/validate.rs (target/debug/deps/validate-b5790bb282703655)
+     Running unittests src/lib.rs (target/debug/deps/xtask-4d56b3159411ddff)
+     Running unittests src/main.rs (target/debug/deps/xtask-f41c261d1786ea0a)
+     Running tests/architecture.rs (target/debug/deps/architecture-d5d9d05a71153181)
+     Running tests/clean.rs (target/debug/deps/clean-e37636f47b132407)
+   Doc-tests ronin_fixtures
+   Doc-tests ronin_forge
+   Doc-tests ronin_gltf
+   Doc-tests xtask
+
+exit status: 0 6.285029667s
+
+$ cargo test --workspace --no-default-features --locked
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test bad_usage_is_one_json_document ... ok
+test headless_capabilities_match_version ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+
+running 1 test
+test bounded_inspection ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 2 tests
+test tests::texture_has_four_distinct_corners ... ok
+test tests::corpus_matches_manifest_and_is_repeatable ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test paginated_filter_is_by_id ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test animated_head_and_second_instance_are_distinct ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test inspection::tests::rejects_cycles_and_unbounded_counts ... ok
+test inspection::tests::reverse_indices_and_rotated_bounds_use_original_order ... ok
+test inspection::tests::rejects_incompatible_targets_without_blocking_an_animated_parent ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test rejects_truncation_alignment_type_and_order_errors ... ok
+test rejects_invalid_buffers_versions_and_padding ... ok
+test typed_roundtrip_loses_unrecognized_metadata ... ok
+test rejects_duplicate_keys_depth_and_trailing_data ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test interleaved_offsets_mixed_indexing_and_opaque_extension ... ok
+test unsupported_data_and_missing_targets_are_explicit ... ok
+test checks_dimensions_before_decoding_pixels ... ok
+test rejects_dangling_references_ranges_and_nonfinite_data ... ok
+test rejects_cycles_depth_and_malformed_trs ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test isolated_outputs ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test continuity::tests::input_hash_includes_recipes_but_skips_runtime_and_state ... ok
+test continuity::tests::concurrent_writers_recheck_milestone_under_lock ... ok
+test continuity::tests::transfer_rejects_incomplete_stale_and_tampered_proof ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s
+
+
+running 1 test
+test production_dependencies_are_acyclic_and_separate_authoring_from_runtime ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+running 1 test
+test pinned_tools_and_manifests ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running unittests src/main.rs (target/debug/deps/ronin_forge-c1d9069926c0ee4b)
+     Running tests/capabilities.rs (target/debug/deps/capabilities-5925de53ad8dd90d)
+     Running tests/inspect.rs (target/debug/deps/inspect-1145c2880be309f2)
+     Running unittests src/lib.rs (target/debug/deps/ronin_fixtures-7a0e2201c509935a)
+     Running unittests src/lib.rs (target/debug/deps/ronin_forge-91ea56d7fcc8e4b3)
+     Running tests/inspect.rs (target/debug/deps/inspect-54e7a66ef3cd5be8)
+     Running unittests src/lib.rs (target/debug/deps/ronin_gltf-8544557ecf25e7d3)
+     Running tests/raw.rs (target/debug/deps/raw-631ed4d34d1c18ec)
+     Running tests/validate.rs (target/debug/deps/validate-b5790bb282703655)
+     Running unittests src/lib.rs (target/debug/deps/xtask-4d56b3159411ddff)
+     Running unittests src/main.rs (target/debug/deps/xtask-f41c261d1786ea0a)
+     Running tests/architecture.rs (target/debug/deps/architecture-d5d9d05a71153181)
+     Running tests/clean.rs (target/debug/deps/clean-e37636f47b132407)
+   Doc-tests ronin_fixtures
+   Doc-tests ronin_forge
+   Doc-tests ronin_gltf
+   Doc-tests xtask
+
+exit status: 0 1.111467584s
+
+$ cargo xtask verify-assets
+{
+  "validator": "2.0.0-dev.3.10",
+  "reports": [
+    {
+      "file": "bad-range.glb",
+      "invalid": true,
+      "ok": true,
+      "numErrors": 1,
+      "numWarnings": 0,
+      "messages": [
+        {
+          "code": "BUFFER_VIEW_TOO_LONG",
+          "message": "BufferView does not fit buffer (0) byteLength (730).",
+          "severity": 0,
+          "pointer": "/bufferViews/0/byteOffset"
+        }
+      ]
+    },
+    {
+      "file": "duplicate-names.glb",
+      "invalid": false,
+      "ok": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "messages": []
+    },
+    {
+      "file": "helmet-merged.glb",
+      "invalid": false,
+      "ok": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "messages": []
+    },
+    {
+      "file": "hero.glb",
+      "invalid": false,
+      "ok": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "messages": []
+    },
+    {
+      "file": "unknown-extension.glb",
+      "invalid": false,
+      "ok": true,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "messages": [
+        {
+          "code": "UNSUPPORTED_EXTENSION",
+          "message": "Cannot validate an extension as it is not supported by the validator: 'RONIN_unknown'.",
+          "severity": 2,
+          "pointer": "/extensionsUsed/0"
+        }
+      ]
+    }
+  ]
+}
+
+
+exit status: 0 241.075041ms
+

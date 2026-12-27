@@ -13,3 +13,9 @@
 A verificação CPU passou nas duas configurações e em cópia limpa offline. Os testes confirmaram perda de metadados na conversão tipada, recuperação do cursor, exclusão de gravações concorrentes e rejeição de transferência incompleta ou vencida. Ver ADRs 0001–0003 e .ronin/evidence/M00/dependencies.json. Unity permanece pendente.
 
 [Comandos e relatório](../.ronin/evidence/M00/run-9LvyjM/summary.json). Próxima ação — Gerar e validar o herói animado e implementar inspect.
+
+## M01 · Resultado comprovado
+
+Gerador sintético, validação limitada, inspeção por ID e filtros. Khronos aceitou quatro GLBs sem erros ou avisos e detectou BUFFER_VIEW_TOO_LONG no negativo. [Resultados](../.ronin/evidence/M01/validator.json) e [inspeção](../.ronin/evidence/M01/hero.json). Em cópia limpa faltava o módulo do validador, restaurado com npm ci offline. O cache compartilhado guardou a raiz da cópia, corrigida para o diretório de execução. Testes repetidos na raiz com recompilação dos pacotes locais.
+
+[Comandos e relatório](../.ronin/evidence/M01/run-4KlpYk/summary.json). Próxima ação — Importar por hash, mover o projeto e exportar bytes exatos.
