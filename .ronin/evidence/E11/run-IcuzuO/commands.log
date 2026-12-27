@@ -1,0 +1,1745 @@
+$ cargo fmt --all -- --check
+
+
+exit status: 0 389.032125ms
+
+$ cargo check --workspace --locked
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.14s
+
+exit status: 0 167.754708ms
+
+$ cargo clippy --workspace --all-targets --locked -- -D warnings
+
+    Checking ronin-project v1.0.0-rc.1 (./engine/crates/ronin-project)
+    Checking ronin-forge-bridge v1.0.0-rc.1 (./engine/crates/ronin-forge-bridge)
+    Checking ronin-sdk v1.0.0-rc.1 (./engine/crates/ronin-sdk)
+    Checking ronin-compiler v1.0.0-rc.1 (./engine/crates/ronin-compiler)
+    Checking ronin-game v1.0.0-rc.1 (./engine/crates/ronin-game)
+    Checking ronin-templates v1.0.0-rc.1 (./engine/crates/ronin-templates)
+    Checking ronin-render v1.0.0-rc.1 (./engine/crates/ronin-render)
+    Checking ronin-testkit v1.0.0-rc.1 (./engine/crates/ronin-testkit)
+    Checking ronin-ui v1.0.0-rc.1 (./engine/crates/ronin-ui)
+    Checking ronin-authoring v1.0.0-rc.1 (./engine/crates/ronin-authoring)
+    Checking ronin-platform v1.0.0-rc.1 (./engine/crates/ronin-platform)
+    Checking ronin-agent v1.0.0-rc.1 (./engine/crates/ronin-agent)
+    Checking ronin-player v1.0.0-rc.1 (./engine/crates/ronin-player)
+    Checking ronin-cli v1.0.0-rc.1 (./engine/crates/ronin-cli)
+    Checking xtask v1.0.0-rc.1 (./engine/xtask)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.65s
+
+exit status: 0 6.729364917s
+
+$ cargo test --workspace --locked
+
+running 4 tests
+test isolation::macos::tests::operating_system_denies_sibling_read_and_project_writes ... ignored, requires the macOS sandbox
+test isolation::macos::tests::restricted_child_has_a_wall_deadline_and_bounded_stdout ... ignored, requires the macOS sandbox
+test isolation::macos::tests::stage_excludes_unrelated_files_and_rejects_links_and_escape ... ok
+test hub::tests::quota_cancel_and_read_only ... ok
+
+test result: ok. 2 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+
+running 1 test
+test transition_is_reversible_and_markers_do_not_repeat ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 10 tests
+test runtime::tests::collider_bounds_follow_rotated_nonuniform_scale ... ok
+test runtime::tests::unindexed_mesh_without_bake_data_and_distinct_reduced_geometry ... ok
+test registry::tests::invalid_ids_and_malformed_maps_never_publish ... ok
+test registry::tests::publication_updates_all_users_and_retains_the_previous_frame ... ok
+test registry::tests::shared_content_releases_only_after_final_consumer_and_frame ... ok
+test runtime::tests::hero_is_independent_of_input_lifetime_and_keeps_its_pose_and_texture ... ok
+test registry::tests::stale_revision_binding_and_clock_reject_before_mutation ... ok
+test runtime::tests::semantic_errors_are_diagnosed_after_byte_checks ... ok
+test runtime::tests::bad_pair_and_profile_leave_prepared_asset_usable ... ok
+test runtime::tests::reference_packages_retain_shared_draws_and_colliders ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 1 test
+test mixed_collision_cache_cannot_publish ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 6 tests
+test tests::local_muted_output_probe ... ignored, opens the local CPAL output with both buses muted
+test tests::listener_yaw_and_distance_change_the_stereo_image ... ok
+test tests::silent_path_counts_once_across_pause_and_replayed_batches ... ok
+test output::tests::bounded_polyphony_and_device_loss_produce_valid_pcm ... ok
+test output::tests::independent_buses_reset_queued_and_active_sounds ... ok
+test tests::every_effect_has_a_distinct_finite_attack_and_release ... ok
+
+test result: ok. 5 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 13 tests
+test journal::tests::writer_process ... ok
+test scene::tests::empty_patch_attaches_a_component_with_defaults ... ok
+test journal::tests::links_and_malformed_history_paths_are_refused ... ok
+test scene::tests::strict_wire_contract ... ok
+test scene::tests::staged_symlinks_and_hardlinks_are_not_followed ... ok
+test scene::tests::patches_do_not_flatten_an_instance_or_modify_its_peers ... ok
+test scene::tests::nested_create_duplicate_reparent_and_delete ... ok
+test scene::tests::invalid_documents_leave_the_staged_revision_unchanged ... ok
+test journal::tests::changed_source_or_edited_inverse_is_never_overwritten ... ok
+test journal::tests::failure_mid_publish_reverts_created_replaced_and_deleted_documents ... ok
+test journal::tests::recovery_after_head_publish_keeps_commit_and_receipt ... ok
+test journal::tests::process_lock_and_abrupt_exit_recover_on_next_open ... ok
+test journal::tests::private_preview_persistent_receipt_and_history_branches ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.06s
+
+
+running 9 tests
+test ipc::unix::tests::permissions_short_paths_ownership_and_dead_socket_recovery ... ok
+test mcp::tests::wire_preserves_catalog_and_success_and_error_envelopes ... ok
+test ipc::unix::tests::a_lost_response_never_reissues_a_write ... ok
+test mcp::tests::cancelling_a_blocking_call_does_not_block_json_rpc ... ok
+test ipc::unix::tests::inactive_server_releases_its_socket_and_owner_lock ... ok
+test ipc::unix::tests::client_disconnect_cancels_the_current_call ... ok
+test ipc::unix::tests::clients_share_one_hub_and_close_the_listener_before_shutdown_reply ... ok
+test mcp::tests::line_limit_rejects_before_dispatch_and_transport_resynchronizes ... ok
+test ipc::unix::tests::malformed_and_oversize_frames_do_not_kill_the_daemon ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+
+running 3 tests
+test documented_discovery_and_local_config ... ok
+test cpu_contract ... ok
+test input_reaches_tick_across_processes ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.20s
+
+
+running 1 test
+test clean_templates_and_stable_scene_ids ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.50s
+
+
+running 5 tests
+test tests::real_iife_source_map_declaration_and_strict_diagnostics ... ignored, run npm ci --ignore-scripts in engine/tools/ts, then cargo test -p ronin-compiler -- --ignored
+test tests::reject_import_escape_and_suppression_before_type_checking ... ignored, run npm ci --ignore-scripts in engine/tools/ts, then cargo test -p ronin-compiler -- --ignored
+test tests::private_snapshot_is_local_bounded_and_independent ... ok
+test tests::never_copy_linked_files_or_directories ... ok
+test tests::invalid_paths_and_ambient_modules_are_rejected_before_invoking_node ... ok
+
+test result: ok. 3 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 9 tests
+test clock::tests::recovers_without_dropping_steps_or_accumulating_roundoff ... ok
+test input::tests::axes_and_names_are_validated ... ok
+test rng::tests::stream_order_and_checkpoint_restore_are_independent ... ok
+test clock::tests::pause_does_not_consume_lag_and_manual_steps_survive_restore ... ok
+test input::tests::press_hold_and_release_are_ordered_and_replayable ... ok
+test clock::tests::invalid_settings_and_overflows_never_change_the_clock ... ok
+test digest::tests::stream_state_and_tick_input_affect_the_digest ... ok
+test digest::tests::invalid_numbers_are_never_coerced_to_null ... ok
+test digest::tests::sorted_objects_normalized_numbers_and_preserved_array_order ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 13 tests
+test source::tests::character_uses_original_bytes_and_shares_preparation ... ok
+test source::tests::rejected_candidates_keep_last_valid_revision_and_binding ... ok
+test source::tests::staged_recipe_preserves_disk_and_previous_shared_resources ... ok
+test avatar::tests::in_place_cycles_keep_feet_planted_and_hat_bound ... ok
+test tests::verifies_all_m12_pairs_and_all_three_samples ... ok
+test editor::tests::symbolic_links_in_source_and_new_destinations_are_rejected ... ok
+test editor::tests::duplicates_corruption_and_path_escapes_fail_before_writing ... ok
+test editor::tests::mixed_glb_edits_preserve_skinned_animation_and_selected_identity ... ok
+test editor::tests::producer_metadata_cannot_mask_a_new_glb_source_revision ... ok
+test editor::tests::width_changes_real_colliders_and_stale_revisions_are_refused ... ok
+test editor::tests::new_fork_changes_material_and_piece_only_in_new_asset ... ok
+test props::all_models_publish ... ok
+test avatar::tests::original_source_bakes_to_the_installed_character ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.76s
+
+
+running 2 tests
+test swapped_manifest_is_rejected ... ok
+test same_hinges_and_motion ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+
+running 3 tests
+test auto_alpha_matches_only_the_corresponding_explicit_mode ... ok
+test unchanged_revision_does_not_hide_loss_of_base_color_or_surface_data ... ok
+test courtyard_sources_match_all_runtime_fields ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+
+running 11 tests
+test level::tests::box_preserves_mirrored_offset_and_rejects_shear ... ok
+test level::tests::perimeter_and_walls_block_a_lateral_detour ... ok
+test level::tests::reflected_parent_scales_jamb_gap_and_places_the_rotating_leaf ... ok
+test level::tests::first_hit_tracks_gate_and_lid_as_they_open ... ok
+test save::tests::parent_relationship_pending_timer_and_held_input_survive_load ... ok
+test save::tests::legacy_migrates_in_memory_and_future_slot_is_never_overwritten ... ok
+test save::tests::concurrent_writer_cannot_displace_the_current_revision ... ok
+test level::tests::same_walk_crosses_only_the_open_wide_gate ... ok
+test save::tests::interruption_and_corrupt_primary_keep_verified_backup ... ok
+test save::tests::syntactically_intact_but_invalid_state_is_rejected ... ok
+test save::tests::r10_open_gate_reload_finish_and_revisit_looted_chest ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.16s
+
+
+running 1 test
+test far_inputs_do_not_grant_progress ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test ray_ids_sensors_and_layers_obey_pose_authority ... ok
+test fast_capsule_and_dynamic_ccd_cannot_tunnel_through_thin_wall ... ok
+test courtyard_walk_progresses_each_tick ... ok
+test stairs_and_slopes_obey_climb_limits ... ok
+test gravity_resolves_floor_and_keeps_ordered_contacts ... ok
+test contacts_survive_handle_reuse_and_replay_has_identical_samples ... ok
+test margin_rejects_narrow_door_and_allows_wide_door ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+
+running 9 tests
+test tests::smoke_requests_a_different_supported_size ... ok
+test input::tests::look_accumulates_once_and_reentry_has_no_cursor_jump ... ok
+test gamepad::tests::missing_device_preserves_other_inputs ... ok
+test input::tests::menu_tap_and_click_survive_between_ticks ... ok
+test gamepad::tests::taps_holds_and_menu_bindings_share_input_edges ... ok
+test input::tests::clicks_between_ticks_and_held_interactions ... ok
+test input::tests::opposing_keys_cancel_without_releasing_an_alias ... ok
+test gamepad::tests::axes_are_radial_and_preserve_mouse_and_keyboard ... ok
+test display::tests::enforce_positive_surface_and_pixel_budget ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test tests::desktop_navigation_freezes_ticks_and_reuses_cached_hud ... ok
+test tests::complete_a_public_scenario_click_restart_and_win_again ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.20s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test format::absent_title_keeps_legacy_header_serialization ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 10 tests
+test schemas_are_closed_and_versioned ... ok
+test symlinks_are_rejected_including_intermediate_directories ... ok
+test optional_directories_and_nested_documents_never_follow_links ... ok
+test project_checks_schema_sdk_rule_and_paths ... ok
+test document_scan_has_directory_and_byte_limits ... ok
+test empty_project_and_typescript_rule_revision ... ok
+test inventory_checks_versions_profiles_ids_hashes_and_licenses ... ok
+test project_uses_real_forge_pair_without_mutating_sources ... ok
+test optional_unicode_title_is_bounded_and_part_of_the_revision ... ok
+test revision_tracks_prefabs_alternate_scenes_input_and_nested_rule_modules ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+
+running 12 tests
+test gpu::smoke::draw_reuse_resize_recover ... ignored, requires a graphics adapter
+test skinning::tests::four_weights_second_stream_and_morph_only_share_one_dispatch ... ignored, requires a compute adapter
+test skinning::tests::hero_body_and_helmet_match_forge_and_rendered_corners ... ignored, requires a compute adapter
+test camera::projection_has_expected_handedness_and_depth ... ok
+test skinning::tests::tolerance_is_euclidean_and_rejects_nan ... ok
+test no_backend_is_an_explicit_error ... ok
+test gpu::material::tests::mipmaps_respect_srgb_and_linear_channels ... ok
+test extract::tests::generates_indexed_frames_for_mirrored_uvs_and_respects_wgpu_near_plane ... ok
+test extract::tests::skin_and_morph_use_the_asset_pose_without_losing_texture_mapping ... ok
+test extract::tests::isolated_material_edit_retains_geometry_and_previous_frame ... ok
+test extract::tests::opening_rotates_real_pivots_without_rebuilding_buffers ... ok
+test extract::tests::culls_behind_camera_batches_repeated_parts_and_keeps_entity_ids ... ok
+
+test result: ok. 9 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+
+running 7 tests
+test tests::generated_contract_has_recursive_children_and_partial_component_fields ... ok
+test tests::standalone_prefab_checks_accept_external_references_and_migrate_in_memory ... ok
+test tests::migration_is_in_memory_and_future_versions_do_not_replace_the_world ... ok
+test tests::inherited_fields_live_update_without_losing_overrides_or_identity ... ok
+test tests::reject_recursive_prefabs_unknown_fields_dangling_references_and_paths ... ok
+test tests::duplicate_reparent_failed_reload_and_undo_are_atomic ... ok
+test tests::reject_unreferenced_prefabs_with_invalid_versions_cycles_or_structure ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 7 tests
+test tests::source_map_points_to_typescript_for_load_and_invocation ... ok
+test tests::synchronous_esbuild_export_and_serialized_tick_rng ... ok
+test tests::no_ambient_authority_or_background_tasks ... ok
+test tests::reject_non_json_partial_commands_and_serializer_callbacks ... ok
+test tests::budgets_apply_to_heap_stack_and_transport ... ok
+test tests::budgets_cover_startup_and_error_formatting_without_partial_effects ... ok
+test tests::interrupt_load_and_call_then_discard_tainted_realm ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+
+running 3 tests
+test tests::strict_compile_and_gameplay ... ignored, requires npm ci --ignore-scripts in engine/tools/ts
+test tests::closed_discriminated_messages_and_types ... ok
+test tests::no_dangling_schema_references ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test tests::invalid_input_or_future_transform_does_not_change_digest ... ok
+test tests::barriers_sort_input_and_contacts_before_game_rules ... ok
+test tests::failed_tick_keeps_transactions_rng_and_effects_pending ... ok
+test tests::state_and_future_work_affect_digest_while_presentation_does_not ... ok
+test tests::pause_catch_up_and_manual_ticks_follow_the_same_input_edges ... ok
+test tests::r04_ten_runs_and_one_changed_frame ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.91s
+
+
+running 5 tests
+test tests::linked_parent_or_destination_is_rejected ... ok
+test tests::publication_is_exclusive_and_cleans_up_failed_work ... ok
+test tests::scene_variants_differ_only_in_the_fixture_conditions ... ok
+test tests::generic_projects_compile_in_isolation_and_have_no_demo_rules ... ok
+test tests::relocated_courtyard_has_valid_sources_and_sealed_runtime_pairs ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.32s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 9 tests
+test script_assertions_use_only_final_custom_values_and_default_missing_entries ... ok
+test blocked_diagnostic_needs_gate_contact_in_the_inclusive_window ... ok
+test defaults_do_not_hide_bad_observations_or_typos_in_fixed_fields ... ok
+test missing_observations_never_pass_negative_expectations ... ok
+test actions_persist_and_hash_compares_the_expanded_input_only ... ok
+test files_are_local_and_named_and_schema_roundtrips ... ok
+test invalid_inputs_privileged_actions_and_invalid_ranges_are_rejected ... ok
+test temporary_open_and_early_denial_must_fail ... ok
+test locked_gate_template_checks_press_release_and_all_assertions ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 4 tests
+test tests::prompts_follow_progress_and_hide_consumed_interactions ... ok
+test tests::tree_and_hits_match_at_all_anchors_and_scales ... ok
+test tests::project_hud_uses_title_live_action_objective_and_generic_restart ... ok
+test tests::overlay_renders_in_each_aspect_ratio_and_keeps_center_clear ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+
+
+running 5 tests
+test tests::fork_keeps_work_deferred_and_storage_independent ... ok
+test tests::ordered_dirty_subtrees_and_local_global_conversion ... ok
+test tests::snapshot_has_canonical_order_and_omits_visual_only_state_from_digest ... ok
+test tests::bad_batch_discards_all_edits_and_no_pending_reference_survives ... ok
+test tests::rejects_overflow_and_excessive_depth_before_publishing ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 4 tests
+test contract::tests::rejects_stale_or_changed_contract_without_editing_evidence ... ok
+test live_swap::tests::live_swap_is_atomic_across_the_game_tick ... ok
+test swaps::two_chests_keep_state ... ok
+test contract::tests::rejects_duplicate_asset_or_aliased_facade_outside_bridge ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+
+
+running 1 test
+test world_matches_forge_at_each_sample ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+   Compiling ronin-player v1.0.0-rc.1 (./engine/crates/ronin-player)
+   Compiling xtask v1.0.0-rc.1 (./engine/xtask)
+   Compiling ronin-agent v1.0.0-rc.1 (./engine/crates/ronin-agent)
+   Compiling ronin-templates v1.0.0-rc.1 (./engine/crates/ronin-templates)
+   Compiling ronin-cli v1.0.0-rc.1 (./engine/crates/ronin-cli)
+   Compiling ronin-compiler v1.0.0-rc.1 (./engine/crates/ronin-compiler)
+   Compiling ronin-sdk v1.0.0-rc.1 (./engine/crates/ronin-sdk)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.79s
+     Running unittests src/lib.rs (target/debug/deps/ronin_agent-1ebf08db5259cad9)
+     Running unittests src/lib.rs (target/debug/deps/ronin_animation-6f392ee91c48d9cb)
+     Running unittests src/lib.rs (target/debug/deps/ronin_assets-527bbde3b5523ff4)
+     Running tests/cache.rs (target/debug/deps/cache-ca313b56735929e0)
+     Running unittests src/lib.rs (target/debug/deps/ronin_audio-30d17f6999ffebac)
+     Running unittests src/lib.rs (target/debug/deps/ronin_authoring-063f36045957d60c)
+     Running unittests src/main.rs (target/debug/deps/ronin-f9e4fe4a52ebe874)
+     Running tests/process.rs (target/debug/deps/process-a23de48544be7919)
+     Running tests/projects.rs (target/debug/deps/projects-918cfbf088d073e3)
+     Running unittests src/lib.rs (target/debug/deps/ronin_compiler-0a9833c5e7b995bc)
+     Running unittests src/lib.rs (target/debug/deps/ronin_core-f514c179d8fd0de5)
+     Running unittests src/lib.rs (target/debug/deps/ronin_forge_bridge-9bc52a7c6c5bdb29)
+     Running tests/boundary.rs (target/debug/deps/boundary-9614c2b0a4cdfe07)
+     Running tests/content.rs (target/debug/deps/content-969d7fef2e54916c)
+     Running unittests src/lib.rs (target/debug/deps/ronin_game-e90522ba8bbbe00c)
+     Running tests/controls.rs (target/debug/deps/controls-3a06257e5c5fb802)
+     Running unittests src/lib.rs (target/debug/deps/ronin_physics-f420c144b6d681a4)
+     Running tests/controller.rs (target/debug/deps/controller-040e9b295581caf9)
+     Running unittests src/lib.rs (target/debug/deps/ronin_platform-6fdf350f4a153b56)
+     Running unittests src/lib.rs (target/debug/deps/ronin_player-8c627c7c56426d7c)
+     Running unittests src/main.rs (target/debug/deps/ronin_player-45a8d007b28a2a4c)
+     Running unittests src/lib.rs (target/debug/deps/ronin_project-32304873d703778f)
+     Running tests/open.rs (target/debug/deps/open-360ebd56d473dc40)
+     Running unittests src/lib.rs (target/debug/deps/ronin_render-e786fb9635d494fb)
+     Running unittests src/lib.rs (target/debug/deps/ronin_scene-5c15885719f7ddd4)
+     Running unittests src/lib.rs (target/debug/deps/ronin_script-88e6ba9f0f446b1e)
+     Running unittests src/lib.rs (target/debug/deps/ronin_sdk-a73f12715e46bf99)
+     Running unittests src/lib.rs (target/debug/deps/ronin_sim-8bf63e5ca5bfd933)
+     Running unittests src/lib.rs (target/debug/deps/ronin_templates-c175594ef15317a3)
+     Running unittests src/lib.rs (target/debug/deps/ronin_testkit-1c7111a3173e739f)
+     Running tests/scenario.rs (target/debug/deps/scenario-b72465cc98549f18)
+     Running unittests src/lib.rs (target/debug/deps/ronin_ui-f77285c042845504)
+     Running unittests src/lib.rs (target/debug/deps/ronin_world-7624fbc7b93970d4)
+     Running unittests src/main.rs (target/debug/deps/xtask-0d742d93cbbcc4aa)
+     Running tests/world.rs (target/debug/deps/world-6c83db7dbaecbc1c)
+   Doc-tests ronin_agent
+   Doc-tests ronin_animation
+   Doc-tests ronin_assets
+   Doc-tests ronin_audio
+   Doc-tests ronin_authoring
+   Doc-tests ronin_compiler
+   Doc-tests ronin_core
+   Doc-tests ronin_forge_bridge
+   Doc-tests ronin_game
+   Doc-tests ronin_physics
+   Doc-tests ronin_platform
+   Doc-tests ronin_player
+   Doc-tests ronin_project
+   Doc-tests ronin_render
+   Doc-tests ronin_scene
+   Doc-tests ronin_script
+   Doc-tests ronin_sdk
+   Doc-tests ronin_sim
+   Doc-tests ronin_templates
+   Doc-tests ronin_testkit
+   Doc-tests ronin_ui
+   Doc-tests ronin_world
+
+exit status: 0 32.751851667s
+
+$ cargo test --workspace --no-default-features --locked
+
+running 4 tests
+test isolation::macos::tests::operating_system_denies_sibling_read_and_project_writes ... ignored, requires the macOS sandbox
+test isolation::macos::tests::restricted_child_has_a_wall_deadline_and_bounded_stdout ... ignored, requires the macOS sandbox
+test isolation::macos::tests::stage_excludes_unrelated_files_and_rejects_links_and_escape ... ok
+test hub::tests::quota_cancel_and_read_only ... ok
+
+test result: ok. 2 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+
+running 1 test
+test transition_is_reversible_and_markers_do_not_repeat ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 10 tests
+test runtime::tests::collider_bounds_follow_rotated_nonuniform_scale ... ok
+test runtime::tests::unindexed_mesh_without_bake_data_and_distinct_reduced_geometry ... ok
+test registry::tests::publication_updates_all_users_and_retains_the_previous_frame ... ok
+test registry::tests::invalid_ids_and_malformed_maps_never_publish ... ok
+test registry::tests::stale_revision_binding_and_clock_reject_before_mutation ... ok
+test runtime::tests::hero_is_independent_of_input_lifetime_and_keeps_its_pose_and_texture ... ok
+test registry::tests::shared_content_releases_only_after_final_consumer_and_frame ... ok
+test runtime::tests::semantic_errors_are_diagnosed_after_byte_checks ... ok
+test runtime::tests::bad_pair_and_profile_leave_prepared_asset_usable ... ok
+test runtime::tests::reference_packages_retain_shared_draws_and_colliders ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 1 test
+test mixed_collision_cache_cannot_publish ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test tests::local_muted_output_probe ... ignored, opens the local CPAL output with both buses muted
+test tests::listener_yaw_and_distance_change_the_stereo_image ... ok
+test tests::silent_path_counts_once_across_pause_and_replayed_batches ... ok
+test output::tests::bounded_polyphony_and_device_loss_produce_valid_pcm ... ok
+test output::tests::independent_buses_reset_queued_and_active_sounds ... ok
+test tests::every_effect_has_a_distinct_finite_attack_and_release ... ok
+
+test result: ok. 5 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 13 tests
+test journal::tests::writer_process ... ok
+test scene::tests::empty_patch_attaches_a_component_with_defaults ... ok
+test journal::tests::links_and_malformed_history_paths_are_refused ... ok
+test scene::tests::strict_wire_contract ... ok
+test scene::tests::staged_symlinks_and_hardlinks_are_not_followed ... ok
+test scene::tests::patches_do_not_flatten_an_instance_or_modify_its_peers ... ok
+test scene::tests::nested_create_duplicate_reparent_and_delete ... ok
+test scene::tests::invalid_documents_leave_the_staged_revision_unchanged ... ok
+test journal::tests::changed_source_or_edited_inverse_is_never_overwritten ... ok
+test journal::tests::failure_mid_publish_reverts_created_replaced_and_deleted_documents ... ok
+test journal::tests::recovery_after_head_publish_keeps_commit_and_receipt ... ok
+test journal::tests::process_lock_and_abrupt_exit_recover_on_next_open ... ok
+test journal::tests::private_preview_persistent_receipt_and_history_branches ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.03s
+
+
+running 9 tests
+test mcp::tests::wire_preserves_catalog_and_success_and_error_envelopes ... ok
+test ipc::unix::tests::permissions_short_paths_ownership_and_dead_socket_recovery ... ok
+test mcp::tests::cancelling_a_blocking_call_does_not_block_json_rpc ... ok
+test ipc::unix::tests::a_lost_response_never_reissues_a_write ... ok
+test ipc::unix::tests::inactive_server_releases_its_socket_and_owner_lock ... ok
+test ipc::unix::tests::client_disconnect_cancels_the_current_call ... ok
+test ipc::unix::tests::clients_share_one_hub_and_close_the_listener_before_shutdown_reply ... ok
+test mcp::tests::line_limit_rejects_before_dispatch_and_transport_resynchronizes ... ok
+test ipc::unix::tests::malformed_and_oversize_frames_do_not_kill_the_daemon ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+
+running 3 tests
+test documented_discovery_and_local_config ... ok
+test cpu_contract ... ok
+test input_reaches_tick_across_processes ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.22s
+
+
+running 1 test
+test clean_templates_and_stable_scene_ids ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.86s
+
+
+running 5 tests
+test tests::real_iife_source_map_declaration_and_strict_diagnostics ... ignored, run npm ci --ignore-scripts in engine/tools/ts, then cargo test -p ronin-compiler -- --ignored
+test tests::reject_import_escape_and_suppression_before_type_checking ... ignored, run npm ci --ignore-scripts in engine/tools/ts, then cargo test -p ronin-compiler -- --ignored
+test tests::private_snapshot_is_local_bounded_and_independent ... ok
+test tests::never_copy_linked_files_or_directories ... ok
+test tests::invalid_paths_and_ambient_modules_are_rejected_before_invoking_node ... ok
+
+test result: ok. 3 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 9 tests
+test clock::tests::pause_does_not_consume_lag_and_manual_steps_survive_restore ... ok
+test clock::tests::recovers_without_dropping_steps_or_accumulating_roundoff ... ok
+test clock::tests::invalid_settings_and_overflows_never_change_the_clock ... ok
+test input::tests::axes_and_names_are_validated ... ok
+test digest::tests::invalid_numbers_are_never_coerced_to_null ... ok
+test digest::tests::sorted_objects_normalized_numbers_and_preserved_array_order ... ok
+test digest::tests::stream_state_and_tick_input_affect_the_digest ... ok
+test input::tests::press_hold_and_release_are_ordered_and_replayable ... ok
+test rng::tests::stream_order_and_checkpoint_restore_are_independent ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 13 tests
+test source::tests::character_uses_original_bytes_and_shares_preparation ... ok
+test source::tests::rejected_candidates_keep_last_valid_revision_and_binding ... ok
+test source::tests::staged_recipe_preserves_disk_and_previous_shared_resources ... ok
+test avatar::tests::in_place_cycles_keep_feet_planted_and_hat_bound ... ok
+test tests::verifies_all_m12_pairs_and_all_three_samples ... ok
+test editor::tests::duplicates_corruption_and_path_escapes_fail_before_writing ... ok
+test editor::tests::symbolic_links_in_source_and_new_destinations_are_rejected ... ok
+test editor::tests::producer_metadata_cannot_mask_a_new_glb_source_revision ... ok
+test editor::tests::mixed_glb_edits_preserve_skinned_animation_and_selected_identity ... ok
+test editor::tests::new_fork_changes_material_and_piece_only_in_new_asset ... ok
+test editor::tests::width_changes_real_colliders_and_stale_revisions_are_refused ... ok
+test props::all_models_publish ... ok
+test avatar::tests::original_source_bakes_to_the_installed_character ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.90s
+
+
+running 2 tests
+test swapped_manifest_is_rejected ... ok
+test same_hinges_and_motion ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 3 tests
+test auto_alpha_matches_only_the_corresponding_explicit_mode ... ok
+test unchanged_revision_does_not_hide_loss_of_base_color_or_surface_data ... ok
+test courtyard_sources_match_all_runtime_fields ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+
+
+running 11 tests
+test level::tests::box_preserves_mirrored_offset_and_rejects_shear ... ok
+test level::tests::reflected_parent_scales_jamb_gap_and_places_the_rotating_leaf ... ok
+test level::tests::first_hit_tracks_gate_and_lid_as_they_open ... ok
+test level::tests::perimeter_and_walls_block_a_lateral_detour ... ok
+test save::tests::legacy_migrates_in_memory_and_future_slot_is_never_overwritten ... ok
+test save::tests::parent_relationship_pending_timer_and_held_input_survive_load ... ok
+test save::tests::concurrent_writer_cannot_displace_the_current_revision ... ok
+test level::tests::same_walk_crosses_only_the_open_wide_gate ... ok
+test save::tests::interruption_and_corrupt_primary_keep_verified_backup ... ok
+test save::tests::syntactically_intact_but_invalid_state_is_rejected ... ok
+test save::tests::r10_open_gate_reload_finish_and_revisit_looted_chest ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.02s
+
+
+running 1 test
+test far_inputs_do_not_grant_progress ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test ray_ids_sensors_and_layers_obey_pose_authority ... ok
+test fast_capsule_and_dynamic_ccd_cannot_tunnel_through_thin_wall ... ok
+test courtyard_walk_progresses_each_tick ... ok
+test stairs_and_slopes_obey_climb_limits ... ok
+test gravity_resolves_floor_and_keeps_ordered_contacts ... ok
+test contacts_survive_handle_reuse_and_replay_has_identical_samples ... ok
+test margin_rejects_narrow_door_and_allows_wide_door ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+
+running 9 tests
+test display::tests::enforce_positive_surface_and_pixel_budget ... ok
+test gamepad::tests::axes_are_radial_and_preserve_mouse_and_keyboard ... ok
+test gamepad::tests::missing_device_preserves_other_inputs ... ok
+test input::tests::look_accumulates_once_and_reentry_has_no_cursor_jump ... ok
+test input::tests::menu_tap_and_click_survive_between_ticks ... ok
+test input::tests::opposing_keys_cancel_without_releasing_an_alias ... ok
+test input::tests::clicks_between_ticks_and_held_interactions ... ok
+test tests::smoke_requests_a_different_supported_size ... ok
+test gamepad::tests::taps_holds_and_menu_bindings_share_input_edges ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test tests::desktop_navigation_freezes_ticks_and_reuses_cached_hud ... ok
+test tests::complete_a_public_scenario_click_restart_and_win_again ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.49s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test format::absent_title_keeps_legacy_header_serialization ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 10 tests
+test schemas_are_closed_and_versioned ... ok
+test symlinks_are_rejected_including_intermediate_directories ... ok
+test optional_directories_and_nested_documents_never_follow_links ... ok
+test project_checks_schema_sdk_rule_and_paths ... ok
+test empty_project_and_typescript_rule_revision ... ok
+test document_scan_has_directory_and_byte_limits ... ok
+test inventory_checks_versions_profiles_ids_hashes_and_licenses ... ok
+test project_uses_real_forge_pair_without_mutating_sources ... ok
+test optional_unicode_title_is_bounded_and_part_of_the_revision ... ok
+test revision_tracks_prefabs_alternate_scenes_input_and_nested_rule_modules ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+
+running 12 tests
+test camera::projection_has_expected_handedness_and_depth ... ok
+test gpu::smoke::draw_reuse_resize_recover ... ignored, requires a graphics adapter
+test skinning::tests::four_weights_second_stream_and_morph_only_share_one_dispatch ... ignored, requires a compute adapter
+test skinning::tests::hero_body_and_helmet_match_forge_and_rendered_corners ... ignored, requires a compute adapter
+test no_backend_is_an_explicit_error ... ok
+test skinning::tests::tolerance_is_euclidean_and_rejects_nan ... ok
+test extract::tests::generates_indexed_frames_for_mirrored_uvs_and_respects_wgpu_near_plane ... ok
+test gpu::material::tests::mipmaps_respect_srgb_and_linear_channels ... ok
+test extract::tests::skin_and_morph_use_the_asset_pose_without_losing_texture_mapping ... ok
+test extract::tests::opening_rotates_real_pivots_without_rebuilding_buffers ... ok
+test extract::tests::isolated_material_edit_retains_geometry_and_previous_frame ... ok
+test extract::tests::culls_behind_camera_batches_repeated_parts_and_keeps_entity_ids ... ok
+
+test result: ok. 9 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+
+running 7 tests
+test tests::generated_contract_has_recursive_children_and_partial_component_fields ... ok
+test tests::migration_is_in_memory_and_future_versions_do_not_replace_the_world ... ok
+test tests::standalone_prefab_checks_accept_external_references_and_migrate_in_memory ... ok
+test tests::inherited_fields_live_update_without_losing_overrides_or_identity ... ok
+test tests::reject_recursive_prefabs_unknown_fields_dangling_references_and_paths ... ok
+test tests::duplicate_reparent_failed_reload_and_undo_are_atomic ... ok
+test tests::reject_unreferenced_prefabs_with_invalid_versions_cycles_or_structure ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 7 tests
+test tests::synchronous_esbuild_export_and_serialized_tick_rng ... ok
+test tests::source_map_points_to_typescript_for_load_and_invocation ... ok
+test tests::no_ambient_authority_or_background_tasks ... ok
+test tests::reject_non_json_partial_commands_and_serializer_callbacks ... ok
+test tests::budgets_apply_to_heap_stack_and_transport ... ok
+test tests::budgets_cover_startup_and_error_formatting_without_partial_effects ... ok
+test tests::interrupt_load_and_call_then_discard_tainted_realm ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+
+running 3 tests
+test tests::strict_compile_and_gameplay ... ignored, requires npm ci --ignore-scripts in engine/tools/ts
+test tests::closed_discriminated_messages_and_types ... ok
+test tests::no_dangling_schema_references ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test tests::invalid_input_or_future_transform_does_not_change_digest ... ok
+test tests::barriers_sort_input_and_contacts_before_game_rules ... ok
+test tests::failed_tick_keeps_transactions_rng_and_effects_pending ... ok
+test tests::state_and_future_work_affect_digest_while_presentation_does_not ... ok
+test tests::pause_catch_up_and_manual_ticks_follow_the_same_input_edges ... ok
+test tests::r04_ten_runs_and_one_changed_frame ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.22s
+
+
+running 5 tests
+test tests::linked_parent_or_destination_is_rejected ... ok
+test tests::publication_is_exclusive_and_cleans_up_failed_work ... ok
+test tests::scene_variants_differ_only_in_the_fixture_conditions ... ok
+test tests::generic_projects_compile_in_isolation_and_have_no_demo_rules ... ok
+test tests::relocated_courtyard_has_valid_sources_and_sealed_runtime_pairs ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.38s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 9 tests
+test actions_persist_and_hash_compares_the_expanded_input_only ... ok
+test blocked_diagnostic_needs_gate_contact_in_the_inclusive_window ... ok
+test script_assertions_use_only_final_custom_values_and_default_missing_entries ... ok
+test defaults_do_not_hide_bad_observations_or_typos_in_fixed_fields ... ok
+test missing_observations_never_pass_negative_expectations ... ok
+test files_are_local_and_named_and_schema_roundtrips ... ok
+test invalid_inputs_privileged_actions_and_invalid_ranges_are_rejected ... ok
+test temporary_open_and_early_denial_must_fail ... ok
+test locked_gate_template_checks_press_release_and_all_assertions ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test tests::prompts_follow_progress_and_hide_consumed_interactions ... ok
+test tests::tree_and_hits_match_at_all_anchors_and_scales ... ok
+test tests::project_hud_uses_title_live_action_objective_and_generic_restart ... ok
+test tests::overlay_renders_in_each_aspect_ratio_and_keeps_center_clear ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+
+
+running 5 tests
+test tests::ordered_dirty_subtrees_and_local_global_conversion ... ok
+test tests::fork_keeps_work_deferred_and_storage_independent ... ok
+test tests::bad_batch_discards_all_edits_and_no_pending_reference_survives ... ok
+test tests::snapshot_has_canonical_order_and_omits_visual_only_state_from_digest ... ok
+test tests::rejects_overflow_and_excessive_depth_before_publishing ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test contract::tests::rejects_stale_or_changed_contract_without_editing_evidence ... ok
+test swaps::two_chests_keep_state ... ok
+test live_swap::tests::live_swap_is_atomic_across_the_game_tick ... ok
+test contract::tests::rejects_duplicate_asset_or_aliased_facade_outside_bridge ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+
+
+running 1 test
+test world_matches_forge_at_each_sample ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.15s
+     Running unittests src/lib.rs (target/debug/deps/ronin_agent-1ebf08db5259cad9)
+     Running unittests src/lib.rs (target/debug/deps/ronin_animation-6f392ee91c48d9cb)
+     Running unittests src/lib.rs (target/debug/deps/ronin_assets-527bbde3b5523ff4)
+     Running tests/cache.rs (target/debug/deps/cache-ca313b56735929e0)
+     Running unittests src/lib.rs (target/debug/deps/ronin_audio-30d17f6999ffebac)
+     Running unittests src/lib.rs (target/debug/deps/ronin_authoring-063f36045957d60c)
+     Running unittests src/main.rs (target/debug/deps/ronin-f9e4fe4a52ebe874)
+     Running tests/process.rs (target/debug/deps/process-a23de48544be7919)
+     Running tests/projects.rs (target/debug/deps/projects-918cfbf088d073e3)
+     Running unittests src/lib.rs (target/debug/deps/ronin_compiler-0a9833c5e7b995bc)
+     Running unittests src/lib.rs (target/debug/deps/ronin_core-f514c179d8fd0de5)
+     Running unittests src/lib.rs (target/debug/deps/ronin_forge_bridge-9bc52a7c6c5bdb29)
+     Running tests/boundary.rs (target/debug/deps/boundary-9614c2b0a4cdfe07)
+     Running tests/content.rs (target/debug/deps/content-969d7fef2e54916c)
+     Running unittests src/lib.rs (target/debug/deps/ronin_game-e90522ba8bbbe00c)
+     Running tests/controls.rs (target/debug/deps/controls-3a06257e5c5fb802)
+     Running unittests src/lib.rs (target/debug/deps/ronin_physics-f420c144b6d681a4)
+     Running tests/controller.rs (target/debug/deps/controller-040e9b295581caf9)
+     Running unittests src/lib.rs (target/debug/deps/ronin_platform-6fdf350f4a153b56)
+     Running unittests src/lib.rs (target/debug/deps/ronin_player-8c627c7c56426d7c)
+     Running unittests src/main.rs (target/debug/deps/ronin_player-45a8d007b28a2a4c)
+     Running unittests src/lib.rs (target/debug/deps/ronin_project-32304873d703778f)
+     Running tests/open.rs (target/debug/deps/open-360ebd56d473dc40)
+     Running unittests src/lib.rs (target/debug/deps/ronin_render-e786fb9635d494fb)
+     Running unittests src/lib.rs (target/debug/deps/ronin_scene-5c15885719f7ddd4)
+     Running unittests src/lib.rs (target/debug/deps/ronin_script-88e6ba9f0f446b1e)
+     Running unittests src/lib.rs (target/debug/deps/ronin_sdk-a73f12715e46bf99)
+     Running unittests src/lib.rs (target/debug/deps/ronin_sim-8bf63e5ca5bfd933)
+     Running unittests src/lib.rs (target/debug/deps/ronin_templates-c175594ef15317a3)
+     Running unittests src/lib.rs (target/debug/deps/ronin_testkit-1c7111a3173e739f)
+     Running tests/scenario.rs (target/debug/deps/scenario-b72465cc98549f18)
+     Running unittests src/lib.rs (target/debug/deps/ronin_ui-f77285c042845504)
+     Running unittests src/lib.rs (target/debug/deps/ronin_world-7624fbc7b93970d4)
+     Running unittests src/main.rs (target/debug/deps/xtask-0d742d93cbbcc4aa)
+     Running tests/world.rs (target/debug/deps/world-6c83db7dbaecbc1c)
+   Doc-tests ronin_agent
+   Doc-tests ronin_animation
+   Doc-tests ronin_assets
+   Doc-tests ronin_audio
+   Doc-tests ronin_authoring
+   Doc-tests ronin_compiler
+   Doc-tests ronin_core
+   Doc-tests ronin_forge_bridge
+   Doc-tests ronin_game
+   Doc-tests ronin_physics
+   Doc-tests ronin_platform
+   Doc-tests ronin_player
+   Doc-tests ronin_project
+   Doc-tests ronin_render
+   Doc-tests ronin_scene
+   Doc-tests ronin_script
+   Doc-tests ronin_sdk
+   Doc-tests ronin_sim
+   Doc-tests ronin_templates
+   Doc-tests ronin_testkit
+   Doc-tests ronin_ui
+   Doc-tests ronin_world
+
+exit status: 0 24.570471416s
+
+$ cargo xtask test-creation
+{
+  "asset_instances": {
+    "arandela": 8,
+    "canteiro": 8,
+    "floor": 1,
+    "garden": 1,
+    "lanterna_de_seda": 3,
+    "loto": 3,
+    "petalas": 2,
+    "poente": 1,
+    "portico": 1,
+    "ronin": 1,
+    "tampa": 3
+  },
+  "complete": {
+    "assertions": [
+      {
+        "actual": true,
+        "entity": "ground",
+        "equals": true,
+        "first_contact": {
+          "name": "ground/surface",
+          "position": [
+            -0.03538546338677406,
+            0.0,
+            2.9646191596984863
+          ],
+          "tick": 1
+        },
+        "from_tick": 1,
+        "kind": "contact_seen",
+        "ok": true,
+        "to_tick": 356
+      },
+      {
+        "actual": false,
+        "entity": "boundary",
+        "equals": false,
+        "from_tick": 1,
+        "kind": "contact_seen",
+        "ok": true,
+        "to_tick": 356
+      },
+      {
+        "actual": 3,
+        "equals": 3,
+        "from_tick": 356,
+        "kind": "item_at_end",
+        "name": "lanterna",
+        "ok": true,
+        "to_tick": 356
+      },
+      {
+        "actual": 3,
+        "equals": 3,
+        "from_tick": 1,
+        "kind": "event_count",
+        "name": "lanterna_recolhida",
+        "ok": true,
+        "to_tick": 356
+      },
+      {
+        "actual": true,
+        "equals": true,
+        "from_tick": 356,
+        "kind": "custom_flag_at_end",
+        "name": "luz_flor",
+        "ok": true,
+        "to_tick": 356
+      },
+      {
+        "actual": true,
+        "equals": true,
+        "from_tick": 356,
+        "kind": "custom_flag_at_end",
+        "name": "luz_mare",
+        "ok": true,
+        "to_tick": 356
+      },
+      {
+        "actual": true,
+        "equals": true,
+        "from_tick": 356,
+        "kind": "custom_flag_at_end",
+        "name": "luz_lua",
+        "ok": true,
+        "to_tick": 356
+      },
+      {
+        "actual": 1,
+        "equals": 1,
+        "from_tick": 68,
+        "kind": "event_count",
+        "name": "lanterna_recolhida",
+        "ok": true,
+        "to_tick": 68
+      },
+      {
+        "actual": 1,
+        "equals": 1,
+        "from_tick": 211,
+        "kind": "event_count",
+        "name": "lanterna_recolhida",
+        "ok": true,
+        "to_tick": 211
+      },
+      {
+        "actual": 1,
+        "equals": 1,
+        "from_tick": 329,
+        "kind": "event_count",
+        "name": "lanterna_recolhida",
+        "ok": true,
+        "to_tick": 329
+      },
+      {
+        "actual": 0,
+        "equals": 0,
+        "from_tick": 1,
+        "kind": "event_count",
+        "name": "sem_luz",
+        "ok": true,
+        "to_tick": 356
+      },
+      {
+        "actual": false,
+        "equals": false,
+        "from_tick": 67,
+        "kind": "flag_at_tick",
+        "name": "victory",
+        "ok": true,
+        "tick": 67,
+        "to_tick": 67
+      },
+      {
+        "actual": false,
+        "equals": false,
+        "from_tick": 210,
+        "kind": "flag_at_tick",
+        "name": "victory",
+        "ok": true,
+        "tick": 210,
+        "to_tick": 210
+      },
+      {
+        "actual": false,
+        "equals": false,
+        "from_tick": 328,
+        "kind": "flag_at_tick",
+        "name": "victory",
+        "ok": true,
+        "tick": 328,
+        "to_tick": 328
+      },
+      {
+        "actual": 0,
+        "equals": 0,
+        "from_tick": 1,
+        "kind": "event_count",
+        "name": "victory",
+        "ok": true,
+        "to_tick": 328
+      },
+      {
+        "actual": 1,
+        "equals": 1,
+        "from_tick": 329,
+        "kind": "event_count",
+        "name": "victory",
+        "ok": true,
+        "to_tick": 329
+      },
+      {
+        "actual": 1,
+        "equals": 1,
+        "from_tick": 1,
+        "kind": "event_count",
+        "name": "victory",
+        "ok": true,
+        "to_tick": 356
+      },
+      {
+        "actual": true,
+        "equals": true,
+        "from_tick": 356,
+        "kind": "flag_at_end",
+        "name": "victory",
+        "ok": true,
+        "to_tick": 356
+      }
+    ],
+    "code": "OK",
+    "events": [
+      {
+        "events": [
+          "lanterna_recolhida"
+        ],
+        "position": [
+          -2.085928201675415,
+          5.960464477539063e-8,
+          0.9138314127922058
+        ],
+        "tick": 68
+      },
+      {
+        "events": [
+          "lanterna_recolhida"
+        ],
+        "position": [
+          1.732517123222351,
+          0.0,
+          -2.904261589050293
+        ],
+        "tick": 211
+      },
+      {
+        "events": [
+          "lanterna_recolhida",
+          "victory"
+        ],
+        "position": [
+          -0.7783726453781128,
+          0.0,
+          -6.464229583740234
+        ],
+        "tick": 329
+      }
+    ],
+    "final": {
+      "clear_width_m": 0.0,
+      "clips": {},
+      "contacts": [
+        "ground/surface"
+      ],
+      "crossing": false,
+      "custom_flags": {
+        "luz_flor": true,
+        "luz_lua": true,
+        "luz_mare": true
+      },
+      "digest": "3b3ffb44c2de42866dc3716932f2c259b54839661e88e0664851a3515f26d5bb",
+      "event_data": {},
+      "events": [],
+      "flags": {
+        "chest_open": false,
+        "crossed": false,
+        "gate_open": false,
+        "key_taken": false,
+        "victory": true
+      },
+      "gate_ticks": 0,
+      "grounded": true,
+      "inventory": {
+        "key": 0,
+        "seal": 0
+      },
+      "items": {
+        "lanterna": 3
+      },
+      "lid_ticks": 0,
+      "locomotion": {
+        "cursor": 0,
+        "fade": 0
+      },
+      "objective": "3/3  |  O pórtico voltou a brilhar!",
+      "pitch": 0.0,
+      "position": [
+        -0.7783726453781128,
+        0.0,
+        -6.464229583740234
+      ],
+      "revision": "d087add656bbbceb9790e02c1cd8627612ca308bc5d797ed03e88af690097766",
+      "scene": "main",
+      "script_state": {
+        "aviso": "3/3  |  O pórtico voltou a brilhar!",
+        "mensagem_ate": 277
+      },
+      "target": null,
+      "tick": 356,
+      "vertical_velocity": 0.0,
+      "walking": false,
+      "yaw": 0.0
+    },
+    "input_hash": "43f8602f371fa64767915ffe21114acbb41b742d091d3f4b9563e6234b0a5243",
+    "measurements": {
+      "capsule_radius_m": 0.35,
+      "clear_width_m": 0.0,
+      "first_gate_contact": null,
+      "margin_per_side_m": 0.02,
+      "passage_blocked": false,
+      "required_width_m": 0.74
+    },
+    "ok": true,
+    "revision": "d087add656bbbceb9790e02c1cd8627612ca308bc5d797ed03e88af690097766",
+    "scenario": "complete_run",
+    "scene": "main",
+    "seed": 48291
+  },
+  "docs": {
+    "edited": "006c296bd910c7206cf78cc5ad836ab00294c5b64c98f4a981c6bb437df9ff07",
+    "focused": "south",
+    "gate": "rev_875d06722f7b5143f0d3200625af97b5fc26055e92f170d0b4e9e4e8049dd32c",
+    "ok": true,
+    "shrine": "469aa0663ab5f6d2780fb31948f91a688fa9b0b752de2f90ac8a1f5200ffb87e",
+    "template": "54e1e6eb7831c64dda78fbf4d42e4b34cce3f99dad99cf0c6a4c4977d77d59ff"
+  },
+  "independent": true,
+  "negative": {
+    "assertions": [
+      {
+        "actual": true,
+        "entity": "ground",
+        "equals": true,
+        "first_contact": {
+          "name": "ground/surface",
+          "position": [
+            -0.03538546338677406,
+            0.0,
+            2.9646191596984863
+          ],
+          "tick": 1
+        },
+        "from_tick": 1,
+        "kind": "contact_seen",
+        "ok": true,
+        "to_tick": 274
+      },
+      {
+        "actual": false,
+        "entity": "boundary",
+        "equals": false,
+        "from_tick": 1,
+        "kind": "contact_seen",
+        "ok": true,
+        "to_tick": 274
+      },
+      {
+        "actual": 2,
+        "equals": 2,
+        "from_tick": 274,
+        "kind": "item_at_end",
+        "name": "lanterna",
+        "ok": true,
+        "to_tick": 274
+      },
+      {
+        "actual": 2,
+        "equals": 2,
+        "from_tick": 1,
+        "kind": "event_count",
+        "name": "lanterna_recolhida",
+        "ok": true,
+        "to_tick": 274
+      },
+      {
+        "actual": true,
+        "equals": true,
+        "from_tick": 274,
+        "kind": "custom_flag_at_end",
+        "name": "luz_flor",
+        "ok": true,
+        "to_tick": 274
+      },
+      {
+        "actual": true,
+        "equals": true,
+        "from_tick": 274,
+        "kind": "custom_flag_at_end",
+        "name": "luz_mare",
+        "ok": true,
+        "to_tick": 274
+      },
+      {
+        "actual": false,
+        "equals": false,
+        "from_tick": 274,
+        "kind": "custom_flag_at_end",
+        "name": "luz_lua",
+        "ok": true,
+        "to_tick": 274
+      },
+      {
+        "actual": 3,
+        "equals": 3,
+        "from_tick": 1,
+        "kind": "event_count",
+        "name": "sem_luz",
+        "ok": true,
+        "to_tick": 274
+      },
+      {
+        "actual": 0,
+        "equals": 0,
+        "from_tick": 1,
+        "kind": "event_count",
+        "name": "lanterna_recolhida",
+        "ok": true,
+        "to_tick": 67
+      },
+      {
+        "actual": 1,
+        "equals": 1,
+        "from_tick": 68,
+        "kind": "event_count",
+        "name": "lanterna_recolhida",
+        "ok": true,
+        "to_tick": 68
+      },
+      {
+        "actual": 0,
+        "equals": 0,
+        "from_tick": 69,
+        "kind": "event_count",
+        "name": "lanterna_recolhida",
+        "ok": true,
+        "to_tick": 210
+      },
+      {
+        "actual": 1,
+        "equals": 1,
+        "from_tick": 211,
+        "kind": "event_count",
+        "name": "lanterna_recolhida",
+        "ok": true,
+        "to_tick": 211
+      },
+      {
+        "actual": 0,
+        "equals": 0,
+        "from_tick": 1,
+        "kind": "event_count",
+        "name": "victory",
+        "ok": true,
+        "to_tick": 274
+      },
+      {
+        "actual": false,
+        "equals": false,
+        "from_tick": 1,
+        "kind": "flag_throughout",
+        "name": "victory",
+        "ok": true,
+        "to_tick": 274
+      },
+      {
+        "actual": false,
+        "equals": false,
+        "from_tick": 274,
+        "kind": "flag_at_end",
+        "name": "victory",
+        "ok": true,
+        "to_tick": 274
+      }
+    ],
+    "code": "OK",
+    "events": [
+      {
+        "events": [
+          "sem_luz"
+        ],
+        "position": [
+          -0.07074080407619476,
+          0.0,
+          2.929248809814453
+        ],
+        "tick": 2
+      },
+      {
+        "events": [
+          "lanterna_recolhida"
+        ],
+        "position": [
+          -2.085928201675415,
+          5.960464477539063e-8,
+          0.9138314127922058
+        ],
+        "tick": 68
+      },
+      {
+        "events": [
+          "sem_luz"
+        ],
+        "position": [
+          -2.085928201675415,
+          5.960464477539063e-8,
+          0.9138314127922058
+        ],
+        "tick": 83
+      },
+      {
+        "events": [
+          "lanterna_recolhida"
+        ],
+        "position": [
+          1.732517123222351,
+          0.0,
+          -2.904261589050293
+        ],
+        "tick": 211
+      },
+      {
+        "events": [
+          "sem_luz"
+        ],
+        "position": [
+          1.732517123222351,
+          0.0,
+          -2.904261589050293
+        ],
+        "tick": 237
+      }
+    ],
+    "final": {
+      "clear_width_m": 0.0,
+      "clips": {},
+      "contacts": [
+        "ground/surface"
+      ],
+      "crossing": false,
+      "custom_flags": {
+        "luz_flor": true,
+        "luz_mare": true
+      },
+      "digest": "e34b5ac093211cca97a745fbe434cc969e311f5768333fa896f9fae0c4a647ad",
+      "event_data": {},
+      "events": [],
+      "flags": {
+        "chest_open": false,
+        "crossed": false,
+        "gate_open": false,
+        "key_taken": false,
+        "victory": false
+      },
+      "gate_ticks": 0,
+      "grounded": true,
+      "inventory": {
+        "key": 0,
+        "seal": 0
+      },
+      "items": {
+        "lanterna": 2
+      },
+      "lid_ticks": 0,
+      "locomotion": {
+        "cursor": 0,
+        "fade": 0
+      },
+      "objective": "2/3  |  Chegue mais perto da luz de Lua (6 m)",
+      "pitch": 0.0,
+      "position": [
+        1.732517123222351,
+        0.0,
+        -2.904261589050293
+      ],
+      "revision": "d087add656bbbceb9790e02c1cd8627612ca308bc5d797ed03e88af690097766",
+      "scene": "main",
+      "script_state": {
+        "aviso": "2/3  |  Chegue mais perto da luz de Lua (6 m)",
+        "mensagem_ate": 285
+      },
+      "target": null,
+      "tick": 274,
+      "vertical_velocity": 0.0,
+      "walking": false,
+      "yaw": 0.0
+    },
+    "input_hash": "a48283c4560e87e46d01e07488c794c5f3221093b7abdb88c9eae40e6aac624f",
+    "measurements": {
+      "capsule_radius_m": 0.35,
+      "clear_width_m": 0.0,
+      "first_gate_contact": null,
+      "margin_per_side_m": 0.02,
+      "passage_blocked": false,
+      "required_width_m": 0.74
+    },
+    "ok": true,
+    "revision": "d087add656bbbceb9790e02c1cd8627612ca308bc5d797ed03e88af690097766",
+    "scenario": "negative",
+    "scene": "main",
+    "seed": 48291
+  },
+  "ok": true,
+  "project": {
+    "assets": 11,
+    "migrated": [],
+    "project_id": "lanterns",
+    "revision": "145e0f20776151bcb4c32fefc88bc08fe99cb686e52a8f48e891235b398a9997",
+    "scene": "main",
+    "scenes": {
+      "main": {
+        "entities": 34,
+        "revision": "d087add656bbbceb9790e02c1cd8627612ca308bc5d797ed03e88af690097766"
+      }
+    },
+    "seed": 48291,
+    "tick_hz": 60
+  },
+  "rebuild": {
+    "batches": [
+      {
+        "id": "jardim02",
+        "operations": 19,
+        "revision": "79af9c5cf0598aa70d759a08f355fe2783c4a9a6806318ae21290274b7b3c694"
+      },
+      {
+        "id": "poente01",
+        "operations": 26,
+        "revision": "6028d746e884435c8a5929b3e15ccc92ed8d6dd4203a249d8c71441ef0220281"
+      },
+      {
+        "id": "poente02",
+        "operations": 1,
+        "revision": "f32487b68b71b73d554192a49009e075aef1a23b73272ac97bc2c94574b3ef35"
+      },
+      {
+        "id": "poente03",
+        "operations": 1,
+        "revision": "8ceadc75af0ae384a5d415c8dd3906c2c3b78d3c27741ef677d72d81abaf02a6"
+      }
+    ],
+    "content": "24db53f36bf03407217993f8cfba2e73ea4eb3e3b7e8408432ac77bfcf2d81c2",
+    "digest": "3b3ffb44c2de42866dc3716932f2c259b54839661e88e0664851a3515f26d5bb"
+  },
+  "record": {
+    "final": "3b3ffb44c2de42866dc3716932f2c259b54839661e88e0664851a3515f26d5bb",
+    "frames": "inputs.json",
+    "input_hash": "43f8602f371fa64767915ffe21114acbb41b742d091d3f4b9563e6234b0a5243",
+    "revision": "24db53f36bf03407217993f8cfba2e73ea4eb3e3b7e8408432ac77bfcf2d81c2",
+    "scenario": "complete_run",
+    "scene": "main",
+    "schema_version": 1,
+    "seed": 48291,
+    "ticks": 356
+  },
+  "stationary_win": false,
+  "walking_only_win": false
+}
+
+
+exit status: 0 28.824717916s
+

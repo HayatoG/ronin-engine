@@ -1,0 +1,52 @@
+{
+  "arch": "aarch64",
+  "blocked_checks": [],
+  "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask test-creation",
+  "commands": [
+    [
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    [
+      "check",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--locked",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--no-default-features",
+      "--locked"
+    ],
+    [
+      "xtask",
+      "test-creation"
+    ]
+  ],
+  "error": null,
+  "input_hash": "4be1604cf398aa90d778cfc3291e2871afc10cba7cc086fcc8d0db6103cd3bac",
+  "lockfile_hash": "b56a4622443ead0066f0f8902b524ac67870c56dcd4faf7faa9c864190b8839e",
+  "log": ".ronin/evidence/E11/run-IcuzuO/commands.log",
+  "log_hash": "af5ec31c5e7e3430cec0fb3376361e9562cd4b3c5887b10567468e25eb0900f4",
+  "milestone": "E11",
+  "ok": true,
+  "os": "macos",
+  "schema_version": 1,
+  "source": "3338f69fd607795f6612bd0387938a6f50f35165"
+}

@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "revision": 28,
+  "revision": 29,
   "phase": "engine",
-  "milestone": "E11",
+  "milestone": "E12",
   "status": "in_progress",
   "forge_root": ".",
   "engine_root": "engine",
   "last_verified": {
-    "milestone": "E10",
-    "input_hash": "879df0de0343f1d7c82abb791745a192138943423b56eaf31531b91ccdce0e14",
-    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask test-agent",
-    "evidence": ".ronin/evidence/E10/run-2CX1O4/summary.json",
-    "digest": "fcdccdb628527b640d932522a752498bb0dda668e91eb2dad3298d98538ed3f7"
+    "milestone": "E11",
+    "input_hash": "4be1604cf398aa90d778cfc3291e2871afc10cba7cc086fcc8d0db6103cd3bac",
+    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask test-creation",
+    "evidence": ".ronin/evidence/E11/run-IcuzuO/summary.json",
+    "digest": "dd6e7e9d8fc9df5248823d38d77be9d12fdb913d464b4db1f60e8f43c5fb2ca5"
   },
   "handoff": {
     "milestone": "F1-F6",
@@ -20,7 +20,7 @@
     "evidence": ".ronin/evidence/forge-handoff.json",
     "digest": "8e65d2015e759eaa10b7d34a56e4e1879cd9ae549b29afaebd73e1b1ad1081d3"
   },
-  "next_action": "Criar e verificar o segundo jogo por agente em diretório vazio",
+  "next_action": "Implementar replay estrito, marcadores, busca e divergências",
   "blocked_checks": [
     "Execução nativa em Linux e Windows não verificada"
   ]

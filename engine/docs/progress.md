@@ -67,3 +67,9 @@ A transação do portão mudou a passagem física após o tick 130 e manteve a v
 CLI em processos distintos e cliente MCP negociado em 2025-11-25 produziram o mesmo diff, erros, eventos, estado e pixels de captura no Metal. O primeiro cliente Unix acusou EINVAL ao reprogramar o timeout no macOS com resposta pendente. A leitura com prazo e socket sem bloqueio resolveu a falha. [Paridade, expiração, queda, cancelamento e concorrência](../../.ronin/evidence/E10/client.json). O IPC exige Unix. [Guia PT](agents.md) e [EN](agents-en.md).
 
 [Comandos e relatório](../../.ronin/evidence/E10/run-2CX1O4/summary.json). Próxima ação — Criar e verificar o segundo jogo por agente em diretório vazio.
+
+## E11 · Resultado comprovado
+
+O agente criou [A Vigília das Lanternas](../examples/lanterns/game-spec.md) fora do repositório em cerca de 7,5 minutos sem intervenção humana. O primeiro lote tinha material sem uso e o agente corrigiu a receita. Enviei o complemento público da lista de sons. A repetição no desktop passou de 14 para 17 efeitos sem perdas. As 47 operações em quatro lotes reproduziram o conteúdo exato. Duas vitórias com reinício por clique simulado, teste negativo e ordem inversa verificados. [Diário](../examples/lanterns/development.md), [testes](../../.ronin/evidence/E11/creation.json), [janela](../../.ronin/evidence/E11/desktop.json) e [imagem](../../.ronin/evidence/E11/play.png). A prévia contém fontes privadas.
+
+[Comandos e relatório](../../.ronin/evidence/E11/run-IcuzuO/summary.json). Próxima ação — Implementar replay estrito, marcadores, busca e divergências.
