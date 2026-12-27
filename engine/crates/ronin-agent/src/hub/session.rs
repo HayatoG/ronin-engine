@@ -138,10 +138,31 @@ impl Host {
             .last()
             .map(|v| v["cursor"].clone())
             .unwrap_or_else(|| json!(after));
-        Ok(
-            json!({"session_id":id,"revision":s.revision,"state":s.game.snapshot(),"paused":s.paused,
+        let mut out = json!({"session_id":id,"revision":s.revision,"state":s.game.snapshot(),"paused":s.paused,
       "events":events,"cursor":next,"latest_cursor":s.cursor,"truncated_before":s.cursor-s.events.len() as u64,
-      "queued":s.queue.len(),"replay_valid":s.recording.is_some()}),
-        )
+      "queued":s.queue.len(),"replay_valid":s.recording.is_some()});
+        if name == "ronin_observe" {
+            if let Some(region) = a.get("region") {
+                out["region"] = crate::observe::region(
+                    &s.game,
+                    serde_json::from_value(region.clone())?,
+                    a["offset"].as_u64().unwrap_or(0),
+                    a["limit"].as_u64().unwrap_or(20),
+                )?;
+                out["state"] =
+                    json!({"tick":s.game.tick(),"scene":s.game.scene,"digest":s.game.sim.digest()});
+            }
+            if [
+                "camera", "entity", "eye", "target", "width", "height", "gpu",
+            ]
+            .iter()
+            .any(|&key| a.get(key).is_some())
+            {
+                let mut args = a.clone();
+                args["_observe"] = json!(true);
+                out["view"] = (self.capture)(&s.game, &self.root, &args)?;
+            }
+        }
+        Ok(out)
     }
 }

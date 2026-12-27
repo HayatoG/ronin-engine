@@ -328,6 +328,21 @@ fn journey(client: &mut impl Client, root: &Path) -> Result<Value> {
         tail["result"]["events"] == json!([]),
         "E_OBSERVE: replayed events"
     );
+    let area = request(
+        client,
+        "ronin_observe",
+        args(
+            "region",
+            json!({"session_id":"playing","region":[-1,-1,-7,1,2,-5],"limit":1,"camera":"free","eye":[0,1.6,-1.5],"target":[0,0.58,-6],"entity":"reward_chest"}),
+        ),
+    )?;
+    ensure!(
+        area["result"]["region"]["entities"][0]["id"] == "reward_chest"
+            && area["result"]["view"]["target"]["status"] == "visible"
+            && area["result"]["state"].get("flags").is_none()
+            && serde_json::to_vec(&area)?.len() < 65536,
+        "E_OBSERVE: bounded region and sightline {area}"
+    );
     let other = request(client, "ronin_observe", observe("parallel", "isolated"))?;
     ensure!(
         other["result"]["state"]["tick"] == 1

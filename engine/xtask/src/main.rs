@@ -18,6 +18,7 @@ mod render;
 mod replay;
 mod schemas;
 mod scripts;
+mod spatial;
 mod swaps;
 
 fn execute(command: &str) -> Result<Value> {
@@ -34,6 +35,7 @@ fn execute(command: &str) -> Result<Value> {
         "schemas" => schemas::run(true),
         "test-resume" => replay::check_saves(),
         "test-replay" => replay::verify(),
+        "test-spatial" => spatial::verify(),
         "test-render" => render::verify(),
         "test-journey" => journey::verify(),
         "test-headless" => headless::verify(),

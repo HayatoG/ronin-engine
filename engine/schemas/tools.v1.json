@@ -272,6 +272,10 @@
             "minimum": 0,
             "type": "integer"
           },
+          "offset": {
+            "minimum": 0,
+            "type": "integer"
+          },
           "operations": {
             "items": {
               "type": "object"
@@ -442,11 +446,34 @@
       "name": "ronin_step"
     },
     {
-      "description": "Read current state and events after a cursor.",
+      "description": "Read state and events after cursor. Region uses [min XYZ, max XYZ] in metres and offset, limit. Camera adds geometry, gpu requests pixel counts.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
+          "camera": {
+            "minLength": 1,
+            "type": "string"
+          },
           "cursor": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "entity": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "eye": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "gpu": {
+            "type": "boolean"
+          },
+          "height": {
             "minimum": 0,
             "type": "integer"
           },
@@ -454,9 +481,21 @@
             "minimum": 0,
             "type": "integer"
           },
+          "offset": {
+            "minimum": 0,
+            "type": "integer"
+          },
           "project_id": {
             "minLength": 1,
             "type": "string"
+          },
+          "region": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 6,
+            "minItems": 6,
+            "type": "array"
           },
           "request_id": {
             "minLength": 1,
@@ -465,6 +504,18 @@
           "session_id": {
             "minLength": 1,
             "type": "string"
+          },
+          "target": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "width": {
+            "minimum": 0,
+            "type": "integer"
           }
         },
         "required": [
@@ -485,6 +536,14 @@
             "minLength": 1,
             "type": "string"
           },
+          "eye": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
           "height": {
             "minimum": 0,
             "type": "integer"
@@ -504,6 +563,14 @@
           "session_id": {
             "minLength": 1,
             "type": "string"
+          },
+          "target": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
           },
           "width": {
             "minimum": 0,

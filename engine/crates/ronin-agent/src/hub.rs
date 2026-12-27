@@ -236,22 +236,12 @@ impl Host {
                         id.starts_with(prefix)
                             && (a["asset_id"].is_null() || a["asset_id"] == v["asset"])
                     });
-                    let total = map.len();
-                    let start = a["offset"].as_u64().unwrap_or_default() as usize;
-                    let limit = a["limit"].as_u64().unwrap_or(20) as usize;
-                    let mut page = serde_json::Map::new();
-                    let mut bytes = 0;
-                    for (id, v) in map.iter().skip(start).take(limit) {
-                        bytes += serde_json::to_vec(&v)?.len() + id.len() + 8;
-                        if bytes > 58000 && !page.is_empty() {
-                            break;
-                        }
-                        page.insert(id.clone(), v.clone());
-                    }
-                    *map = page;
-                    let end = start.saturating_add(map.len());
-                    view["next_offset"] = json!((end < total).then_some(end));
-                    view["count"] = json!(total);
+                    crate::observe::page(
+                        &mut view,
+                        "entities",
+                        a["offset"].as_u64().unwrap_or_default(),
+                        a["limit"].as_u64().unwrap_or(20),
+                    )?;
                 }
                 Ok(view)
             }
@@ -261,6 +251,12 @@ impl Host {
                 if a["recipe"] != true {
                     report.as_object_mut().unwrap().remove("recipe");
                 }
+                crate::observe::page(
+                    &mut report,
+                    "nodes",
+                    a["offset"].as_u64().unwrap_or_default(),
+                    a["limit"].as_u64().unwrap_or(20),
+                )?;
                 Ok(report)
             }
             "ronin_plan" | "ronin_apply" | "ronin_forge" => {

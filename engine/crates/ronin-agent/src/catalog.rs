@@ -42,7 +42,7 @@ const PUBLIC: &[Spec] = &[
     (
         "ronin_forge",
         "Inspect an asset. Set recipe=true to include the document. Use action=plan/apply for Forge batches.",
-        "request_id project_id ?asset_id ?recipe ?action ?schema_version ?expected_revision ?operations ?session_id",
+        "request_id project_id ?asset_id ?offset ?recipe ?action ?schema_version ?expected_revision ?operations ?session_id",
     ),
     (
         "ronin_session",
@@ -61,13 +61,13 @@ const PUBLIC: &[Spec] = &[
     ),
     (
         "ronin_observe",
-        "Read current state and events after a cursor.",
-        "request_id project_id session_id ?cursor",
+        "Read state and events after cursor. Region uses [min XYZ, max XYZ] in metres and offset, limit. Camera adds geometry, gpu requests pixel counts.",
+        "request_id project_id session_id ?cursor ?region ?offset ?camera ?eye ?target ?entity ?width ?height ?gpu",
     ),
     (
         "ronin_capture",
         "Save color, depth and object IDs in .ronin/runs/<request_id>.",
-        "request_id project_id session_id ?camera ?width ?height",
+        "request_id project_id session_id ?camera ?eye ?target ?width ?height",
     ),
     (
         "ronin_replay",
@@ -95,7 +95,11 @@ fn field(key: &str) -> Value {
             json!({"type":"integer","minimum":0})
         }
         "frames" | "operations" => json!({"type":"array","items":{"type":"object"}}),
-        "recipe" | "cross_revision" => json!({"type":"boolean"}),
+        "eye" | "target" | "region" => {
+            let n = if key == "region" { 6 } else { 3 };
+            json!({"type":"array","minItems":n,"maxItems":n,"items":{"type":"number"}})
+        }
+        "recipe" | "gpu" | "cross_revision" => json!({"type":"boolean"}),
         _ => json!({"type":"string","minLength":1}),
     }
 }
@@ -175,6 +179,14 @@ pub(crate) fn validate(name: &str, args: &Value, read_only: bool) -> Result<()> 
         let ok = match field(k)["type"].as_str().unwrap() {
             "integer" => v.is_u64(),
             "boolean" => v.is_boolean(),
+            "array" if matches!(k.as_str(), "eye" | "target" | "region") => {
+                v.as_array().is_some_and(|row| {
+                    row.len() == (if k == "region" { 6 } else { 3 })
+                        && row
+                            .iter()
+                            .all(|v| v.as_f64().is_some_and(|x| (x as f32).is_finite()))
+                })
+            }
             "array" => v.is_array(),
             _ => v.as_str().is_some_and(|s| !s.is_empty() && s.len() <= 256),
         };

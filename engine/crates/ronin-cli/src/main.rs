@@ -107,6 +107,10 @@ enum Action {
         scene: Option<String>,
         #[arg(long)]
         entity: Option<String>,
+        #[arg(long, default_value_t = 0)]
+        offset: u64,
+        #[arg(long, default_value_t = 20)]
+        limit: u64,
         /// Describe a registered component and its editable fields
         #[arg(long, conflicts_with = "entity")]
         component: Option<String>,
@@ -128,6 +132,17 @@ enum Action {
     Play(view::Play),
     /// Capture color, depth, object IDs and camera metadata offscreen
     Capture(view::Capture),
+    /// Measure frustum, occlusion and passage clearance without saving images
+    Observe(view::Observe),
+    /// Generate a contact sheet from strictly increasing ticks
+    Sheet(view::Sheet),
+    /// Compare fixed-camera PNG captures, optionally masked by entity
+    Diff {
+        before: PathBuf,
+        after: PathBuf,
+        #[arg(long)]
+        entity: Option<String>,
+    },
     /// Evaluate an input-only scenario from tests/
     Test {
         #[arg(long)]
@@ -180,6 +195,13 @@ enum Forge {
     Inspect {
         #[arg(long)]
         asset: String,
+        /// Include the complete recipe even when larger than the default response
+        #[arg(long)]
+        recipe: bool,
+        #[arg(long, default_value_t = 0)]
+        offset: u64,
+        #[arg(long, default_value_t = 20)]
+        limit: u64,
     },
     /// Apply one or more Forge operations
     Apply(BatchPath),
@@ -192,7 +214,19 @@ fn run(root: &std::path::Path, action: Action) -> Result<Value> {
         Action::Undo(h) => author::history(root, Mode::Undo, h.expected_revision, h.request_id),
         Action::Redo(h) => author::history(root, Mode::Redo, h.expected_revision, h.request_id),
         Action::Forge { operation } => match operation {
-            Forge::Inspect { asset } => author::inspect(root, &asset),
+            Forge::Inspect {
+                asset,
+                recipe,
+                offset,
+                limit,
+            } => {
+                let mut report = author::inspect(root, &asset)?;
+                if !recipe {
+                    report.as_object_mut().unwrap().remove("recipe");
+                }
+                agent::observe::page(&mut report, "nodes", offset, limit)?;
+                Ok(report)
+            }
             Forge::Apply(path) => {
                 author::apply(root, Mode::Apply, author::read(&path.batch)?, true)
             }
@@ -210,6 +244,18 @@ fn run(root: &std::path::Path, action: Action) -> Result<Value> {
         Action::Replay(r) => r.run(root),
         Action::Play(p) => p.run(root),
         Action::Capture(c) => c.run(root),
+        Action::Observe(c) => c.run(root),
+        Action::Sheet(s) => s.run(root),
+        Action::Diff {
+            before,
+            after,
+            entity,
+        } => {
+            use ronin_render::images::{compare, read};
+            Ok(
+                serde_json::json!({"comparison":compare(&read(&before)?,&read(&after)?,entity.as_deref())?}),
+            )
+        }
         Action::Check => agent::project::check(root),
         Action::Sandbox { scenario } => agent::isolation::run(root, &scenario),
         Action::SandboxChild { scenario } => {
@@ -245,10 +291,14 @@ fn run(root: &std::path::Path, action: Action) -> Result<Value> {
             scene,
             seed,
             component,
+            offset,
+            limit,
         } => match component {
             Some(name) => agent::component(&name),
             None if scene.is_some() || root.join("ronin.toml").exists() => {
-                agent::project::inspect(root, scene.as_deref(), entity.as_deref())
+                let mut v = agent::project::inspect(root, scene.as_deref(), entity.as_deref())?;
+                agent::observe::page(&mut v, "entities", offset, limit)?;
+                Ok(v)
             }
             None => agent::inspect(seed, entity.as_deref()),
         },
@@ -274,11 +324,22 @@ fn server(result: Result<()>) -> ExitCode {
     ExitCode::SUCCESS
 }
 fn output(compact: bool, (status, body): (u8, Value)) -> ExitCode {
-    if compact {
-        println!("{body}");
+    let mut text = if compact {
+        body.to_string()
     } else {
-        println!("{body:#}");
+        format!("{body:#}")
+    };
+    if text.len() >= 65536 && body["result"].get("recipe").is_none() {
+        text = body.to_string();
+        if text.len() >= 65536 {
+            let (code, err) = agent::reply(Err(anyhow::anyhow!(
+                "E_LIMIT: reply over 64 KiB, narrow the query with --limit and --offset or request one entity"
+            )));
+            println!("{err}");
+            return code.into();
+        }
     }
+    println!("{text}");
     status.into()
 }
 fn main() -> ExitCode {

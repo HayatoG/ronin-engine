@@ -3,7 +3,7 @@ use anyhow::{Context, Result, ensure};
 use serde_json::{Value, json};
 use std::{fs, path::Path, process::Command};
 
-fn ronin(root: &Path, args: &[&str]) -> Result<Value> {
+pub(crate) fn ronin(root: &Path, args: &[&str]) -> Result<Value> {
     let out = Command::new(binary("ronin").canonicalize()?)
         .current_dir(root)
         .args(args)

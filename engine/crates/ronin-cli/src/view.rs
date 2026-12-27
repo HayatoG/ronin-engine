@@ -73,12 +73,97 @@ impl Play {
     }
 }
 #[derive(Args)]
-pub struct Capture {
+struct Source {
     /// Reproduce inputs and check digests before extracting the requested frame
     #[arg(long,conflicts_with_all=["scene","scenario","seed"])]
     replay: Option<PathBuf>,
     #[command(flatten)]
     view: View,
+    /// Free camera location in metres, e.g. --eye=0,1.6,-1.5
+    #[arg(long,value_parser=xyz,allow_hyphen_values=true,requires="target")]
+    eye: Option<[f32; 3]>,
+    /// Free camera aim point, e.g. --target=0,0.58,-6
+    #[arg(long,value_parser=xyz,allow_hyphen_values=true,requires="eye")]
+    target: Option<[f32; 3]>,
+}
+fn xyz(s: &str) -> Result<[f32; 3], String> {
+    s.split(',')
+        .map(|x| x.parse::<f32>())
+        .collect::<Result<Vec<_>, _>>()
+        .map_err(|e| e.to_string())?
+        .try_into()
+        .map_err(|_| "expected x,y,z".into())
+}
+
+struct Lens {
+    camera: Camera,
+    w: u32,
+    h: u32,
+    shadows: bool,
+}
+impl Source {
+    fn lens(&self, game: &Game) -> Result<Lens> {
+        let v = &self.view;
+        let (w, h) = (v.width, v.height);
+        Ok(Lens {
+            camera: Camera::named(game, &v.camera, w, h, self.eye, self.target)?,
+            w,
+            h,
+            shadows: !v.no_shadows,
+        })
+    }
+    fn visit(
+        &self,
+        root: &Path,
+        ticks: &[u64],
+        mut f: impl FnMut(&Game, Lens, u64) -> Result<Value>,
+    ) -> Result<Value> {
+        ensure!(
+            !ticks.is_empty() && ticks.windows(2).all(|pair| pair[0] < pair[1]),
+            "E_INPUT: increasing ticks required"
+        );
+        let last = *ticks.last().unwrap();
+        ensure!(last <= ronin_agent::MAX_TICKS, "E_LIMIT: ticks");
+        let replay = self
+            .replay
+            .as_deref()
+            .map(ronin_replay::Replay::read)
+            .transpose()?;
+        let (mut game, inputs) = if let Some(tape) = &replay {
+            ensure!(
+                last <= tape.inputs.len() as u64,
+                "E_REPLAY_SEQUENCE: tick {last}"
+            );
+            (tape.start(root, false)?, vec![])
+        } else {
+            self.view.start(root)?
+        };
+        ensure!(
+            self.view.scenario.is_none() || last <= inputs.len() as u64,
+            "E_LIMIT: scenario length"
+        );
+        let mut current = 0;
+        let mut result = Value::Null;
+        let neutral = InputFrame::default();
+        for &tick in ticks {
+            while current < tick {
+                current += 1;
+                if let Some(tape) = &replay {
+                    tape.advance(root, &mut game, current, false)?
+                } else {
+                    game.step(inputs.get(current as usize - 1).unwrap_or(&neutral))?
+                }
+            }
+            result = f(&game, self.lens(&game)?, tick)?;
+        }
+        Ok(result)
+    }
+}
+
+#[derive(Args)]
+pub struct Capture {
+    #[command(flatten)]
+    source: Source,
     #[arg(long, default_value_t = 0)]
     tick: u64,
     #[arg(long)]
@@ -88,42 +173,157 @@ pub struct Capture {
 }
 impl Capture {
     pub fn run(self, root: &Path) -> Result<Value> {
-        if let Some(path) = self.replay {
-            let game = ronin_replay::Replay::read(&path)?.seek(root, self.tick, false)?;
-            let (w, h) = (self.view.width, self.view.height);
-            ensure!(
-                (32..=8192).contains(&w) && (32..=8192).contains(&h),
-                "E_LIMIT: dimensions"
-            );
-            return save(
-                &game,
-                &self.view.camera,
-                w,
-                h,
-                !self.view.no_shadows,
-                !self.no_ui,
-                &self.out,
-            );
-        }
-        let (mut game, inputs) = self.view.start(root)?;
+        self.source.visit(root, &[self.tick], |game, lens, tick| {
+            let mut c = lens.render(game, !self.no_ui, &mut Renderer::offscreen()?)?;
+            c.metadata["tick"] = json!(tick);
+            c.save(&self.out)
+        })
+    }
+}
+#[derive(Args)]
+pub struct Sheet {
+    #[command(flatten)]
+    source: Source,
+    #[arg(long, value_delimiter = ',', required = true)]
+    ticks: Vec<u64>,
+    #[arg(long, default_value_t = 2)]
+    columns: u32,
+    #[arg(long)]
+    out: PathBuf,
+    #[arg(long)]
+    no_ui: bool,
+}
+impl Sheet {
+    pub fn run(self, root: &Path) -> Result<Value> {
+        let v = &self.source.view;
         ensure!(
-            self.tick <= ronin_agent::MAX_TICKS
-                && (inputs.is_empty() || self.tick <= inputs.len() as u64),
-            "E_LIMIT: invalid capture tick"
+            (1..=64).contains(&self.ticks.len())
+                && (1..=16).contains(&self.columns)
+                && u64::from(v.width) * u64::from(v.height) <= 16_777_216 / self.ticks.len() as u64,
+            "E_LIMIT: contact sheet"
         );
-        let neutral = InputFrame::default();
-        for tick in 0..self.tick {
-            game.step(inputs.get(tick as usize).unwrap_or(&neutral))?;
+        let mut renderer = Renderer::offscreen()?;
+        let mut frames = vec![];
+        self.source.visit(root, &self.ticks, |game, lens, tick| {
+            let mut c = lens.render(game, !self.no_ui, &mut renderer)?;
+            c.metadata["tick"] = json!(tick);
+            frames.push(c);
+            Ok(Value::Null)
+        })?;
+        ronin_render::images::sheet(&frames, self.columns, &self.out)
+    }
+}
+#[derive(Args)]
+pub struct Observe {
+    #[command(flatten)]
+    source: Source,
+    #[arg(long, default_value_t = 0)]
+    tick: u64,
+    #[arg(long)]
+    entity: Option<String>,
+    /// Verify visible pixels via the object-ID buffer
+    #[arg(long)]
+    gpu: bool,
+    /// Return entity origins in the box minX,minY,minZ,maxX,maxY,maxZ (metres)
+    #[arg(long)]
+    region: Option<String>,
+    #[arg(long, default_value_t = 0)]
+    offset: u64,
+    #[arg(long, default_value_t = 20)]
+    limit: u64,
+}
+impl Observe {
+    pub fn run(self, root: &Path) -> Result<Value> {
+        self.source.visit(root, &[self.tick], |game, lens, tick| {
+            let mut out = lens.observe(
+                game,
+                self.entity.as_deref(),
+                self.gpu,
+                self.offset,
+                self.limit,
+            )?;
+            out["tick"] = json!(tick);
+            if let Some(s) = self.region.as_ref() {
+                let region = serde_json::from_str(&format!("[{s}]"))
+                    .map_err(|_| anyhow::anyhow!("E_INPUT: expected min x,y,z and max x,y,z"))?;
+                out["region"] =
+                    ronin_agent::observe::region(game, region, self.offset, self.limit)?;
+            }
+            Ok(out)
+        })
+    }
+}
+
+fn model(game: &Game) -> ronin_ui::Model {
+    ronin_ui::Model::game(
+        game,
+        if game.state.flags.victory {
+            ronin_ui::Screen::Victory
+        } else {
+            ronin_ui::Screen::Playing
+        },
+    )
+}
+impl Lens {
+    fn observe(
+        &self,
+        game: &Game,
+        entity: Option<&str>,
+        gpu: bool,
+        offset: u64,
+        limit: u64,
+    ) -> Result<Value> {
+        let Self { camera, w, h, .. } = *self;
+        let mut report =
+            ronin_render::spatial::analyze(game, camera, w, h, &model(game).tree(w, h), entity)?;
+        report["revision"] = json!(game.scene_revision);
+        report["camera"] = json!({"eye":camera.eye.to_array(),"target":camera.target.to_array(),"view_projection_columns":camera.view_proj.to_cols_array(),"orthographic":camera.orthographic,"width":w,"height":h});
+        if gpu {
+            let c = self.render(game, false, &mut Renderer::offscreen()?)?;
+            let mut data = json!({"backend":c.metadata["renderer"]["backend"],"visible_ids":c.metadata["visible_ids"]});
+            ronin_agent::observe::page(&mut data, "visible_ids", offset, limit)?;
+            if let Some(id) = entity {
+                data["target"] = c.visibility(id);
+            }
+            data["entities"] = Value::Array(
+                data["visible_ids"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .map(|i| c.metadata["entities"][i.to_string()].clone())
+                    .collect(),
+            );
+            report["raster"] = data;
         }
-        save(
-            &game,
-            &self.view.camera,
-            self.view.width,
-            self.view.height,
-            !self.view.no_shadows,
-            !self.no_ui,
-            &self.out,
-        )
+        Ok(report)
+    }
+    fn render(
+        &self,
+        game: &Game,
+        ui: bool,
+        renderer: &mut Renderer,
+    ) -> Result<ronin_render::Capture> {
+        let Self {
+            camera,
+            w,
+            h,
+            shadows,
+        } = *self;
+        let mut frame = Extractor::default().extract(game, camera)?;
+        frame.shadows = shadows;
+        let model = model(game);
+        if ui {
+            ronin_player::Interface::default().paint(model.clone(), w, h, &mut frame)?;
+        }
+        renderer.draw(&frame, w, h)?;
+        let mut capture = renderer.capture(&frame)?.finish(&renderer.device)?;
+        if ui {
+            capture.metadata["hud"] = model.tree(w, h);
+        }
+        capture.metadata["scene"] = json!(game.scene);
+        capture.metadata["revision"] = json!(game.scene_revision);
+        capture.metadata["digest"] = json!(game.sim.digest());
+        Ok(capture)
     }
 }
 pub fn live(game: &Game, root: &Path, a: &Value) -> Result<Value> {
@@ -133,6 +333,30 @@ pub fn live(game: &Game, root: &Path, a: &Value) -> Result<Value> {
         (32..=4096).contains(&w) && (32..=4096).contains(&h),
         "E_LIMIT: image"
     );
+    let (w, h) = (w as u32, h as u32);
+    let camera = Camera::named(
+        game,
+        a["camera"].as_str().unwrap_or("player"),
+        w,
+        h,
+        serde_json::from_value(a["eye"].clone())?,
+        serde_json::from_value(a["target"].clone())?,
+    )?;
+    let lens = Lens {
+        camera,
+        w,
+        h,
+        shadows: true,
+    };
+    if a["_observe"] == true {
+        return lens.observe(
+            game,
+            a["entity"].as_str(),
+            a["gpu"] == true,
+            a["offset"].as_u64().unwrap_or(0),
+            a["limit"].as_u64().unwrap_or(20),
+        );
+    }
     let mut dir = root.to_owned();
     for key in [".ronin", "runs"] {
         dir.push(key);
@@ -149,53 +373,13 @@ pub fn live(game: &Game, root: &Path, a: &Value) -> Result<Value> {
     let dest = dir.join(a["request_id"].as_str().unwrap());
     ensure!(!dest.try_exists()?, "E_CONFLICT: choose a fresh capture ID");
     let temp = tempfile::tempdir_in(&dir)?;
-    let mut report = save(
-        game,
-        a["camera"].as_str().unwrap_or("player"),
-        w as u32,
-        h as u32,
-        true,
-        true,
-        &temp.path().join("frame.png"),
-    )?;
+    let mut report = lens
+        .render(game, true, &mut Renderer::offscreen()?)?
+        .save(&temp.path().join("frame.png"))?;
     for item in report["artifacts"].as_array_mut().unwrap() {
         let local = dest.join(Path::new(item.as_str().unwrap()).file_name().unwrap());
         *item = json!(local.strip_prefix(root)?);
     }
     std::fs::rename(temp.path(), dest)?;
-    Ok(report)
-}
-fn save(
-    game: &Game,
-    name: &str,
-    w: u32,
-    h: u32,
-    shadows: bool,
-    ui: bool,
-    out: &Path,
-) -> Result<Value> {
-    let camera = Camera::game(game, name, w, h)?;
-    let mut frame = Extractor::default().extract(game, camera)?;
-    frame.shadows = shadows;
-    let screen = if game.state.flags.victory {
-        ronin_ui::Screen::Victory
-    } else {
-        ronin_ui::Screen::Playing
-    };
-    let model = ronin_ui::Model::game(game, screen);
-    if ui {
-        ronin_player::Interface::default().paint(model.clone(), w, h, &mut frame)?;
-    }
-    let mut renderer = Renderer::offscreen()?;
-    renderer.draw(&frame, w, h)?;
-    let mut capture = renderer.capture(&frame)?.finish(&renderer.device)?;
-    if ui {
-        capture.metadata["hud"] = model.tree(w, h);
-    }
-    capture.metadata["scene"] = json!(game.scene);
-    capture.metadata["revision"] = json!(game.scene_revision);
-    capture.metadata["digest"] = json!(game.sim.digest());
-    let mut report = capture.save(out)?;
-    report["revision"] = json!(game.scene_revision);
     Ok(report)
 }
