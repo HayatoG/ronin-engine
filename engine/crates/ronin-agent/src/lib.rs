@@ -7,6 +7,7 @@ pub mod isolation;
 pub mod observe;
 pub mod preview;
 pub mod project;
+pub mod profile;
 pub mod replay;
 pub mod scripts;
 use anyhow::{Context, Result, ensure};

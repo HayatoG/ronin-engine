@@ -2950,6 +2950,7 @@ dependencies = [
  "blake3",
  "clap",
  "clap_complete",
+ "glam 0.30.10",
  "rmcp",
  "ronin-agent",
  "ronin-core",
