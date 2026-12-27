@@ -19,5 +19,12 @@ ronin-assets.workspace = true
 
 ronin-sim.workspace = true
 
+ronin-agent.workspace = true
+ronin-project.workspace = true
+ronin-scene.workspace = true
+ronin-core.workspace = true
+ronin-templates.workspace = true
+tempfile.workspace = true
+schemars.workspace = true
 [dev-dependencies]
 ronin-world.workspace = true

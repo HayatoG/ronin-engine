@@ -16,3 +16,10 @@ serde.workspace = true
 serde_json.workspace = true
 anyhow.workspace = true
 
+
+ronin-project.workspace = true
+ronin-scene.workspace = true
+ronin-templates.workspace = true
+ronin-assets.workspace = true
+glam.workspace = true
+blake3.workspace = true

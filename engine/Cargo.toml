@@ -37,6 +37,11 @@ bevy_ecs = { version = "0.20", default-features = false, features = ["std"] }
 
 ronin-agent = { path = "crates/ronin-agent" }
 
+ronin-project = { path = "crates/ronin-project" }
+ronin-scene = { path = "crates/ronin-scene" }
+ronin-templates = { path = "crates/ronin-templates" }
+toml = "1"
+
 [profile.dev]
 debug = 1
 
