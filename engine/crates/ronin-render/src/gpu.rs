@@ -3,6 +3,7 @@
 //! next immutable frame, without touching simulation or asset ownership.
 mod material;
 mod pipeline;
+mod profile;
 
 use crate::{Frame, Geometry, Instance, Vertex};
 use anyhow::{Context, Result, ensure};
@@ -17,6 +18,7 @@ use std::{
         Arc,
         atomic::{AtomicBool, Ordering},
     },
+    time::Instant,
 };
 use wgpu::{self as w, util::DeviceExt};
 
@@ -31,6 +33,15 @@ struct Counters {
     triangles: u64,
     draw_calls: u64,
     recoveries: u64,
+    uploads: u64,
+    upload_bytes: u64,
+}
+
+impl Counters {
+    fn upload(&mut self, bytes: u64) {
+        self.uploads += 1;
+        self.upload_bytes += bytes;
+    }
 }
 
 #[derive(Clone, Copy, bytemuck::Pod, bytemuck::Zeroable)]
@@ -177,6 +188,7 @@ pub struct Renderer {
     staging: Vec<InstanceData>,
     draws: Vec<Draw>,
     stats: Counters,
+    profiler: Option<profile::Profiler>,
 }
 
 fn instance_buffer(device: &w::Device, size: u64) -> w::Buffer {
@@ -199,6 +211,9 @@ impl Renderer {
         .map_err(|e| anyhow::anyhow!("E_NO_RENDER_ADAPTER: {e}"))?;
         let (device, queue) = pollster::block_on(adapter.request_device(&w::DeviceDescriptor {
             label: Some("Ronin"),
+            // Capabilities are negotiated only at device creation. Actual
+            // resources are allocated on the explicit opt-in path.
+            required_features: adapter.features() & w::Features::TIMESTAMP_QUERY,
             ..Default::default()
         }))
         .map_err(|e| anyhow::anyhow!("E_NO_RENDER_ADAPTER: {:?}: {e}", adapter.get_info()))?;
@@ -276,6 +291,7 @@ impl Renderer {
             meshes: HashMap::new(),
             draws: vec![],
             staging: vec![],
+            profiler: None,
             stats: Counters {
                 buffer_allocations: 2,
                 texture_allocations: 4,
@@ -292,6 +308,9 @@ impl Renderer {
         surface: Option<&w::Surface<'_>>,
     ) -> Result<()> {
         let mut next = Self::new(instance, surface)?;
+        if self.profiler.is_some() {
+            next.enable_profiling()?;
+        }
         next.stats.recoveries = self.stats.recoveries + 1;
         *self = next;
         Ok(())
@@ -306,6 +325,8 @@ impl Renderer {
         self.staging.clear();
         let stats = &mut self.stats;
         stats.triangles = 0;
+        stats.uploads = 0;
+        stats.upload_bytes = 0;
         let limit = self.device.limits().max_buffer_size;
         let max_instances = limit as usize / size_of::<InstanceData>();
         self.meshes.retain(|_, m| stats.frames - m.last <= 120);
@@ -328,8 +349,10 @@ impl Renderer {
                 mesh.last = stats.frames;
                 stats.buffer_reuses += 2;
             } else {
-                self.meshes
-                    .insert(key, Mesh::upload(&self.device, geometry, stats.frames)?);
+                let mesh = Mesh::upload(&self.device, geometry, stats.frames)?;
+                stats.upload(mesh.vertices.size());
+                stats.upload(mesh.indices.size());
+                self.meshes.insert(key, mesh);
                 stats.buffer_allocations += 2;
             }
             let material = self.materials.acquire(
@@ -383,6 +406,7 @@ impl Renderer {
         }
         if !bytes.is_empty() {
             self.queue.write_buffer(&self.instances, 0, bytes);
+            stats.upload(bytes.len() as u64);
         }
         stats.instances = self.staging.len() as u64;
         stats.draw_calls = 1 + self.draws.len() as u64 * if frame.shadows { 2 } else { 1 };
@@ -402,6 +426,10 @@ impl Renderer {
 
     pub fn draw(&mut self, frame: &Frame, width: u32, height: u32) -> Result<()> {
         ensure!(!self.is_lost(), "E_RENDER_DEVICE_LOST");
+        let started = self.profiler.as_mut().map(|profiler| {
+            profiler.pending = None;
+            Instant::now()
+        });
         let max = self.device.limits().max_texture_dimension_2d;
         ensure!(
             width > 0
@@ -422,35 +450,7 @@ impl Renderer {
         self.stats.texture_reuses += u64::from(frame.shadows);
         self.queue
             .write_buffer(&self.globals, 0, bytemuck::bytes_of(&globals));
-        let mut encoder = self
-            .device
-            .create_command_encoder(&w::CommandEncoderDescriptor {
-                label: Some("Ronin frame"),
-            });
-        if frame.shadows {
-            let mut pass = encoder.begin_render_pass(&w::RenderPassDescriptor {
-                label: Some("directional shadows"),
-                depth_stencil_attachment: Some(self.sun_depth.depth()),
-                ..Default::default()
-            });
-            pass.set_pipeline(&self.pipelines.shadow);
-            self.geometry(&mut pass);
-        }
-        {
-            let [color, ids, depth] = &self.targets;
-            let mut pass = encoder.begin_render_pass(&w::RenderPassDescriptor {
-                label: Some("color, ID and depth"),
-                color_attachments: &[color.color(), ids.color()],
-                depth_stencil_attachment: Some(depth.depth()),
-                ..Default::default()
-            });
-            pass.set_pipeline(&self.pipelines.sky);
-            pass.set_bind_group(0, &self.camera, &[]);
-            pass.draw(0..3, 0..1);
-            pass.set_pipeline(&self.pipelines.lit);
-            pass.set_bind_group(2, &self.shadow_map, &[]);
-            self.geometry(&mut pass);
-        }
+        self.stats.upload(self.globals.size());
         if let Some(rgba) = &frame.overlay {
             ensure!(
                 rgba.dimensions() == (width, height),
@@ -488,26 +488,69 @@ impl Renderer {
                     },
                     layer.texture.size(),
                 );
+                self.stats.upload(rgba.as_raw().len() as u64);
                 self.overlay = Some((rgba.clone(), layer));
             }
+        }
+        let prepared = started.map(|start| (start, Instant::now()));
+        let mut encoder = self
+            .device
+            .create_command_encoder(&w::CommandEncoderDescriptor {
+                label: Some("Ronin frame"),
+            });
+        if frame.shadows {
+            let mut pass = encoder.begin_render_pass(&w::RenderPassDescriptor {
+                label: Some("directional shadows"),
+                timestamp_writes: self.profiler.as_ref().and_then(|p| p.writes(true, false)),
+                depth_stencil_attachment: Some(self.sun_depth.depth()),
+                ..Default::default()
+            });
+            pass.set_pipeline(&self.pipelines.shadow);
+            self.geometry(&mut pass);
+        }
+        {
+            let [color, ids, depth] = &self.targets;
+            let mut pass = encoder.begin_render_pass(&w::RenderPassDescriptor {
+                label: Some("color, ID and depth"),
+                timestamp_writes: self
+                    .profiler
+                    .as_ref()
+                    .and_then(|p| p.writes(!frame.shadows, true)),
+                color_attachments: &[color.color(), ids.color()],
+                depth_stencil_attachment: Some(depth.depth()),
+                ..Default::default()
+            });
+            pass.set_pipeline(&self.pipelines.sky);
+            pass.set_bind_group(0, &self.camera, &[]);
+            pass.draw(0..3, 0..1);
+            pass.set_pipeline(&self.pipelines.lit);
+            pass.set_bind_group(2, &self.shadow_map, &[]);
+            self.geometry(&mut pass);
+        }
+        if frame.overlay.is_some() {
             let view = &self.overlay.as_ref().context("E_HUD: upload")?.1.view;
             self.blitter
                 .copy(&self.device, &mut encoder, view, &self.targets[0].view);
             self.stats.draw_calls += 1;
         }
-        self.queue.submit([encoder.finish()]);
+        let submission = self.queue.submit([encoder.finish()]);
+        if let (Some(profiler), Some((start, prepared))) = (&mut self.profiler, prepared) {
+            profiler.pending = Some(profile::Sample {
+                submission,
+                tick: frame.tick,
+                prepare_ms: prepared.duration_since(start).as_secs_f64() * 1000.,
+                encode_ms: prepared.elapsed().as_secs_f64() * 1000.,
+                shadows: frame.shadows,
+                hud: frame.overlay.is_some(),
+            });
+        }
         self.stats.frames += 1;
         Ok(())
     }
 
-    /// Resource counters are cumulative since device creation. Byte estimates
-    /// exclude driver overhead, pipelines, transient staging and readback.
-    pub fn metrics(&self) -> Value {
-        let info = self.adapter.get_info();
-        let stats = &self.stats;
+    fn graphics_bytes(&self) -> u64 {
         let (color, _, _) = self.targets();
-        let bytes = self
-            .overlay
+        self.overlay
             .as_ref()
             .map_or(0, |(image, _)| image.as_raw().len() as u64)
             + self.instances.size()
@@ -519,7 +562,14 @@ impl Renderer {
                 .sum::<u64>()
             + self.materials.bytes() as u64
             + u64::from(SHADOW_SIZE).pow(2) * 4
-            + u64::from(color.width()) * u64::from(color.height()) * 12;
+            + u64::from(color.width()) * u64::from(color.height()) * 12
+    }
+
+    /// Resource counters are cumulative since device creation. Byte estimates
+    /// exclude driver overhead, pipelines, transient staging and readback.
+    pub fn metrics(&self) -> Value {
+        let info = self.adapter.get_info();
+        let stats = &self.stats;
         json!({
             "backend":format!("{:?}",info.backend),"device":info.name,"device_type":format!("{:?}",info.device_type),
             "driver":info.driver,"driver_info":info.driver_info,
@@ -528,7 +578,7 @@ impl Renderer {
             "reuses":stats.buffer_reuses+stats.texture_reuses,
             "buffer_allocations":stats.buffer_allocations,"buffer_reuses":stats.buffer_reuses,
             "texture_allocations":stats.texture_allocations,"texture_reuses":stats.texture_reuses,
-            "estimated_bytes":bytes,"draw_calls":stats.draw_calls,"instances":stats.instances,
+            "estimated_bytes":self.graphics_bytes(),"draw_calls":stats.draw_calls,"instances":stats.instances,
             "triangles":stats.triangles,"shadow_resolution":SHADOW_SIZE
         })
     }
@@ -538,11 +588,7 @@ impl Renderer {
 mod smoke {
     use super::*;
     use crate::{Batch, Camera};
-    #[test]
-    #[ignore = "requires a graphics adapter"]
-    fn draw_reuse_resize_recover() -> Result<()> {
-        let gpu = w::Instance::default();
-        let mut renderer = Renderer::new(&gpu, None)?;
+    pub(super) fn triangle() -> Frame {
         let eye = Vec3::new(0., 0., 2.);
         let camera = Camera {
             eye,
@@ -563,10 +609,10 @@ mod smoke {
                 })
                 .to_vec(),
         });
-        let mut frame = Frame {
+        Frame {
             tick: 1,
             camera,
-            ids: Default::default(),
+            ids: [(23, "triangle".into())].into(),
             batches: vec![Batch {
                 geometry,
                 material: Default::default(),
@@ -580,7 +626,15 @@ mod smoke {
             shadows: true,
             culled: 0,
             overlay: None,
-        };
+        }
+    }
+
+    #[test]
+    #[ignore = "requires a graphics adapter"]
+    fn draw_reuse_resize_recover() -> Result<()> {
+        let gpu = w::Instance::default();
+        let mut renderer = Renderer::new(&gpu, None)?;
+        let mut frame = triangle();
         assert!(renderer.draw(&frame, 0, 128).is_err());
         renderer.draw(&frame, 128, 128)?;
         let metrics = renderer.metrics();
