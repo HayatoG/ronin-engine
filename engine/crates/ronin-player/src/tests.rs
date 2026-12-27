@@ -7,13 +7,17 @@ fn sample(button: &str) -> DesktopInput {
     }
     DesktopInput {
         frame,
-        click: None,
         window: [1280, 720],
+        ..Default::default()
     }
 }
 
 fn silent() -> Options {
     Options {
+        inputs: None,
+        headless: false,
+        record: None,
+        mark_at: None,
         frames: None,
         auto_start: false,
         silent: true,
@@ -137,5 +141,166 @@ fn complete_a_public_scenario_click_restart_and_win_again() -> Result<()> {
         rt.step(click)?;
     }
     assert_eq!(rt.session.game.snapshot(), initial);
+    Ok(())
+}
+
+struct Sandbox(PathBuf);
+impl Sandbox {
+    fn new() -> Result<Self> {
+        let now = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)?
+            .as_nanos();
+        let path = std::env::temp_dir().join(format!("ronin record {}-{now}", std::process::id()));
+        std::fs::create_dir(&path)?;
+        Ok(Self(path))
+    }
+
+    fn session(&self) -> Result<Session> {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../examples/courtyard");
+        Ok(Session {
+            game: Game::open(&root, "courtyard", 48291)?,
+            root,
+            inputs: Vec::new(),
+            width: 640,
+            height: 480,
+            camera: "player".into(),
+            shadows: true,
+            options: Options {
+                auto_start: true,
+                save: Some(self.0.join("save.json")),
+                record: Some(self.0.join("runs/play.replay.json")),
+                ..silent()
+            },
+        })
+    }
+}
+impl Drop for Sandbox {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
+}
+
+#[test]
+fn mark_and_single_step_never_change_logical_input_or_digest() -> Result<()> {
+    let tmp = Sandbox::new()?;
+    let mut s = tmp.session()?;
+    s.options.mark_at = Some(2);
+    let mut rt = Runtime::new(s)?;
+    let mut baseline = Game::open(&rt.session.root, "courtyard", 48291)?;
+    rt.step(sample(""))?;
+    baseline.step(&InputFrame::default())?;
+    rt.step(sample("pause"))?;
+    assert_eq!(rt.screen, Screen::Paused);
+    let mut marker = sample("pause");
+    marker.mark = true;
+    rt.step(marker)?;
+    assert_eq!(rt.session.game.snapshot(), baseline.snapshot());
+    let mut step = sample("pause");
+    step.step_once = true;
+    step.frame.movement = [0., 1.];
+    rt.step(step)?;
+    let forward = InputFrame {
+        movement: [0., 1.],
+        ..Default::default()
+    };
+    baseline.step(&forward)?;
+    for _ in 0..10 {
+        rt.step(sample(""))?;
+    }
+    assert_eq!(rt.screen, Screen::Paused);
+    assert_eq!(rt.session.game.snapshot(), baseline.snapshot());
+    rt.command("save")?;
+    assert_eq!(rt.saved["tick"], 2);
+    rt.command("resume")?;
+    rt.step(sample(""))?;
+    baseline.step(&InputFrame::default())?;
+    for key in ["load", "restart"] {
+        rt.step(sample(key))?;
+        assert_eq!(rt.session.game.snapshot(), baseline.snapshot());
+        assert_eq!(rt.screen, Screen::Playing);
+    }
+    assert!(!tmp.0.join("runs").exists());
+    let report = rt.recording.finish()?.unwrap();
+    assert_eq!(report["ticks"], 3);
+    assert_eq!(report["mark_reached"], true);
+    let replay = ronin_replay::Replay::read(&tmp.0.join("runs/play.replay.json"))?;
+    assert_eq!(
+        replay.markers,
+        [
+            serde_json::json!({"tick":1,"label":"F8"}),
+            serde_json::json!({"tick":2,"label":"mark_at"}),
+        ]
+    );
+    assert_eq!(
+        replay.inputs,
+        [InputFrame::default(), forward, InputFrame::default()]
+    );
+    assert_eq!(
+        replay.seek(&rt.session.root, 3, false)?.snapshot(),
+        baseline.snapshot()
+    );
+    Ok(())
+}
+
+#[test]
+fn headless_and_desktop_replay_the_same_recorded_ticks() -> Result<()> {
+    let tmp = Sandbox::new()?;
+    let mut s = tmp.session()?;
+    let frames = ronin_testkit::load(&s.root, "complete_run")?.frames()?;
+    let path = tmp.0.join("frames.json");
+    std::fs::write(&path, serde_json::to_vec(&frames)?)?;
+    s.options.inputs = Some(path);
+    s.options.headless = true;
+    s.options.frames = Some(185);
+    s.options.mark_at = Some(184);
+    let report = play(s)?;
+    assert_eq!(report["record"]["ticks"], 185);
+    assert_eq!(report["record"]["markers"][0]["tick"], 184);
+    let replay = ronin_replay::Replay::read(&tmp.0.join("runs/play.replay.json"))?;
+    assert_eq!(replay.inputs, frames[..185]);
+    let mut second = tmp.session()?;
+    second.options.record = Some(tmp.0.join("desktop.json"));
+    second.inputs = replay.inputs.clone();
+    let mut rt = Runtime::new(second)?;
+    for i in 0..185 {
+        // Live debugger and menu keys cannot interrupt scripted playback.
+        let mut debug = sample("pause");
+        debug.mark = true;
+        debug.step_once = true;
+        assert_eq!(rt.step(debug)?, i != 184);
+    }
+    let desktop = rt.recording.finish()?.unwrap();
+    assert_eq!(desktop["markers"], serde_json::json!([]));
+    let played = ronin_replay::Replay::read(&tmp.0.join("desktop.json"))?;
+    assert_eq!(replay.digests, played.digests);
+    assert_eq!(report["game"], rt.session.game.snapshot());
+    assert_eq!(
+        report["game"],
+        replay.seek(&rt.session.root, 185, false)?.snapshot()
+    );
+    Ok(())
+}
+
+#[test]
+fn incompatible_recording_options_preserve_existing_files() -> Result<()> {
+    let tmp = Sandbox::new()?;
+    let mut s = tmp.session()?;
+    let out = tmp.0.join("protected.json");
+    std::fs::write(&out, b"original")?;
+    s.options.record = Some(out.clone());
+    s.options.headless = true;
+    s.options.load = true;
+    assert!(play(s).unwrap_err().to_string().contains("E_REPLAY_ORIGIN"));
+    let mut s = tmp.session()?;
+    s.options.save = Some(out.clone());
+    s.options.record = Some(out.clone());
+    assert!(Runtime::new(s).is_err());
+    let mut s = tmp.session()?;
+    s.options.headless = true;
+    s.options.mark_at = Some(11);
+    s.options.frames = Some(10);
+    s.options.record = Some(out.clone());
+    assert!(play(s).is_err());
+    assert_eq!(std::fs::read(out)?, b"original");
     Ok(())
 }
