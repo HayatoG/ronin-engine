@@ -1,0 +1,25 @@
+/[Ll]ibrary/
+/[Ll]ogs/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild*/
+/[Uu]ser[Ss]ettings/
+/MemoryCaptures/
+/Recordings/
+/.vs/
+/.vscode/
+/.idea/
+/*.csproj
+/*.sln
+/*.slnx
+/*.user
+/*.pidb
+/*.booproj
+/*.tmp
+/*.log
+*.opendb
+*.VC.db
+/ProjectSettings/ProjectVersion.txt.bak
+
+# Locally generated Package Manager policy for this machine
+/ProjectSettings/PackageManager.policy
