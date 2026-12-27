@@ -1,0 +1,52 @@
+{
+  "arch": "aarch64",
+  "blocked_checks": [],
+  "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask verify-assets",
+  "commands": [
+    [
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    [
+      "check",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--locked",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--no-default-features",
+      "--locked"
+    ],
+    [
+      "xtask",
+      "verify-assets"
+    ]
+  ],
+  "error": null,
+  "input_hash": "c921a13df2d68d8b9a6dc2e7c4ae7eeae99faf55cda689c53dfd543da80669f4",
+  "lockfile_hash": "ca1b5140dbbc707e40c928484156b3df08487246996f6bc1592e9efc32085191",
+  "log": ".ronin/evidence/M05/run-tmNfzl/commands.log",
+  "log_hash": "18c35dc0f88585916d0dbcf89c77b92b19859acb42d1e4d57572639eac835a65",
+  "milestone": "M05",
+  "ok": true,
+  "os": "macos",
+  "schema_version": 1,
+  "source": "81e57b2ba9f56beab055077c9514120280546db0"
+}

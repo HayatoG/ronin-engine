@@ -37,3 +37,9 @@ A escala alterou somente o token selecionado. Testes T04–T06, histórico, desc
 [Demonstração do capacete](../.ronin/evidence/M04/helmet/verify.json) e [controles negativos](../.ronin/evidence/M04/helmet/negative.json). Somente /nodes/3/scale mudou. 48 comparações de vértices em três poses. BIN idêntico, zero erros e avisos Khronos antes e depois. T02, T03 e T07 passaram. O avaliador inicial cobre LINEAR com um conjunto de pesos.
 
 [Comandos e relatório](../.ronin/evidence/M04/run-r4UyU0/summary.json). Próxima ação — Construir baú e kit de porta por receita incremental e geometria validada.
+
+## M05 · Resultado comprovado
+
+T09, igualdade incremental e completa, reaproveitamento de malha, mudanças de pivô sem reempacotamento, perfis côncavos e limites de topologia passaram. [Khronos](../.ronin/evidence/M05/validation.json) aprovou os três modelos procedurais. Tangentes e UV ainda sem textura geram informações. Interseções entre faces 3D distintas ainda não são diagnosticadas em geral.
+
+[Comandos e relatório](../.ronin/evidence/M05/run-tmNfzl/summary.json). Próxima ação — Selecionar e editar regiões de malha sem destruir costuras.
