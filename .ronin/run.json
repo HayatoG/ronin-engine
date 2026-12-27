@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "revision": 33,
+  "revision": 34,
   "phase": "engine",
-  "milestone": "E16",
+  "milestone": "E17",
   "status": "in_progress",
   "forge_root": ".",
   "engine_root": "engine",
   "last_verified": {
-    "milestone": "E15",
-    "input_hash": "3f2db211bf7d1696c32245c83976bdd9f93f572b54be023d316d01c48af24812",
-    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask test-profile",
-    "evidence": ".ronin/evidence/E15/run-PRZaAw/summary.json",
-    "digest": "83c096e8c7ecbe927c1de4c6f22df1c5a99a9004a19898398d59b76276d9659b"
+    "milestone": "E16",
+    "input_hash": "e8bbabd828c39e78f7a6c1d4b0403937a9ee138460fb1cdd54430efafd08c763",
+    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask package-smoke",
+    "evidence": ".ronin/evidence/E16/run-aAP1k4/summary.json",
+    "digest": "2fbfbddfe903bef138b90001f34c7f636ab16d75cf1ed37fe98c2d746f0f5ba2"
   },
   "handoff": {
     "milestone": "F1-F6",
@@ -20,7 +20,7 @@
     "evidence": ".ronin/evidence/forge-handoff.json",
     "digest": "8e65d2015e759eaa10b7d34a56e4e1879cd9ae549b29afaebd73e1b1ad1081d3"
   },
-  "next_action": "Gerar dois pacotes de jogo autônomos e o kit de desenvolvimento externo",
+  "next_action": "Repetir o contrato Forge, a criação com o SDK instalado e toda a matriz do candidato local",
   "blocked_checks": [
     "Execução nativa em Linux e Windows não verificada"
   ]
