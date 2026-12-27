@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "revision": 18,
+  "revision": 19,
   "phase": "engine",
-  "milestone": "E01",
+  "milestone": "E02",
   "status": "in_progress",
   "forge_root": ".",
   "engine_root": "engine",
   "last_verified": {
-    "milestone": "E00",
-    "input_hash": "b2b2e0dd7f6868124a5d8f10d670f13fe986d5b89010efb283c895b29203abdf",
-    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask verify-forge",
-    "evidence": ".ronin/evidence/E00/run-ql4iTo/summary.json",
-    "digest": "ca9aaedf8244fd509c60a1239aabbbfe8c4aebf76bf4cdbe2858348c4d139438"
+    "milestone": "E01",
+    "input_hash": "2ff7e6490f5147779a0c2dd39e08bbdf28d366c8e8f1d9daa6d8b1fe077eb617",
+    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask verify-swap",
+    "evidence": ".ronin/evidence/E01/run-BXSrKR/summary.json",
+    "digest": "c37b771e98d44d770e63fa19b7ec7215037a1a52239eb23e8feee8f9c74dfe5f"
   },
   "handoff": {
     "milestone": "F1-F6",
@@ -20,7 +20,7 @@
     "evidence": ".ronin/evidence/forge-handoff.json",
     "digest": "8e65d2015e759eaa10b7d34a56e4e1879cd9ae549b29afaebd73e1b1ad1081d3"
   },
-  "next_action": "Registrar assets por geração e trocar as duas instâncias de baú no limite do tick",
+  "next_action": "Implementar ECS, simulação fixa a 60 Hz e digest com inputs reproduzíveis",
   "blocked_checks": [
     "Execução nativa em Linux e Windows não verificada"
   ]

@@ -1,0 +1,52 @@
+{
+  "arch": "aarch64",
+  "blocked_checks": [],
+  "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask verify-swap",
+  "commands": [
+    [
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    [
+      "check",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--locked",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--no-default-features",
+      "--locked"
+    ],
+    [
+      "xtask",
+      "verify-swap"
+    ]
+  ],
+  "error": null,
+  "input_hash": "2ff7e6490f5147779a0c2dd39e08bbdf28d366c8e8f1d9daa6d8b1fe077eb617",
+  "lockfile_hash": "e4ca849e10c9db8c55e7df440c012fb074661c937d90775b127938b7e298b954",
+  "log": ".ronin/evidence/E01/run-BXSrKR/commands.log",
+  "log_hash": "bae058a665d92becc98dd35d6a401ca4f9152baf1b57a78090d97cd87d6cc4a5",
+  "milestone": "E01",
+  "ok": true,
+  "os": "macos",
+  "schema_version": 1,
+  "source": "a3f874faa1c9ffe1422f31053d173232226877e6"
+}

@@ -7,3 +7,9 @@
 Contrato v1 único, fachada limitada à ponte e verificação de origem ativa. As duas rotas concordam em 12 poses de quatro assets. Cinco testes no workspace, três na compilação limpa da ponte. Consulte [comparação](../../.ronin/evidence/E00/verify-forge.json) e [decisão](adr/0001-workspace.md).
 
 [Comandos e relatório](../../.ronin/evidence/E00/run-ql4iTo/summary.json). Próxima ação — Registrar assets por geração e trocar as duas instâncias de baú no limite do tick.
+
+## E01 · Resultado comprovado
+
+Dois baús compartilham a nova revisão de 1,60 m, mantendo posições e fases. A dobradiça em uso e o manifesto de outra porta foram recusados. Trinta séries de dez mil movimentos em release mantiveram buffers idênticos com zero preparo. A [prova](../../.ronin/evidence/E01/asset-diff.json) e o [consumidor mínimo](assets.md) registram a árvore sem autoria.
+
+[Comandos e relatório](../../.ronin/evidence/E01/run-BXSrKR/summary.json). Próxima ação — Implementar ECS, simulação fixa a 60 Hz e digest com inputs reproduzíveis.

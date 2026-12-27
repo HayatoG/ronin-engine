@@ -1,0 +1,341 @@
+$ cargo fmt --all -- --check
+
+
+exit status: 0 244.231625ms
+
+$ cargo check --workspace --locked
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.03s
+
+exit status: 0 46.580917ms
+
+$ cargo clippy --workspace --all-targets --locked -- -D warnings
+
+    Checking ronin-assets v1.0.0-rc.1 (./engine/crates/ronin-assets)
+    Checking ronin-forge-bridge v1.0.0-rc.1 (./engine/crates/ronin-forge-bridge)
+    Checking xtask v1.0.0-rc.1 (./engine/xtask)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.41s
+
+exit status: 0 460.57875ms
+
+$ cargo test --workspace --locked
+
+running 10 tests
+test runtime::tests::collider_bounds_follow_rotated_nonuniform_scale ... ok
+test runtime::tests::unindexed_mesh_without_bake_data_and_distinct_reduced_geometry ... ok
+test registry::tests::invalid_ids_and_malformed_maps_never_publish ... ok
+test registry::tests::stale_revision_binding_and_clock_reject_before_mutation ... ok
+test registry::tests::publication_updates_all_users_and_retains_the_previous_frame ... ok
+test runtime::tests::hero_is_independent_of_input_lifetime_and_keeps_its_pose_and_texture ... ok
+test registry::tests::shared_content_releases_only_after_final_consumer_and_frame ... ok
+test runtime::tests::semantic_errors_are_diagnosed_after_byte_checks ... ok
+test runtime::tests::bad_pair_and_profile_leave_prepared_asset_usable ... ok
+test runtime::tests::reference_packages_retain_shared_draws_and_colliders ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 1 test
+test mixed_collision_cache_cannot_publish ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test source::tests::character_uses_original_bytes_and_shares_preparation ... ok
+test source::tests::staged_recipe_preserves_disk_and_previous_shared_resources ... ok
+test source::tests::rejected_candidates_keep_last_valid_revision_and_binding ... ok
+test tests::verifies_all_m12_pairs_and_all_three_samples ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+
+running 2 tests
+test swapped_manifest_is_rejected ... ok
+test same_hinges_and_motion ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+
+running 3 tests
+test contract::tests::rejects_stale_or_changed_contract_without_editing_evidence ... ok
+test contract::tests::rejects_duplicate_asset_or_aliased_facade_outside_bridge ... ok
+test swaps::two_chests_keep_state ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+   Compiling ronin-assets v1.0.0-rc.1 (./engine/crates/ronin-assets)
+   Compiling ronin-forge-bridge v1.0.0-rc.1 (./engine/crates/ronin-forge-bridge)
+   Compiling xtask v1.0.0-rc.1 (./engine/xtask)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.19s
+     Running unittests src/lib.rs (target/debug/deps/ronin_assets-19949d7e5b666ace)
+     Running tests/cache.rs (target/debug/deps/cache-e4e95aff565d6eef)
+     Running unittests src/lib.rs (target/debug/deps/ronin_core-92a067be1d3d3311)
+     Running unittests src/lib.rs (target/debug/deps/ronin_forge_bridge-f85a27b8da8915e5)
+     Running tests/boundary.rs (target/debug/deps/boundary-7e8bc30b15efe607)
+     Running unittests src/main.rs (target/debug/deps/xtask-05e72ca185ef4c27)
+   Doc-tests ronin_assets
+   Doc-tests ronin_core
+   Doc-tests ronin_forge_bridge
+
+exit status: 0 3.036030083s
+
+$ cargo test --workspace --no-default-features --locked
+
+running 10 tests
+test runtime::tests::collider_bounds_follow_rotated_nonuniform_scale ... ok
+test runtime::tests::unindexed_mesh_without_bake_data_and_distinct_reduced_geometry ... ok
+test registry::tests::publication_updates_all_users_and_retains_the_previous_frame ... ok
+test registry::tests::shared_content_releases_only_after_final_consumer_and_frame ... ok
+test registry::tests::invalid_ids_and_malformed_maps_never_publish ... ok
+test runtime::tests::hero_is_independent_of_input_lifetime_and_keeps_its_pose_and_texture ... ok
+test registry::tests::stale_revision_binding_and_clock_reject_before_mutation ... ok
+test runtime::tests::semantic_errors_are_diagnosed_after_byte_checks ... ok
+test runtime::tests::bad_pair_and_profile_leave_prepared_asset_usable ... ok
+test runtime::tests::reference_packages_retain_shared_draws_and_colliders ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 1 test
+test mixed_collision_cache_cannot_publish ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test source::tests::character_uses_original_bytes_and_shares_preparation ... ok
+test source::tests::staged_recipe_preserves_disk_and_previous_shared_resources ... ok
+test source::tests::rejected_candidates_keep_last_valid_revision_and_binding ... ok
+test tests::verifies_all_m12_pairs_and_all_three_samples ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+
+running 2 tests
+test swapped_manifest_is_rejected ... ok
+test same_hinges_and_motion ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 3 tests
+test contract::tests::rejects_stale_or_changed_contract_without_editing_evidence ... ok
+test contract::tests::rejects_duplicate_asset_or_aliased_facade_outside_bridge ... ok
+test swaps::two_chests_keep_state ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running unittests src/lib.rs (target/debug/deps/ronin_assets-19949d7e5b666ace)
+     Running tests/cache.rs (target/debug/deps/cache-e4e95aff565d6eef)
+     Running unittests src/lib.rs (target/debug/deps/ronin_core-92a067be1d3d3311)
+     Running unittests src/lib.rs (target/debug/deps/ronin_forge_bridge-f85a27b8da8915e5)
+     Running tests/boundary.rs (target/debug/deps/boundary-7e8bc30b15efe607)
+     Running unittests src/main.rs (target/debug/deps/xtask-05e72ca185ef4c27)
+   Doc-tests ronin_assets
+   Doc-tests ronin_core
+   Doc-tests ronin_forge_bridge
+
+exit status: 0 385.273791ms
+
+$ cargo xtask verify-swap
+{
+  "diff": {
+    "added": [],
+    "asset_id": "chest_oak",
+    "changed": [
+      "back",
+      "band_left",
+      "band_right",
+      "base",
+      "face_panel",
+      "face_panel#1",
+      "face_panel#2",
+      "foot_left",
+      "foot_right",
+      "front",
+      "hinge_left",
+      "hinge_right",
+      "lid",
+      "lid_band_left",
+      "lid_band_right",
+      "side_left",
+      "side_right",
+      "stud_left",
+      "stud_left#1",
+      "stud_left#2",
+      "stud_right",
+      "stud_right#1",
+      "stud_right#2",
+      "top_panel",
+      "top_strap_left",
+      "top_strap_right"
+    ],
+    "content_hash": "6880502ff6427c79533ae8662776a8b29e4afcf61ccef896290105aaf8a19d3b",
+    "entities": [
+      "a",
+      "b"
+    ],
+    "preparation_ns": 9685500,
+    "previous": "rev_487fc48af0547021fd95d84e4ea5b88a72ca22d82f5396ad5087bc7b5fc6d45c",
+    "removed": [],
+    "revision": "rev_ad786f55db8280efe23a7f56fd23571cb03720f6062f412d6e7ac6dc5708abac",
+    "tick": 120,
+    "validations": [
+      "bundle",
+      "part_bindings",
+      "dependents",
+      "revision",
+      "activation"
+    ]
+  },
+  "ok": true,
+  "preserved": [
+    {
+      "anchors": [
+        "hinge_left",
+        "lid"
+      ],
+      "clip": "open",
+      "flags": {
+        "looted": true
+      },
+      "overrides": {
+        "lid": [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "phase": 0.6000000238418579,
+      "translation": [
+        2.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "anchors": [
+        "hinge_left",
+        "lid"
+      ],
+      "clip": "open",
+      "flags": {},
+      "overrides": {
+        "lid": [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "phase": 0.0,
+      "translation": [
+        -3.0,
+        0.0,
+        -5.0
+      ]
+    }
+  ],
+  "rollback": "E_PART_IN_USE: {\"hinge_left\":[\"a\",\"b\"]}",
+  "runtime": [
+    "anyhow",
+    "arrayvec",
+    "blake3",
+    "byteorder",
+    "cfg-if",
+    "constant_time_eq",
+    "dyn-clone",
+    "glam",
+    "gltf",
+    "gltf-derive",
+    "gltf-json",
+    "imagesize",
+    "inflections",
+    "itoa",
+    "lazy_static",
+    "memchr",
+    "proc-macro2",
+    "quote",
+    "ref-cast",
+    "ref-cast-impl",
+    "ronin-asset",
+    "ronin-asset-io",
+    "ronin-assets",
+    "ronin-core",
+    "schemars",
+    "schemars_derive",
+    "serde",
+    "serde_core",
+    "serde_derive",
+    "serde_derive_internals",
+    "serde_json",
+    "syn",
+    "unicode-ident",
+    "zmij"
+  ],
+  "swapped_manifest_rejected": true,
+  "translation": {
+    "changes_per_run": 10000,
+    "new_preparations": 0,
+    "p50_ns": 40.7208,
+    "p95_ns": 41.8958,
+    "profile": "dev",
+    "runs": 30,
+    "same_bundle": true,
+    "same_cpu_buffers": true
+  },
+  "width_m": [
+    1.2000000476837158,
+    1.600000023841858
+  ],
+  "worker_us": 7293
+}
+
+
+exit status: 0 986.194458ms
+
