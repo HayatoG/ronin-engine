@@ -1,0 +1,159 @@
+//! Transactional asset replacement for the fixed and kinematic bodies in Level.
+//! All fallible work runs on private candidates. A renderer can return its own
+//! prepared frame or GPU resources without introducing a GPU dependency here.
+use crate::{Game, level::Level};
+use anyhow::{Context, Result, ensure};
+use ronin_assets::{AssetDiff, PreparedAsset, Registry};
+use ronin_core::{EntityId, InputFrame, PartId, RevisionId, digest};
+use ronin_project::Project;
+use std::collections::{BTreeMap, BTreeSet};
+
+pub(crate) type Anchors = BTreeMap<EntityId, BTreeSet<PartId>>;
+
+pub struct LiveSwap {
+    basis: String,
+    project: Project,
+    level: Level,
+    scene_revision: String,
+    diff: AssetDiff,
+}
+
+impl LiveSwap {
+    /// Planned activation is the next fixed tick, subject to revalidation.
+    pub fn diff(&self) -> &AssetDiff {
+        &self.diff
+    }
+}
+
+impl Game {
+    /// Declare an application dependency on a stable asset part of this ECS
+    /// instance, for example an attached object or a material override.
+    pub fn bind_part(&mut self, entity: EntityId, part: PartId) -> Result<()> {
+        let logical = self.world().component(&entity, "Renderable")?["asset"]
+            .as_str()
+            .context("E_REFERENCE: missing renderable asset")?;
+        ensure!(
+            self.project
+                .assets
+                .get(logical)
+                .is_some_and(|a| a.bindings.contains_key(&part)),
+            "E_PART: {entity}/{part}"
+        );
+        self.level.anchors.entry(entity).or_default().insert(part);
+        Ok(())
+    }
+
+    fn swap_basis(&self) -> Result<String> {
+        let revisions = self
+            .project
+            .assets
+            .iter()
+            .map(|(id, a)| (id, &a.revision))
+            .collect::<Vec<_>>();
+        digest(&(
+            self.tick(),
+            &self.project.revision,
+            &self.scene_revision,
+            self.sim.digest(),
+            &self.state,
+            &self.level.anchors,
+            revisions,
+        ))
+    }
+
+    /// Validate an asset prepared off-thread against every live instance.
+    /// Never replace the active project, ECS or collision world while staging.
+    pub fn stage_asset(&self, asset: PreparedAsset, expected: &RevisionId) -> Result<LiveSwap> {
+        let id = asset.asset_id.0.clone();
+        let current = self
+            .project
+            .assets
+            .get(&id)
+            .with_context(|| format!("E_REFERENCE: missing asset {id}"))?;
+        ensure!(current.revision == *expected, "E_REVISION_CONFLICT: {id}");
+        let mut registry = Registry::default();
+        let handle = registry.insert(current.clone())?;
+        for entity in self.world().query("Renderable")? {
+            let components = &self.world().entity(&entity)?.components;
+            if components["Renderable"]["asset"] != id {
+                continue;
+            }
+            let mut anchors = self.level.anchors.get(&entity).cloned().unwrap_or_default();
+            if let Some(animator) = components.get("Animator") {
+                let name = animator["clip"]
+                    .as_str()
+                    .context("E_REFERENCE: Animator.clip")?;
+                let previous = current
+                    .bundle
+                    .clips
+                    .iter()
+                    .find(|clip| clip.id == name)
+                    .context("E_REFERENCE: previous clip")?;
+                ensure!(
+                    asset.bundle.clips.iter().any(|clip| clip.id == name),
+                    "E_CLIP_IN_USE: {entity}/{name}"
+                );
+                for track in &previous.tracks {
+                    anchors.insert(current.bundle.nodes[track.node].id.clone().into());
+                }
+            }
+            registry.bind(handle, entity, anchors.into_iter().collect())?;
+        }
+        let plan = registry.stage(asset)?;
+        let tick = self
+            .tick()
+            .checked_add(1)
+            .context("E_LIMIT: activation tick")?;
+        let mut diff = registry.commit_at_tick(plan, tick)?;
+        let mut project = self.project.clone();
+        project
+            .assets
+            .insert(id.clone(), registry.get(diff.handle)?.clone());
+        project.revision = digest(&(&project.revision, &id, &diff.revision, &diff.content_hash))?;
+        let scene_revision = digest(&(&self.scene_revision, &project.revision))?;
+        let mut level = Level::new(self.world(), &project.assets)?;
+        level.anchors.clone_from(&self.level.anchors);
+        level.restore_pose(&self.state)?;
+        diff.validations
+            .extend(["ecs_instances", "active_clips", "physics_pose"]);
+        Ok(LiveSwap {
+            basis: self.swap_basis()?,
+            project,
+            level,
+            scene_revision,
+            diff,
+        })
+    }
+
+    /// Advance the candidate through exactly one normal game tick. The
+    /// renderer stages resources from the same world used for physics.
+    /// Returning an error keeps the previous tick, simulation and assets.
+    pub fn apply_asset<T>(
+        &mut self,
+        plan: LiveSwap,
+        input: &InputFrame,
+        prepare: impl FnOnce(&Game) -> Result<T>,
+    ) -> Result<(AssetDiff, T)> {
+        ensure!(
+            plan.basis == self.swap_basis()?,
+            "E_STALE_PLAN: live state changed"
+        );
+        let mut next = Game {
+            project: plan.project,
+            scene: self.scene.clone(),
+            level: plan.level,
+            state: self.state.clone(),
+            sim: self.sim.fork()?,
+            seed: self.seed,
+            scene_revision: plan.scene_revision,
+        };
+        next.step(input)?;
+        ensure!(
+            next.tick() == plan.diff.tick,
+            "E_STALE_PLAN: activation tick"
+        );
+        let resources = prepare(&next)?;
+        *self = next;
+        Ok((plan.diff, resources))
+    }
+}

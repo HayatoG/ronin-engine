@@ -1,6 +1,7 @@
 //! Headless reference game. Every path goes through the same input and
 //! fixed-step simulation, including real-time play and scenario verification.
 pub mod level;
+pub mod live;
 mod rules;
 
 use anyhow::{Context, Result, ensure};

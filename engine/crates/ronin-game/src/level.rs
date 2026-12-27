@@ -89,6 +89,7 @@ impl Animation {
 }
 
 pub struct Level {
+    pub(crate) anchors: super::live::Anchors,
     physics: Physics,
     animations: Vec<Animation>,
     owners: BTreeMap<String, String>,
@@ -96,8 +97,63 @@ pub struct Level {
 }
 
 impl Level {
+    /// Prepare a private collision world at an already committed pose.
+    /// Rebuild the broad phase without moving the character or advancing gameplay.
+    pub fn restore_pose(&mut self, state: &super::Progress) -> Result<()> {
+        self.physics
+            .restore_vertical_velocity(state.vertical_velocity)?;
+        self.synchronize(state.gate_phase(), state.lid_phase())
+    }
+
+    pub fn collider_pose(&self, id: &str) -> Result<ronin_physics::BodyPose> {
+        self.physics.body_pose(id)
+    }
+
+    pub fn cast_ray(&self, from: [f32; 3], to: [f32; 3]) -> Result<Option<ronin_physics::Hit>> {
+        self.physics
+            .ray_filtered(from, to, ronin_physics::Layers::default())
+    }
+
+    fn synchronize(&mut self, gate_phase: f32, lid_phase: f32) -> Result<()> {
+        ensure!(
+            [gate_phase, lid_phase]
+                .into_iter()
+                .all(|p| (0.0..=1.).contains(&p)),
+            "E_ANIMATION: expected normalized opening phases"
+        );
+        let target = |a: &Animation| if a.gate { gate_phase } else { lid_phase };
+        let mut updates = Vec::new();
+        for a in &self.animations {
+            let phase = target(a);
+            if phase == a.phase {
+                continue;
+            }
+            let pose = a.pose(phase)?;
+            for part in &a.parts {
+                let matrix = a.instance * Mat4::from_cols_array(&pose[part.node]);
+                let shape = Obb::place(matrix, part.center, part.half)?;
+                ensure!(
+                    shape.half.abs_diff_eq(part.initial_half, 1e-5),
+                    "E_COLLIDER: animated box changes size on {}",
+                    part.id
+                );
+                updates.push((&part.id, shape));
+            }
+        }
+        for (id, shape) in updates {
+            self.physics
+                .set_box(id, shape.center.to_array(), shape.rotation.to_array())?;
+        }
+        self.physics.step()?;
+        for a in &mut self.animations {
+            a.phase = target(a);
+        }
+        Ok(())
+    }
+
     pub fn new(world: &World, assets: &BTreeMap<String, PreparedAsset>) -> Result<Self> {
         let mut level = Self {
+            anchors: Default::default(),
             physics: Physics::default(),
             animations: vec![],
             owners: BTreeMap::new(),
@@ -300,39 +356,7 @@ impl Level {
                 && Vec3::from_array(delta).length() <= 100.,
             "E_INPUT: invalid physics position or displacement"
         );
-        ensure!(
-            [gate_phase, lid_phase]
-                .into_iter()
-                .all(|p| (0.0..=1.).contains(&p)),
-            "E_ANIMATION: expected normalized opening phases"
-        );
-        let target = |a: &Animation| if a.gate { gate_phase } else { lid_phase };
-        let mut updates = Vec::new();
-        for a in &self.animations {
-            let phase = target(a);
-            if phase == a.phase {
-                continue;
-            }
-            let pose = a.pose(phase)?;
-            for part in &a.parts {
-                let matrix = a.instance * Mat4::from_cols_array(&pose[part.node]);
-                let shape = Obb::place(matrix, part.center, part.half)?;
-                ensure!(
-                    shape.half.abs_diff_eq(part.initial_half, 1e-5),
-                    "E_COLLIDER: animated box changes size on {}",
-                    part.id
-                );
-                updates.push((&part.id, shape));
-            }
-        }
-        for (id, shape) in updates {
-            self.physics
-                .set_box(id, shape.center.to_array(), shape.rotation.to_array())?;
-        }
-        self.physics.step()?;
-        for a in &mut self.animations {
-            a.phase = target(a);
-        }
+        self.synchronize(gate_phase, lid_phase)?;
         self.physics.walk(feet, delta)
     }
 
