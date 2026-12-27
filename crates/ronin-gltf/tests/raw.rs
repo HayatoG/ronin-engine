@@ -92,3 +92,64 @@ fn rejects_duplicate_keys_depth_and_trailing_data() {
     assert!(parse_json(b"1e999").is_err());
     assert!(split(&glb(DOC, &[(b"TEST", b"".as_slice()); 1024])).is_err());
 }
+
+#[test]
+fn scale_patches_preserve_literal_spelling_and_siblings() {
+    let input = br#"{
+    "asset" : {"version":"2.0"},
+    "buffers":[{"byteLength":3}],
+    "extras":{"nodes":[{"scale":[1,1,1]}],"extensions":{"a":"metadata"}},
+    "n\u006fdes" : [
+        {"scale":[1,1,1]},
+        {"name":"quoted \"scale\" }","sc\u0061le" : [1,1,1] , "unknown":0.12345678901234567890123456},
+        {"name":"Helmet","extras":{"scale":[1,1,1],"integer":123456789012345678901234567890}},
+        { }
+    ]}"#;
+    let expected = br#"{
+    "asset" : {"version":"2.0"},
+    "buffers":[{"byteLength":3}],
+    "extras":{"nodes":[{"scale":[1,1,1]}],"extensions":{"a":"metadata"}},
+    "n\u006fdes" : [
+        {"scale":[1,1,1]},
+        {"name":"quoted \"scale\" }","sc\u0061le" : [1.15,1.15,1.15] , "unknown":0.12345678901234567890123456},
+        {"name":"Helmet","extras":{"scale":[1,1,1],"integer":123456789012345678901234567890},"scale":[2.0,3.0,4.0]},
+        { "scale":[0.5,0.5,0.5]}
+    ]}"#;
+    let bytes = glb(input, &[(b"BIN\0", BIN)]);
+    let edits = [(3, [0.5; 3]), (1, [1.15; 3]), (2, [2., 3., 4.])].into();
+    let result = ronin_gltf::rewrite_scales(&bytes, &edits).unwrap();
+    assert_eq!(result, glb(expected, &[(b"BIN\0", BIN)]));
+    assert_eq!(bytes, glb(input, &[(b"BIN\0", BIN)]));
+    assert_eq!(
+        ronin_gltf::rewrite_scales(&bytes, &Default::default()).unwrap(),
+        bytes
+    );
+}
+
+#[test]
+fn refuses_opaque_data_invalid_scales_and_targets() {
+    let edit = [(0, [1.15; 3])].into();
+    let input = br#"{"asset":{"version":"2.0"},"nodes":[{}]}"#;
+    let bytes = glb(input, &[]);
+    let result = ronin_gltf::rewrite_scales(&bytes, &edit).unwrap();
+    assert_eq!(
+        parse(&result).unwrap().0["nodes"][0]["scale"],
+        serde_json::json!([1.15, 1.15, 1.15])
+    );
+    let opaque = glb(input, &[(b"TEST", b"1234")]);
+    assert!(ronin_gltf::rewrite_scales(&opaque, &edit).is_err());
+    for bad in [
+        br#"{"asset":{"version":"2.0"},"nodes":[{"extensions":{"TEST":{}}}]}"#.as_slice(),
+        br#"{"asset":{"version":"2.0"},"nodes":[{}],"extensionsUsed":["TEST"]}"#,
+        br#"{"asset":{"version":"2.0"},"nodes":[{"scale":[-1,1,1]}]}"#,
+        br#"{"asset":{"version":"2.0"},"nodes":[{"scale":[1,0,1]}]}"#,
+        br#"{"asset":{"version":"2.0"},"nodes":[{"matrix":[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]}]}"#,
+        br#"{"asset":{"version":"2.0"},"nodes":[{"mesh":9}]}"#,
+    ] {
+        assert!(ronin_gltf::rewrite_scales(&glb(bad, &[]), &edit).is_err());
+    }
+    for bad in [0., -1., f32::INFINITY, f32::NAN] {
+        assert!(ronin_gltf::rewrite_scales(&bytes, &[(0, [1., bad, 1.])].into()).is_err());
+    }
+    assert!(ronin_gltf::rewrite_scales(&bytes, &[(1, [1.; 3])].into()).is_err());
+}

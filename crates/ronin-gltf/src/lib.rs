@@ -175,3 +175,6 @@ impl<'de> Visitor<'de> for Json<'_> {
 
 mod validate;
 pub use validate::{Accessor, accessor, validate};
+
+mod rewrite;
+pub use rewrite::rewrite_scales;
