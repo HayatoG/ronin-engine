@@ -1,0 +1,239 @@
+{
+  "after": {
+    "allocations": 145,
+    "backend": "Metal",
+    "buffer_allocations": 132,
+    "buffer_reuses": 229,
+    "device": "Apple M4",
+    "device_lost": false,
+    "device_type": "IntegratedGpu",
+    "draw_calls": 115,
+    "driver": "",
+    "driver_info": "",
+    "estimated_bytes": 23155672,
+    "frames": 4,
+    "instances": 304,
+    "recoveries": 0,
+    "reuses": 819,
+    "shadow_resolution": 2048,
+    "texture_allocations": 13,
+    "texture_reuses": 590,
+    "triangles": 4372
+  },
+  "backend": "Metal",
+  "before": {
+    "allocations": 145,
+    "backend": "Metal",
+    "buffer_allocations": 132,
+    "buffer_reuses": 56,
+    "device": "Apple M4",
+    "device_lost": false,
+    "device_type": "IntegratedGpu",
+    "draw_calls": 115,
+    "driver": "",
+    "driver_info": "",
+    "estimated_bytes": 23155672,
+    "frames": 3,
+    "instances": 304,
+    "recoveries": 0,
+    "reuses": 357,
+    "shadow_resolution": 2048,
+    "texture_allocations": 13,
+    "texture_reuses": 301,
+    "triangles": 4372
+  },
+  "occlusion": {
+    "expected_depth": 0.05957680940628052,
+    "revealed": {
+      "0": 48817,
+      "2": 784
+    },
+    "sampled_depth": 0.05957680940628052,
+    "wall": {
+      "0": 48817,
+      "1": 784
+    }
+  },
+  "ok": true,
+  "orthographic": {
+    "buffers_blake3": {
+      "color": "cd6b2703a92082a6db1c0e722f96f6a187c0657001a372c20bcaa4a3f9308bbc",
+      "depth": "e8450af14ceaeacc1cdd45e12698969403c2f53a46682980a3662eaa0809e8f2",
+      "ids": "037f020fa83821ba3d7baf6b84395a934f8bb581453b4948af32ff409d5a210f"
+    },
+    "camera": {
+      "eye": [
+        7.800000190734863,
+        14.0,
+        9.0
+      ],
+      "far_m": 100.0,
+      "near_m": 0.04500000178813934,
+      "orthographic": true,
+      "target": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "view_projection_columns": [
+        0.06336178630590439,
+        -0.06511647254228592,
+        -0.004130982328206301,
+        0.0,
+        0.0,
+        0.09590963274240494,
+        -0.007414583116769791,
+        0.0,
+        -0.04942220076918602,
+        -0.08348264545202255,
+        -0.005296131130307913,
+        0.0,
+        -0.04942215234041214,
+        -0.0834825411438942,
+        0.18324080109596252,
+        1.0
+      ]
+    },
+    "culled": 0,
+    "depth_encoding": "device_z_0_to_1_f32le",
+    "entities": {
+      "11185642": "player",
+      "1302723": "altar",
+      "15262348": "gate_frame",
+      "16260076": "reward_chest",
+      "2854655": "key",
+      "5465911": "wall_right",
+      "6983226": "wall_left",
+      "909837": "ground"
+    },
+    "height": 540,
+    "id_encoding": "rgb_le_u24_zero_is_background",
+    "origin": "top_left",
+    "pixels": {
+      "0": 276964,
+      "11185642": 411,
+      "1302723": 4099,
+      "15262348": 3112,
+      "16260076": 1809,
+      "2854655": 173,
+      "5465911": 15017,
+      "6983226": 14327,
+      "909837": 202488
+    },
+    "renderer": {
+      "allocations": 145,
+      "backend": "Metal",
+      "buffer_allocations": 132,
+      "buffer_reuses": 402,
+      "device": "Apple M4",
+      "device_lost": false,
+      "device_type": "IntegratedGpu",
+      "draw_calls": 115,
+      "driver": "",
+      "driver_info": "",
+      "estimated_bytes": 23155672,
+      "frames": 5,
+      "instances": 335,
+      "recoveries": 0,
+      "reuses": 1281,
+      "shadow_resolution": 2048,
+      "texture_allocations": 13,
+      "texture_reuses": 879,
+      "triangles": 4744
+    },
+    "schema_version": 1,
+    "shadows": true,
+    "tick": 0,
+    "width": 960
+  },
+  "perspective": {
+    "buffers_blake3": {
+      "color": "6ed53baf9507729aef1336286e0395eb94750c85e804e023e555b08edb008d30",
+      "depth": "37ac9be6bdbda2032c1c0a2104b06c63b6af3f8abe6c17b47fb671737067783f",
+      "ids": "28ebc5bdebb6a1006a423a5d07fe38f2f8751870b17674f873277059a643fc75"
+    },
+    "camera": {
+      "eye": [
+        0.5699999928474426,
+        2.5,
+        7.539999961853027
+      ],
+      "far_m": 100.0,
+      "near_m": 0.04500000178813934,
+      "orthographic": false,
+      "target": [
+        0.0,
+        1.0499999523162842,
+        3.3499999046325684
+      ],
+      "view_projection_columns": [
+        1.1427701711654663,
+        -0.08964569121599197,
+        -0.1275658756494522,
+        -0.1275084763765335,
+        0.0,
+        1.9394489526748657,
+        -0.3245096802711487,
+        -0.32436367869377136,
+        -0.155460387468338,
+        -0.6589744687080383,
+        -0.9377210140228271,
+        -0.9372991323471069,
+        0.5207922458648682,
+        0.17114299535751343,
+        7.909383773803711,
+        7.950824737548828
+      ]
+    },
+    "culled": 31,
+    "depth_encoding": "device_z_0_to_1_f32le",
+    "entities": {
+      "11185642": "player",
+      "1302723": "altar",
+      "15262348": "gate_frame",
+      "16260076": "reward_chest",
+      "2854655": "key",
+      "5465911": "wall_right",
+      "6983226": "wall_left",
+      "909837": "ground"
+    },
+    "height": 540,
+    "id_encoding": "rgb_le_u24_zero_is_background",
+    "origin": "top_left",
+    "pixels": {
+      "0": 80203,
+      "11185642": 8860,
+      "15262348": 17408,
+      "2854655": 1098,
+      "5465911": 87621,
+      "6983226": 70977,
+      "909837": 252233
+    },
+    "renderer": {
+      "allocations": 145,
+      "backend": "Metal",
+      "buffer_allocations": 132,
+      "buffer_reuses": 56,
+      "device": "Apple M4",
+      "device_lost": false,
+      "device_type": "IntegratedGpu",
+      "draw_calls": 115,
+      "driver": "",
+      "driver_info": "",
+      "estimated_bytes": 23155672,
+      "frames": 3,
+      "instances": 304,
+      "recoveries": 0,
+      "reuses": 357,
+      "shadow_resolution": 2048,
+      "texture_allocations": 13,
+      "texture_reuses": 301,
+      "triangles": 4372
+    },
+    "schema_version": 1,
+    "shadows": true,
+    "tick": 0,
+    "width": 960
+  },
+  "recoveries": 1
+}
