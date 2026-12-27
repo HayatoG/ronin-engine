@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "revision": 10,
+  "revision": 11,
   "phase": "forge",
-  "milestone": "M09",
+  "milestone": "M10",
   "status": "in_progress",
   "forge_root": ".",
   "engine_root": "engine",
   "last_verified": {
-    "milestone": "M08",
-    "input_hash": "325f1ff27d23de665b1661db6b688c4d1e6019c9fc87b2c4e529b723c8f216e2",
-    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask demo chest --out target/demo/chest",
-    "evidence": ".ronin/evidence/M08/run-xNZ12H/summary.json",
-    "digest": "480e5103392904c9077a327ecf5f459e03ddf1ca3fdd4618f78560465e718431"
+    "milestone": "M09",
+    "input_hash": "f1133fc4736e3ec89af778b3a3bf0031993c0a4e69beaeacfc785929ee28c8bb",
+    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask verify-assets",
+    "evidence": ".ronin/evidence/M09/run-VZveEp/summary.json",
+    "digest": "d96b1bb929c7660fe985e485414437aac9009b41b3cb8a0d59719995e7eed4a3"
   },
   "handoff": null,
-  "next_action": "Validar clips interpolados, rigging, morphs e abertura do baú",
+  "next_action": "Preparar perfis de bake, LOD e colisores",
   "blocked_checks": [
     "Unity sem editor instalado"
   ]

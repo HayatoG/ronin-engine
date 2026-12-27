@@ -61,3 +61,9 @@ T10 e matrizes CPU e Metal no Apple M4 passaram, incluindo oclusão, material, m
 T11 e sessão MCP por stdio passaram. Nove chamadas de ferramenta reproduziram o lote e a revisão da CLI, com GLB idêntico. [Métricas](../.ronin/evidence/M08/metrics.json), [diff](../.ronin/evidence/M08/diff.json) e [imagens](../.ronin/evidence/M08/sheet.png). O pico de RSS é amostrado. Publicação em diretório único, cancelamento cooperativo e recusa de links testados. Ver docs/agents.md.
 
 [Comandos e relatório](../.ronin/evidence/M08/run-xNZ12H/summary.json). Próxima ação — Validar clips interpolados, rigging, morphs e abertura do baú.
+
+## M09 · Resultado comprovado
+
+O avaliador independente e o contrato nativo passaram nas provas de pose e no T12. A tampa atinge 100° sem deriva do pivô, a mão move o acessório na variante do herói e o lote inválido não substitui o clipe. [Fechado](../.ronin/evidence/M09/chest-0.png), [metade](../.ronin/evidence/M09/chest-0.5.png) e [aberto](../.ronin/evidence/M09/chest-1.png). A edição de referência preserva 60 posições em quatro poses. A projeção baricêntrica continua experimental após erro de 0,27951 m no caso sintético junto à articulação. [Perfil e restrições](character.md).
+
+[Comandos e relatório](../.ronin/evidence/M09/run-VZveEp/summary.json). Próxima ação — Preparar perfis de bake, LOD e colisores.

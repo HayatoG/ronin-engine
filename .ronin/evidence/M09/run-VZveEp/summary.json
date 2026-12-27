@@ -1,0 +1,52 @@
+{
+  "arch": "aarch64",
+  "blocked_checks": [],
+  "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask verify-assets",
+  "commands": [
+    [
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    [
+      "check",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--locked",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--no-default-features",
+      "--locked"
+    ],
+    [
+      "xtask",
+      "verify-assets"
+    ]
+  ],
+  "error": null,
+  "input_hash": "f1133fc4736e3ec89af778b3a3bf0031993c0a4e69beaeacfc785929ee28c8bb",
+  "lockfile_hash": "c1c0f62a420b2d261bc73712bc172cf88462ed897911e0d0f421c4cb33baa54d",
+  "log": ".ronin/evidence/M09/run-VZveEp/commands.log",
+  "log_hash": "66029cde6090814489f34c3149ebaa88b88550b74dab139cc29c2876288d5854",
+  "milestone": "M09",
+  "ok": true,
+  "os": "macos",
+  "schema_version": 1,
+  "source": "efa638aca3582ce7c256f184ba0a406a80815415"
+}

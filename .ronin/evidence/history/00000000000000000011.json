@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "revision": 11,
+  "phase": "forge",
+  "milestone": "M10",
+  "status": "in_progress",
+  "forge_root": ".",
+  "engine_root": "engine",
+  "last_verified": {
+    "milestone": "M09",
+    "input_hash": "f1133fc4736e3ec89af778b3a3bf0031993c0a4e69beaeacfc785929ee28c8bb",
+    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask verify-assets",
+    "evidence": ".ronin/evidence/M09/run-VZveEp/summary.json",
+    "digest": "d96b1bb929c7660fe985e485414437aac9009b41b3cb8a0d59719995e7eed4a3"
+  },
+  "handoff": null,
+  "next_action": "Preparar perfis de bake, LOD e colisores",
+  "blocked_checks": [
+    "Unity sem editor instalado"
+  ]
+}
