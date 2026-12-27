@@ -148,6 +148,9 @@ pub fn preview(
     let src = SourceAsset::open(input)?;
     let tris = triangles(&src, time)?;
     let frame = bounds(&tris)?;
+    let destination=out;
+    let stage=storage::StageDir::new(destination)?;
+    let out=stage.path();
     let mut sheet = RgbaImage::new(size * 2, size * 2);
     let mut artifacts = vec![];
     let mut unverified = vec!["normal maps and occlusion".to_owned()];
@@ -189,12 +192,12 @@ pub fn preview(
             (i % 2) as i64 * size as i64,
             (i / 2) as i64 * size as i64,
         );
-        artifacts.push(name);
+        artifacts.push(destination.join(format!("{view}.png")));
     }
     if views.len() == 4 {
         let name = out.join("sheet.png");
         save(&sheet, &name)?;
-        artifacts.push(name);
+        artifacts.push(destination.join("sheet.png"));
     }
     let ids: Vec<_> = src.inspect()?["nodes"]
         .as_array()
@@ -208,6 +211,7 @@ pub fn preview(
         &serde_json::to_vec_pretty(&ids)?,
         false,
     )?;
+    stage.commit()?;
     Ok(
         json!({"backend":device,"source_hash":src.hash(),"artifacts":artifacts,"bounds":frame,
         "unverified":unverified,"metrics":{"size":size,"triangles":tris.len(),"time":time}}),

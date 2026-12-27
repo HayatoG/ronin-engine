@@ -31,3 +31,6 @@ ronin-gltf = {path = "../ronin-gltf"}
 
 [dev-dependencies]
 ronin-fixtures = {path = "../ronin-fixtures"}
+
+[target.'cfg(any(target_vendor = "apple", target_os = "linux"))'.dependencies]
+rustix = { version = "1", features = ["fs"] }

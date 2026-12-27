@@ -146,7 +146,7 @@ fn lock(dir: &Path) -> Result<File> {
         .write(true)
         .open(path)
         .context("E_IO: recipe lock")?;
-    file.lock().context("E_IO: cannot lock recipe")?;
+    crate::write_lock(&file)?;
     Ok(file)
 }
 

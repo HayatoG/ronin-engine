@@ -263,3 +263,32 @@ mod tests {
         Ok(())
     }
 }
+
+/// A directory of related outputs becomes visible in one publication.
+pub struct StageDir {
+    temp:tempfile::TempDir,
+    target:PathBuf,
+}
+impl StageDir{
+    pub fn new(path:&Path)->Result<Self>{
+        ensure!(!path.try_exists()?,"E_DESTINATION_EXISTS: expected a new output directory");
+        let target=destination(path,true)?;
+        let temp=tempfile::Builder::new().prefix(".ronin-stage-").tempdir_in(target.parent().context("E_IO: output parent")?)?;
+        Ok(Self{temp,target})
+    }
+    pub fn path(&self)->&Path{self.temp.path()}
+    pub fn commit(self)->Result<()>{
+        crate::check_cancel()?;
+        ensure!(!self.target.try_exists()?,"E_DESTINATION_EXISTS: output directory appeared");
+        #[cfg(any(target_vendor="apple",target_os="linux"))]
+        {
+            use rustix::fs::{CWD,renameat_with,RenameFlags};
+            renameat_with(CWD,self.path(),CWD,&self.target,RenameFlags::NOREPLACE)
+                .map_err(|e|io_error(e.into()))?;
+        }
+        #[cfg(not(any(target_vendor="apple",target_os="linux")))]
+        fs::rename(self.path(),&self.target)?;
+        let _=self.temp.keep();
+        Ok(())
+    }
+}
