@@ -1,5 +1,6 @@
 mod ipc;
 mod mcp;
+mod profile;
 mod qa;
 mod replay;
 mod view;
@@ -153,6 +154,8 @@ enum Action {
         #[arg(long)]
         entity: Option<String>,
     },
+    /// Measure a scenario, with optional desktop or offscreen rendering
+    Profile(profile::Profile),
     /// Evaluate a scenario or run the regression suite across a range of seeds
     Test(qa::Test),
     #[command(hide = true)]
@@ -307,6 +310,7 @@ fn run(root: &std::path::Path, action: Action) -> Result<Value> {
             }
             None => agent::inspect(seed, entity.as_deref()),
         },
+        Action::Profile(options) => options.run(root),
         Action::Test(test) => test.run(root),
         Action::QaCase(case) => case.run(root),
         Action::Reconcile {

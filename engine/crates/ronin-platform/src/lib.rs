@@ -45,15 +45,18 @@ pub fn play(
     step: impl FnMut(DesktopInput) -> Result<bool>,
     extract: impl FnMut(u32, u32, f32) -> Result<Frame>,
 ) -> Result<Value> {
-    present(title,width,height,max_frames,step,extract,None)
+    present(title, width, height, max_frames, step, extract, None)
 }
-pub type Observer<'a>=dyn FnMut(Value)->Result<bool>+'a;
+pub type Observer<'a> = dyn FnMut(Value) -> Result<bool> + 'a;
 pub fn present(
-    title:&str,width:u32,height:u32,max_frames:Option<u64>,
-    mut step:impl FnMut(DesktopInput)->Result<bool>,
-    mut extract:impl FnMut(u32,u32,f32)->Result<Frame>,
-    observer:Option<&mut Observer<'_>>,
-)->Result<Value>{
+    title: &str,
+    width: u32,
+    height: u32,
+    max_frames: Option<u64>,
+    mut step: impl FnMut(DesktopInput) -> Result<bool>,
+    mut extract: impl FnMut(u32, u32, f32) -> Result<Frame>,
+    observer: Option<&mut Observer<'_>>,
+) -> Result<Value> {
     let initial = Size::new(width, height);
     validate_size(initial, 8192)?;
     ensure!(
@@ -115,8 +118,8 @@ struct Stats {
     adapter: String,
 }
 
-struct Player<'a,'b> {
-    observer:Option<&'a mut Observer<'b>>,
+struct Player<'a, 'b> {
+    observer: Option<&'a mut Observer<'b>>,
     title: &'a str,
     initial: Size,
     max_frames: Option<u64>,
@@ -138,7 +141,7 @@ struct Player<'a,'b> {
     error: Option<anyhow::Error>,
 }
 
-impl Player<'_,'_> {
+impl Player<'_, '_> {
     fn fail(&mut self, event_loop: &ActiveEventLoop, error: anyhow::Error) {
         self.error = Some(error);
         event_loop.exit();
@@ -176,7 +179,9 @@ impl Player<'_,'_> {
             }
         } else {
             let mut display = Display::new(&window, size)?;
-            if self.observer.is_some(){ display.renderer.enable_profiling()?; }
+            if self.observer.is_some() {
+                display.renderer.enable_profiling()?;
+            }
             let info = display.renderer.adapter.get_info();
             self.stats.backend = format!("{:?}", info.backend);
             self.stats.adapter = info.name;
@@ -218,14 +223,15 @@ impl Player<'_,'_> {
         let display = self.display.as_mut().context("E_RENDER_SURFACE")?;
         match display.present(&window, &frame)? {
             Presentation::Presented => {
-                if let Some(observer)=self.observer.as_mut(){
-                    let work=now.elapsed().as_secs_f64()*1000.;
-                    let mut data=display.renderer.profile_frame()?;
-                    data["acquire_ms"]=json!(display.acquire_ms);
-                    data["present_ms"]=json!(display.present_ms);
-                    data["cpu_ms"]=json!((work-display.acquire_ms-display.present_ms).max(0.));
-                    data["lag_ticks"]=json!(delta.lag_ticks);
-                    data["steps"]=json!(delta.ticks);
+                if let Some(observer) = self.observer.as_mut() {
+                    let work = now.elapsed().as_secs_f64() * 1000.;
+                    let mut data = display.renderer.profile_frame()?;
+                    data["acquire_ms"] = json!(display.acquire_ms);
+                    data["present_ms"] = json!(display.present_ms);
+                    data["cpu_ms"] =
+                        json!((work - display.acquire_ms - display.present_ms).max(0.));
+                    data["lag_ticks"] = json!(delta.lag_ticks);
+                    data["steps"] = json!(delta.ticks);
                     close |= !observer(data)?;
                 }
                 self.stats.frames += 1;
@@ -262,7 +268,7 @@ fn smoke_resize(size: Size) -> Size {
     }
 }
 
-impl ApplicationHandler for Player<'_,'_> {
+impl ApplicationHandler for Player<'_, '_> {
     fn resumed(&mut self, event_loop: &ActiveEventLoop) {
         if self.window.is_none() {
             let attributes = Window::default_attributes()

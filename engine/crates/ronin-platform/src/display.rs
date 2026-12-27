@@ -10,7 +10,8 @@ pub(crate) struct Display {
     surface: wgpu::Surface<'static>,
     blitter: TextureBlitter,
     config: SurfaceConfiguration,
-    pub acquire_ms:f64, pub present_ms:f64,
+    pub acquire_ms: f64,
+    pub present_ms: f64,
 }
 
 pub(crate) enum Presentation {
@@ -62,7 +63,9 @@ impl Display {
             renderer,
             surface,
             blitter,
-            config, acquire_ms:0.,present_ms:0.,
+            config,
+            acquire_ms: 0.,
+            present_ms: 0.,
         })
     }
 
@@ -75,7 +78,7 @@ impl Display {
     }
 
     pub fn present(&mut self, window: &Window, frame: &Frame) -> Result<Presentation> {
-        let start=std::time::Instant::now();
+        let start = std::time::Instant::now();
         let (output, refresh) = match self.surface.get_current_texture() {
             Acquired::Success(output) => (output, false),
             Acquired::Suboptimal(output) => (output, true),
@@ -84,7 +87,7 @@ impl Display {
             Acquired::Timeout | Acquired::Occluded => return Ok(Presentation::Retry),
             Acquired::Validation => bail!("E_RENDER_SURFACE: validation failed during acquisition"),
         };
-        self.acquire_ms=start.elapsed().as_secs_f64()*1000.;
+        self.acquire_ms = start.elapsed().as_secs_f64() * 1000.;
         if let Err(error) = self
             .renderer
             .draw(frame, self.config.width, self.config.height)
@@ -94,7 +97,7 @@ impl Display {
             }
             return Err(error);
         }
-        let present=std::time::Instant::now();
+        let present = std::time::Instant::now();
         let renderer = &self.renderer;
         let source = renderer.targets().0.create_view(&Default::default());
         let target = output.texture.create_view(&Default::default());
@@ -114,7 +117,7 @@ impl Display {
             // Reconfigure only after the acquired image has been released.
             self.surface.configure(&renderer.device, &self.config);
         }
-        self.present_ms=present.elapsed().as_secs_f64()*1000.;
+        self.present_ms = present.elapsed().as_secs_f64() * 1000.;
         Ok(Presentation::Presented)
     }
 }
