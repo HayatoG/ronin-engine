@@ -4,19 +4,21 @@ use serde_json::{Value, json};
 use std::{env, path::Path};
 
 mod contract;
-mod swaps;
 mod inventory;
+mod swaps;
 
 fn execute(command: &str) -> Result<Value> {
     match command {
-        "verify-swap" =>swaps::verify(),
+        "verify-swap" => swaps::verify(),
         "inventory" => inventory::resolve(),
         "verify-forge" => {
             let provenance = contract::verify()?;
             let cases = ronin_forge_bridge::verify()?;
             Ok(json!({"schema_version":1,"ok":true,"provenance":provenance,"comparison":cases}))
         }
-        _ => bail!("unknown engine task {command:?}, expected verify-forge, verify-swap or inventory"),
+        _ => bail!(
+            "unknown engine task {command:?}, expected verify-forge, verify-swap or inventory"
+        ),
     }
 }
 

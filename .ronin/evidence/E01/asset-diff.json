@@ -35,7 +35,7 @@
       "a",
       "b"
     ],
-    "preparation_ns": 1699875,
+    "preparation_ns": 2112250,
     "previous": "rev_487fc48af0547021fd95d84e4ea5b88a72ca22d82f5396ad5087bc7b5fc6d45c",
     "removed": [],
     "revision": "rev_ad786f55db8280efe23a7f56fd23571cb03720f6062f412d6e7ac6dc5708abac",
@@ -138,8 +138,8 @@
   "translation": {
     "changes_per_run": 10000,
     "new_preparations": 0,
-    "p50_ns": 9.725,
-    "p95_ns": 11.25,
+    "p50_ns": 8.3375,
+    "p95_ns": 9.9292,
     "profile": "release",
     "runs": 30,
     "same_bundle": true,
@@ -149,5 +149,5 @@
     1.2000000476837158,
     1.600000023841858
   ],
-  "worker_us": 2132
+  "worker_us": 2962
 }

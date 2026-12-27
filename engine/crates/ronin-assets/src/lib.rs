@@ -2,9 +2,9 @@
 mod live;
 mod registry;
 pub mod runtime;
-pub use registry::*;
-pub use live::*;
 use anyhow::{Result, ensure};
+pub use live::*;
+pub use registry::*;
 use ronin_asset::AssetBundle;
 pub use ronin_core::{AssetId, EntityId, PartId, RevisionId, Tick};
 use std::{collections::BTreeMap, sync::Arc};
@@ -21,7 +21,9 @@ thread_local! {
     static PREPARATIONS: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
 }
 /// Preparation calls on this thread, independent of other workers or tests.
-pub fn preparations() -> u64 { PREPARATIONS.get() }
+pub fn preparations() -> u64 {
+    PREPARATIONS.get()
+}
 
 impl PreparedAsset {
     pub fn new(asset_id: AssetId, bundle: AssetBundle) -> Result<Self> {
@@ -51,10 +53,14 @@ pub trait AssetSource {
 }
 
 pub trait AssetRegistry {
-    fn stage(&self, asset:PreparedAsset)->Result<SwapPlan>;
-    fn commit_at_tick(&mut self, plan:SwapPlan, tick:Tick)->Result<AssetDiff>;
+    fn stage(&self, asset: PreparedAsset) -> Result<SwapPlan>;
+    fn commit_at_tick(&mut self, plan: SwapPlan, tick: Tick) -> Result<AssetDiff>;
 }
 impl AssetRegistry for Registry {
-    fn stage(&self, asset:PreparedAsset)->Result<SwapPlan> {Registry::stage(self,asset)}
-    fn commit_at_tick(&mut self, plan:SwapPlan, tick:Tick)->Result<AssetDiff> {Registry::commit_at_tick(self,plan,tick)}
+    fn stage(&self, asset: PreparedAsset) -> Result<SwapPlan> {
+        Registry::stage(self, asset)
+    }
+    fn commit_at_tick(&mut self, plan: SwapPlan, tick: Tick) -> Result<AssetDiff> {
+        Registry::commit_at_tick(self, plan, tick)
+    }
 }
