@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "network": false,
+  "checkout_access": false,
+  "temporary_home": true,
+  "player_path": "",
+  "games": {
+    "Lanternas": {
+      "verified": true,
+      "strict_authoring_replay": true,
+      "desktop_equals_headless": true,
+      "backend": "Metal",
+      "frames": 356,
+      "tick": 356,
+      "digest": "b12545e7281cb0afde9df94e24b95363c2c6ac87f21c39b36aa318248f42f938",
+      "victory": true
+    },
+    "Santuario": {
+      "verified": true,
+      "strict_authoring_replay": true,
+      "desktop_equals_headless": true,
+      "backend": "Metal",
+      "frames": 362,
+      "tick": 360,
+      "digest": "34424e3925607036e115c87e0655e624ae47b9ecbd021669ca7c2b1a06d33c76",
+      "victory": true
+    }
+  },
+  "challenge": {
+    "ok": true,
+    "steps": 17,
+    "project": "rebuild/lanterns",
+    "sameManifest": true,
+    "manifest": "743b048ebe9f4948b69c8f9d8849cd7e5d532e54c5a2a27a7dadaf7599eb7310",
+    "final": "8efcc6a5ea0d2e37daee28c2356857355358d855f7e5804f287550753b83da19",
+    "victory": true
+  },
+  "ok": true
+}

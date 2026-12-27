@@ -1,44 +1,48 @@
-# Ronin Engine
+# Ronin Engine 1.0.0-rc.1
 
-Execute os comandos a partir desta pasta. O workspace resolve o contrato e a fachada do [Ronin Forge](../README.md) no diretório pai.
+A versão local para macOS em Apple Silicon inclui dois jogos independentes e um kit de criação. Comece pelo [relatório da entrega](docs/release.md) para conferir os pacotes, hashes, testes e limites. O [Ronin Forge 1.0.0](../README.md) fornece a autoria de modelos e o leitor dos recursos de jogo.
+
+## Jogar
+
+Abra o Terminal na pasta `engine/` e escolha um comando. Quem recebeu um arquivo compactado pode extrair a pasta inteira e executar `./ronin-player` nela.
+
+| Jogo | Comando | Objetivo |
+|---|---|---|
+| [Santuário do Ronin](examples/courtyard/game-spec.md) | `./dist/Santuario/ronin-player` | Abra o portão, encontre o selo no baú e leve-o ao altar. |
+| [A Vigília das Lanternas](examples/lanterns/game-spec.md) | `./dist/Lanternas/ronin-player` | Percorra o jardim ao entardecer e recolha as três lanternas. |
+
+Pressione **Enter** para começar. Mova-se com **WASD**, oriente a câmera com o mouse e interaja com **E**. **Esc** abre o menu, **R** reinicia. Se o dispositivo de áudio estiver indisponível, acrescente `--silent`. Cada pasta inclui um `LEIA-ME.txt` com a localização do save e instruções de remoção.
+
+| Santuário | Vigília |
+|---|---|
+| ![Portão do Santuário](../.ronin/evidence/E17/courtyard/play.png) | ![Jardim da Vigília](../.ronin/evidence/E17/lanterns/play.png) |
+
+## Criar e testar
+
+- [Primeiro jogo em cinco minutos](docs/quickstart.md) e [instalação do kit](docs/kit.md). O SDK vem em `dist/RoninSDK`. A autoria TypeScript usa Node no PATH.
+- [Primeiros passos para agentes](docs/agent-start.md), [CLI](docs/cli.md), [API TypeScript](sdk/README.md), [schemas v1](schemas/) e [MCP e RPC local](docs/agents.md).
+- [Do modelo básico à primeira partida](docs/making-games.md), [autoria pelo Forge](docs/authoring.md), [replays](docs/replay.md), [observação espacial](docs/observation.md) e [regressão](docs/qa.md).
+- [Como reproduzir a criação por um agente](docs/challenge.md) e [como empacotar um jogo](docs/package.md).
+
+## Desenvolver a Engine
+
+O workspace usa as bibliotecas do diretório pai por caminho relativo. Consulte a [política de dependências](docs/dependencies.md) para os requisitos do host. Em um checkout novo, as pastas de distribuição e os módulos npm precisam ser reconstruídos. Execute os comandos a partir de `engine/`.
 
 ```sh
 cargo fetch --locked
-cargo test --locked -p ronin-forge-bridge
-cargo xtask verify-forge
-cargo xtask inventory
+(cd tools/ts && npm ci --ignore-scripts --no-audit --no-fund)
+sh ci/cpu.sh
+cargo xtask test-script
+cargo xtask test-agent
+cargo xtask test-docs
+cargo xtask test-replay
+cargo xtask test-render
+cargo xtask package-smoke
+cargo xtask package
 ```
 
-A verificação cruza o relatório de transferência, as fontes de autoria e os dados de jogo em disco. O inventário apresenta as dependências resolvidas para o host. A compilação segue o toolchain fixado na raiz. Estes comandos usam CPU.
+O [job CPU](ci/cpu.sh) verifica inclusive o contrato do Forge. Os testes de renderização, de empacotamento e os ensaios nativos precisam dos recursos do host. `cargo xtask package` cria a entrega e recusa sobrescrever arquivos anteriores. Para outra montagem use `RONIN_DIST=target/outra-versao cargo xtask package` em uma pasta nova. A geração dos avisos requer Python 3.11 ou posterior. O [teste dos arquivos entregues](ci/candidate.py) compara exatamente os arquivos originais de E17 com o relatório salvo.
 
-- [Contrato entre os dois projetos](docs/forge-contract.md)
-- [Decisões do workspace](docs/adr/0001-workspace.md)
-- [Marcos e evidências](docs/progress.md)
-- [Procedimento de retomada](../docs/ronin-run.md)
-
-## Simulação
-
-Os testes locais de CPU ficam em [ci/cpu.sh](ci/cpu.sh). Os comandos usam o registro de componentes e a simulação reais.
-
-```sh
-cargo run --locked -p ronin-cli -- capabilities --json
-cargo run --locked -p ronin-cli -- inspect --component Transform --json
-cargo run --locked -p ronin-cli -- simulate --headless --ticks 184 --input examples/input.json --json
-cargo xtask test-headless
-```
-
-Consulte a [troca de revisão](docs/assets.md) e a [decisão sobre ECS e tempo fixo](docs/adr/0002-headless.md).
-
-## Projetos e cenas
-
-```sh
-cargo build --locked -p ronin-cli
-target/debug/ronin new prototype --template third-person
-target/debug/ronin check --root prototype
-target/debug/ronin inspect --root examples/courtyard --scene courtyard --entity reward_chest --json
-cargo xtask verify-schemas
-```
-
-O template `empty` abre um mundo sem entidades. `third-person` acrescenta jogador, câmera e iluminação. O [pátio](examples/courtyard) inclui as cenas `courtyard`, `locked_gate` e `narrow_gate`. Consulte o [mapa medido](../.ronin/evidence/E03/map.json). As coordenadas e as caixas envolventes estão em metros.
-
-O formato de projeto usa [TOML](schemas/project.v1.json) e [manifesto de recursos](schemas/assets.v1.json). As [cenas](schemas/scene.v1.json) referenciam [prefabs](schemas/prefab.v1.json) pelo ID. O resolvedor aplica os valores padrão, a base, a variante e a instância. O campo `origins` de `inspect` preserva essa distinção. Remova ou redirecione todos os filhos e referências antes de excluir uma entidade. Um lote inválido mantém o mundo ativo e não sobrescreve a cena original. A migração de documentos v0 é feita em memória. Uma sessão editável de cena conserva até 32 revisões para desfazer.
+- [Contrato do Forge](docs/forge-contract.md), [decisões de arquitetura](docs/adr/), [migrações](docs/migrations.md) e [limitações](docs/limitations.md).
+- [Como medir](docs/profiling.md), [resultados](docs/performance-results.md) e [trabalhos isolados](docs/jobs.md).
+- [Registro da Engine](docs/progress.md), [registro do Forge](../docs/progress.md) e [retomada pelo cursor](../docs/ronin-run.md).
