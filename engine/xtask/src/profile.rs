@@ -74,7 +74,7 @@ pub fn jobs() -> Result<Value> {
         fs::copy(src, dst)?;
     }
     proof["out"] = json!(out.join(dest.path().file_name().unwrap()));
-    dest.keep();
+    let _ = dest.keep();
     Ok(proof)
 }
 pub fn verify() -> Result<Value> {
