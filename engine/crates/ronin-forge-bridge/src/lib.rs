@@ -25,6 +25,11 @@ fn profile(name: &str) -> &'static str {
     }
 }
 
+/// In-process check of an authored source against its runtime revision.
+pub fn prepare_input(source:&Path,profile:&str)->Result<AssetBundle>{
+    bake(source,&BakeProfile::named(profile)?)
+}
+
 /// Bake directly to AssetBundle. The authored hero's input is the original
 /// analytic fixture, never the model read by the distribution path.
 pub fn native(name: &str) -> Result<AssetBundle> {

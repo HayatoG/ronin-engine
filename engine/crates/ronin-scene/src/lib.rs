@@ -1,5 +1,6 @@
 //! Layered scene documents. Every load or edit builds a private World before
 //! publication. Nested part IDs are qualified as instance/child/grandchild.
+pub mod bindings;
 mod resolve;
 mod schema;
 use anyhow::{Context, Result, ensure};
