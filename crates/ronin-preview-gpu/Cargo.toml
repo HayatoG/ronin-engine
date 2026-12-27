@@ -1,0 +1,20 @@
+[package]
+name = "ronin-preview-gpu"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+gpu = ["dep:wgpu", "dep:pollster", "dep:bytemuck", "dep:image", "dep:anyhow"]
+
+[dependencies]
+anyhow = { workspace = true, optional = true }
+image = { workspace = true, optional = true }
+wgpu = { version = "=30.0.2", default-features = false, features = ["std", "wgsl", "metal", "vulkan", "dx12"], optional = true }
+pollster = { version = "=1.0.1", optional = true }
+bytemuck = { version = "1", optional = true }
