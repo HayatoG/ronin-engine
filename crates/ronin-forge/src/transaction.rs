@@ -104,11 +104,12 @@ impl Project {
             .map(|i| format!("/nodes/{i}/scale"))
             .collect();
         let staged = materialize(&self.source, &after)?;
+        if !after.is_empty(){crate::strict(&self.source,&staged,&after)?;}
         doc.advance_revision()?;
         doc.validate_source(self.source.hash(), self.source.json())?;
         let result = json!({"revision_before":previous,"revision":doc.revision,"changed":changed,
             "preserved":["BIN","JSON outside changed paths"],"losses":[],"artifacts":[],"diagnostics":[],
-            "unverified":["animation","Khronos"],"metrics":{"output_bytes":staged.len(),
+            "unverified":["between samples","Khronos"],"metrics":{"output_bytes":staged.len(),
                 "image_decodes":0,"mesh_rebuilds":0},"hash":crate::hash(&staged),"scales":after});
         Ok((doc, result))
     }

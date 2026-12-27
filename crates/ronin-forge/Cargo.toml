@@ -9,6 +9,8 @@ publish.workspace=true
 workspace=true
 
 [dependencies]
+gltf.workspace=true
+ronin-verify={path="../ronin-verify"}
 schemars.workspace=true
 ronin-document = { path = "../ronin-document" }
 anyhow.workspace = true

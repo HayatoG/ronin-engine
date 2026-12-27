@@ -13,3 +13,5 @@ jobs:
       - run: npm ci --prefix tools/validator --ignore-scripts --no-audit
       - run: cargo xtask fixtures
       - run: cargo xtask verify-assets
+      - run: cargo xtask check-schemas
+      - run: cargo xtask demo helmet
