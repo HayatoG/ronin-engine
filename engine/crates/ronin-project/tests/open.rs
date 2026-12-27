@@ -234,3 +234,76 @@ fn schemas_are_closed_and_versioned() {
         1
     );
 }
+
+#[test]
+fn revision_tracks_prefabs_alternate_scenes_input_and_nested_rule_modules() -> Result<()> {
+    let (dir, _) = setup()?;
+    let root = dir.path();
+    let files = [
+        "prefabs/chest.prefab.json",
+        "scenes/narrow_gate.scene.json",
+        "input/actions.json",
+        "src/rules/gate.rs",
+        "src/logic/items.ts",
+    ];
+    for file in files {
+        let path = root.join(file);
+        fs::create_dir_all(path.parent().unwrap())?;
+        fs::write(path, b"original")?;
+    }
+    let original = load(root)?.revision;
+    for file in files {
+        fs::write(root.join(file), b"changed")?;
+        let changed = load(root)?.revision;
+        assert_ne!(original, changed, "{file}");
+        assert_eq!(changed, load_runtime(root)?.revision);
+        fs::write(root.join(file), b"original")?;
+    }
+    // The same contents and names yield the same revision across creation
+    // orders, project locations and the absence of editable asset sources.
+    let (copy, _) = setup()?;
+    fs::remove_dir_all(copy.path().join("assets/source"))?;
+    for file in files.into_iter().rev() {
+        let path = copy.path().join(file);
+        fs::create_dir_all(path.parent().unwrap())?;
+        fs::write(path, b"original")?;
+    }
+    assert_eq!(load_runtime(copy.path())?.revision, original);
+    fs::rename(
+        root.join("src/rules/gate.rs"),
+        root.join("src/rules/door.rs"),
+    )?;
+    assert_ne!(load(root)?.revision, original);
+    Ok(())
+}
+
+#[test]
+fn document_scan_has_directory_and_byte_limits() -> Result<()> {
+    let (dir, _) = setup()?;
+    let root = dir.path();
+    fs::create_dir_all(root.join("prefabs").join("p/".repeat(16)))?;
+    assert!(load(root).unwrap_err().to_string().contains("E_LIMIT"));
+    fs::remove_dir_all(root.join("prefabs"))?;
+    fs::File::create(root.join("src/oversize.rs"))?.set_len((16 << 20) + 1)?;
+    assert!(load(root).unwrap_err().to_string().contains("E_LIMIT"));
+    Ok(())
+}
+
+#[cfg(unix)]
+#[test]
+fn optional_directories_and_nested_documents_never_follow_links() -> Result<()> {
+    use std::os::unix::fs::symlink;
+    let (dir, _) = setup()?;
+    let root = dir.path();
+    symlink("src", root.join("input"))?;
+    assert!(load(root).unwrap_err().to_string().contains("E_PATH"));
+    fs::remove_file(root.join("input"))?;
+    symlink("../assets", root.join("src/redirect"))?;
+    assert!(
+        load_runtime(root)
+            .unwrap_err()
+            .to_string()
+            .contains("E_PATH")
+    );
+    Ok(())
+}
