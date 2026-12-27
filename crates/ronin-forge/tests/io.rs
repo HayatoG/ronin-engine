@@ -1,5 +1,7 @@
 use anyhow::Result;
-use ronin_forge::{SourceAsset, bake::obj};
+#[cfg(any(target_vendor = "apple", target_os = "linux"))]
+use ronin_forge::SourceAsset;
+use ronin_forge::bake::obj;
 use std::{fs, path::Path};
 
 #[test]
