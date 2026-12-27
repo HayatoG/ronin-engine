@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "id": "complete_run",
+  "fixture": "courtyard",
+  "seed": 48291,
+  "max_ticks": 360,
+  "inputs": [
+    {
+      "action": "move_y",
+      "tick": 1,
+      "value": 1
+    },
+    {
+      "action": "interact",
+      "tick": 24,
+      "value": 1
+    },
+    {
+      "action": "interact",
+      "tick": 25,
+      "value": 0
+    },
+    {
+      "action": "move_y",
+      "tick": 61,
+      "value": 0
+    },
+    {
+      "action": "interact",
+      "tick": 62,
+      "value": 1
+    },
+    {
+      "action": "interact",
+      "tick": 63,
+      "value": 0
+    },
+    {
+      "action": "move_y",
+      "tick": 126,
+      "value": 1
+    },
+    {
+      "action": "move_y",
+      "tick": 246,
+      "value": 0
+    },
+    {
+      "action": "interact",
+      "tick": 248,
+      "value": 1
+    },
+    {
+      "action": "interact",
+      "tick": 249,
+      "value": 0
+    },
+    {
+      "action": "move_x",
+      "tick": 260,
+      "value": 1
+    },
+    {
+      "action": "move_x",
+      "tick": 320,
+      "value": 0
+    },
+    {
+      "action": "interact",
+      "tick": 322,
+      "value": 1
+    },
+    {
+      "action": "interact",
+      "tick": 323,
+      "value": 0
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "event_count",
+      "name": "key_collected",
+      "equals": 1
+    },
+    {
+      "kind": "event_count",
+      "name": "gate_opened",
+      "equals": 1
+    },
+    {
+      "kind": "event_count",
+      "name": "gate_crossed",
+      "equals": 1
+    },
+    {
+      "kind": "event_count",
+      "name": "seal_collected",
+      "equals": 1
+    },
+    {
+      "kind": "event_count",
+      "name": "victory",
+      "equals": 1
+    },
+    {
+      "kind": "flag_at_end",
+      "name": "crossed",
+      "equals": true
+    },
+    {
+      "kind": "flag_at_end",
+      "name": "chest_open",
+      "equals": true
+    },
+    {
+      "kind": "flag_at_end",
+      "name": "victory",
+      "equals": true
+    },
+    {
+      "kind": "inventory_at_end",
+      "name": "seal",
+      "equals": 0
+    },
+    {
+      "kind": "contact_seen",
+      "entity": "gate_frame",
+      "equals": false,
+      "from_tick": 126,
+      "to_tick": 245
+    }
+  ]
+}
