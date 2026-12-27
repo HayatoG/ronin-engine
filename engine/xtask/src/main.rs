@@ -15,6 +15,7 @@ mod inventory;
 mod journey;
 mod live_swap;
 mod render;
+mod replay;
 mod schemas;
 mod scripts;
 mod swaps;
@@ -31,6 +32,7 @@ fn execute(command: &str) -> Result<Value> {
         "test-animation" => animation::verify(),
         "verify-schemas" => schemas::run(false),
         "schemas" => schemas::run(true),
+        "test-replay" => replay::verify(),
         "test-render" => render::verify(),
         "test-journey" => journey::verify(),
         "test-headless" => headless::verify(),

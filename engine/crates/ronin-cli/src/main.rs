@@ -1,5 +1,6 @@
 mod ipc;
 mod mcp;
+mod replay;
 mod view;
 use anyhow::{Context, Result};
 use clap::{Parser, Subcommand};
@@ -112,6 +113,17 @@ enum Action {
         #[arg(long,default_value_t=SEED)]
         seed: u64,
     },
+    /// Record scenario inputs and state digests without devices
+    Record {
+        #[arg(long)]
+        scenario: String,
+        #[arg(long)]
+        out: PathBuf,
+        #[arg(long)]
+        mark_at: Vec<u64>,
+    },
+    /// Seek, inspect, branch, compare and reduce recorded games
+    Replay(replay::Play),
     /// Play a scene on the desktop
     Play(view::Play),
     /// Capture color, depth, object IDs and camera metadata offscreen
@@ -190,6 +202,12 @@ fn run(root: &std::path::Path, action: Action) -> Result<Value> {
             command: Example::Copy { out, .. },
         } => agent::project::create(&root.join(out), "courtyard"),
         Action::New { path, template } => agent::project::create(&root.join(path), &template),
+        Action::Record {
+            scenario,
+            out,
+            mark_at,
+        } => agent::replay::record(root, &scenario, &out, &mark_at),
+        Action::Replay(r) => r.run(root),
         Action::Play(p) => p.run(root),
         Action::Capture(c) => c.run(root),
         Action::Check => agent::project::check(root),

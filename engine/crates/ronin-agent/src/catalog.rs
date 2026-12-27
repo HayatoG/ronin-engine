@@ -70,6 +70,11 @@ const PUBLIC: &[Spec] = &[
         "request_id project_id session_id ?camera ?width ?height",
     ),
     (
+        "ronin_replay",
+        "Mark a live tick or export, seek, compare and inspect recordings under .ronin/runs.",
+        "request_id project_id action ?session_id ?expected_revision ?label ?recording ?other ?tick ?before ?cross_revision",
+    ),
+    (
         "ronin_test",
         "Execute a named input-only scenario and evaluate assertions.",
         "request_id project_id scenario ?seed",
@@ -85,11 +90,12 @@ fn spec(name: &str) -> Result<Spec> {
 fn field(key: &str) -> Value {
     match key {
         "schema_version" => json!({"type":"integer","const":1}),
-        "ticks" | "seed" | "offset" | "cursor" | "limit" | "width" | "height" => {
+        "tick" | "before" | "ticks" | "seed" | "offset" | "cursor" | "limit" | "width"
+        | "height" => {
             json!({"type":"integer","minimum":0})
         }
         "frames" | "operations" => json!({"type":"array","items":{"type":"object"}}),
-        "recipe" => json!({"type":"boolean"}),
+        "recipe" | "cross_revision" => json!({"type":"boolean"}),
         _ => json!({"type":"string","minLength":1}),
     }
 }
@@ -115,6 +121,7 @@ pub fn tools(read_only: bool) -> Vec<Value> {
 }
 pub fn schema(name: &str) -> Result<Value> {
     Ok(match name.strip_suffix(".v1").unwrap_or(name) {
+        "replay" => json!(schemars::schema_for!(ronin_replay::Replay)),
         "batch" => ronin_authoring::schema(),
         "input" => json!(schemars::schema_for!(ronin_core::InputFrame)),
         "scenario" => json!(schemars::schema_for!(ronin_testkit::Scenario)),
@@ -149,6 +156,7 @@ pub(crate) fn validate(name: &str, args: &Value, read_only: bool) -> Result<()> 
     if read_only {
         ensure!(
             !matches!(name, "ronin_apply" | "ronin_capture")
+                && !(name == "ronin_replay" && args["action"] == "export")
                 && !(name == "ronin_forge" && args["action"] == "apply")
                 && !(name == "ronin_project" && args["action"] == "create"),
             "E_CAPABILITY: read-only"

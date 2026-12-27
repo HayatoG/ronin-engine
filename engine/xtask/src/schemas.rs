@@ -8,6 +8,10 @@ fn definitions() -> BTreeMap<String, Value> {
         "tools.v1".into(),
         ronin_agent::catalog::schema("tools").unwrap(),
     );
+    table.insert(
+        "replay.v1".into(),
+        ronin_agent::catalog::schema("replay").unwrap(),
+    );
     table.insert("batch.v1".into(), ronin_authoring::schema());
     table.insert(
         "scenario.v1".into(),

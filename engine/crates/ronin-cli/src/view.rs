@@ -74,6 +74,9 @@ impl Play {
 }
 #[derive(Args)]
 pub struct Capture {
+    /// Reproduce inputs and check digests before extracting the requested frame
+    #[arg(long,conflicts_with_all=["scene","scenario","seed"])]
+    replay: Option<PathBuf>,
     #[command(flatten)]
     view: View,
     #[arg(long, default_value_t = 0)]
@@ -85,6 +88,23 @@ pub struct Capture {
 }
 impl Capture {
     pub fn run(self, root: &Path) -> Result<Value> {
+        if let Some(path) = self.replay {
+            let game = ronin_replay::Replay::read(&path)?.seek(root, self.tick, false)?;
+            let (w, h) = (self.view.width, self.view.height);
+            ensure!(
+                (32..=8192).contains(&w) && (32..=8192).contains(&h),
+                "E_LIMIT: dimensions"
+            );
+            return save(
+                &game,
+                &self.view.camera,
+                w,
+                h,
+                !self.view.no_shadows,
+                !self.no_ui,
+                &self.out,
+            );
+        }
         let (mut game, inputs) = self.view.start(root)?;
         ensure!(
             self.tick <= ronin_agent::MAX_TICKS

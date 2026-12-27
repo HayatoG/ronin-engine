@@ -1,6 +1,7 @@
 //! The owner thread is the only place where VMs and mutable worlds live.
 //! Both persistent transports use this bounded, sequential mailbox.
 mod session;
+mod tapes;
 use crate::{catalog, reply};
 use anyhow::{Context, Result, bail, ensure};
 use ronin_authoring::{Mode, journal::Journal};
@@ -163,7 +164,8 @@ impl Host {
         let cache = matches!(
             name,
             "ronin_session" | "ronin_input" | "ronin_step" | "ronin_capture"
-        ) || name == "ronin_project" && a["action"] == "create";
+        ) || name == "ronin_project" && a["action"] == "create"
+            || name == "ronin_replay" && matches!(a["action"].as_str(), Some("export" | "mark"));
         if let Some((old, v, _)) = self.receipts.get(id) {
             ensure!(*old == fingerprint, "E_IDEMPOTENCY: changed request body");
             return Ok(v.clone());
@@ -223,6 +225,7 @@ impl Host {
                 report["revision"] = json!(rev);
                 Ok(report)
             }
+            "ronin_replay" => self.tapes(a),
             "ronin_query" => {
                 let mut view =
                     crate::project::inspect(root, a["scene"].as_str(), a["entity"].as_str())?;
@@ -298,6 +301,11 @@ impl Host {
                 {
                     session.revision = text(&result, "revision")?.to_owned();
                     session.last = Instant::now();
+                    session.recording = if session.game.tick() == 0 {
+                        ronin_replay::Replay::new(root, &session.game).ok()
+                    } else {
+                        None
+                    };
                 }
                 Ok(result)
             }

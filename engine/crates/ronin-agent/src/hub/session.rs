@@ -3,6 +3,7 @@ use ronin_core::InputFrame;
 use std::collections::VecDeque;
 pub(super) struct Session {
     pub game: Game,
+    pub recording: Option<ronin_replay::Replay>,
     pub revision: String,
     pub last: Instant,
     paused: bool,
@@ -34,6 +35,7 @@ impl Host {
             self.worlds.insert(
                 id.to_owned(),
                 Session {
+                    recording: Some(ronin_replay::Replay::new(&self.root, &game)?),
                     game,
                     last: Instant::now(),
                     revision: rev,
@@ -100,6 +102,11 @@ impl Host {
                     check(cancel)?;
                     let input = s.queue.front().cloned().unwrap_or_default();
                     s.game.step(&input)?;
+                    if let Some(recording) = &mut s.recording
+                        && recording.push(&input, &s.game).is_err()
+                    {
+                        s.recording = None;
+                    }
                     s.queue.pop_front();
                     if !s.game.state.events.is_empty() {
                         s.cursor += 1;
@@ -134,7 +141,7 @@ impl Host {
         Ok(
             json!({"session_id":id,"revision":s.revision,"state":s.game.snapshot(),"paused":s.paused,
       "events":events,"cursor":next,"latest_cursor":s.cursor,"truncated_before":s.cursor-s.events.len() as u64,
-      "queued":s.queue.len()}),
+      "queued":s.queue.len(),"replay_valid":s.recording.is_some()}),
         )
     }
 }
