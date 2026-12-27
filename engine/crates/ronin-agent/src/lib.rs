@@ -1,0 +1,109 @@
+//! Transport-independent CPU operations. A single reply maps to CLI exit
+//! status and to the structured result of the session protocol.
+use anyhow::{Context, Result, ensure};
+use ronin_core::InputFrame;
+use ronin_sim::Simulation;
+use serde_json::{Value, json};
+use std::{collections::BTreeMap, io::Read, path::Path};
+
+pub const MAX_TICKS: u64 = 1_000_000;
+pub const MAX_INPUT_BYTES: u64 = 16 << 20;
+pub const SEED: u64 = 48291;
+
+pub fn capabilities() -> Value {
+    json!({"name":"ronin","version":env!("CARGO_PKG_VERSION"),"profiles":["sim"],
+        "commands":["capabilities","inspect","simulate"],"tick_hz":60,"max_ticks":MAX_TICKS,
+        "max_input_bytes":MAX_INPUT_BYTES,"input_ticks":"one_based","headless":true})
+}
+
+pub fn read_frames(input: Option<&Path>, ticks: u64) -> Result<BTreeMap<u64, InputFrame>> {
+    let Some(path) = input else {
+        return Ok(BTreeMap::new());
+    };
+    let mut bytes = Vec::new();
+    std::fs::File::open(path)?
+        .take(MAX_INPUT_BYTES + 1)
+        .read_to_end(&mut bytes)?;
+    ensure!(bytes.len() as u64 <= MAX_INPUT_BYTES, "E_LIMIT: input file");
+    #[derive(serde::Deserialize)]
+    #[serde(deny_unknown_fields)]
+    struct Action {
+        tick: u64,
+        frame: InputFrame,
+    }
+    let mut frames = BTreeMap::new();
+    for a in serde_json::from_slice::<Vec<Action>>(&bytes)
+        .context("E_INPUT: expected an array of tick and frame objects")?
+    {
+        ensure!((1..=ticks).contains(&a.tick), "E_INPUT: tick out of range");
+        a.frame.validate().context("E_INPUT: invalid input")?;
+        ensure!(
+            frames.insert(a.tick, a.frame).is_none(),
+            "E_INPUT: duplicate tick"
+        );
+    }
+    Ok(frames)
+}
+
+pub fn simulate(seed: u64, ticks: u64, input: Option<&Path>) -> Result<Value> {
+    ensure!(ticks <= MAX_TICKS, "E_LIMIT: simulation");
+    let frames = read_frames(input, ticks)?;
+    let mut sim = Simulation::new(seed)?;
+    let neutral = InputFrame::default();
+    for tick in 1..=ticks {
+        sim.step(frames.get(&tick).unwrap_or(&neutral))?;
+    }
+    Ok(sim.snapshot())
+}
+
+pub fn inspect(seed: u64, entity: Option<&str>) -> Result<Value> {
+    let state = simulate(seed, 0, None)?;
+    let Some(id) = entity else { return Ok(state) };
+    let entities = &state["entities"];
+    let value = match entities.as_array() {
+        Some(list) => list.iter().find(|e| e["id"] == id),
+        None => entities.get(id),
+    }
+    .context("E_ENTITY: unknown entity")?;
+    Ok(json!({"tick":state["tick"],"entity":value,"id":id}))
+}
+
+pub fn reply(result: Result<Value>) -> (u8, Value) {
+    let mut response = json!({"schema_version":1,"ok":true,"code":"OK","revision":null,
+        "changed":[],"diagnostics":[],"artifacts":[],"metrics":{},"unverified":[]});
+    let status = match result {
+        Ok(value) => {
+            response["revision"] = value
+                .get("revision")
+                .or(value.get("digest"))
+                .cloned()
+                .unwrap_or_default();
+            response["result"] = value;
+            0
+        }
+        Err(e) => {
+            let message = format!("{e:#}");
+            let io = e.downcast_ref::<std::io::Error>().is_some();
+            let code = message
+                .split(|c: char| c.is_whitespace() || c == ':')
+                .find(|s| {
+                    s.starts_with("E_")
+                        && s.chars()
+                            .all(|c| c.is_ascii_uppercase() || c == '_' || c.is_ascii_digit())
+                })
+                .unwrap_or(if io { "E_IO" } else { "E_VALIDATION" });
+            response["ok"] = json!(false);
+            response["code"] = json!(code);
+            response["diagnostics"] = json!([{"code":code,"message":message}]);
+            match code {
+                "E_USAGE" | "E_INPUT" | "E_SCHEMA" => 2,
+                "E_VERSION" | "E_PROFILE" | "E_INTEGRITY" | "E_INCOMPATIBLE" => 3,
+                "E_CONFLICT" | "E_STALE_PLAN" | "E_REVISION" => 5,
+                "E_LIMIT" | "E_IO" => 6,
+                "E_INTERNAL" => 7,
+                _ => 4,
+            }
+        }
+    };
+    (status, response)
+}

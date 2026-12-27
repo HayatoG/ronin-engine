@@ -9,9 +9,7 @@ publish.workspace=true
 workspace=true
 
 [dependencies]
-ronin-core.workspace = true
-ronin-world.workspace = true
-ronin-sim.workspace = true
+ronin-agent.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 anyhow.workspace = true

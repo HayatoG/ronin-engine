@@ -979,6 +979,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "ronin-agent"
+version = "1.0.0-rc.1"
+dependencies = [
+ "anyhow",
+ "ronin-core",
+ "ronin-sim",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "ronin-asset"
 version = "1.0.0"
 dependencies = [
@@ -1034,9 +1045,7 @@ version = "1.0.0-rc.1"
 dependencies = [
  "anyhow",
  "clap",
- "ronin-core",
- "ronin-sim",
- "ronin-world",
+ "ronin-agent",
  "serde",
  "serde_json",
  "tempfile",
@@ -1699,6 +1708,7 @@ dependencies = [
  "ronin-assets",
  "ronin-forge-bridge",
  "ronin-sim",
+ "ronin-world",
  "serde_json",
 ]
 
