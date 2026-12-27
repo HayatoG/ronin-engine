@@ -73,3 +73,9 @@ CLI em processos distintos e cliente MCP negociado em 2025-11-25 produziram o me
 O agente criou [A Vigília das Lanternas](../examples/lanterns/game-spec.md) fora do repositório em cerca de 7,5 minutos sem intervenção humana. O primeiro lote tinha material sem uso e o agente corrigiu a receita. Enviei o complemento público da lista de sons. A repetição no desktop passou de 14 para 17 efeitos sem perdas. As 47 operações em quatro lotes reproduziram o conteúdo exato. Duas vitórias com reinício por clique simulado, teste negativo e ordem inversa verificados. [Diário](../examples/lanterns/development.md), [testes](../../.ronin/evidence/E11/creation.json), [janela](../../.ronin/evidence/E11/desktop.json) e [imagem](../../.ronin/evidence/E11/play.png). A prévia contém fontes privadas.
 
 [Comandos e relatório](../../.ronin/evidence/E11/run-IcuzuO/summary.json). Próxima ação — Implementar replay estrito, marcadores, busca e divergências.
+
+## E12 · Resultado comprovado
+
+A primeira divergência no tick 182 após recarregar o contato do tick 175 foi corrigida com ordem estável de criação de colisores. A tentativa por nome de peça perdeu o contato com a folha fechada. Agora todos os testes passaram. Verificamos 755 e 847 ticks após a retomada com troca de cena, contatos, timers e animação. A ramificação e a redução localizaram o primeiro campo divergente no tick 184. A imagem do replay coincidiu com a de cenário. Busca desde a origem, sem checkpoint acelerado geral. [Provas](../../.ronin/evidence/E12/replay.json), [ADR](adr/0006-replay.md) e [reprodução](replay.md).
+
+[Comandos e relatório](../../.ronin/evidence/E12/run-XBOOiz/summary.json). Próxima ação — Medir visibilidade, oclusão e observação espacial com e sem GPU.
