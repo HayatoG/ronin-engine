@@ -82,3 +82,6 @@ impl Mesh {
 
 #[cfg(feature = "experimental-booleans")]
 pub mod boolean;
+
+pub mod clip;
+pub mod region;

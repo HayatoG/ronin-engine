@@ -16,6 +16,15 @@
       },
       "default": {}
     },
+    "modifiers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/Modifier"
+        }
+      }
+    },
     "nodes": {
       "type": "object",
       "additionalProperties": {
@@ -121,6 +130,165 @@
         "size",
         "pivot",
         "offset"
+      ]
+    },
+    "Modifier": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "distance": {
+              "type": "number",
+              "format": "float"
+            },
+            "expected": {
+              "type": "integer",
+              "format": "uint",
+              "minimum": 0
+            },
+            "op": {
+              "type": "string",
+              "const": "extrude_faces"
+            },
+            "selection": {
+              "$ref": "#/$defs/Selection"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "selection",
+            "expected",
+            "distance"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "distance": {
+              "type": "number",
+              "format": "float"
+            },
+            "expected": {
+              "type": "integer",
+              "format": "uint",
+              "minimum": 0
+            },
+            "op": {
+              "type": "string",
+              "const": "inset"
+            },
+            "selection": {
+              "$ref": "#/$defs/Selection"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "selection",
+            "expected",
+            "distance"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "distance": {
+              "type": "number",
+              "format": "float"
+            },
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "uint",
+                  "minimum": 0
+                },
+                "maxItems": 2,
+                "minItems": 2
+              }
+            },
+            "expected": {
+              "type": "integer",
+              "format": "uint",
+              "minimum": 0
+            },
+            "op": {
+              "type": "string",
+              "const": "bevel_edges"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "edges",
+            "expected",
+            "distance"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "expected": {
+              "type": "integer",
+              "format": "uint",
+              "minimum": 0
+            },
+            "normal": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "format": "float"
+              },
+              "maxItems": 3,
+              "minItems": 3
+            },
+            "offset": {
+              "type": "number",
+              "format": "float"
+            },
+            "op": {
+              "type": "string",
+              "const": "cut"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "normal",
+            "offset",
+            "expected"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "expected": {
+              "type": "integer",
+              "format": "uint",
+              "minimum": 0
+            },
+            "material": {
+              "type": "string"
+            },
+            "op": {
+              "type": "string",
+              "const": "assign_material"
+            },
+            "selection": {
+              "$ref": "#/$defs/Selection"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "selection",
+            "expected",
+            "material"
+          ]
+        }
       ]
     },
     "Node": {
@@ -300,6 +468,166 @@
             "part",
             "field",
             "axis"
+          ]
+        }
+      ]
+    },
+    "Selection": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "by": {
+              "type": "string",
+              "const": "faces"
+            },
+            "indices": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "format": "uint",
+                "minimum": 0
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "by",
+            "indices"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "by": {
+              "type": "string",
+              "const": "edge"
+            },
+            "vertices": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "format": "uint",
+                "minimum": 0
+              },
+              "maxItems": 2,
+              "minItems": 2
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "by",
+            "vertices"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "by": {
+              "type": "string",
+              "const": "material"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "by",
+            "name"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "by": {
+              "type": "string",
+              "const": "component"
+            },
+            "face": {
+              "type": "integer",
+              "format": "uint",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "by",
+            "face"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "by": {
+              "type": "string",
+              "const": "region"
+            },
+            "max": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "format": "float"
+              },
+              "maxItems": 3,
+              "minItems": 3
+            },
+            "min": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "format": "float"
+              },
+              "maxItems": 3,
+              "minItems": 3
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "by",
+            "min",
+            "max"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "axis": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "format": "float"
+              },
+              "maxItems": 3,
+              "minItems": 3
+            },
+            "by": {
+              "type": "string",
+              "const": "normal"
+            },
+            "cos_min": {
+              "type": "number",
+              "format": "float"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "by",
+            "axis",
+            "cos_min"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "by": {
+              "type": "string",
+              "const": "all"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "by"
           ]
         }
       ]
