@@ -101,10 +101,7 @@ fn outside(mvp: Mat4, bounds: Bounds) -> bool {
     })
 }
 
-struct Pose {
-    nodes: Vec<Node>,
-    matrices: Vec<[f32; 16]>,
-}
+use ronin_animation::Pose;
 
 fn sample(game: &Game, id: &EntityId, asset: &PreparedAsset) -> Result<Option<Pose>> {
     let Some(anim) = game.world().entity(id)?.components.get("Animator") else {
@@ -116,18 +113,20 @@ fn sample(game: &Game, id: &EntityId, asset: &PreparedAsset) -> Result<Option<Po
         .iter()
         .position(|clip| anim["clip"] == clip.id)
         .with_context(|| format!("E_REFERENCE: animation on {id}"))?;
+    if id.0 == "player" && anim["clip"] == "idle" && bundle.clips.iter().any(|c| c.id == "walk") {
+        return Ok(Some(game.state.locomotion.pose(bundle, game.tick())?));
+    }
     let duration = bundle.clips[index].duration();
-    let time = match id.0.as_str() {
-        "gate_frame" => game.state.gate_phase() * duration,
-        "reward_chest" => game.state.lid_phase() * duration,
+    let phase = match id.0.as_str() {
+        "gate_frame" => game.state.gate_phase(),
+        "reward_chest" => game.state.lid_phase(),
         _ if anim["autoplay"] == true && duration > 0. => {
             ((game.tick() as f64 / f64::from(game.project.tick_hz)) % f64::from(duration)) as f32
+                / duration
         }
         _ => return Ok(None),
     };
-    let nodes = bundle.sample(index, time)?;
-    let matrices = bundle.world_matrices(&nodes)?;
-    Ok(Some(Pose { nodes, matrices }))
+    Ok(Some(Pose::sample(bundle, index, phase)?))
 }
 
 fn sunlight(game: &Game) -> Result<Vec3> {

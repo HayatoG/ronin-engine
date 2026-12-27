@@ -65,6 +65,8 @@ impl Play {
         ensure!(self.frames != Some(0), "E_USAGE: empty play duration");
         let (game, inputs) = self.view.start(root)?;
         let title = format!("Ronin · {}", game.project.id);
+        let chase = RefCell::new(ronin_render::camera::Chase::default());
+        chase.borrow_mut().tick(&game);
         let game = RefCell::new(game);
         let mut extractor = Extractor::default();
         ronin_platform::play(
@@ -75,11 +77,17 @@ impl Play {
             |input| {
                 let mut g = game.borrow_mut();
                 let action = inputs.get(g.tick() as usize).unwrap_or(input);
-                g.step(action)
+                g.step(action)?;
+                chase.borrow_mut().tick(&g);
+                Ok(())
             },
-            |w, h, _alpha| {
+            |w, h, alpha| {
                 let g = game.borrow();
-                let camera = Camera::game(&g, &self.view.camera, w, h)?;
+                let camera = if matches!(self.view.camera.as_str(), "player" | "player_camera") {
+                    chase.borrow_mut().view(&g, alpha, w, h)?
+                } else {
+                    Camera::game(&g, &self.view.camera, w, h)?
+                };
                 let mut frame = extractor.extract(&g, camera)?;
                 frame.shadows = !self.view.no_shadows;
                 Ok(frame)

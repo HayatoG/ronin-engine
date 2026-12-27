@@ -54,6 +54,9 @@ winit = "0.30"
 pollster = "=1.0.1"
 bytemuck = { version="1",features=["derive"] }
 
+ronin-animation = { path = "crates/ronin-animation" }
+ronin-gltf = { path = "../crates/ronin-gltf" }
+
 [profile.dev]
 debug = 1
 

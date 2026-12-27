@@ -321,6 +321,17 @@ impl Simulation {
         })
     }
 
+    /// Prepare a candidate at the same committed tick without sharing mutable state.
+    pub fn fork(&self) -> Result<Self> {
+        Ok(Self {
+            world: self.world.fork()?,
+            clock: self.clock,
+            state: self.state.clone(),
+            digest: self.digest.clone(),
+            counters: self.counters.clone(),
+            published_events: self.published_events.clone(),
+        })
+    }
     pub fn world(&self) -> &World {
         &self.world
     }

@@ -70,9 +70,7 @@ struct Animation {
 
 impl Animation {
     fn pose(&self, phase: f32) -> Result<Vec<[f32; 16]>> {
-        let time = self.bundle.clips[self.clip].duration() * phase;
-        self.bundle
-            .world_matrices(&self.bundle.sample(self.clip, time)?)
+        Ok(ronin_animation::Pose::sample(&self.bundle, self.clip, phase)?.matrices)
     }
     fn moves(&self, node: usize) -> bool {
         let mut next = Some(node);
@@ -336,6 +334,13 @@ impl Level {
             a.phase = target(a);
         }
         self.physics.walk(feet, delta)
+    }
+
+    pub fn camera_eye(&self, anchor: Vec3, desired: Vec3) -> Result<Vec3> {
+        let length = self
+            .physics
+            .camera_limit(anchor.to_array(), desired.to_array(), 0.145)?;
+        Ok(anchor + (desired - anchor).normalize_or_zero() * length)
     }
 
     pub fn visible(&self, from: [f32; 3], to: [f32; 3], target: &str) -> Result<bool> {

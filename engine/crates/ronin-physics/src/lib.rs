@@ -172,6 +172,39 @@ fn character(feet: [f32; 3]) -> Result<Pose> {
 }
 
 impl Physics {
+    pub fn restore_vertical_velocity(&mut self, v: f32) -> Result<()> {
+        ensure!(v.is_finite(), "E_PHYSICS_STATE: velocity is not finite");
+        self.vertical_velocity = v;
+        Ok(())
+    }
+    /// Continuous sphere sweep in metres. Only solid colliders obstruct a camera.
+    pub fn camera_limit(&self, from: [f32; 3], to: [f32; 3], radius: f32) -> Result<f32> {
+        ensure!(
+            radius.is_finite() && radius > 0.,
+            "E_CAMERA: invalid radius"
+        );
+        let start = vector(from)?;
+        let direction = vector(to)? - start;
+        let length = direction.length();
+        let Some(axis) = direction.try_normalize() else {
+            return Ok(0.);
+        };
+        let pose = Pose::from_translation(start);
+        let hit = self.world.cast_shape(
+            &pose,
+            axis,
+            &Ball::new(radius),
+            ShapeCastOptions {
+                max_time_of_impact: length,
+                target_distance: 0.015,
+                stop_at_penetration: true,
+                ..Default::default()
+            },
+            Layers::default().solids(),
+        );
+        Ok(hit.map_or(length, |(_, h)| h.time_of_impact))
+    }
+
     fn name(&self, h: ColliderHandle) -> &str {
         &self.names[&h.into_raw_parts()]
     }

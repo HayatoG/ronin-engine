@@ -40,13 +40,7 @@ impl Camera {
         let p = Vec3::from_array(game.state.position);
         let (eye, target, ortho) = match name {
             "player" | "player_camera" => {
-                let orbit = Quat::from_rotation_y(-game.state.yaw);
-                let target = p + Vec3::Y * 1.05 + orbit * Vec3::NEG_Z * 0.65;
-                let eye = p
-                    + Vec3::Y * 1.18
-                    + orbit
-                        * Quat::from_rotation_x(-game.state.pitch)
-                        * Vec3::new(0.57, 1.32, 3.54);
+                let (eye, target) = chase(game, p)?;
                 (eye, target, false)
             }
             "overview" => (Vec3::new(5.9, 6.4, 8.25), Vec3::new(0., 0.8, -1.5), false),
@@ -67,6 +61,66 @@ impl Camera {
             (1. - ndc.y) * 0.5 * height as f32,
             ndc.z,
         ])
+    }
+}
+
+fn chase(game: &Game, position: Vec3) -> Result<(Vec3, Vec3)> {
+    let yaw = Quat::from_rotation_y(-game.state.yaw);
+    let pitch = Quat::from_rotation_x(-game.state.pitch.clamp(-0.82, 0.85));
+    let pivot = position + Vec3::Y * 1.34;
+    let desired = pivot + yaw * pitch * Vec3::new(1.20, 1.22, 3.56);
+    let mut eye = game.level.camera_eye(pivot, desired)?;
+    let mut target = position + Vec3::Y * 1.04 + yaw * Vec3::new(0.66, 0., -0.9);
+    // A lintel or post may obstruct the shoulder but leave the centre free.
+    // Try a centred, lower boom before falling back to a close view.
+    if eye.distance(pivot) < 2.9 {
+        let centered = game
+            .level
+            .camera_eye(pivot, pivot + yaw * pitch * Vec3::new(0., 0.61, 3.34))?;
+        if centered.distance(pivot) > eye.distance(pivot) + 0.4 {
+            eye = centered;
+            target = position + Vec3::Y * 1.20 - yaw * Vec3::Z * 0.90;
+        }
+        if eye.distance(pivot) < 1.0 {
+            target = pivot - yaw * Vec3::Z;
+        }
+    }
+    Ok((eye, target))
+}
+
+/// Visual history never enters the game digest. Smooth the boom when moving
+/// away from a wall, re-casting from the actual pivot on every presentation.
+#[derive(Default)]
+pub struct Chase {
+    previous: Option<([f32; 3], u64)>,
+    current: Option<([f32; 3], u64)>,
+    shown: Option<(Vec3, Vec3, f64)>,
+}
+impl Chase {
+    pub fn tick(&mut self, game: &Game) {
+        self.previous = self.current;
+        self.current = Some((game.state.position, game.tick()));
+    }
+    pub fn view(&mut self, game: &Game, alpha: f32, w: u32, h: u32) -> Result<Camera> {
+        let p = Vec3::from_array(game.state.position);
+        let alpha = alpha.clamp(0., 1.);
+        let t = game.tick() as f64 + f64::from(alpha);
+        let interpolated = match self.previous {
+            Some((pos, tick)) if tick + 1 == game.tick() => Vec3::from_array(pos).lerp(p, alpha),
+            _ => p,
+        };
+        let (mut eye, mut target) = chase(game, interpolated)?;
+        if let Some((old, aim, stamp)) = self.shown
+            && (0.0..10.).contains(&(t - stamp))
+            && old.distance(eye) < 4.0
+        {
+            let blend = 1. - (-0.35 * (t - stamp) as f32).exp();
+            eye = old.lerp(eye, blend);
+            target = aim.lerp(target, blend);
+        }
+        eye = game.level.camera_eye(p + Vec3::Y * 1.34, eye)?;
+        self.shown = Some((eye, target, t));
+        Camera::look(eye, target, w as f32 / h as f32, false)
     }
 }
 

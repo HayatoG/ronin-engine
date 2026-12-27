@@ -20,3 +20,4 @@ glam.workspace = true
 
 
 ronin-assets.workspace = true
+ronin-gltf.workspace=true

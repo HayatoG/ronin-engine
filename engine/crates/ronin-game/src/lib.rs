@@ -118,6 +118,11 @@ impl Game {
                         c.present(0,player.clone(),name,json!({"target":next.target}))?;
                     }
                 },
+                Phase::Animation if playable=>{
+                    if let Some(marker)=next.locomotion.advance(next.walking && next.grounded) {
+                        c.present(1, player.clone(), marker,json!({"position":next.position}))?;
+                    }
+                },
                 Phase::Commit=>{
                     *c.scripts()=json!({"revision":revision,"game":next});
                 },

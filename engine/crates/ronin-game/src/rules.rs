@@ -34,6 +34,8 @@ pub struct Progress {
     pub crossing: bool,
     pub vertical_velocity: f32,
     pub walking: bool,
+    #[serde(default)]
+    pub locomotion: ronin_animation::Locomotion,
     pub target: Option<String>,
     pub contacts: Vec<String>,
     pub events: Vec<String>,

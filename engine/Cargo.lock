@@ -2241,6 +2241,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "ronin-animation"
+version = "1.0.0-rc.1"
+dependencies = [
+ "anyhow",
+ "glam 0.30.10",
+ "ronin-asset",
+ "serde",
+]
+
+[[package]]
 name = "ronin-asset"
 version = "1.0.0"
 dependencies = [
@@ -2375,6 +2385,7 @@ dependencies = [
  "ronin-assets",
  "ronin-fixtures",
  "ronin-forge",
+ "ronin-gltf",
  "serde_json",
  "tempfile",
 ]
@@ -2386,6 +2397,7 @@ dependencies = [
  "anyhow",
  "blake3",
  "glam 0.30.10",
+ "ronin-animation",
  "ronin-asset",
  "ronin-assets",
  "ronin-core",
@@ -2479,6 +2491,7 @@ dependencies = [
  "glam 0.30.10",
  "image",
  "pollster",
+ "ronin-animation",
  "ronin-asset",
  "ronin-assets",
  "ronin-core",
@@ -3892,6 +3905,7 @@ dependencies = [
  "glam 0.30.10",
  "image",
  "ronin-agent",
+ "ronin-animation",
  "ronin-asset",
  "ronin-assets",
  "ronin-core",
