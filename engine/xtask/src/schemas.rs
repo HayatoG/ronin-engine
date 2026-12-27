@@ -9,6 +9,7 @@ fn definitions() -> BTreeMap<String, Value> {
         json!(schemars::schema_for!(ronin_testkit::Scenario)),
     );
     table.extend(ronin_scene::schemas());
+    table.insert("sdk.v1".into(),ronin_sdk::schema());
     table.insert(
         "input.v1".into(),
         json!(schemars::schema_for!(ronin_core::InputFrame)),
@@ -38,6 +39,16 @@ pub fn run(write: bool) -> Result<Value> {
             "E_SCHEMA: stale {entry}, run cargo xtask schemas"
         );
         output.insert(entry, blake3::hash(&bytes).to_hex().to_string());
+    }
+    for (name,data) in [
+        ("sdk/sdk.d.ts",ronin_sdk::DECLARATIONS),
+        ("sdk/index.ts",ronin_sdk::SDK),
+        ("sdk/example.ts",ronin_sdk::EXAMPLE),
+        ("sdk/README.md",ronin_sdk::GUIDE)
+    ]{
+        if write{fs::create_dir_all("sdk")?;fs::write(name,data)?;}
+        ensure!(fs::read_to_string(name)?==data,"E_SCHEMA: stale {name}");
+        output.insert(name.into(),blake3::hash(data.as_bytes()).to_hex().to_string());
     }
     if !write {
         for file in fs::read_dir(dir)? {

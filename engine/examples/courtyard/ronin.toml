@@ -8,8 +8,8 @@ tick_hz = 60
 seed = 48291
 
 [gameplay]
-language = "rust"
-entry = "src/main.rs"
+language = "typescript"
+entry = "src/main.ts"
 sdk_major = 1
 
 [assets]

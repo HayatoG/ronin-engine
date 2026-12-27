@@ -4,6 +4,7 @@ pub mod level;
 pub mod live;
 mod rules;
 pub mod save;
+mod script;
 
 use anyhow::{Context, Result, ensure};
 use glam::{Quat, Vec2, Vec3};
@@ -18,6 +19,7 @@ use serde_json::{Value, json};
 use std::path::Path;
 
 pub struct Game {
+    vm:Option<ronin_script::Vm>,
     pub project: Project,
     pub scene: String,
     pub sim: Simulation,
@@ -43,6 +45,7 @@ impl Game {
         }
         let sim = Simulation::from_world(seed, s.world)?;
         Ok(Self {
+            vm:script::load(&project)?,
             project,
             scene: name.into(),
             level,
@@ -63,9 +66,13 @@ impl Game {
         let player = EntityId::from("player");
         let mut next = self.state.clone();
         next.events.clear();
+        next.event_data.clear();
         let mut delta = Vec3::ZERO;
         let revision = &self.scene_revision;
-        self.sim.step_with(input,|phase,c|{
+        let vm=&mut self.vm;
+        let project=&self.project;
+        let seed=self.seed;
+        let response=self.sim.step_with(input,|phase,c|{
             let playable=c.world.contains(&player);
             match phase{
                 Phase::PrePhysics if playable=>{
@@ -108,7 +115,9 @@ impl Game {
                         }
                     }
                     next.target=next.find_target(c.world,level)?;
-                    if c.edges.pressed.contains("interact"){
+                    if let Some(engine)=vm.as_mut(){
+                        script::run(engine,&mut next,c,seed,project)?;
+                    }else if c.edges.pressed.contains("interact"){
                         let had_key=next.flags.key_taken;
                         next.interact();
                         if next.flags.key_taken&&!had_key&&c.world.contains(&"key".into()){
@@ -117,11 +126,16 @@ impl Game {
                         }
                     }
                     for name in &next.events{
-                        c.emit(0,player.clone(),name,json!({"target":next.target}))?;
+                        c.emit(0,player.clone(),name,next.event_data.get(name).cloned().unwrap_or_else(||json!({"target":next.target})))?;
                         let target=if name=="gate_crossed"{Some("gate_frame")}else{next.target.as_deref()};
                         let position=target.and_then(|id|c.world.global(&id.into()).ok())
                             .map(|m|m.w_axis.truncate().to_array()).unwrap_or(next.position);
                         c.present(0,player.clone(),name,json!({"target":target,"position":position}))?;
+                    }
+                },
+                Phase::PostPhysics if !playable=>{
+                    if let Some(engine)=vm.as_mut(){
+                        script::run(engine,&mut next,c,seed,project)?;
                     }
                 },
                 Phase::Animation if playable=>{
@@ -135,7 +149,17 @@ impl Game {
                 _=>{}
             }
             Ok(())
-        })?;
+        });
+        if let Err(error)=response{
+            // The ECS, RNG, script state and queues remain at the committed tick.
+            // Recover Rapier and discard any VM-local mutations from the failed call.
+            let mut restored=Level::new(self.sim.world(),&project.assets)?;
+            restored.anchors.clone_from(&level.anchors);
+            restored.restore_pose(&self.state)?;
+            self.level=restored;
+            self.vm=script::load(project)?;
+            return Err(error);
+        }
         self.state = next;
         Ok(())
     }

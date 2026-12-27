@@ -9,6 +9,7 @@ publish.workspace=true
 workspace=true
 
 [dependencies]
+tempfile.workspace=true
 ronin-sdk.workspace=true
 ronin-compiler.workspace=true
 ronin-testkit.workspace = true

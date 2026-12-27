@@ -20,6 +20,8 @@ struct Cli {
 enum Action {
     /// List available operations, profiles and limits
     Capabilities,
+    /// Type-check and compile a new script revision
+    Compile,
     /// Generate a project inside a fresh directory
     New {
         path: PathBuf,
@@ -74,6 +76,7 @@ fn run(root: &std::path::Path, action: Action) -> Result<Value> {
         Action::Play(p) => p.run(root),
         Action::Capture(c) => c.run(root),
         Action::Check => agent::project::check(root),
+        Action::Compile=>agent::scripts::refresh(root,true),
         Action::Capabilities => Ok(agent::capabilities()),
         Action::Inspect {
             entity,

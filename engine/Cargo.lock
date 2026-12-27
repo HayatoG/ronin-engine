@@ -2693,6 +2693,7 @@ dependencies = [
  "ronin-world",
  "serde",
  "serde_json",
+ "tempfile",
 ]
 
 [[package]]

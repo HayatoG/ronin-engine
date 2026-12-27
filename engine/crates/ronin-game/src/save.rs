@@ -58,7 +58,7 @@ fn validate(world: &World, p: &Progress) -> Result<()> {
         (!f.gate_open || f.key_taken)
             && (!f.crossed || f.gate_open)
             && (!f.chest_open || f.crossed)
-            && (!f.victory || f.chest_open)
+            && (!f.victory || f.chest_open || !world.contains(&"reward_chest".into()))
             && (!p.crossing || f.gate_open)
             && p.inventory.key == u32::from(f.key_taken && !f.gate_open)
             && p.inventory.seal == u32::from(f.chest_open && !f.victory),
@@ -183,6 +183,7 @@ impl Save {
             let mut saved = self.progress.clone();
             committed.events.clear();
             saved.events.clear();
+            committed.event_data.clear(); saved.event_data.clear();
             ensure!(committed == saved, "E_SAVE: inconsistent gameplay state");
         }
         scene.world = world;
@@ -191,6 +192,7 @@ impl Save {
         level.restore_pose(&self.progress)?;
         let sim = Simulation::from_logical(self.seed, scene.world, self.simulation)?;
         let mut game = Game {
+            vm:super::script::load(&project)?,
             project,
             scene: self.scene,
             scene_revision: self.scene_revision,
@@ -206,6 +208,7 @@ impl Save {
         }
         // One-shot UI/audio/game events belong to the completed tick.
         game.state.events.clear();
+        game.state.event_data.clear();
         Ok(game)
     }
 }

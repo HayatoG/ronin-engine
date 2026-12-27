@@ -13,6 +13,32 @@ const DOCUMENT_LIMIT: u64 = 16 << 20;
 const ASSET_LIMIT: u64 = 256 << 20;
 pub const SDK_MAJOR: u32 = 1;
 
+/// Executable content is separate from the TypeScript toolchain. The source
+/// map is optional in installed games.
+#[derive(Debug,Clone,serde::Serialize,Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Program{
+    pub schema_version:u32,
+    pub source_hash:String,
+    pub sdk_hash:String,
+    pub js:String,
+    #[serde(default,skip_serializing_if="String::is_empty")]
+    pub map:String,
+    pub hash:String
+}
+
+impl Program{
+    pub fn new(source_hash:String,sdk_hash:String,js:String,map:String)->Self{
+        let seal=hash(js.as_bytes());
+        Self{schema_version:1,source_hash,sdk_hash,js,map,hash:seal}
+    }
+    pub fn verify(&self)->Result<()>{
+        ensure!(self.schema_version==1&&!self.js.is_empty()&&self.js.len()<=512*1024&&self.map.len()<=2*1024*1024&&self.hash==hash(self.js.as_bytes()),"E_SCRIPT_INTEGRITY: invalid bundle");
+        Ok(())
+    }
+}
+pub const BUNDLE:&str="scripts/game.json";
+
 #[derive(Debug, Clone)]
 pub struct Project {
     pub id: String,
@@ -23,6 +49,8 @@ pub struct Project {
     pub seed: u64,
     pub tick_hz: u32,
     pub language: String,
+    pub script_source_hash:String,
+    pub program:Option<std::sync::Arc<Program>>,
     pub sdk_major: u32,
     pub entry: String,
     pub manifest: BTreeMap<String, AssetSpec>,
@@ -298,8 +326,19 @@ fn open_project(root: &Path, verify_sources: bool) -> Result<Project> {
         assets.insert(id.clone(), prepared);
         seals.insert(id.clone(), seal);
     }
-    let revision = ronin_core::digest(&(&config, documents, &manifest, seals))?;
+    let script_source_hash=ronin_core::digest(&(&config.gameplay.entry,documents.iter()
+        .filter(|(p,_)|p.starts_with("src/")&&p.ends_with(".ts")).collect::<Vec<_>>()))?;
+    let program=if gameplay.language=="typescript" && root.join(BUNDLE).try_exists()? {
+        let candidate:Program=serde_json::from_slice(&read_local(root,BUNDLE,4<<20)?)?;
+        candidate.verify()?;
+        if candidate.source_hash==script_source_hash{Some(std::sync::Arc::new(candidate))}else{None}
+    }else{None};
+    ensure!(verify_sources || gameplay.language!="typescript" || program.is_some(),
+        "E_SCRIPT_STALE: run ronin check to compile the current sources");
+    let identity=program.as_ref().map(|p|&p.hash);
+    let revision = ronin_core::digest(&(&config, documents, &manifest, seals,identity))?;
     Ok(Project {
+        script_source_hash,program,
         id: header.id.clone(),
         scene: scene.to_owned(),
         entry_scene: header.entry_scene.clone(),
