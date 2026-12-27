@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ForgeDocument",
+  "type": "object",
+  "properties": {
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "generation": {
+      "type": "integer",
+      "format": "uint64",
+      "minimum": 0
+    },
+    "ids": {
+      "description": "Original JSON pointer to persistent ID, including nested resources.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "import_version": {
+      "type": "integer",
+      "format": "uint32",
+      "maximum": 1,
+      "minimum": 1
+    },
+    "operations": {
+      "type": "array",
+      "items": true
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "parent_revision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "redo": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": true
+      }
+    },
+    "revision": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "integer",
+      "format": "uint32",
+      "maximum": 1,
+      "minimum": 1
+    },
+    "source_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_path": {
+      "type": "string",
+      "pattern": "^\\.forge/sources/[0-9a-f]{64}\\.glb$"
+    },
+    "undo": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": true
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "import_version",
+    "source_hash",
+    "source_path",
+    "ids",
+    "parameters",
+    "dependencies",
+    "operations",
+    "undo",
+    "redo",
+    "generation",
+    "revision"
+  ]
+}
