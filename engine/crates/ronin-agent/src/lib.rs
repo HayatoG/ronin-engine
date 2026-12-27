@@ -4,6 +4,7 @@ pub mod author;
 pub mod catalog;
 pub mod hub;
 pub mod isolation;
+pub mod preview;
 pub mod project;
 pub mod scripts;
 use anyhow::{Context, Result, ensure};
@@ -18,7 +19,7 @@ pub const SEED: u64 = 48291;
 
 pub fn capabilities() -> Value {
     json!({"name":"ronin","version":env!("CARGO_PKG_VERSION"),"profiles":["sim","capture","desktop"],
-        "commands":["capabilities","new","check","inspect","simulate","test","capture","play","compile","sandbox","forge","plan","apply","undo","redo","mcp","rpc","schema","completions","codex-config"],"templates":["empty","third-person","courtyard"],"tick_hz":60,"max_ticks":MAX_TICKS,
+        "commands":["capabilities","new","check","inspect","simulate","test","capture","play","compile","sandbox","forge","plan","apply","undo","redo","mcp","rpc","schema","completions","codex-config","example","preview"],"templates":["empty","third-person","courtyard"],"tick_hz":60,"max_ticks":MAX_TICKS,
         "components":ronin_world::registry().as_object().unwrap().keys().collect::<Vec<_>>(),"max_input_bytes":MAX_INPUT_BYTES,"input_ticks":"one_based","headless":true})
 }
 

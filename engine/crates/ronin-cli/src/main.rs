@@ -80,6 +80,18 @@ enum Action {
         #[arg(long)]
         scenario: String,
     },
+    /// Prepare a development build with a verified input sequence and source
+    Preview {
+        #[arg(long)]
+        out: PathBuf,
+        #[arg(long, default_value = "complete_run")]
+        scenario: String,
+    },
+    /// Copy a reference game to a fresh directory
+    Example {
+        #[command(subcommand)]
+        command: Example,
+    },
     /// Generate a project inside a fresh directory
     New {
         path: PathBuf,
@@ -142,6 +154,15 @@ struct History {
     request_id: String,
 }
 #[derive(Subcommand)]
+enum Example {
+    Copy {
+        #[arg(value_parser=["shrine"])]
+        name: String,
+        #[arg(long)]
+        out: PathBuf,
+    },
+}
+#[derive(Subcommand)]
 enum Forge {
     /// Read parameters, revision and operations enabled for an asset
     Inspect {
@@ -164,6 +185,10 @@ fn run(root: &std::path::Path, action: Action) -> Result<Value> {
                 author::apply(root, Mode::Apply, author::read(&path.batch)?, true)
             }
         },
+        Action::Preview { out, scenario } => agent::preview::build(root, &out, &scenario),
+        Action::Example {
+            command: Example::Copy { out, .. },
+        } => agent::project::create(&root.join(out), "courtyard"),
         Action::New { path, template } => agent::project::create(&root.join(path), &template),
         Action::Play(p) => p.run(root),
         Action::Capture(c) => c.run(root),
