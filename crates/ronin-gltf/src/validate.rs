@@ -69,6 +69,35 @@ pub struct Accessor<'a> {
 }
 
 impl<'a> Accessor<'a> {
+    /// Decode one element for animation, morphs or skinning. Unnormalized
+    /// u8/u16 joint indices are exactly representable as f32. Keep u32
+    /// triangle indices on the integer path to avoid losing precision.
+    pub fn values<const N: usize>(&self, index: usize) -> Result<[f32; N]> {
+        ensure!(self.components == N, "E_ACCESSOR: unexpected element width");
+        let row = self
+            .rows()
+            .nth(index)
+            .context("E_ACCESSOR: missing element")?;
+        let mut output = [0.; N];
+        let component_bytes = self.width / self.components;
+        for (dst, raw) in output.iter_mut().zip(row.chunks_exact(component_bytes)) {
+            *dst = match (self.component_type, self.normalized) {
+                (5126, false) => f32::from_le_bytes(raw.try_into()?),
+                (5120, true) => (f32::from(raw[0] as i8) / 127.).max(-1.),
+                (5121, true) => f32::from(raw[0]) / 255.,
+                (5122, true) => (f32::from(i16::from_le_bytes(raw.try_into()?)) / 32767.).max(-1.),
+                (5123, true) => f32::from(u16::from_le_bytes(raw.try_into()?)) / 65535.,
+                (5121, false) => f32::from(raw[0]),
+                (5123, false) => f32::from(u16::from_le_bytes(raw.try_into()?)),
+                _ => bail!(
+                    "E_ACCESSOR_UNSUPPORTED: expected float, normalized integer or joint data"
+                ),
+            };
+            ensure!(dst.is_finite(), "E_NONFINITE: accessor element");
+        }
+        Ok(output)
+    }
+
     /// One element per slice, excluding any neighboring interleaved attributes.
     pub fn rows(&self) -> impl ExactSizeIterator<Item = &'a [u8]> + '_ {
         self.data
@@ -296,18 +325,117 @@ fn get<'a, 'b>(items: &'a [Accessor<'b>], key: &Value) -> Result<&'a Accessor<'b
         .context("E_REFERENCE: invalid accessor index")
 }
 
+fn check_weights(object: &Value, morphs: usize) -> Result<()> {
+    if object.get("weights").is_some() {
+        let weights = array(object, "weights")?;
+        ensure!(
+            morphs > 0
+                && weights.len() == morphs
+                && weights
+                    .iter()
+                    .all(|w| w.as_f64().is_some_and(|x| (x as f32).is_finite())),
+            "E_MORPH: invalid default weights"
+        );
+    }
+    Ok(())
+}
+
+// Validate every set, including influences after the first four. A mesh may be
+// instantiated under several skins, so the smallest palette is authoritative.
+fn influences(
+    attrs: &Value,
+    data: &[Accessor<'_>],
+    count: usize,
+    limit: Option<usize>,
+    budget: &mut usize,
+) -> Result<()> {
+    let keys = attrs.as_object().context("E_MESH: expected attributes")?;
+    let n = keys
+        .keys()
+        .filter(|name| name.starts_with("JOINTS_"))
+        .count();
+    ensure!(
+        n == keys
+            .keys()
+            .filter(|name| name.starts_with("WEIGHTS_"))
+            .count(),
+        "E_SKIN: unmatched influence set"
+    );
+    if n == 0 {
+        ensure!(limit.is_none(), "E_SKIN: skinned mesh without weights");
+        return Ok(());
+    }
+    *budget = budget
+        .checked_sub(n.saturating_mul(count))
+        .context("E_LIMIT: skin influence reads")?;
+    let mut sets = Vec::with_capacity(n);
+    for set in 0..n {
+        let lookup = |name: &str| {
+            get(
+                data,
+                keys.get(&format!("{name}_{set}"))
+                    .context("E_SKIN: non-consecutive influence attributes")?,
+            )
+        };
+        sets.push((lookup("JOINTS")?, lookup("WEIGHTS")?));
+    }
+    let mut nonzero = BTreeSet::new();
+    for i in 0..count {
+        let mut sum = 0f64;
+        nonzero.clear();
+        for (joints, weights) in &sets {
+            for (id, w) in joints
+                .values::<4>(i)?
+                .into_iter()
+                .zip(weights.values::<4>(i)?)
+            {
+                let id = id as usize;
+                ensure!(
+                    limit.is_none_or(|size| id < size),
+                    "E_SKIN: vertex {i} joint outside palette"
+                );
+                ensure!(
+                    w >= 0. && (w == 0. || nonzero.insert(id)),
+                    "E_SKIN: negative weight or repeated positive joint at vertex {i}"
+                );
+                sum += f64::from(w);
+            }
+        }
+        ensure!(
+            (sum - 1.).abs() <= 1e-5,
+            "E_SKIN: weights at vertex {i} sum to {sum}"
+        );
+    }
+    Ok(())
+}
+
 fn meshes(doc: &Value, data: &[Accessor<'_>]) -> Result<()> {
     let mut total = 0usize;
-    for mesh in array(doc, "meshes")? {
+    let meshes = array(doc, "meshes")?;
+    let mut limits: Vec<Option<usize>> = vec![None; meshes.len()];
+    let mut skin_budget = 64_000_000usize;
+    for node in array(doc, "nodes")? {
+        if let Some(id) = node.get("skin") {
+            let skin = reference(array(doc, "skins")?, id, "skin")?;
+            let size = array(skin, "joints")?.len();
+            let limit = limits
+                .get_mut(number(&node["mesh"])?)
+                .context("E_SKIN: missing mesh")?;
+            *limit = Some(limit.unwrap_or(size).min(size));
+        }
+        if node.get("weights").is_some() {
+            let mesh = reference(meshes, &node["mesh"], "morph mesh")?;
+            let p = array(mesh, "primitives")?
+                .first()
+                .context("E_MESH: no primitives")?;
+            check_weights(node, array(p, "targets")?.len())?;
+        }
+    }
+    for (mesh, limit) in meshes.iter().zip(limits) {
         let primitives = array(mesh, "primitives")?;
         ensure!(!primitives.is_empty(), "E_MESH: empty primitives");
         let morphs = array(&primitives[0], "targets")?.len();
-        if mesh.get("weights").is_some() {
-            ensure!(
-                array(mesh, "weights")?.len() == morphs,
-                "E_MORPH: mesh weights count"
-            );
-        }
+        check_weights(mesh, morphs)?;
         for p in primitives {
             ensure!(
                 p.get("mode").is_none_or(|v| v == 4),
@@ -322,7 +450,9 @@ fn meshes(doc: &Value, data: &[Accessor<'_>]) -> Result<()> {
             let targets = array(p, "targets")?;
             ensure!(targets.len() == morphs, "E_MORPH: inconsistent targets");
             for (set, attrs) in std::iter::once(&p["attributes"]).chain(targets).enumerate() {
-                for (name, id) in attrs.as_object().context("E_FORMAT: attributes")? {
+                let attributes = attrs.as_object().context("E_FORMAT: attributes")?;
+                ensure!(!attributes.is_empty(), "E_MORPH: empty target");
+                for (name, id) in attributes {
                     let attr = get(data, id)?;
                     ensure!(attr.count == pos.count, "E_MESH: {name} count");
                     if name.starts_with("JOINTS_") {
@@ -344,12 +474,16 @@ fn meshes(doc: &Value, data: &[Accessor<'_>]) -> Result<()> {
                     }
                     if set != 0 {
                         ensure!(
-                            attr.components == 3 && attr.component_type == 5126,
-                            "E_MORPH: target format"
+                            matches!(name.as_str(), "POSITION" | "NORMAL" | "TANGENT")
+                                && p["attributes"].get(name).is_some()
+                                && attr.components == 3
+                                && attr.component_type == 5126,
+                            "E_MORPH: unsupported or missing base attribute for {name}"
                         );
                     }
                 }
             }
+            influences(&p["attributes"], data, pos.count, limit, &mut skin_budget)?;
             let indices = p.get("indices").map(|v| get(data, v)).transpose()?;
             let count = indices.map_or(pos.count, |a| a.count);
             ensure!(count.is_multiple_of(3), "E_MESH: incomplete triangles");
@@ -397,8 +531,17 @@ fn motion(doc: &Value, data: &[Accessor<'_>]) -> Result<()> {
                 a.components == 16 && a.count >= joints.len(),
                 "E_SKIN: inverse bind matrices"
             );
+            for i in 0..joints.len() {
+                let m = a.values::<16>(i)?;
+                ensure!(
+                    [m[3], m[7], m[11], m[15]] == [0., 0., 0., 1.],
+                    "E_SKIN: non-affine inverse bind matrix"
+                );
+            }
         }
     }
+    let mut inspected = BTreeSet::new();
+    let mut rotations = BTreeSet::new();
     for clip in array(doc, "animations")? {
         let samplers = array(clip, "samplers")?;
         for sampler in samplers {
@@ -407,6 +550,30 @@ fn motion(doc: &Value, data: &[Accessor<'_>]) -> Result<()> {
             ensure!(
                 times.components == 1 && times.component_type == 5126,
                 "E_ANIMATION: input format"
+            );
+            let input = number(&sampler["input"])?;
+            if inspected.insert(input) {
+                let mut prev = None;
+                for i in 0..times.count {
+                    let [time] = times.values(i)?;
+                    ensure!(
+                        time >= 0. && prev.is_none_or(|p| p < time),
+                        "E_ANIMATION: invalid key time at /accessors/{input}/{i}"
+                    );
+                    prev = Some(time);
+                }
+                for (name, at) in [("min", 0), ("max", times.count - 1)] {
+                    let bounds = array(&doc["accessors"][input], name)?;
+                    let [time] = times.values(at)?;
+                    ensure!(
+                        bounds.len() == 1 && bounds[0].as_f64().is_some_and(|v| v as f32 == time),
+                        "E_ANIMATION: incorrect /accessors/{input}/{name}"
+                    );
+                }
+            }
+            ensure!(
+                sampler["interpolation"] != "CUBICSPLINE" || times.count >= 2,
+                "E_ANIMATION: cubic needs at least two keys"
             );
             ensure!(
                 sampler.get("interpolation").is_none_or(|mode| matches!(
@@ -417,6 +584,10 @@ fn motion(doc: &Value, data: &[Accessor<'_>]) -> Result<()> {
             );
         }
         let mut targets = BTreeSet::new();
+        ensure!(
+            !array(clip, "channels")?.is_empty(),
+            "E_ANIMATION: no channels"
+        );
         for channel in array(clip, "channels")? {
             let sampler = reference(samplers, &channel["sampler"], "animation sampler")?;
             let target = &channel["target"];
@@ -456,6 +627,26 @@ fn motion(doc: &Value, data: &[Accessor<'_>]) -> Result<()> {
                 output.components == components && count == Some(output.count),
                 "E_ANIMATION: output shape"
             );
+            ensure!(
+                output.component_type == 5126
+                    || (matches!(path, "weights" | "rotation") && output.normalized),
+                "E_ANIMATION: invalid output component type"
+            );
+            if path == "rotation" && rotations.insert((number(&sampler["output"])?, factor)) {
+                // Cubic incoming/outgoing tangents are derivatives, not unit quaternions.
+                let tol = match output.component_type {
+                    5120 | 5121 => 0.02,
+                    _ => 1e-4,
+                };
+                for i in 0..keys.count {
+                    let q = output.values::<4>(factor * i + factor / 2)?;
+                    let n = q.into_iter().map(|x| x * x).sum::<f32>();
+                    ensure!(
+                        (n - 1.).abs() <= tol,
+                        "E_ROTATION: invalid quaternion key {i}"
+                    );
+                }
+            }
         }
     }
     Ok(())

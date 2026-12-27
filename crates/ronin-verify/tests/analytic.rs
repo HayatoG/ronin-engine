@@ -72,12 +72,12 @@ fn nonuniform_parent_trs_reaches_the_animated_child() -> Result<()> {
 }
 
 #[test]
-fn rejects_unknown_tracks_extra_influences_and_out_of_palette_joints() -> Result<()> {
+fn rejects_unknown_tracks_unpaired_influences_and_out_of_palette_joints() -> Result<()> {
     let (doc, mut bin) = hero()?;
     assert!(pose(&doc, &bin, Some(42), 0.).is_err());
     assert!(pose(&doc, &bin, Some(0), f32::NAN).is_err());
     let mut unsupported = doc.clone();
-    unsupported["animations"][0]["samplers"][0]["interpolation"] = json!("STEP");
+    unsupported["animations"][0]["samplers"][0]["interpolation"] = json!("UNKNOWN");
     assert!(pose(&unsupported, &bin, Some(0), 0.).is_err());
     let mut extra = doc.clone();
     extra["meshes"][0]["primitives"][0]["attributes"]["JOINTS_1"] =
