@@ -79,3 +79,6 @@ impl Mesh {
         Ok(face)
     }
 }
+
+#[cfg(feature = "experimental-booleans")]
+pub mod boolean;

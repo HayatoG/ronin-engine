@@ -12,3 +12,6 @@ workspace = true
 anyhow.workspace = true
 glam.workspace = true
 serde.workspace = true
+
+[features]
+experimental-booleans = []
