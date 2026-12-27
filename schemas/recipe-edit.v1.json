@@ -1,0 +1,703 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RecipeBatch",
+  "type": "object",
+  "properties": {
+    "expected_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/RecipeOperation"
+      },
+      "maxItems": 256,
+      "minItems": 1
+    },
+    "policy": {
+      "type": "string",
+      "pattern": "^strict$"
+    },
+    "schema_version": {
+      "type": "integer",
+      "format": "uint32",
+      "maximum": 1,
+      "minimum": 1
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "expected_revision",
+    "policy",
+    "operations"
+  ],
+  "$defs": {
+    "AlphaMode": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "opaque",
+            "mask",
+            "blend"
+          ]
+        },
+        {
+          "description": "Preserve the initial Forge behavior, blending translucent factors.",
+          "type": "string",
+          "const": "auto"
+        }
+      ]
+    },
+    "Filter": {
+      "type": "string",
+      "enum": [
+        "nearest",
+        "linear"
+      ]
+    },
+    "Image": {
+      "type": "object",
+      "properties": {
+        "bytes": {
+          "description": "Encoded source data shared across slots, materials and instances.",
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "uint8",
+            "maximum": 255,
+            "minimum": 0
+          },
+          "minItems": 1
+        },
+        "mime_type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "mime_type",
+        "bytes"
+      ]
+    },
+    "Modifier": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "exclusive": {
+              "type": "boolean",
+              "default": false
+            },
+            "expected": {
+              "type": "integer",
+              "format": "uint",
+              "minimum": 0
+            },
+            "mode": {
+              "type": "string"
+            },
+            "op": {
+              "type": "string",
+              "const": "project_uv"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "mode",
+            "expected"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "distance": {
+              "type": "number",
+              "format": "float"
+            },
+            "expected": {
+              "type": "integer",
+              "format": "uint",
+              "minimum": 0
+            },
+            "op": {
+              "type": "string",
+              "const": "extrude_faces"
+            },
+            "selection": {
+              "$ref": "#/$defs/Selection"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "selection",
+            "expected",
+            "distance"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "distance": {
+              "type": "number",
+              "format": "float"
+            },
+            "expected": {
+              "type": "integer",
+              "format": "uint",
+              "minimum": 0
+            },
+            "op": {
+              "type": "string",
+              "const": "inset"
+            },
+            "selection": {
+              "$ref": "#/$defs/Selection"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "selection",
+            "expected",
+            "distance"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "distance": {
+              "type": "number",
+              "format": "float"
+            },
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "uint",
+                  "minimum": 0
+                },
+                "maxItems": 2,
+                "minItems": 2
+              }
+            },
+            "expected": {
+              "type": "integer",
+              "format": "uint",
+              "minimum": 0
+            },
+            "op": {
+              "type": "string",
+              "const": "bevel_edges"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "edges",
+            "expected",
+            "distance"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "expected": {
+              "type": "integer",
+              "format": "uint",
+              "minimum": 0
+            },
+            "normal": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "format": "float"
+              },
+              "maxItems": 3,
+              "minItems": 3
+            },
+            "offset": {
+              "type": "number",
+              "format": "float"
+            },
+            "op": {
+              "type": "string",
+              "const": "cut"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "normal",
+            "offset",
+            "expected"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "expected": {
+              "type": "integer",
+              "format": "uint",
+              "minimum": 0
+            },
+            "material": {
+              "type": "string"
+            },
+            "op": {
+              "type": "string",
+              "const": "assign_material"
+            },
+            "selection": {
+              "$ref": "#/$defs/Selection"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "selection",
+            "expected",
+            "material"
+          ]
+        }
+      ]
+    },
+    "RecipeOperation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "const": "recipe.set_parameter"
+            },
+            "parameter": {
+              "type": "string"
+            },
+            "value": {
+              "type": "number",
+              "format": "float"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "parameter",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "modifier": {
+              "$ref": "#/$defs/Modifier"
+            },
+            "op": {
+              "type": "string",
+              "const": "recipe.append_modifier"
+            },
+            "target": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "target",
+            "modifier"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "color": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "format": "float"
+              },
+              "maxItems": 4,
+              "minItems": 4
+            },
+            "material": {
+              "type": "string"
+            },
+            "op": {
+              "type": "string",
+              "const": "recipe.set_material"
+            },
+            "surface": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Surface"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "material",
+            "color"
+          ]
+        }
+      ]
+    },
+    "Sampler": {
+      "type": "object",
+      "properties": {
+        "mag_filter": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Filter"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "min_filter": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Filter"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "mip_filter": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Filter"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "wrap_s": {
+          "$ref": "#/$defs/Wrap",
+          "default": "repeat"
+        },
+        "wrap_t": {
+          "$ref": "#/$defs/Wrap",
+          "default": "repeat"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Selection": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "by": {
+              "type": "string",
+              "const": "faces"
+            },
+            "indices": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "format": "uint",
+                "minimum": 0
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "by",
+            "indices"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "by": {
+              "type": "string",
+              "const": "edge"
+            },
+            "vertices": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "format": "uint",
+                "minimum": 0
+              },
+              "maxItems": 2,
+              "minItems": 2
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "by",
+            "vertices"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "by": {
+              "type": "string",
+              "const": "material"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "by",
+            "name"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "by": {
+              "type": "string",
+              "const": "component"
+            },
+            "face": {
+              "type": "integer",
+              "format": "uint",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "by",
+            "face"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "by": {
+              "type": "string",
+              "const": "region"
+            },
+            "max": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "format": "float"
+              },
+              "maxItems": 3,
+              "minItems": 3
+            },
+            "min": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "format": "float"
+              },
+              "maxItems": 3,
+              "minItems": 3
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "by",
+            "min",
+            "max"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "axis": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "format": "float"
+              },
+              "maxItems": 3,
+              "minItems": 3
+            },
+            "by": {
+              "type": "string",
+              "const": "normal"
+            },
+            "cos_min": {
+              "type": "number",
+              "format": "float"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "by",
+            "axis",
+            "cos_min"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "by": {
+              "type": "string",
+              "const": "all"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "by"
+          ]
+        }
+      ]
+    },
+    "Surface": {
+      "type": "object",
+      "properties": {
+        "alpha_cutoff": {
+          "type": "number",
+          "format": "float",
+          "default": 0.5,
+          "minimum": 0
+        },
+        "alpha_mode": {
+          "$ref": "#/$defs/AlphaMode",
+          "default": "auto"
+        },
+        "base_color_texture": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextureSlot"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "double_sided": {
+          "type": "boolean",
+          "default": false
+        },
+        "emissive": {
+          "type": "array",
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "items": {
+            "type": "number",
+            "maximum": 1,
+            "minimum": 0
+          },
+          "maxItems": 3,
+          "minItems": 3
+        },
+        "emissive_texture": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextureSlot"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "metallic_roughness_texture": {
+          "description": "Roughness in green, metalness in blue.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextureSlot"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "normal_scale": {
+          "type": "number",
+          "format": "float",
+          "default": 1.0
+        },
+        "normal_texture": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextureSlot"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "occlusion_strength": {
+          "type": "number",
+          "format": "float",
+          "default": 1.0,
+          "maximum": 1,
+          "minimum": 0
+        },
+        "occlusion_texture": {
+          "description": "Occlusion uses the red channel.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextureSlot"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "additionalProperties": false
+    },
+    "TextureSlot": {
+      "type": "object",
+      "properties": {
+        "image": {
+          "$ref": "#/$defs/Image"
+        },
+        "sampler": {
+          "$ref": "#/$defs/Sampler",
+          "default": {
+            "mag_filter": null,
+            "min_filter": null,
+            "mip_filter": null,
+            "wrap_s": "repeat",
+            "wrap_t": "repeat"
+          }
+        },
+        "tex_coord": {
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "image"
+      ]
+    },
+    "Wrap": {
+      "type": "string",
+      "enum": [
+        "repeat",
+        "mirrored_repeat",
+        "clamp_to_edge"
+      ]
+    }
+  }
+}

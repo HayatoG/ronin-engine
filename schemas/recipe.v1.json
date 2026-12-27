@@ -3,6 +3,12 @@
   "title": "Recipe",
   "type": "object",
   "properties": {
+    "generation": {
+      "description": "Omit zero so existing version-one imports retain their content revision.",
+      "type": "integer",
+      "format": "uint64",
+      "minimum": 0
+    },
     "materials": {
       "type": "object",
       "additionalProperties": {
