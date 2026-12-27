@@ -299,7 +299,10 @@ pub fn verify() -> Result<Value> {
     );
     let merge = ronin_authoring::reconcile::verify(base)?;
     if std::env::var("RONIN_SAVE_EVIDENCE").as_deref() == Ok("1") {
-        let e = Path::new("../.ronin/evidence/E14");
+        let e = match std::env::var("RONIN_EVIDENCE_MILESTONE").as_deref() {
+            Ok("E17") => Path::new("../.ronin/evidence/E17/door"),
+            _ => Path::new("../.ronin/evidence/E14"),
+        };
         fs::create_dir_all(e)?;
         for (name, r) in [
             ("before", first.clone()),

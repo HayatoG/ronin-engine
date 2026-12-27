@@ -265,6 +265,7 @@ impl Kit<'_> {
         for name in [
             "package",
             "package-test",
+            "adr/0007-release",
             "quickstart",
             "agent-start",
             "cli",

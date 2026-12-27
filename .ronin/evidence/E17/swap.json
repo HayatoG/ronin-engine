@@ -1,0 +1,153 @@
+{
+  "diff": {
+    "added": [],
+    "asset_id": "chest_oak",
+    "changed": [
+      "back",
+      "band_left",
+      "band_right",
+      "base",
+      "face_panel",
+      "face_panel#1",
+      "face_panel#2",
+      "foot_left",
+      "foot_right",
+      "front",
+      "hinge_left",
+      "hinge_right",
+      "lid",
+      "lid_band_left",
+      "lid_band_right",
+      "side_left",
+      "side_right",
+      "stud_left",
+      "stud_left#1",
+      "stud_left#2",
+      "stud_right",
+      "stud_right#1",
+      "stud_right#2",
+      "top_panel",
+      "top_strap_left",
+      "top_strap_right"
+    ],
+    "content_hash": "6880502ff6427c79533ae8662776a8b29e4afcf61ccef896290105aaf8a19d3b",
+    "entities": [
+      "a",
+      "b"
+    ],
+    "preparation_ns": 8911958,
+    "previous": "rev_487fc48af0547021fd95d84e4ea5b88a72ca22d82f5396ad5087bc7b5fc6d45c",
+    "removed": [],
+    "revision": "rev_ad786f55db8280efe23a7f56fd23571cb03720f6062f412d6e7ac6dc5708abac",
+    "tick": 120,
+    "validations": [
+      "bundle",
+      "part_bindings",
+      "dependents",
+      "revision",
+      "activation"
+    ]
+  },
+  "ok": true,
+  "preserved": [
+    {
+      "anchors": [
+        "hinge_left",
+        "lid"
+      ],
+      "clip": "open",
+      "flags": {
+        "looted": true
+      },
+      "overrides": {
+        "lid": [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "phase": 0.6000000238418579,
+      "translation": [
+        2.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "anchors": [
+        "hinge_left",
+        "lid"
+      ],
+      "clip": "open",
+      "flags": {},
+      "overrides": {
+        "lid": [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "phase": 0.0,
+      "translation": [
+        -3.0,
+        0.0,
+        -5.0
+      ]
+    }
+  ],
+  "rollback": "E_PART_IN_USE: {\"hinge_left\":[\"a\",\"b\"]}",
+  "runtime": [
+    "anyhow",
+    "arrayvec",
+    "blake3",
+    "byteorder",
+    "cfg-if",
+    "constant_time_eq",
+    "dyn-clone",
+    "glam",
+    "gltf",
+    "gltf-derive",
+    "gltf-json",
+    "imagesize",
+    "inflections",
+    "itoa",
+    "lazy_static",
+    "memchr",
+    "proc-macro2",
+    "quote",
+    "ref-cast",
+    "ref-cast-impl",
+    "ronin-asset",
+    "ronin-asset-io",
+    "ronin-assets",
+    "ronin-core",
+    "schemars",
+    "schemars_derive",
+    "serde",
+    "serde_core",
+    "serde_derive",
+    "serde_derive_internals",
+    "serde_json",
+    "syn",
+    "unicode-ident",
+    "zmij"
+  ],
+  "swapped_manifest_rejected": true,
+  "translation": {
+    "changes_per_run": 10000,
+    "new_preparations": 0,
+    "p50_ns": 39.725,
+    "p95_ns": 41.0167,
+    "profile": "dev",
+    "runs": 30,
+    "same_bundle": true,
+    "same_cpu_buffers": true
+  },
+  "width_m": [
+    1.2000000476837158,
+    1.600000023841858
+  ],
+  "worker_us": 6699
+}

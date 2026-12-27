@@ -1,0 +1,2848 @@
+{
+  "lock_blake3": "ed0d93e11687a26df7720cd38c3ae2100e837cf2de1cab4b5bf05860ae961444",
+  "packages": [
+    {
+      "license": "Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "ab_glyph",
+      "rust": null,
+      "version": "0.2.33"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "ab_glyph_rasterizer",
+      "rust": null,
+      "version": "0.1.10"
+    },
+    {
+      "license": "0BSD OR MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "adler2",
+      "rust": null,
+      "version": "2.0.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "allocator-api2",
+      "rust": "1.63",
+      "version": "0.2.22"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "anstream",
+      "rust": "1.66.0",
+      "version": "1.0.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "anstyle",
+      "rust": "1.66.0",
+      "version": "1.0.15"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "anstyle-parse",
+      "rust": "1.66.0",
+      "version": "1.0.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "anstyle-query",
+      "rust": "1.66.0",
+      "version": "1.1.6"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "anyhow",
+      "rust": "1.68",
+      "version": "1.0.105"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "approx",
+      "rust": null,
+      "version": "0.5.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "arrayvec",
+      "rust": "1.51",
+      "version": "0.7.9"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "ash",
+      "rust": "1.69.0",
+      "version": "0.38.0+1.3.281"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "assert_type_match",
+      "rust": null,
+      "version": "0.1.1"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "async-task",
+      "rust": "1.57",
+      "version": "4.8.0"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "atomic-waker",
+      "rust": "1.36",
+      "version": "1.1.2"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "autocfg",
+      "rust": "1.0",
+      "version": "1.5.2"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "base64-simd",
+      "rust": "1.63",
+      "version": "0.8.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "bevy_ecs",
+      "rust": "1.95.0",
+      "version": "0.20.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "bevy_ecs_macro_logic",
+      "rust": null,
+      "version": "0.20.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "bevy_ecs_macros",
+      "rust": null,
+      "version": "0.20.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "bevy_macro_utils",
+      "rust": null,
+      "version": "0.20.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "bevy_platform",
+      "rust": null,
+      "version": "0.20.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "bevy_ptr",
+      "rust": "1.85.0",
+      "version": "0.20.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "bevy_reflect",
+      "rust": "1.95.0",
+      "version": "0.20.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "bevy_reflect_derive",
+      "rust": null,
+      "version": "0.20.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "bevy_tasks",
+      "rust": null,
+      "version": "0.20.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "bevy_utils",
+      "rust": null,
+      "version": "0.20.1"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "bit-set",
+      "rust": "1.82",
+      "version": "0.10.0"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "bit-vec",
+      "rust": "1.82",
+      "version": "0.9.1"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "bitflags",
+      "rust": null,
+      "version": "1.3.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "bitflags",
+      "rust": "1.56.0",
+      "version": "2.13.2"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "bitvec",
+      "rust": "1.56",
+      "version": "1.1.1"
+    },
+    {
+      "license": "CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception",
+      "license_file": false,
+      "local": false,
+      "name": "blake3",
+      "rust": null,
+      "version": "1.8.9"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "block2",
+      "rust": "1.60",
+      "version": "0.5.1"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "block2",
+      "rust": "1.71",
+      "version": "0.6.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "bumpalo",
+      "rust": "1.71.1",
+      "version": "3.20.4"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "bytemuck",
+      "rust": null,
+      "version": "1.25.2"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "bytemuck_derive",
+      "rust": "1.71",
+      "version": "1.12.1"
+    },
+    {
+      "license": "Unlicense OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "byteorder",
+      "rust": "1.60",
+      "version": "1.5.1"
+    },
+    {
+      "license": "Unlicense OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "byteorder-lite",
+      "rust": "1.60",
+      "version": "0.1.0"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "bytes",
+      "rust": "1.57",
+      "version": "1.12.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "cc",
+      "rust": "1.65.0",
+      "version": "1.16.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "cfg-if",
+      "rust": "1.32",
+      "version": "1.0.5"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "cfg_aliases",
+      "rust": null,
+      "version": "0.2.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "clap",
+      "rust": "1.85",
+      "version": "4.6.10"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "clap_builder",
+      "rust": "1.85",
+      "version": "4.6.10"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "clap_complete",
+      "rust": "1.85",
+      "version": "4.6.12"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "clap_derive",
+      "rust": "1.85",
+      "version": "4.6.9"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "clap_lex",
+      "rust": "1.85",
+      "version": "1.1.2"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "codespan-reporting",
+      "rust": "1.67",
+      "version": "0.13.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "colorchoice",
+      "rust": "1.66.0",
+      "version": "1.0.6"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "concurrent-queue",
+      "rust": "1.60",
+      "version": "2.5.0"
+    },
+    {
+      "license": "CC0-1.0 OR MIT-0 OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "constant_time_eq",
+      "rust": "1.66.0",
+      "version": "0.6.2"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "convert_case",
+      "rust": null,
+      "version": "0.10.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "core-foundation",
+      "rust": null,
+      "version": "0.9.4"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "core-foundation-sys",
+      "rust": null,
+      "version": "0.8.7"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "core-graphics",
+      "rust": null,
+      "version": "0.23.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "core-graphics-types",
+      "rust": null,
+      "version": "0.1.3"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "coreaudio-rs",
+      "rust": null,
+      "version": "0.14.2"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "cpal",
+      "rust": "1.85",
+      "version": "0.18.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "crc32fast",
+      "rust": "1.63",
+      "version": "1.5.6"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "critical-section",
+      "rust": null,
+      "version": "1.2.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "crossbeam-queue",
+      "rust": "1.60",
+      "version": "0.3.14"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "crossbeam-utils",
+      "rust": "1.60",
+      "version": "0.8.23"
+    },
+    {
+      "license": "MIT OR Apache-2.0 OR Zlib",
+      "license_file": false,
+      "local": false,
+      "name": "cursor-icon",
+      "rust": "1.65.0",
+      "version": "1.2.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "dasp_sample",
+      "rust": null,
+      "version": "0.11.0"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "data-encoding",
+      "rust": "1.48",
+      "version": "2.11.1"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "debugid",
+      "rust": null,
+      "version": "0.8.0"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "derive_more",
+      "rust": "1.81.0",
+      "version": "2.1.1"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "derive_more-impl",
+      "rust": "1.81.0",
+      "version": "2.1.1"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "dispatch",
+      "rust": null,
+      "version": "0.2.0"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "dispatch2",
+      "rust": "1.71",
+      "version": "0.3.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "displaydoc",
+      "rust": "1.71.0",
+      "version": "0.2.7"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "disqualified",
+      "rust": "1.65.0",
+      "version": "1.1.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "document-features",
+      "rust": "1.56",
+      "version": "0.2.12"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "downcast-rs",
+      "rust": "1.56",
+      "version": "2.0.2"
+    },
+    {
+      "license": "Apache-2.0 AND MIT",
+      "license_file": false,
+      "local": false,
+      "name": "dpi",
+      "rust": "1.73",
+      "version": "0.1.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "dyn-clone",
+      "rust": "1.60",
+      "version": "1.0.20"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "either",
+      "rust": "1.63.0",
+      "version": "1.19.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "ena",
+      "rust": null,
+      "version": "0.14.4"
+    },
+    {
+      "license": "(MIT OR Apache-2.0) AND OFL-1.1 AND Ubuntu-font-1.0",
+      "license_file": false,
+      "local": false,
+      "name": "epaint_default_fonts",
+      "rust": "1.95",
+      "version": "0.38.1"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "equivalent",
+      "rust": "1.6",
+      "version": "1.0.3"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "erased-serde",
+      "rust": "1.71",
+      "version": "0.4.12"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "errno",
+      "rust": "1.56",
+      "version": "0.3.15"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "fastrand",
+      "rust": "1.63",
+      "version": "2.5.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "fdeflate",
+      "rust": "1.67.0",
+      "version": "0.3.7"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "find-msvc-tools",
+      "rust": "1.65.0",
+      "version": "0.1.18"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "fixedbitset",
+      "rust": "1.56",
+      "version": "0.5.9"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "flate2",
+      "rust": "1.67.0",
+      "version": "1.1.11"
+    },
+    {
+      "license": "Apache-2.0 / MIT",
+      "license_file": false,
+      "local": false,
+      "name": "fnv",
+      "rust": null,
+      "version": "1.0.7"
+    },
+    {
+      "license": "Zlib",
+      "license_file": false,
+      "local": false,
+      "name": "foldhash",
+      "rust": "1.60",
+      "version": "0.2.0"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "foreign-types",
+      "rust": null,
+      "version": "0.5.0"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "foreign-types-macros",
+      "rust": null,
+      "version": "0.2.4"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "foreign-types-shared",
+      "rust": null,
+      "version": "0.3.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "form_urlencoded",
+      "rust": "1.51",
+      "version": "1.2.3"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "funty",
+      "rust": null,
+      "version": "2.0.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "futures",
+      "rust": "1.71",
+      "version": "0.3.34"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "futures-channel",
+      "rust": "1.71",
+      "version": "0.3.34"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "futures-core",
+      "rust": "1.36",
+      "version": "0.3.34"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "futures-executor",
+      "rust": "1.71",
+      "version": "0.3.34"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "futures-io",
+      "rust": "1.36",
+      "version": "0.3.34"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "futures-lite",
+      "rust": "1.68",
+      "version": "2.7.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "futures-macro",
+      "rust": "1.71",
+      "version": "0.3.34"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "futures-sink",
+      "rust": "1.36",
+      "version": "0.3.34"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "futures-task",
+      "rust": "1.71",
+      "version": "0.3.34"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "futures-util",
+      "rust": "1.71",
+      "version": "0.3.34"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "getrandom",
+      "rust": "1.85",
+      "version": "0.4.4"
+    },
+    {
+      "license": "Apache-2.0/MIT",
+      "license_file": false,
+      "local": false,
+      "name": "gilrs",
+      "rust": "1.84.0",
+      "version": "0.11.2"
+    },
+    {
+      "license": "Apache-2.0/MIT",
+      "license_file": false,
+      "local": false,
+      "name": "gilrs-core",
+      "rust": "1.80.0",
+      "version": "0.6.8"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "glam",
+      "rust": "1.68.2",
+      "version": "0.30.10"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "glam",
+      "rust": "1.68.2",
+      "version": "0.31.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "glam",
+      "rust": "1.68.2",
+      "version": "0.32.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "glam",
+      "rust": "1.68.2",
+      "version": "0.33.12"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "glamx",
+      "rust": null,
+      "version": "0.3.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "gltf",
+      "rust": "1.61",
+      "version": "1.4.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "gltf-derive",
+      "rust": null,
+      "version": "1.4.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "gltf-json",
+      "rust": "1.61",
+      "version": "1.4.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "gpu-allocator",
+      "rust": "1.71",
+      "version": "0.28.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "half",
+      "rust": "1.81",
+      "version": "2.7.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "hash32",
+      "rust": null,
+      "version": "0.3.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "hashbrown",
+      "rust": "1.65.0",
+      "version": "0.16.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "hashbrown",
+      "rust": "1.85.0",
+      "version": "0.17.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "heapless",
+      "rust": null,
+      "version": "0.8.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "heck",
+      "rust": "1.56",
+      "version": "0.5.0"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_file": false,
+      "local": false,
+      "name": "icu_collections",
+      "rust": "1.88",
+      "version": "2.4.0"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_file": false,
+      "local": false,
+      "name": "icu_locale_core",
+      "rust": "1.88",
+      "version": "2.4.0"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_file": false,
+      "local": false,
+      "name": "icu_normalizer",
+      "rust": "1.88",
+      "version": "2.4.0"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_file": false,
+      "local": false,
+      "name": "icu_normalizer_data",
+      "rust": "1.88",
+      "version": "2.4.0"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_file": false,
+      "local": false,
+      "name": "icu_properties",
+      "rust": "1.88",
+      "version": "2.4.0"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_file": false,
+      "local": false,
+      "name": "icu_properties_data",
+      "rust": "1.88",
+      "version": "2.4.0"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_file": false,
+      "local": false,
+      "name": "icu_provider",
+      "rust": "1.88",
+      "version": "2.4.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "idna",
+      "rust": "1.57",
+      "version": "1.1.0"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "idna_adapter",
+      "rust": "1.86",
+      "version": "1.2.2"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "if_chain",
+      "rust": null,
+      "version": "1.0.3"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "image",
+      "rust": "1.88.0",
+      "version": "0.25.10"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "imagesize",
+      "rust": null,
+      "version": "0.13.0"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "indexmap",
+      "rust": "1.85",
+      "version": "2.15.0"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "inflections",
+      "rust": null,
+      "version": "1.1.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "is_terminal_polyfill",
+      "rust": "1.70.0",
+      "version": "1.70.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "itoa",
+      "rust": "1.68",
+      "version": "1.0.19"
+    },
+    {
+      "license": "Unlicense OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "jiff",
+      "rust": "1.85",
+      "version": "1.1.1"
+    },
+    {
+      "license": "Unlicense OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "jiff-core",
+      "rust": "1.85",
+      "version": "1.1.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "jobserver",
+      "rust": "1.85",
+      "version": "0.1.36"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "lazy_static",
+      "rust": null,
+      "version": "1.5.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "libc",
+      "rust": "1.65",
+      "version": "0.2.192"
+    },
+    {
+      "license": "ISC",
+      "license_file": false,
+      "local": false,
+      "name": "libloading",
+      "rust": "1.71.0",
+      "version": "0.8.9"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "libm",
+      "rust": "1.63",
+      "version": "0.2.16"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_file": false,
+      "local": false,
+      "name": "litemap",
+      "rust": "1.82",
+      "version": "0.8.3"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "litrs",
+      "rust": "1.56",
+      "version": "1.1.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "lock_api",
+      "rust": "1.71.0",
+      "version": "0.4.14"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "log",
+      "rust": "1.71.0",
+      "version": "0.4.35"
+    },
+    {
+      "license": "BSD-2-Clause OR MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "mach2",
+      "rust": null,
+      "version": "0.6.0"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "matrixmultiply",
+      "rust": "1.75.0",
+      "version": "0.3.11"
+    },
+    {
+      "license": "Unlicense OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "memchr",
+      "rust": "1.61",
+      "version": "2.8.4"
+    },
+    {
+      "license": "MIT OR Zlib OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "miniz_oxide",
+      "rust": null,
+      "version": "0.8.9"
+    },
+    {
+      "license": "MIT OR Zlib OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "miniz_oxide",
+      "rust": null,
+      "version": "0.9.1"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "mio",
+      "rust": "1.71",
+      "version": "1.2.6"
+    },
+    {
+      "license": "BSD-3-Clause OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "moxcms",
+      "rust": "1.85.0",
+      "version": "0.8.2"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "mutants",
+      "rust": null,
+      "version": "0.0.3"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "naga",
+      "rust": "1.87",
+      "version": "30.0.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "naga-types",
+      "rust": null,
+      "version": "30.0.2"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "nalgebra",
+      "rust": "1.89.0",
+      "version": "0.35.0"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "nalgebra-macros",
+      "rust": null,
+      "version": "0.3.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "nonmax",
+      "rust": null,
+      "version": "0.5.5"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "num-bigint",
+      "rust": "1.60",
+      "version": "0.4.8"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "num-complex",
+      "rust": "1.60",
+      "version": "0.4.6"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "num-derive",
+      "rust": "1.71.0",
+      "version": "0.5.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "num-integer",
+      "rust": "1.31",
+      "version": "0.1.47"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "num-rational",
+      "rust": "1.60",
+      "version": "0.4.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "num-traits",
+      "rust": "1.60",
+      "version": "0.2.19"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "objc-sys",
+      "rust": "1.60",
+      "version": "0.3.5"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "objc2",
+      "rust": "1.60",
+      "version": "0.5.3"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "objc2",
+      "rust": "1.71",
+      "version": "0.6.5"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "objc2-app-kit",
+      "rust": "1.60",
+      "version": "0.2.2"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "objc2-audio-toolbox",
+      "rust": "1.71",
+      "version": "0.3.2"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "objc2-core-audio",
+      "rust": "1.71",
+      "version": "0.3.2"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "objc2-core-audio-types",
+      "rust": "1.71",
+      "version": "0.3.2"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "objc2-core-data",
+      "rust": "1.60",
+      "version": "0.2.2"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "objc2-core-foundation",
+      "rust": "1.71",
+      "version": "0.3.2"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "objc2-core-graphics",
+      "rust": "1.71",
+      "version": "0.3.2"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "objc2-core-image",
+      "rust": "1.60",
+      "version": "0.2.2"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "objc2-encode",
+      "rust": "1.71",
+      "version": "4.1.0"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "objc2-foundation",
+      "rust": "1.60",
+      "version": "0.2.2"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "objc2-foundation",
+      "rust": "1.71",
+      "version": "0.3.2"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "objc2-io-kit",
+      "rust": "1.71",
+      "version": "0.3.2"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "objc2-io-surface",
+      "rust": "1.71",
+      "version": "0.3.2"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "objc2-metal",
+      "rust": "1.60",
+      "version": "0.2.2"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "objc2-metal",
+      "rust": "1.71",
+      "version": "0.3.2"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "objc2-quartz-core",
+      "rust": "1.60",
+      "version": "0.2.2"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "objc2-quartz-core",
+      "rust": "1.71",
+      "version": "0.3.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "once_cell",
+      "rust": "1.65",
+      "version": "1.21.4"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "ordered-float",
+      "rust": "1.90",
+      "version": "5.5.1"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "outref",
+      "rust": "1.63.0",
+      "version": "0.5.2"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "owned_ttf_parser",
+      "rust": null,
+      "version": "0.25.3"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "parking_lot",
+      "rust": "1.71",
+      "version": "0.12.5"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "parking_lot_core",
+      "rust": "1.71.0",
+      "version": "0.9.12"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "parry3d",
+      "rust": null,
+      "version": "0.31.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "pastey",
+      "rust": "1.54",
+      "version": "0.2.4"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "percent-encoding",
+      "rust": "1.51",
+      "version": "2.3.2"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "pin-project-lite",
+      "rust": "1.37",
+      "version": "0.2.19"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "png",
+      "rust": "1.73",
+      "version": "0.18.1"
+    },
+    {
+      "license": "Apache-2.0/MIT",
+      "license_file": false,
+      "local": false,
+      "name": "pollster",
+      "rust": "1.69",
+      "version": "1.0.1"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "portable-atomic",
+      "rust": "1.34",
+      "version": "1.15.0"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_file": false,
+      "local": false,
+      "name": "potential_utf",
+      "rust": "1.82",
+      "version": "0.1.6"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "presser",
+      "rust": "1.64",
+      "version": "0.3.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "proc-macro2",
+      "rust": "1.71",
+      "version": "1.0.112"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "profiling",
+      "rust": "1.60",
+      "version": "1.0.18"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "profiling-procmacros",
+      "rust": "1.65",
+      "version": "1.0.18"
+    },
+    {
+      "license": "BSD-3-Clause OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "pxfm",
+      "rust": "1.85",
+      "version": "0.2.4"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "quote",
+      "rust": "1.71",
+      "version": "1.0.47"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "radium",
+      "rust": null,
+      "version": "0.7.0"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "rapier3d",
+      "rust": "1.86",
+      "version": "0.36.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0 OR Zlib",
+      "license_file": false,
+      "local": false,
+      "name": "raw-window-handle",
+      "rust": "1.64",
+      "version": "0.6.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "raw-window-metal",
+      "rust": "1.71",
+      "version": "1.1.0"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "rawpointer",
+      "rust": null,
+      "version": "0.2.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "ref-cast",
+      "rust": "1.71",
+      "version": "1.0.27"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "ref-cast-impl",
+      "rust": "1.71",
+      "version": "1.0.27"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "relative-path",
+      "rust": "1.85",
+      "version": "2.1.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "renderdoc-sys",
+      "rust": null,
+      "version": "1.1.0"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "rmcp",
+      "rust": "1.88",
+      "version": "3.17.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "robust",
+      "rust": null,
+      "version": "1.2.0"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-agent",
+      "rust": "1.98",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-animation",
+      "rust": "1.98",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-asset",
+      "rust": "1.98",
+      "version": "1.0.0"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-asset-io",
+      "rust": "1.98",
+      "version": "1.0.0"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-assets",
+      "rust": "1.98",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-audio",
+      "rust": "1.98",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-authoring",
+      "rust": "1.98",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-bake",
+      "rust": "1.98",
+      "version": "1.0.0"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-cli",
+      "rust": "1.98",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-compiler",
+      "rust": "1.98",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-core",
+      "rust": "1.98",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-document",
+      "rust": "1.98",
+      "version": "1.0.0"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-fixtures",
+      "rust": "1.98",
+      "version": "1.0.0"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-forge",
+      "rust": "1.98",
+      "version": "1.0.0"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-forge-bridge",
+      "rust": "1.98",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-game",
+      "rust": "1.98",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-geometry",
+      "rust": "1.98",
+      "version": "1.0.0"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-gltf",
+      "rust": "1.98",
+      "version": "1.0.0"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-physics",
+      "rust": "1.98",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-platform",
+      "rust": "1.98",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-player",
+      "rust": "1.98",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-preview",
+      "rust": "1.98",
+      "version": "1.0.0"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-project",
+      "rust": "1.98",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-render",
+      "rust": "1.98",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-replay",
+      "rust": "1.98",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-scene",
+      "rust": "1.98",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-script",
+      "rust": "1.98",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-sdk",
+      "rust": "1.98",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-sim",
+      "rust": "1.98",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-templates",
+      "rust": "1.98",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-testkit",
+      "rust": "1.98",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-ui",
+      "rust": "1.98",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-verify",
+      "rust": "1.98",
+      "version": "1.0.0"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "ronin-world",
+      "rust": "1.98",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "rquickjs",
+      "rust": "1.87",
+      "version": "0.15.0"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "rquickjs-core",
+      "rust": null,
+      "version": "0.15.0"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "rquickjs-sys",
+      "rust": null,
+      "version": "0.15.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "rstar",
+      "rust": "1.85",
+      "version": "0.13.1"
+    },
+    {
+      "license": "Apache-2.0/MIT",
+      "license_file": false,
+      "local": false,
+      "name": "rustc-hash",
+      "rust": null,
+      "version": "1.1.0"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "rustc-hash",
+      "rust": "1.77",
+      "version": "2.1.5"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "rustc_version",
+      "rust": "1.32",
+      "version": "0.4.1"
+    },
+    {
+      "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "rustix",
+      "rust": "1.65",
+      "version": "1.1.7"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "rustversion",
+      "rust": "1.31",
+      "version": "1.0.23"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "schemars",
+      "rust": "1.74",
+      "version": "1.2.3"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "schemars_derive",
+      "rust": "1.74",
+      "version": "1.2.3"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "scopeguard",
+      "rust": null,
+      "version": "1.2.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "semver",
+      "rust": "1.68",
+      "version": "1.0.28"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "serde",
+      "rust": "1.71",
+      "version": "1.0.230"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "serde_core",
+      "rust": "1.71",
+      "version": "1.0.230"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "serde_derive",
+      "rust": "1.71",
+      "version": "1.0.230"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "serde_derive_internals",
+      "rust": "1.71",
+      "version": "0.30.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "serde_json",
+      "rust": "1.71",
+      "version": "1.0.157"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "serde_spanned",
+      "rust": "1.85",
+      "version": "1.1.3"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "shlex",
+      "rust": "1.46.0",
+      "version": "2.0.1"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "simba",
+      "rust": null,
+      "version": "0.10.2"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "simd-adler32",
+      "rust": null,
+      "version": "0.3.10"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "slab",
+      "rust": "1.51",
+      "version": "0.4.12"
+    },
+    {
+      "license": "Zlib",
+      "license_file": false,
+      "local": false,
+      "name": "slotmap",
+      "rust": "1.58.0",
+      "version": "1.1.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "smallvec",
+      "rust": null,
+      "version": "1.16.7"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "smol_str",
+      "rust": null,
+      "version": "0.2.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "socket2",
+      "rust": "1.70",
+      "version": "0.6.7"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "license_file": false,
+      "local": false,
+      "name": "sourcemap",
+      "rust": null,
+      "version": "9.3.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "spade",
+      "rust": null,
+      "version": "2.15.1"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "spin",
+      "rust": "1.71",
+      "version": "0.12.3"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "spirv",
+      "rust": null,
+      "version": "0.4.0+sdk-1.4.341.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "stable_deref_trait",
+      "rust": null,
+      "version": "1.2.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "static_assertions",
+      "rust": null,
+      "version": "1.1.0"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "strsim",
+      "rust": "1.56",
+      "version": "0.11.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "syn",
+      "rust": "1.71",
+      "version": "2.0.119"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "syn",
+      "rust": "1.71",
+      "version": "3.0.11"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "synstructure",
+      "rust": "1.71",
+      "version": "0.14.0"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "tap",
+      "rust": null,
+      "version": "1.0.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "tempfile",
+      "rust": "1.63",
+      "version": "3.27.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "thiserror",
+      "rust": "1.77",
+      "version": "2.0.24"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "thiserror-impl",
+      "rust": "1.77",
+      "version": "2.0.24"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "thread_local",
+      "rust": "1.63",
+      "version": "1.1.10"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_file": false,
+      "local": false,
+      "name": "tinystr",
+      "rust": "1.82",
+      "version": "0.8.5"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "tinyvec",
+      "rust": null,
+      "version": "1.13.3"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "tokio",
+      "rust": "1.85",
+      "version": "1.55.1"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "tokio-macros",
+      "rust": "1.71",
+      "version": "2.7.2"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "tokio-util",
+      "rust": "1.85",
+      "version": "0.7.20"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "toml",
+      "rust": "1.85",
+      "version": "1.2.3+spec-1.1.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "toml_datetime",
+      "rust": "1.85",
+      "version": "1.1.3+spec-1.1.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "toml_edit",
+      "rust": "1.85",
+      "version": "0.25.22+spec-1.1.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "toml_parser",
+      "rust": "1.85",
+      "version": "1.1.7+spec-1.1.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "toml_writer",
+      "rust": "1.85",
+      "version": "1.2.0+spec-1.1.0"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "tracing",
+      "rust": "1.71.0",
+      "version": "0.1.45"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "tracing-attributes",
+      "rust": "1.71.0",
+      "version": "0.1.32"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "tracing-core",
+      "rust": "1.71.0",
+      "version": "0.1.37"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "ttf-parser",
+      "rust": "1.63.0",
+      "version": "0.25.1"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "typeid",
+      "rust": "1.34",
+      "version": "1.0.3"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "typenum",
+      "rust": "1.41.0",
+      "version": "1.20.1"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "unicode-general-category",
+      "rust": null,
+      "version": "1.1.0"
+    },
+    {
+      "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "license_file": false,
+      "local": false,
+      "name": "unicode-id-start",
+      "rust": "1.31",
+      "version": "1.5.0"
+    },
+    {
+      "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "license_file": false,
+      "local": false,
+      "name": "unicode-ident",
+      "rust": "1.71",
+      "version": "1.0.27"
+    },
+    {
+      "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "license_file": false,
+      "local": false,
+      "name": "unicode-normalization",
+      "rust": "1.36",
+      "version": "0.1.26"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "unicode-segmentation",
+      "rust": "1.85.0",
+      "version": "1.14.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "unicode-width",
+      "rust": "1.66",
+      "version": "0.2.3"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "unicode-xid",
+      "rust": "1.17",
+      "version": "0.2.6"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "unsynn",
+      "rust": "1.80.1",
+      "version": "0.3.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "url",
+      "rust": "1.63",
+      "version": "2.5.9"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "utf8_iter",
+      "rust": "1.83",
+      "version": "1.1.0"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "utf8parse",
+      "rust": null,
+      "version": "0.2.2"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "utf_types",
+      "rust": "1.83",
+      "version": "1.0.0"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "uuid",
+      "rust": "1.89.0",
+      "version": "1.30.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "variadics_please",
+      "rust": "1.85.0",
+      "version": "2.0.0"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "vec_map",
+      "rust": null,
+      "version": "0.8.2"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "version_check",
+      "rust": null,
+      "version": "0.9.5"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "vsimd",
+      "rust": "1.63",
+      "version": "0.8.0"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "wgpu",
+      "rust": "1.87.0",
+      "version": "30.0.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "wgpu-core",
+      "rust": "1.87",
+      "version": "30.0.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "wgpu-core-deps-apple",
+      "rust": "1.76",
+      "version": "30.0.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "wgpu-hal",
+      "rust": "1.87",
+      "version": "30.0.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "wgpu-naga-bridge",
+      "rust": "1.87",
+      "version": "30.0.2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "wgpu-types",
+      "rust": "1.87",
+      "version": "30.0.2"
+    },
+    {
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "wide",
+      "rust": "1.90",
+      "version": "1.8.0"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_file": false,
+      "local": false,
+      "name": "winit",
+      "rust": "1.70.0",
+      "version": "0.30.13"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "winnow",
+      "rust": "1.65.0",
+      "version": "1.0.5"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_file": false,
+      "local": false,
+      "name": "writeable",
+      "rust": "1.82",
+      "version": "0.6.4"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "wyz",
+      "rust": null,
+      "version": "0.5.1"
+    },
+    {
+      "license": null,
+      "license_file": false,
+      "local": true,
+      "name": "xtask",
+      "rust": "1.98",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_file": false,
+      "local": false,
+      "name": "yoke",
+      "rust": "1.82",
+      "version": "0.8.4"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_file": false,
+      "local": false,
+      "name": "yoke-derive",
+      "rust": "1.82",
+      "version": "0.8.4"
+    },
+    {
+      "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "zerocopy",
+      "rust": "1.56.0",
+      "version": "0.8.66"
+    },
+    {
+      "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+      "license_file": false,
+      "local": false,
+      "name": "zerocopy-derive",
+      "rust": null,
+      "version": "0.8.66"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_file": false,
+      "local": false,
+      "name": "zerofrom",
+      "rust": "1.71.1",
+      "version": "0.1.8"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_file": false,
+      "local": false,
+      "name": "zerofrom-derive",
+      "rust": "1.71.1",
+      "version": "0.1.8"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_file": false,
+      "local": false,
+      "name": "zerotrie",
+      "rust": "1.82",
+      "version": "0.2.5"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_file": false,
+      "local": false,
+      "name": "zerovec",
+      "rust": "1.83",
+      "version": "0.11.9"
+    },
+    {
+      "license": "Unicode-3.0",
+      "license_file": false,
+      "local": false,
+      "name": "zerovec-derive",
+      "rust": "1.83",
+      "version": "0.11.7"
+    },
+    {
+      "license": "Zlib",
+      "license_file": false,
+      "local": false,
+      "name": "zlib-rs",
+      "rust": "1.75",
+      "version": "0.6.10"
+    },
+    {
+      "license": "MIT",
+      "license_file": false,
+      "local": false,
+      "name": "zmij",
+      "rust": "1.71",
+      "version": "1.0.23"
+    },
+    {
+      "license": "MIT OR Apache-2.0 OR Zlib",
+      "license_file": false,
+      "local": false,
+      "name": "zune-core",
+      "rust": "1.75.0",
+      "version": "0.5.6"
+    },
+    {
+      "license": "MIT OR Apache-2.0 OR Zlib",
+      "license_file": false,
+      "local": false,
+      "name": "zune-jpeg",
+      "rust": "1.77.1",
+      "version": "0.5.19"
+    }
+  ],
+  "platform": "aarch64-apple-darwin",
+  "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+  "schema_version": 1
+}
