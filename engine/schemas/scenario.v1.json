@@ -59,6 +59,27 @@
               "type": "boolean"
             },
             "kind": {
+              "const": "flag_throughout",
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "name",
+            "equals"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "equals": {
+              "type": "boolean"
+            },
+            "kind": {
               "const": "flag_at_end",
               "type": "string"
             },
@@ -149,7 +170,7 @@
               "type": "string"
             },
             "name": {
-              "description": "Omit for any contact. A supplied name matches exactly.",
+              "description": "Choose one exact part name or one entity ID.",
               "type": [
                 "string",
                 "null"

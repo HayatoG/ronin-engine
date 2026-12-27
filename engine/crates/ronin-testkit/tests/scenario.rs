@@ -36,7 +36,7 @@ fn locked_gate_template_checks_press_release_and_all_assertions() -> Result<()> 
     let good = gate.evaluate(&trace)?;
     assert_eq!(good["ok"], true);
     assert_eq!(good["code"], "OK");
-    assert_eq!(good["assertions"].as_array().unwrap().len(), 3);
+    assert_eq!(good["assertions"].as_array().unwrap().len(), 5);
     trace[9]["events"] = json!(["gate_denied", "gate_denied", "victory"]);
     trace.last_mut().unwrap()["flags"]["gate_open"] = true.into();
     let failed = gate.evaluate(&trace)?;
@@ -148,6 +148,8 @@ fn invalid_inputs_privileged_actions_and_invalid_ranges_are_rejected() -> Result
     bad["inputs"][0]["action"] = "teleport".into();
     assert!(serde_json::from_value::<Scenario>(bad).is_err());
     for (pointer, value) in [
+        ("/inputs/3/value", json!(1)),
+        ("/assertions/0/entity", Value::Null),
         ("/schema_version", json!(2)),
         ("/max_ticks", json!(1801)),
         ("/max_ticks", json!(0)),
@@ -192,5 +194,21 @@ fn files_are_local_and_named_and_schema_roundtrips() -> Result<()> {
         schema.get("additionalProperties"),
         Some(&Value::Bool(false))
     );
+    Ok(())
+}
+
+#[test]
+fn temporary_open_and_early_denial_must_fail() -> Result<()> {
+    let gate = locked_gate()?;
+    let mut trace = samples(120);
+    trace[9]["events"] = json!(["gate_denied"]);
+    trace[23]["flags"]["gate_open"] = json!(true);
+    assert_eq!(gate.evaluate(&trace)?["ok"], false);
+    trace[23]["flags"]["gate_open"] = json!(false);
+    trace[9]["events"] = json!([]);
+    trace[3]["events"] = json!(["gate_denied"]);
+    assert_eq!(gate.evaluate(&trace)?["ok"], false);
+    trace[4]["events"] = json!(["victory "]);
+    assert!(gate.evaluate(&trace).is_err());
     Ok(())
 }

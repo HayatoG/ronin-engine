@@ -17,6 +17,10 @@ pub enum Assertion {
         #[serde(skip_serializing_if = "Option::is_none")]
         to_tick: Option<u64>,
     },
+    FlagThroughout {
+        name: String,
+        equals: bool,
+    },
     FlagAtEnd {
         name: String,
         equals: bool,
@@ -31,7 +35,7 @@ pub enum Assertion {
         equals: u32,
     },
     ContactSeen {
-        /// Omit for any contact. A supplied name matches exactly.
+        /// Choose one exact part name or one entity ID.
         #[serde(skip_serializing_if = "Option::is_none")]
         name: Option<String>,
         /// Match the entity ID before the first slash of entity/part.
@@ -65,6 +69,7 @@ impl Assertion {
             | Self::ContactSeen {
                 from_tick, to_tick, ..
             } => (from_tick.unwrap_or(1), to_tick.unwrap_or(last)),
+            Self::FlagThroughout { .. } => (1, last),
             Self::FlagAtTick { tick, .. } => (*tick, *tick),
             Self::FlagAtEnd { .. } | Self::InventoryAtEnd { .. } => (last, last),
         }
@@ -78,10 +83,15 @@ impl Assertion {
         );
         let name = match self {
             Self::EventCount { name, .. }
+            | Self::FlagThroughout { name, .. }
             | Self::FlagAtEnd { name, .. }
             | Self::FlagAtTick { name, .. }
             | Self::InventoryAtEnd { name, .. } => Some(name),
             Self::ContactSeen { name, entity, .. } => {
+                ensure!(
+                    name.is_some() != entity.is_some(),
+                    "E_ASSERTION_NAME: choose exactly one contact filter"
+                );
                 if let Some(entity) = entity {
                     ensure!(
                         name.is_none() && !entity.trim().is_empty() && !entity.contains('/'),
@@ -92,7 +102,10 @@ impl Assertion {
             }
         };
         if let Some(name) = name {
-            ensure!(!name.trim().is_empty(), "E_ASSERTION_NAME: blank target");
+            ensure!(
+                !name.is_empty() && name == name.trim(),
+                "E_ASSERTION_NAME: blank target"
+            );
         }
         Ok(())
     }
@@ -103,6 +116,20 @@ impl Assertion {
         let range = &snapshots[start as usize - 1..end as usize];
         let mut row = serde_json::to_value(self)?;
         let actual = match self {
+            Self::FlagThroughout { name, equals } => {
+                let mut actual = *equals;
+                for snapshot in range {
+                    let seen = *snapshot
+                        .flags
+                        .get(name.as_str())
+                        .with_context(|| format!("E_SNAPSHOT: missing {name}"))?;
+                    if seen != *equals && actual == *equals {
+                        row["first_mismatch"] = json!(snapshot.tick);
+                        actual = seen;
+                    }
+                }
+                json!(actual)
+            }
             Self::EventCount { name, .. } => {
                 let count = range
                     .iter()
@@ -175,6 +202,10 @@ impl Scenario {
             ensure!(
                 sample.position.iter().all(|x| x.is_finite()),
                 "E_SNAPSHOT: invalid position at tick {tick}"
+            );
+            ensure!(
+                sample.events.iter().all(|s| super::valid_id(s)),
+                "E_SNAPSHOT: invalid event name"
             );
             timeline.push(sample);
         }

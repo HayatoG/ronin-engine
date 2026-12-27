@@ -77,6 +77,7 @@ pub fn inspect(seed: u64, entity: Option<&str>) -> Result<Value> {
 }
 
 pub fn scenario(root: &Path, id: &str, seed: Option<u64>) -> Result<Value> {
+    project::check(root)?;
     let mut spec = ronin_testkit::load(root, id)?;
     if let Some(value) = seed {
         spec.seed = value;

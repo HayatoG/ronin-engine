@@ -31,16 +31,19 @@ impl Run {
         }
         let mut report = scenario.evaluate(&timeline)?;
         let width = game.level.width();
-        let contact = timeline.iter().find_map(|s| {
-            s["contacts"]
-                .as_array()?
-                .iter()
-                .find(|c| {
-                    c.as_str()
-                        .is_some_and(|name| name.starts_with("gate_frame/"))
-                })
-                .map(|c| json!({"part":c,"tick":s["tick"],"position":s["position"]}))
-        });
+        let contact = timeline
+            .iter()
+            .filter(|s| s["flags"]["gate_open"] == true && s["gate_ticks"] == 60)
+            .find_map(|s| {
+                s["contacts"]
+                    .as_array()?
+                    .iter()
+                    .find(|c| {
+                        c.as_str()
+                            .is_some_and(|name| name.starts_with("gate_frame/"))
+                    })
+                    .map(|c| json!({"part":c,"tick":s["tick"],"position":s["position"]}))
+            });
         let blocked = game.state.flags.gate_open
             && !game.state.flags.crossed
             && width < 0.74

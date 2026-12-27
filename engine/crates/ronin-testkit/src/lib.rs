@@ -117,6 +117,21 @@ impl Scenario {
                 input.tick
             );
         }
+        let mut edges = self
+            .inputs
+            .iter()
+            .filter(|i| i.action == Action::Interact)
+            .collect::<Vec<_>>();
+        edges.sort_by_key(|i| i.tick);
+        let mut active = false;
+        for edge in edges {
+            ensure!(
+                active != (edge.value == 1.),
+                "E_INPUT: repeated button level at tick {}",
+                edge.tick
+            );
+            active = !active;
+        }
         for assertion in &self.assertions {
             assertion.validate(self.max_ticks)?;
         }
