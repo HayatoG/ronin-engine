@@ -61,3 +61,9 @@ SDK 1, TypeScript 5.9.3, esbuild 0.25.12 e QuickJS via rquickjs 0.15.0. Paridade
 A transação do portão mudou a passagem física após o tick 130 e manteve a vitória na retomada. O primeiro lote de controle falhou na operação 2 por entidade ausente. A substituição correta, undo, redo e repetição idempotente passaram. A falha injetada de preparação gráfica manteve a revisão. Pedestais locais mediram 0,32 e 0,66 m. [Provas](../../.ronin/evidence/E09/authoring.json) e [desktop TypeScript](../../.ronin/evidence/E09/desktop.json). O leitor do diário recupera gravações interrompidas. Leitura direta sem o bloqueio pode observar substituições intermediárias.
 
 [Comandos e relatório](../../.ronin/evidence/E09/run-DtbbO5/summary.json). Próxima ação — Fechar CLI, sessão IPC e MCP.
+
+## E10 · Resultado comprovado
+
+CLI em processos distintos e cliente MCP negociado em 2025-11-25 produziram o mesmo diff, erros, eventos, estado e pixels de captura no Metal. O primeiro cliente Unix acusou EINVAL ao reprogramar o timeout no macOS com resposta pendente. A leitura com prazo e socket sem bloqueio resolveu a falha. [Paridade, expiração, queda, cancelamento e concorrência](../../.ronin/evidence/E10/client.json). O IPC exige Unix. [Guia PT](agents.md) e [EN](agents-en.md).
+
+[Comandos e relatório](../../.ronin/evidence/E10/run-2CX1O4/summary.json). Próxima ação — Criar e verificar o segundo jogo por agente em diretório vazio.
