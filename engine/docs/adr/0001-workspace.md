@@ -98,3 +98,9 @@ cargo xtask verify-forge
 ```
 
 A decisão é conservar o workspace separado e o vínculo nativo de caminho. Reavaliar se a árvore passar a resolver dois contratos incompatíveis, se as poses ou referências divergirem ou se uma dependência de autoria entrar no consumidor de execução. A execução nativa em Linux e Windows continua sem evidência nesta etapa.
+
+### Medição local de E00
+
+Em 27/12/2026, no Apple M4 arm64, executei `cargo test --locked --offline -p ronin-forge-bridge` com `CARGO_TARGET_DIR` vazio e registry já baixado. Cargo compilou o perfil test em 17,54 s. O processo terminou em 18,40 s, com RSS máximo relatado por `/usr/bin/time -lp` de 598 507 520 bytes. Este número corresponde à execução registrada e não representa a soma simultânea de todos os processos. Os três testes passaram. Uma execução de desenvolvimento de todo o workspace também incluiu os dois testes do verificador.
+
+Consulte a [medição](../../../.ronin/evidence/E00/cold.log), o [inventário resolvido](../../../.ronin/evidence/E00/inventory.json) e o [relatório da ponte](../../../.ronin/evidence/E00/verify-forge.json).
