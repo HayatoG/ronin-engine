@@ -1,0 +1,21 @@
+[package]
+name="ronin-sim"
+version.workspace=true
+edition.workspace=true
+rust-version.workspace=true
+publish.workspace=true
+
+[lints]
+workspace=true
+
+[dependencies]
+ronin-core.workspace = true
+ronin-world.workspace = true
+ronin-assets.workspace = true
+glam.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+blake3.workspace = true
+anyhow.workspace = true
+schemars.workspace = true
+

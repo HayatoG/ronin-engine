@@ -16,3 +16,5 @@ blake3.workspace = true
 
 
 ronin-assets.workspace = true
+
+ronin-sim.workspace = true

@@ -31,6 +31,10 @@ ronin-forge-bridge = { path = "crates/ronin-forge-bridge" }
 ronin-core = { path = "crates/ronin-core" }
 ronin-assets = { path = "crates/ronin-assets" }
 
+ronin-world = { path = "crates/ronin-world" }
+ronin-sim = { path = "crates/ronin-sim" }
+bevy_ecs = { version = "0.20", default-features = false, features = ["std"] }
+
 [profile.dev]
 debug = 1
 
