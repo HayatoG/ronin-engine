@@ -129,7 +129,10 @@ impl SourceAsset {
     }
 
     pub fn open(path: &Path) -> Result<Self> {
-        if path.extension().is_some_and(|x|x.eq_ignore_ascii_case("gltf")){
+        if path
+            .extension()
+            .is_some_and(|x| x.eq_ignore_ascii_case("gltf"))
+        {
             return Self::parse(external::pack(path)?);
         }
         Self::parse(read_limited(path)?)
@@ -199,7 +202,7 @@ pub fn capabilities() -> Value {
         "capabilities",
         "inspect",
         "import",
-        #[cfg(any(target_vendor="apple",target_os="linux"))]
+        #[cfg(any(target_vendor = "apple", target_os = "linux"))]
         "import.gltf-local",
         "export.obj-static",
         "export.exact",

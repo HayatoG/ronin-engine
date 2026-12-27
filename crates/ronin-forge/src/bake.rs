@@ -9,7 +9,10 @@ use std::path::Path;
 
 pub use crate::bake_obj::obj;
 pub(crate) fn author(input: &Path) -> Result<AssetBundle> {
-    if input.extension().is_some_and(|s| s.eq_ignore_ascii_case("glb")||s.eq_ignore_ascii_case("gltf")) {
+    if input
+        .extension()
+        .is_some_and(|s| s.eq_ignore_ascii_case("glb") || s.eq_ignore_ascii_case("gltf"))
+    {
         let source = SourceAsset::open(input)?;
         return ronin_asset_io::decode(source.bytes());
     }

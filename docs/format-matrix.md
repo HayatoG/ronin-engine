@@ -13,6 +13,7 @@ A coluna de autoria descreve a importação pelo Forge. A coluna de execução d
 | Projeto `.forge.json` de importação v0 | Migração em memória. O primeiro lote publicado grava v1. O v0 representa apenas a importação inicial. | Use o GLB exportado. |
 | Projeto de versão futura | `E_VERSION` ao abrir, planejar, aplicar ou exportar. Fonte e documento conservados. | Use ferramentas compatíveis com a versão. |
 | GLB e manifesto de distribuição v1 | Gerados no [bake](bake.md). | `load` verifica os hashes e as referências antes de incorporar níveis de detalhe e colisores. |
+| OBJ estático | Exportação por `export-obj` com posições globais, normais e primeiro UV em geometria rígida sem clipes. Expande instâncias e informa a perda de materiais, texturas, hierarquia, tangentes, outros UV e dados do jogo. | Sem leitor. |
 | FBX | Sem importador. | Sem leitor. |
 
 ## Extensões verificadas individualmente

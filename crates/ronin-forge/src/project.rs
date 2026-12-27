@@ -73,7 +73,9 @@ pub fn import(input: &Path, out: &Path) -> Result<Value> {
         "E_CONTRACT: project must end in .forge.json"
     );
     ensure!(!out.try_exists()?, "E_DESTINATION_EXISTS: project exists");
-    let external=input.extension().is_some_and(|x|x.eq_ignore_ascii_case("gltf"));
+    let external = input
+        .extension()
+        .is_some_and(|x| x.eq_ignore_ascii_case("gltf"));
     let source = SourceAsset::open(input)?;
     let document = ForgeDocument::new(source.hash(), source.json())?;
     let bytes = serde_json::to_vec_pretty(&document)?;

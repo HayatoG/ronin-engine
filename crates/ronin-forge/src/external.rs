@@ -444,7 +444,7 @@ pub fn pack(path: &Path) -> Result<Vec<u8>> {
             Some("image/jpeg") => image::ImageFormat::Jpeg,
             _ => bail!("E_IMAGE_UNSUPPORTED: expected PNG or JPEG"),
         };
-        crate::activity::add(|v|v.image_decodes+=1);
+        crate::activity::add(|v| v.image_decodes += 1);
         image::load_from_memory_with_format(data, format)
             .context("E_IMAGE: malformed image data")?;
     }

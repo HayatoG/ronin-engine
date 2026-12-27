@@ -13,7 +13,7 @@ fn main() -> anyhow::Result<()> {
         Some("bake-examples") => game::create(std::path::Path::new(
             args.get(1).map_or("target/game", String::as_str),
         )),
-        Some("bench-assets")=>bench::run(&args[1..]),
+        Some("bench-assets") => bench::run(&args[1..]),
         Some("check-schemas") => schemas::generate(false),
         Some("demo") if args.get(1).is_some_and(|n| n == "chest") => {
             chest::demo(std::path::Path::new(

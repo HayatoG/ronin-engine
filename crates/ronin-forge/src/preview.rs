@@ -9,18 +9,36 @@ use std::{collections::BTreeMap, path::Path, sync::Arc};
 fn triangles(asset: &SourceAsset, time: f32) -> Result<Vec<Triangle>> {
     let doc = asset.json();
     ensure!(
-        asset.inspect()?["exact_only"] != true,
+        asset.inspection()?["exact_only"] != true,
         "E_UNSUPPORTED_EXTENSION: opaque model"
     );
-    let bin = ronin_gltf::split(asset.bytes())?.bin;
+    let raw = ronin_gltf::split(asset.bytes())?;
+    let bin = raw.bin;
     let clip = doc["animations"]
         .as_array()
         .filter(|a| !a.is_empty())
         .map(|_| 0);
     let pose = ronin_verify::pose(doc, bin, clip, time)?;
-    let gltf = gltf::Gltf::from_slice(asset.bytes())?;
+    // Only deserialize the JSON. The caller owns the validated BIN and all
+    // accessor readers below borrow it directly, including embedded textures.
+    let gltf = gltf::Gltf::from_slice(raw.json)?;
+    let mut count = 0usize;
+    for node in gltf.nodes() {
+        if let Some(mesh) = node.mesh() {
+            for primitive in mesh.primitives() {
+                let accessor = primitive
+                    .indices()
+                    .or_else(|| primitive.get(&gltf::Semantic::Positions))
+                    .context("E_MESH: no positions")?;
+                count = count
+                    .checked_add(accessor.count() / 3)
+                    .filter(|&v| v <= 5_000_000)
+                    .context("E_LIMIT: preview triangles")?;
+            }
+        }
+    }
     let mut textures = BTreeMap::new();
-    let mut tris = vec![];
+    let mut tris = Vec::with_capacity(count);
     for node in gltf.nodes() {
         crate::check_cancel()?;
         let Some(mesh) = node.mesh() else { continue };
@@ -152,7 +170,7 @@ pub fn preview(
     let destination = out;
     let stage = storage::StageDir::new(destination)?;
     let out = stage.path();
-    let mut sheet = RgbaImage::new(size * 2, size * 2);
+    let mut sheet = (views.len() == 4).then(|| RgbaImage::new(size * 2, size * 2));
     let mut artifacts = vec![];
     let mut unverified = vec!["normal maps and occlusion".to_owned()];
     let mut device = String::from("cpu");
@@ -187,20 +205,22 @@ pub fn preview(
         save(&pixels.depth, &out.join(format!("{view}-depth.png")))?;
         save(&pixels.ids, &out.join(format!("{view}-ids.png")))?;
         save(&pixels.normals, &out.join(format!("{view}-normals.png")))?;
-        imageops::replace(
-            &mut sheet,
-            &pixels.color,
-            (i % 2) as i64 * size as i64,
-            (i / 2) as i64 * size as i64,
-        );
+        if let Some(sheet) = &mut sheet {
+            imageops::replace(
+                sheet,
+                &pixels.color,
+                (i % 2) as i64 * size as i64,
+                (i / 2) as i64 * size as i64,
+            );
+        }
         artifacts.push(destination.join(format!("{view}.png")));
     }
-    if views.len() == 4 {
+    if let Some(sheet) = sheet {
         let name = out.join("sheet.png");
         save(&sheet, &name)?;
         artifacts.push(destination.join("sheet.png"));
     }
-    let ids: Vec<_> = src.inspect()?["nodes"]
+    let ids: Vec<_> = src.inspection()?["nodes"]
         .as_array()
         .context("E_MESH: nodes")?
         .iter()
