@@ -156,6 +156,7 @@ impl Extractor {
             ids: BTreeMap::new(),
             batches: vec![],
             culled: 0,
+            overlay: None,
             shadows: true,
             sun: Vec3::new(-0.45, 0.85, 0.6).normalize(),
             light_color: sunlight(game)?,

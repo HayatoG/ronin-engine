@@ -117,7 +117,10 @@ impl Game {
                     }
                     for name in &next.events{
                         c.emit(0,player.clone(),name,json!({"target":next.target}))?;
-                        c.present(0,player.clone(),name,json!({"target":next.target}))?;
+                        let target=if name=="gate_crossed"{Some("gate_frame")}else{next.target.as_deref()};
+                        let position=target.and_then(|id|c.world.global(&id.into()).ok())
+                            .map(|m|m.w_axis.truncate().to_array()).unwrap_or(next.position);
+                        c.present(0,player.clone(),name,json!({"target":target,"position":position}))?;
                     }
                 },
                 Phase::Animation if playable=>{

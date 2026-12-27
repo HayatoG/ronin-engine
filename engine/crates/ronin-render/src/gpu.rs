@@ -165,6 +165,8 @@ pub struct Renderer {
     lost: Arc<AtomicBool>,
     pipelines: Pipelines,
     targets: [Target; 3],
+    overlay: Option<(Arc<image::RgbaImage>, Target)>,
+    blitter: w::util::TextureBlitter,
     sun_depth: Target,
     shadow_map: w::BindGroup,
     globals: w::Buffer,
@@ -253,7 +255,12 @@ impl Renderer {
         if let Some(error) = pollster::block_on(scope.pop()) {
             anyhow::bail!("E_RENDER_PIPELINE: {error}");
         }
+        let blitter = w::util::TextureBlitterBuilder::new(&device, pipeline::COLOR)
+            .blend_state(w::BlendState::ALPHA_BLENDING)
+            .build();
         Ok(Self {
+            blitter,
+            overlay: None,
             adapter,
             device,
             queue,
@@ -444,6 +451,50 @@ impl Renderer {
             pass.set_bind_group(2, &self.shadow_map, &[]);
             self.geometry(&mut pass);
         }
+        if let Some(rgba) = &frame.overlay {
+            ensure!(
+                rgba.dimensions() == (width, height),
+                "E_HUD: mismatched target"
+            );
+            if !self
+                .overlay
+                .as_ref()
+                .is_some_and(|(previous, _)| Arc::ptr_eq(previous, rgba))
+            {
+                let layer = match self.overlay.take() {
+                    Some((old, layer)) if old.dimensions() == rgba.dimensions() => {
+                        self.stats.texture_reuses += 1;
+                        layer
+                    }
+                    _ => {
+                        self.stats.texture_allocations += 1;
+                        Target::new(
+                            &self.device,
+                            "HUD",
+                            width,
+                            height,
+                            pipeline::COLOR,
+                            w::TextureUsages::TEXTURE_BINDING | w::TextureUsages::COPY_DST,
+                        )
+                    }
+                };
+                self.queue.write_texture(
+                    layer.texture.as_image_copy(),
+                    rgba.as_raw(),
+                    w::TexelCopyBufferLayout {
+                        offset: 0,
+                        bytes_per_row: Some(width * 4),
+                        rows_per_image: Some(height),
+                    },
+                    layer.texture.size(),
+                );
+                self.overlay = Some((rgba.clone(), layer));
+            }
+            let view = &self.overlay.as_ref().context("E_HUD: upload")?.1.view;
+            self.blitter
+                .copy(&self.device, &mut encoder, view, &self.targets[0].view);
+            self.stats.draw_calls += 1;
+        }
         self.queue.submit([encoder.finish()]);
         self.stats.frames += 1;
         Ok(())
@@ -455,7 +506,11 @@ impl Renderer {
         let info = self.adapter.get_info();
         let stats = &self.stats;
         let (color, _, _) = self.targets();
-        let bytes = self.instances.size()
+        let bytes = self
+            .overlay
+            .as_ref()
+            .map_or(0, |(image, _)| image.as_raw().len() as u64)
+            + self.instances.size()
             + self.globals.size()
             + self
                 .meshes
@@ -524,6 +579,7 @@ mod smoke {
             light_color: Vec3::ONE,
             shadows: true,
             culled: 0,
+            overlay: None,
         };
         assert!(renderer.draw(&frame, 0, 128).is_err());
         renderer.draw(&frame, 128, 128)?;

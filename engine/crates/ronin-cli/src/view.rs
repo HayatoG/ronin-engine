@@ -4,10 +4,7 @@ use ronin_core::InputFrame;
 use ronin_game::Game;
 use ronin_render::{Camera, Extractor, Renderer};
 use serde_json::{Value, json};
-use std::{
-    cell::RefCell,
-    path::{Path, PathBuf},
-};
+use std::path::{Path, PathBuf};
 
 #[derive(Args)]
 pub struct View {
@@ -56,43 +53,22 @@ impl View {
 pub struct Play {
     #[command(flatten)]
     view: View,
-    /// Automatically close after this many presentations
-    #[arg(long)]
-    frames: Option<u64>,
+    #[command(flatten)]
+    options: ronin_player::Options,
 }
 impl Play {
     pub fn run(self, root: &Path) -> Result<Value> {
-        ensure!(self.frames != Some(0), "E_USAGE: empty play duration");
         let (game, inputs) = self.view.start(root)?;
-        let title = format!("Ronin · {}", game.project.id);
-        let chase = RefCell::new(ronin_render::camera::Chase::default());
-        chase.borrow_mut().tick(&game);
-        let game = RefCell::new(game);
-        let mut extractor = Extractor::default();
-        ronin_platform::play(
-            &title,
-            self.view.width,
-            self.view.height,
-            self.frames,
-            |input| {
-                let mut g = game.borrow_mut();
-                let action = inputs.get(g.tick() as usize).unwrap_or(input);
-                g.step(action)?;
-                chase.borrow_mut().tick(&g);
-                Ok(())
-            },
-            |w, h, alpha| {
-                let g = game.borrow();
-                let camera = if matches!(self.view.camera.as_str(), "player" | "player_camera") {
-                    chase.borrow_mut().view(&g, alpha, w, h)?
-                } else {
-                    Camera::game(&g, &self.view.camera, w, h)?
-                };
-                let mut frame = extractor.extract(&g, camera)?;
-                frame.shadows = !self.view.no_shadows;
-                Ok(frame)
-            },
-        )
+        ronin_player::play(ronin_player::Session {
+            root: root.to_owned(),
+            game,
+            inputs,
+            width: self.view.width,
+            height: self.view.height,
+            camera: self.view.camera,
+            shadows: !self.view.no_shadows,
+            options: self.options,
+        })
     }
 }
 #[derive(Args)]
@@ -103,6 +79,8 @@ pub struct Capture {
     tick: u64,
     #[arg(long)]
     out: PathBuf,
+    #[arg(long)]
+    no_ui: bool,
 }
 impl Capture {
     pub fn run(self, root: &Path) -> Result<Value> {
@@ -120,9 +98,21 @@ impl Capture {
         let camera = Camera::game(&game, &self.view.camera, w, h)?;
         let mut frame = Extractor::default().extract(&game, camera)?;
         frame.shadows = !self.view.no_shadows;
+        let screen = if game.state.flags.victory {
+            ronin_ui::Screen::Victory
+        } else {
+            ronin_ui::Screen::Playing
+        };
+        let model = ronin_ui::Model::game(&game, screen);
+        if !self.no_ui {
+            ronin_player::Interface::default().paint(model.clone(), w, h, &mut frame)?;
+        }
         let mut renderer = Renderer::offscreen()?;
         renderer.draw(&frame, w, h)?;
         let mut capture = renderer.capture(&frame)?.finish(&renderer.device)?;
+        if !self.no_ui {
+            capture.metadata["hud"] = model.tree(w, h);
+        }
         capture.metadata["scene"] = json!(game.scene);
         capture.metadata["revision"] = json!(game.scene_revision);
         capture.metadata["digest"] = json!(game.sim.digest());

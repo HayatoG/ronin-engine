@@ -18,11 +18,17 @@ use winit::{
     dpi::PhysicalSize,
     event::{MouseButton, WindowEvent},
     event_loop::{ActiveEventLoop, ControlFlow, EventLoop},
-    keyboard::{KeyCode, PhysicalKey},
+    keyboard::PhysicalKey,
     window::{Window, WindowId},
 };
 
 type Size = PhysicalSize<u32>;
+
+pub struct DesktopInput {
+    pub frame: InputFrame,
+    pub click: Option<[f32; 2]>,
+    pub window: [u32; 2],
+}
 
 /// Run on the main thread. One game tick consumes one input sample. A limit
 /// of eight presented frames also exercises the real native resize path.
@@ -31,7 +37,7 @@ pub fn play(
     width: u32,
     height: u32,
     max_frames: Option<u64>,
-    mut step: impl FnMut(&InputFrame) -> Result<()>,
+    mut step: impl FnMut(DesktopInput) -> Result<bool>,
     mut extract: impl FnMut(u32, u32, f32) -> Result<Frame>,
 ) -> Result<Value> {
     let initial = Size::new(width, height);
@@ -54,6 +60,7 @@ pub fn play(
         occluded: false,
         focused: false,
         controls: Controls::default(),
+        pad: gamepad::Gamepad::new(),
         clock: FixedClock::default(),
         previous: Instant::now(),
         retry: None,
@@ -78,7 +85,7 @@ pub fn play(
         "lag_ticks":app.clock.lag_ticks(), "max_lag_ticks":stats.max_lag,
         "resize":stats.resize, "recoveries":stats.recoveries, "retries":stats.retries,
         "width":app.size.width, "height":app.size.height, "backend":stats.backend,
-        "adapter":stats.adapter, "renderer":app.display.as_ref().map(|d| d.renderer.metrics())
+        "gamepad":app.pad.connected(),"adapter":stats.adapter, "renderer":app.display.as_ref().map(|d| d.renderer.metrics())
     }))
 }
 
@@ -97,7 +104,7 @@ struct Player<'a> {
     title: &'a str,
     initial: Size,
     max_frames: Option<u64>,
-    step: &'a mut dyn FnMut(&InputFrame) -> Result<()>,
+    step: &'a mut dyn FnMut(DesktopInput) -> Result<bool>,
     extract: &'a mut dyn FnMut(u32, u32, f32) -> Result<Frame>,
     window: Option<Arc<Window>>,
     display: Option<Display>,
@@ -106,6 +113,7 @@ struct Player<'a> {
     occluded: bool,
     focused: bool,
     controls: Controls,
+    pad: gamepad::Gamepad,
     clock: FixedClock,
     previous: Instant,
     retry: Option<Instant>,
@@ -170,8 +178,21 @@ impl Player<'_> {
         let delta = self.clock.advance(now.duration_since(self.previous))?;
         self.previous = now;
         self.stats.max_lag = self.stats.max_lag.max(delta.lag_ticks);
+        let mut close = false;
         for _ in 0..delta.ticks {
-            (self.step)(&self.controls.sample())?;
+            let mut frame = self.controls.sample();
+            if self.focused {
+                self.pad.sample(&mut frame);
+            }
+            let sample = DesktopInput {
+                frame,
+                click: self.controls.click.take(),
+                window: [size.width, size.height],
+            };
+            if !(self.step)(sample)? {
+                close = true;
+                break;
+            }
         }
         let frame = (self.extract)(size.width, size.height, delta.alpha as f32)?;
         let display = self.display.as_mut().context("E_RENDER_SURFACE")?;
@@ -179,7 +200,7 @@ impl Player<'_> {
             Presentation::Presented => {
                 self.stats.frames += 1;
                 self.last_presented = Instant::now();
-                if self.max_frames == Some(self.stats.frames) {
+                if close || self.max_frames == Some(self.stats.frames) {
                     event_loop.exit();
                 } else if self.max_frames == Some(8) && self.stats.frames == 2 {
                     // Query inner_size on redraw for both synchronous and
@@ -261,11 +282,7 @@ impl ApplicationHandler for Player<'_> {
             WindowEvent::Resized(size) if size.width == 0 || size.height == 0 => self.pause(),
             WindowEvent::KeyboardInput { event, .. } if self.focused => {
                 if let PhysicalKey::Code(code) = event.physical_key {
-                    if code == KeyCode::Escape && event.state.is_pressed() {
-                        event_loop.exit();
-                    } else {
-                        self.controls.key(code, event.state.is_pressed());
-                    }
+                    self.controls.key(code, event.state.is_pressed());
                 }
             }
             WindowEvent::MouseInput {

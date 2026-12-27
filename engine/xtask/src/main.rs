@@ -6,6 +6,7 @@ use std::{env, path::Path};
 mod animation;
 mod cargo;
 mod contract;
+mod desktop;
 mod headless;
 mod inventory;
 mod journey;
@@ -16,6 +17,7 @@ mod swaps;
 
 fn execute(command: &str) -> Result<Value> {
     match command {
+        "test-desktop" => desktop::verify(),
         "test-animation" => animation::verify(),
         "verify-schemas" => schemas::run(false),
         "schemas" => schemas::run(true),

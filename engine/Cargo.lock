@@ -2723,6 +2723,7 @@ dependencies = [
  "blake3",
  "clap",
  "glam 0.30.10",
+ "image",
  "ronin-audio",
  "ronin-core",
  "ronin-game",

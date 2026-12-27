@@ -5,6 +5,13 @@
     "move_y": { "negative": "KeyS", "positive": "KeyW", "gamepad": "LeftStickY" },
     "look_x": { "mouse": "DeltaX", "gamepad": "RightStickX" },
     "look_y": { "mouse": "DeltaY", "gamepad": "RightStickY" },
-    "interact": { "keyboard": "KeyE", "gamepad": "South" }
+    "interact": { "keyboard": "KeyE", "gamepad": "South", "mouse": "Left" },
+    "pause": { "keyboard": "Escape", "gamepad": "Start" },
+    "confirm": { "keyboard": "Enter", "gamepad": "South" },
+    "previous": { "keyboard": "ArrowUp", "gamepad": "DPadUp" },
+    "next": { "keyboard": "ArrowDown", "gamepad": "DPadDown" },
+    "save": { "keyboard": "F5" },
+    "load": { "keyboard": "F9" },
+    "restart": { "keyboard": "KeyR" }
   }
 }

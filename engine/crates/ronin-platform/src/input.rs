@@ -7,6 +7,8 @@ use winit::{dpi::PhysicalPosition, keyboard::KeyCode};
 #[derive(Default)]
 pub(crate) struct Controls {
     keys: BTreeSet<KeyCode>,
+    menu_taps: BTreeSet<KeyCode>,
+    pub click: Option<[f32; 2]>,
     left: bool,
     pressed: bool,
     cursor: Option<PhysicalPosition<f64>>,
@@ -16,8 +18,9 @@ pub(crate) struct Controls {
 impl Controls {
     pub fn key(&mut self, key: KeyCode, down: bool) {
         if down {
-            if self.keys.insert(key) && key == KeyCode::KeyE {
-                self.pressed = true;
+            if self.keys.insert(key) {
+                self.pressed |= key == KeyCode::KeyE;
+                self.menu_taps.insert(key);
             }
         } else {
             self.keys.remove(&key);
@@ -25,6 +28,9 @@ impl Controls {
     }
 
     pub fn left_button(&mut self, down: bool) {
+        if down && !self.left {
+            self.click = self.cursor.map(|p| [p.x as f32, p.y as f32]);
+        }
         self.pressed |= down && !self.left;
         self.left = down;
     }
@@ -55,6 +61,22 @@ impl Controls {
         if std::mem::take(&mut self.pressed) || self.left || self.keys.contains(&KeyE) {
             input.held.insert("interact".into());
         }
+        for (key, action) in [
+            (Escape, "pause"),
+            (Enter, "confirm"),
+            (Space, "confirm"),
+            (ArrowUp, "previous"),
+            (ArrowDown, "next"),
+            (Tab, "next"),
+            (KeyR, "restart"),
+            (F5, "save"),
+            (F9, "load"),
+        ] {
+            if self.menu_taps.contains(&key) || self.keys.contains(&key) {
+                input.held.insert(action.into());
+            }
+        }
+        self.menu_taps.clear();
         input
     }
 }
@@ -99,6 +121,18 @@ mod tests {
         assert!(c.sample().held.is_empty());
     }
 
+    #[test]
+    fn menu_tap_and_click_survive_between_ticks() {
+        let mut c = Controls::default();
+        c.key(KeyCode::Escape, true);
+        c.key(KeyCode::Escape, false);
+        c.cursor(Some(PhysicalPosition::new(12., 34.)));
+        c.left_button(true);
+        c.left_button(false);
+        assert_eq!(c.click.take(), Some([12., 34.]));
+        assert!(c.sample().held.contains("pause"));
+        assert!(c.sample().held.is_empty());
+    }
     #[test]
     fn look_accumulates_once_and_reentry_has_no_cursor_jump() {
         let mut c = Controls::default();

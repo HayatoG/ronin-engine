@@ -45,6 +45,7 @@ fn asymmetric(w: u32, h: u32) -> Result<Frame> {
         sun: Vec3::new(0.3, 0.5, 0.8).normalize(),
         shadows: false,
         culled: 0,
+        overlay: None,
     })
 }
 

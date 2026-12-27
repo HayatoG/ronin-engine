@@ -44,6 +44,8 @@ pub struct Camera {
 }
 #[derive(Debug, Clone)]
 pub struct Frame {
+    /// Optional cached desktop UI, composed in linear space after the ID pass.
+    pub overlay: Option<Arc<image::RgbaImage>>,
     pub tick: u64,
     pub camera: Camera,
     pub ids: BTreeMap<u32, String>,
