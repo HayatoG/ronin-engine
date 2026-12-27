@@ -1,0 +1,212 @@
+{
+  "assets": {
+    "altar": "rev_6ac61640db0a9127ab24ea5af9321ad0d04febe0e74df2f7e3c6a4f3f60cdb5a",
+    "chest_oak": "rev_487fc48af0547021fd95d84e4ea5b88a72ca22d82f5396ad5087bc7b5fc6d45c",
+    "floor": "rev_971b1b0250e49c65e9302c09b279090a07fd0e655632864e59a0d3b42490c9d3",
+    "garden": "rev_2ad3d8057800d9b7c00cf09f66d540dbad6ec4211918ce413a2dbd61a1339e72",
+    "gate_frame": "rev_875d06722f7b5143f0d3200625af97b5fc26055e92f170d0b4e9e4e8049dd32c",
+    "hero": "c043dcf468a2a538cf8a21be5cec050869c9240068677c46be5b504a41fb7b47",
+    "key": "rev_dab4ffc625bdccb6f31131b362a7cf01bffb2991bf8f9dc63776e436d01c9ab5",
+    "narrow": "rev_6beff39573daaf155e43d9565737c8e4b12215e98017287218fa9109a5e11e46",
+    "ronin": "rev_ae225c6a8bad3f0ae9baa8bfe2a7684178d8a997587c8ab6c9b9d370f347a768",
+    "wall": "rev_6de7f688ccb690149304187866edf9b8abf3fa5dcadebf884e15b84c9ea81028"
+  },
+  "bottleneck": {
+    "mean_ms": 0.0053493658333334335,
+    "system": "digest_ms"
+  },
+  "build": {
+    "executable_blake3": "4c617fea43a0b22ce120a1fa9184cde02ccb80e9dc0c63bf3f257605a8c7ce77",
+    "profile": "release",
+    "version": "1.0.0-rc.1"
+  },
+  "comparison": {
+    "from_build": {
+      "executable_blake3": "c0bfc7b790a02d8eccda8f89daa106d0eb5ee37510720e52e1baddfaa3ade302",
+      "profile": "release",
+      "version": "1.0.0-rc.1"
+    },
+    "from_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+    "investigate": [],
+    "ratios": {
+      "animation_ms": 1.0,
+      "commit_ms": 1.0,
+      "controller_ms": 1.0,
+      "cycle_ms": 0.9479354172567868,
+      "digest_ms": 0.9506506675680244,
+      "ecs_ms": 1.0,
+      "other_ms": 1.0,
+      "physics_ms": 1.0,
+      "post_physics_ms": 1.0,
+      "publish_ms": 1.0,
+      "rss_bytes": 0.318974358974359,
+      "scheduler_ms": 1.051767676767677,
+      "tick_ms": 0.9766737692048898
+    },
+    "to_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6"
+  },
+  "config": {
+    "backend": "none",
+    "quality": "simulation",
+    "repetitions": 20,
+    "resolution": null,
+    "warmup_cycles": 1
+  },
+  "cycle_ticks": 120,
+  "device": {
+    "arch": "aarch64",
+    "chip": "Apple M4",
+    "energy": "Now drawing from 'AC Power'",
+    "model": "Mac16,12",
+    "os": "macos",
+    "os_version": "27.3.1",
+    "threads": 10
+  },
+  "digests_blake3": "ecf906b4f4c7ade1ba17e61b4a16057232ad92397ee4420e3fe342f32a08b538",
+  "fixture_hash": "1497ae4f3c52b79c7dd4c1ecdbed7dbd223ab92fe086e751e4a31577bceca906",
+  "largest_wait": null,
+  "last_digest": "e72e834355769204b2a97a7170698cad31e5348e3c461eeb6178be1091807186",
+  "load_ms": 5.232542,
+  "metrics": {
+    "animation_ms": {
+      "max": 8.4e-05,
+      "mean": 1.7488750000000075e-05,
+      "p50": 0.0,
+      "p95": 4.2e-05,
+      "p99": 4.2e-05,
+      "samples": 2400
+    },
+    "asset_edit_ms": {
+      "max": 0.0,
+      "mean": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "samples": 2400
+    },
+    "commit_ms": {
+      "max": 0.007167,
+      "mean": 0.0015266012500000413,
+      "p50": 0.0015,
+      "p95": 0.001625,
+      "p99": 0.001833,
+      "samples": 2400
+    },
+    "controller_ms": {
+      "max": 4.2e-05,
+      "mean": 1.738458333333341e-05,
+      "p50": 0.0,
+      "p95": 4.2e-05,
+      "p99": 4.2e-05,
+      "samples": 2400
+    },
+    "cycle_ms": {
+      "max": 1.334166,
+      "mean": 1.17229785,
+      "p50": 1.155583,
+      "p95": 1.244916,
+      "p99": 1.334166,
+      "samples": 20
+    },
+    "digest_ms": {
+      "max": 0.01575,
+      "mean": 0.0053493658333334335,
+      "p50": 0.005292000000000001,
+      "p95": 0.005625000000000001,
+      "p99": 0.005875,
+      "samples": 2400
+    },
+    "ecs_ms": {
+      "max": 0.005791999999999999,
+      "mean": 2.2306666666666735e-05,
+      "p50": 0.0,
+      "p95": 4.2e-05,
+      "p99": 4.2e-05,
+      "samples": 2400
+    },
+    "js_ms": {
+      "max": 0.0,
+      "mean": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "samples": 2400
+    },
+    "other_ms": {
+      "max": 0.000584,
+      "mean": 0.00010771458333332773,
+      "p50": 0.000124,
+      "p95": 0.000126,
+      "p99": 0.000166,
+      "samples": 2400
+    },
+    "physics_ms": {
+      "max": 8.4e-05,
+      "mean": 1.745041666666674e-05,
+      "p50": 0.0,
+      "p95": 4.2e-05,
+      "p99": 4.2e-05,
+      "samples": 2400
+    },
+    "post_physics_ms": {
+      "max": 4.2e-05,
+      "mean": 1.7420416666666728e-05,
+      "p50": 0.0,
+      "p95": 4.2e-05,
+      "p99": 4.2e-05,
+      "samples": 2400
+    },
+    "publish_ms": {
+      "max": 0.006458,
+      "mean": 0.00042213291666666117,
+      "p50": 0.000417,
+      "p95": 0.00045900000000000004,
+      "p99": 0.0005,
+      "samples": 2400
+    },
+    "restart_ms": {
+      "max": 0.12141600000000001,
+      "mean": 0.00048190874999999995,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "samples": 2400
+    },
+    "rss_bytes": {
+      "max": 15286272.0,
+      "mean": 14727577.6,
+      "p50": 14811136.0,
+      "p95": 15286272.0,
+      "p99": 15286272.0,
+      "samples": 20
+    },
+    "scheduler_ms": {
+      "max": 0.001458,
+      "mean": 0.0006924308333333259,
+      "p50": 0.0007080000000000001,
+      "p95": 0.000833,
+      "p99": 0.000917,
+      "samples": 2400
+    },
+    "tick_ms": {
+      "max": 0.018416000000000002,
+      "mean": 0.008190296249999994,
+      "p50": 0.008084,
+      "p95": 0.008709000000000001,
+      "p99": 0.009415999999999999,
+      "samples": 2400
+    }
+  },
+  "mode": "headless",
+  "project": "courtyard",
+  "realtime_factor": 1706.0510688473928,
+  "revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+  "scenario": "empty",
+  "schema_version": 1,
+  "seed": 48291,
+  "summary": "empty \u00b7 headless \u00b7 tick_ms p95 0.009 ms \u00b7 maior custo m\u00e9dio digest_ms 0.005 ms",
+  "sustained": false,
+  "tick_hz": 60,
+  "ticks": 2400,
+  "ticks_per_second": 102363.06413084356
+}

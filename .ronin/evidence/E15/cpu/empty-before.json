@@ -1,0 +1,187 @@
+{
+  "assets": {
+    "altar": "rev_6ac61640db0a9127ab24ea5af9321ad0d04febe0e74df2f7e3c6a4f3f60cdb5a",
+    "chest_oak": "rev_487fc48af0547021fd95d84e4ea5b88a72ca22d82f5396ad5087bc7b5fc6d45c",
+    "floor": "rev_971b1b0250e49c65e9302c09b279090a07fd0e655632864e59a0d3b42490c9d3",
+    "garden": "rev_2ad3d8057800d9b7c00cf09f66d540dbad6ec4211918ce413a2dbd61a1339e72",
+    "gate_frame": "rev_875d06722f7b5143f0d3200625af97b5fc26055e92f170d0b4e9e4e8049dd32c",
+    "hero": "c043dcf468a2a538cf8a21be5cec050869c9240068677c46be5b504a41fb7b47",
+    "key": "rev_dab4ffc625bdccb6f31131b362a7cf01bffb2991bf8f9dc63776e436d01c9ab5",
+    "narrow": "rev_6beff39573daaf155e43d9565737c8e4b12215e98017287218fa9109a5e11e46",
+    "ronin": "rev_ae225c6a8bad3f0ae9baa8bfe2a7684178d8a997587c8ab6c9b9d370f347a768",
+    "wall": "rev_6de7f688ccb690149304187866edf9b8abf3fa5dcadebf884e15b84c9ea81028"
+  },
+  "bottleneck": {
+    "mean_ms": 0.0056905450000001075,
+    "system": "digest_ms"
+  },
+  "build": {
+    "executable_blake3": "c0bfc7b790a02d8eccda8f89daa106d0eb5ee37510720e52e1baddfaa3ade302",
+    "profile": "release",
+    "version": "1.0.0-rc.1"
+  },
+  "config": {
+    "backend": "none",
+    "quality": "simulation",
+    "repetitions": 20,
+    "resolution": null,
+    "warmup_cycles": 1
+  },
+  "cycle_ticks": 120,
+  "device": {
+    "arch": "aarch64",
+    "chip": "Apple M4",
+    "energy": "Now drawing from 'AC Power'",
+    "model": "Mac16,12",
+    "os": "macos",
+    "os_version": "27.3.1",
+    "threads": 10
+  },
+  "digests_blake3": "ecf906b4f4c7ade1ba17e61b4a16057232ad92397ee4420e3fe342f32a08b538",
+  "fixture_hash": "1497ae4f3c52b79c7dd4c1ecdbed7dbd223ab92fe086e751e4a31577bceca906",
+  "largest_wait": null,
+  "last_digest": "e72e834355769204b2a97a7170698cad31e5348e3c461eeb6178be1091807186",
+  "load_ms": 5.188125,
+  "metrics": {
+    "animation_ms": {
+      "max": 4.2e-05,
+      "mean": 1.660666666666673e-05,
+      "p50": 0.0,
+      "p95": 4.2e-05,
+      "p99": 4.2e-05,
+      "samples": 2400
+    },
+    "asset_edit_ms": {
+      "max": 0.0,
+      "mean": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "samples": 2400
+    },
+    "commit_ms": {
+      "max": 0.008167,
+      "mean": 0.0015218029166667107,
+      "p50": 0.0015,
+      "p95": 0.001625,
+      "p99": 0.001792,
+      "samples": 2400
+    },
+    "controller_ms": {
+      "max": 0.000125,
+      "mean": 1.7361666666666738e-05,
+      "p50": 0.0,
+      "p95": 4.2e-05,
+      "p99": 4.2e-05,
+      "samples": 2400
+    },
+    "cycle_ms": {
+      "max": 1.357667,
+      "mean": 1.21318745,
+      "p50": 1.1986670000000001,
+      "p95": 1.313292,
+      "p99": 1.357667,
+      "samples": 20
+    },
+    "digest_ms": {
+      "max": 0.017167,
+      "mean": 0.0056905450000001075,
+      "p50": 0.005626,
+      "p95": 0.005917,
+      "p99": 0.006208,
+      "samples": 2400
+    },
+    "ecs_ms": {
+      "max": 0.000166,
+      "mean": 2.0877500000000066e-05,
+      "p50": 0.0,
+      "p95": 4.2e-05,
+      "p99": 4.2e-05,
+      "samples": 2400
+    },
+    "js_ms": {
+      "max": 0.0,
+      "mean": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "samples": 2400
+    },
+    "other_ms": {
+      "max": 0.000499,
+      "mean": 0.00010523124999999462,
+      "p50": 0.000124,
+      "p95": 0.000126,
+      "p99": 0.000167,
+      "samples": 2400
+    },
+    "physics_ms": {
+      "max": 4.2e-05,
+      "mean": 1.7202500000000068e-05,
+      "p50": 0.0,
+      "p95": 4.2e-05,
+      "p99": 4.2e-05,
+      "samples": 2400
+    },
+    "post_physics_ms": {
+      "max": 4.2e-05,
+      "mean": 1.710833333333341e-05,
+      "p50": 0.0,
+      "p95": 4.2e-05,
+      "p99": 4.2e-05,
+      "samples": 2400
+    },
+    "publish_ms": {
+      "max": 0.000958,
+      "mean": 0.0004109491666666598,
+      "p50": 0.000417,
+      "p95": 0.00045900000000000004,
+      "p99": 0.0005,
+      "samples": 2400
+    },
+    "restart_ms": {
+      "max": 0.12125000000000001,
+      "mean": 0.0004890454166666667,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "samples": 2400
+    },
+    "rss_bytes": {
+      "max": 47923200.0,
+      "mean": 47356313.6,
+      "p50": 47431680.0,
+      "p95": 47923200.0,
+      "p99": 47923200.0,
+      "samples": 20
+    },
+    "scheduler_ms": {
+      "max": 0.006041,
+      "mean": 0.000681797916666661,
+      "p50": 0.000668,
+      "p95": 0.000792,
+      "p99": 0.000875,
+      "samples": 2400
+    },
+    "tick_ms": {
+      "max": 0.020083,
+      "mean": 0.008499482916666495,
+      "p50": 0.008417,
+      "p95": 0.008917,
+      "p99": 0.01,
+      "samples": 2400
+    }
+  },
+  "mode": "headless",
+  "project": "courtyard",
+  "realtime_factor": 1648.5498592983301,
+  "revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+  "scenario": "empty",
+  "schema_version": 1,
+  "seed": 48291,
+  "summary": "empty \u00b7 headless \u00b7 tick_ms p95 0.009 ms \u00b7 maior custo m\u00e9dio digest_ms 0.006 ms",
+  "sustained": false,
+  "tick_hz": 60,
+  "ticks": 2400,
+  "ticks_per_second": 98912.9915578998
+}

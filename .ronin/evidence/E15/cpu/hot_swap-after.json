@@ -1,0 +1,213 @@
+{
+  "assets": {
+    "altar": "rev_6ac61640db0a9127ab24ea5af9321ad0d04febe0e74df2f7e3c6a4f3f60cdb5a",
+    "chest_oak": "rev_487fc48af0547021fd95d84e4ea5b88a72ca22d82f5396ad5087bc7b5fc6d45c",
+    "floor": "rev_971b1b0250e49c65e9302c09b279090a07fd0e655632864e59a0d3b42490c9d3",
+    "garden": "rev_2ad3d8057800d9b7c00cf09f66d540dbad6ec4211918ce413a2dbd61a1339e72",
+    "gate_frame": "rev_875d06722f7b5143f0d3200625af97b5fc26055e92f170d0b4e9e4e8049dd32c",
+    "hero": "c043dcf468a2a538cf8a21be5cec050869c9240068677c46be5b504a41fb7b47",
+    "key": "rev_dab4ffc625bdccb6f31131b362a7cf01bffb2991bf8f9dc63776e436d01c9ab5",
+    "narrow": "rev_6beff39573daaf155e43d9565737c8e4b12215e98017287218fa9109a5e11e46",
+    "ronin": "rev_ae225c6a8bad3f0ae9baa8bfe2a7684178d8a997587c8ab6c9b9d370f347a768",
+    "wall": "rev_6de7f688ccb690149304187866edf9b8abf3fa5dcadebf884e15b84c9ea81028"
+  },
+  "bottleneck": {
+    "mean_ms": 0.38411626291666684,
+    "system": "asset_edit_ms"
+  },
+  "build": {
+    "executable_blake3": "4c617fea43a0b22ce120a1fa9184cde02ccb80e9dc0c63bf3f257605a8c7ce77",
+    "profile": "release",
+    "version": "1.0.0-rc.1"
+  },
+  "comparison": {
+    "from_build": {
+      "executable_blake3": "c0bfc7b790a02d8eccda8f89daa106d0eb5ee37510720e52e1baddfaa3ade302",
+      "profile": "release",
+      "version": "1.0.0-rc.1"
+    },
+    "from_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+    "investigate": [],
+    "ratios": {
+      "animation_ms": 1.0,
+      "asset_edit_ms": 1.008448282732826,
+      "commit_ms": 0.9114666666666666,
+      "controller_ms": 1.0,
+      "cycle_ms": 0.9789231310590063,
+      "digest_ms": 0.9963146067415731,
+      "ecs_ms": 1.0,
+      "other_ms": 0.8028846153846153,
+      "physics_ms": 1.0,
+      "post_physics_ms": 1.0,
+      "publish_ms": 1.0,
+      "rss_bytes": 0.3694488188976378,
+      "scheduler_ms": 0.952054794520548,
+      "tick_ms": 0.9714736336830556
+    },
+    "to_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6"
+  },
+  "config": {
+    "backend": "none",
+    "quality": "simulation",
+    "repetitions": 20,
+    "resolution": null,
+    "warmup_cycles": 1
+  },
+  "cycle_ticks": 120,
+  "device": {
+    "arch": "aarch64",
+    "chip": "Apple M4",
+    "energy": "Now drawing from 'AC Power'",
+    "model": "Mac16,12",
+    "os": "macos",
+    "os_version": "27.3.1",
+    "threads": 10
+  },
+  "digests_blake3": "a252c5ac9bb43622599065adbf9952ab0d139f7add77a819334f6154336f5762",
+  "fixture_hash": "145c079f4e308d9ba8da734c728b893ebce626cb10cadc5fffadc5f17a960b74",
+  "largest_wait": null,
+  "last_digest": "f4fe95d2c986b048a962433d9d0895be8b5ebf32ecae3eac5311bd12d0a6f708",
+  "load_ms": 7.4915,
+  "metrics": {
+    "animation_ms": {
+      "max": 8.3e-05,
+      "mean": 1.8803750000000072e-05,
+      "p50": 0.0,
+      "p95": 4.2e-05,
+      "p99": 4.2e-05,
+      "samples": 2400
+    },
+    "asset_edit_ms": {
+      "max": 2.584708,
+      "mean": 0.38411626291666684,
+      "p50": 0.0,
+      "p95": 2.302833,
+      "p99": 2.375125,
+      "samples": 2400
+    },
+    "commit_ms": {
+      "max": 0.0055,
+      "mean": 0.0015395425000000384,
+      "p50": 0.0015,
+      "p95": 0.001709,
+      "p99": 0.002125,
+      "samples": 2400
+    },
+    "controller_ms": {
+      "max": 0.000125,
+      "mean": 1.9118333333333408e-05,
+      "p50": 0.0,
+      "p95": 4.2e-05,
+      "p99": 4.2e-05,
+      "samples": 2400
+    },
+    "cycle_ms": {
+      "max": 48.790917,
+      "mean": 47.49933755,
+      "p50": 47.469459,
+      "p95": 47.966417,
+      "p99": 48.790917,
+      "samples": 20
+    },
+    "digest_ms": {
+      "max": 0.019208,
+      "mean": 0.006309502083333346,
+      "p50": 0.005332999999999999,
+      "p95": 0.011084,
+      "p99": 0.012208,
+      "samples": 2400
+    },
+    "ecs_ms": {
+      "max": 0.000167,
+      "mean": 1.8803750000000072e-05,
+      "p50": 0.0,
+      "p95": 4.2e-05,
+      "p99": 4.2e-05,
+      "samples": 2400
+    },
+    "js_ms": {
+      "max": 0.0,
+      "mean": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "samples": 2400
+    },
+    "other_ms": {
+      "max": 0.001459,
+      "mean": 0.0001224974999999937,
+      "p50": 0.000125,
+      "p95": 0.000167,
+      "p99": 0.00025,
+      "samples": 2400
+    },
+    "physics_ms": {
+      "max": 8.3e-05,
+      "mean": 1.8916250000000065e-05,
+      "p50": 0.0,
+      "p95": 4.2e-05,
+      "p99": 4.2e-05,
+      "samples": 2400
+    },
+    "post_physics_ms": {
+      "max": 0.000125,
+      "mean": 1.8982916666666745e-05,
+      "p50": 0.0,
+      "p95": 4.2e-05,
+      "p99": 4.2e-05,
+      "samples": 2400
+    },
+    "publish_ms": {
+      "max": 0.000875,
+      "mean": 0.0003931408333333305,
+      "p50": 0.000375,
+      "p95": 0.000458,
+      "p99": 0.000542,
+      "samples": 2400
+    },
+    "restart_ms": {
+      "max": 0.20616600000000002,
+      "mean": 0.00143651,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "samples": 2400
+    },
+    "rss_bytes": {
+      "max": 19218432.0,
+      "mean": 18559795.2,
+      "p50": 18579456.0,
+      "p95": 19218432.0,
+      "p99": 19218432.0,
+      "samples": 20
+    },
+    "scheduler_ms": {
+      "max": 0.0018750000000000001,
+      "mean": 0.0006842937499999967,
+      "p50": 0.0007080000000000001,
+      "p95": 0.000834,
+      "p99": 0.001,
+      "samples": 2400
+    },
+    "tick_ms": {
+      "max": 0.027084,
+      "mean": 0.009143601666666586,
+      "p50": 0.008083,
+      "p95": 0.014167,
+      "p99": 0.015625,
+      "samples": 2400
+    }
+  },
+  "mode": "headless",
+  "project": "courtyard",
+  "realtime_factor": 42.10585037938071,
+  "revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+  "scenario": "hot_swap",
+  "schema_version": 1,
+  "seed": 48291,
+  "summary": "hot_swap \u00b7 headless \u00b7 tick_ms p95 0.014 ms \u00b7 maior custo m\u00e9dio asset_edit_ms 0.384 ms",
+  "sustained": false,
+  "tick_hz": 60,
+  "ticks": 2400,
+  "ticks_per_second": 2526.3510227628426
+}

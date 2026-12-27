@@ -1,0 +1,308 @@
+{
+  "complete_run": {
+    "pairs": [
+      {
+        "initial_tps": 8800.33910542238,
+        "final_tps": 10851.123091541394,
+        "initial_cycle_p95_ms": 43.071375,
+        "final_cycle_p95_ms": 33.810792,
+        "initial_rss": 52838400.0,
+        "final_rss": 20217856.0,
+        "ratios": {
+          "animation_ms": 1.0,
+          "commit_ms": 0.7544273907910273,
+          "controller_ms": 1.0,
+          "cycle_ms": 0.7849944887991154,
+          "digest_ms": 0.7807094495804936,
+          "ecs_ms": 0.7915,
+          "js_ms": 0.7887249615675838,
+          "other_ms": 0.8968824940047961,
+          "physics_ms": 0.7973854339493105,
+          "post_physics_ms": 0.7997601918465228,
+          "publish_ms": 0.7901390644753477,
+          "rss_bytes": 0.38263565891472867,
+          "scheduler_ms": 0.8057275541795664,
+          "tick_ms": 0.7882408879743086
+        }
+      },
+      {
+        "initial_tps": 8578.648116579254,
+        "final_tps": 9393.308622591174,
+        "initial_cycle_p95_ms": 44.180417,
+        "final_cycle_p95_ms": 40.675125,
+        "initial_rss": 52969472.0,
+        "final_rss": 20217856.0,
+        "ratios": {
+          "animation_ms": 1.0,
+          "commit_ms": 0.9320585842148088,
+          "controller_ms": 1.0,
+          "cycle_ms": 0.920659599025514,
+          "digest_ms": 0.8916975328697988,
+          "ecs_ms": 0.936670071501532,
+          "js_ms": 0.9357733711048158,
+          "other_ms": 0.8992805755395684,
+          "physics_ms": 0.914062717770035,
+          "post_physics_ms": 0.9015606242497,
+          "publish_ms": 0.946969696969697,
+          "rss_bytes": 0.3816888339004021,
+          "scheduler_ms": 0.932853717026379,
+          "tick_ms": 0.9176259541984733
+        }
+      },
+      {
+        "initial_tps": 9886.427413182599,
+        "final_tps": 9903.586167780042,
+        "initial_cycle_p95_ms": 37.136833,
+        "final_cycle_p95_ms": 37.086708,
+        "initial_rss": 53051392.0,
+        "final_rss": 20070400.0,
+        "ratios": {
+          "animation_ms": 1.0,
+          "commit_ms": 0.9807058823529411,
+          "controller_ms": 1.0,
+          "cycle_ms": 0.9986502618572779,
+          "digest_ms": 0.9725245452469746,
+          "ecs_ms": 1.0005854800936769,
+          "js_ms": 1.014232072053147,
+          "other_ms": 1.0026666666666666,
+          "physics_ms": 1.0054129846414712,
+          "post_physics_ms": 1.0,
+          "publish_ms": 0.942090395480226,
+          "rss_bytes": 0.378319950586782,
+          "scheduler_ms": 1.0369003690036902,
+          "tick_ms": 0.995203539823009
+        }
+      }
+    ],
+    "identical_digests": true,
+    "repeatable_over_20_percent": []
+  },
+  "hot_swap": {
+    "pairs": [
+      {
+        "initial_tps": 2491.587005941058,
+        "final_tps": 2526.3510227628426,
+        "initial_cycle_p95_ms": 48.999165999999995,
+        "final_cycle_p95_ms": 47.966417,
+        "initial_rss": 52019200.0,
+        "final_rss": 19218432.0,
+        "ratios": {
+          "animation_ms": 1.0,
+          "asset_edit_ms": 1.008448282732826,
+          "commit_ms": 0.9114666666666666,
+          "controller_ms": 1.0,
+          "cycle_ms": 0.9789231310590063,
+          "digest_ms": 0.9963146067415731,
+          "ecs_ms": 1.0,
+          "other_ms": 0.8028846153846153,
+          "physics_ms": 1.0,
+          "post_physics_ms": 1.0,
+          "publish_ms": 1.0,
+          "rss_bytes": 0.3694488188976378,
+          "scheduler_ms": 0.952054794520548,
+          "tick_ms": 0.9714736336830556
+        }
+      },
+      {
+        "initial_tps": 2332.5441775922004,
+        "final_tps": 2448.9715752032516,
+        "initial_cycle_p95_ms": 53.259083,
+        "final_cycle_p95_ms": 49.811167000000005,
+        "initial_rss": 52002816.0,
+        "final_rss": 19218432.0,
+        "ratios": {
+          "animation_ms": 1.0,
+          "asset_edit_ms": 0.9549586775200166,
+          "commit_ms": 0.875,
+          "controller_ms": 1.0,
+          "cycle_ms": 0.9352614463902806,
+          "digest_ms": 0.9682271421328374,
+          "ecs_ms": 1.0,
+          "other_ms": 0.9940476190476191,
+          "physics_ms": 1.0,
+          "post_physics_ms": 1.0,
+          "publish_ms": 0.916,
+          "rss_bytes": 0.3695652173913043,
+          "scheduler_ms": 0.9541984732824428,
+          "tick_ms": 0.9484878048780487
+        }
+      },
+      {
+        "initial_tps": 2376.561061957755,
+        "final_tps": 2222.1482308587683,
+        "initial_cycle_p95_ms": 52.394667,
+        "final_cycle_p95_ms": 60.990541,
+        "initial_rss": 51838976.0,
+        "final_rss": 19038208.0,
+        "ratios": {
+          "animation_ms": 1.0,
+          "asset_edit_ms": 1.1239236937521453,
+          "commit_ms": 1.0847371107708017,
+          "controller_ms": 1.0,
+          "cycle_ms": 1.164060094131336,
+          "digest_ms": 1.1241807813430928,
+          "ecs_ms": 1.0,
+          "other_ms": 1.0048076923076923,
+          "physics_ms": 1.0,
+          "post_physics_ms": 1.0,
+          "publish_ms": 1.168,
+          "rss_bytes": 0.3672566371681416,
+          "scheduler_ms": 1.1894977168949772,
+          "tick_ms": 1.1283934426229507
+        }
+      }
+    ],
+    "identical_digests": true,
+    "repeatable_over_20_percent": []
+  },
+  "empty": {
+    "pairs": [
+      {
+        "initial_tps": 98912.9915578998,
+        "final_tps": 102363.06413084356,
+        "initial_cycle_p95_ms": 1.313292,
+        "final_cycle_p95_ms": 1.244916,
+        "initial_rss": 47923200.0,
+        "final_rss": 15286272.0,
+        "ratios": {
+          "animation_ms": 1.0,
+          "commit_ms": 1.0,
+          "controller_ms": 1.0,
+          "cycle_ms": 0.9479354172567868,
+          "digest_ms": 0.9506506675680244,
+          "ecs_ms": 1.0,
+          "other_ms": 1.0,
+          "physics_ms": 1.0,
+          "post_physics_ms": 1.0,
+          "publish_ms": 1.0,
+          "rss_bytes": 0.318974358974359,
+          "scheduler_ms": 1.051767676767677,
+          "tick_ms": 0.9766737692048898
+        }
+      },
+      {
+        "initial_tps": 99921.93182734607,
+        "final_tps": 103348.21963959806,
+        "initial_cycle_p95_ms": 1.27725,
+        "final_cycle_p95_ms": 1.212542,
+        "initial_rss": 48005120.0,
+        "final_rss": 15302656.0,
+        "ratios": {
+          "animation_ms": 1.0,
+          "commit_ms": 1.0,
+          "controller_ms": 1.0,
+          "cycle_ms": 0.9493380309258171,
+          "digest_ms": 0.9574468085106385,
+          "ecs_ms": 1.0,
+          "other_ms": 1.0,
+          "physics_ms": 1.0,
+          "post_physics_ms": 1.0,
+          "publish_ms": 0.918,
+          "rss_bytes": 0.31877133105802047,
+          "scheduler_ms": 1.0,
+          "tick_ms": 0.9624788732394366
+        }
+      },
+      {
+        "initial_tps": 86293.6923841286,
+        "final_tps": 94298.5412447871,
+        "initial_cycle_p95_ms": 1.435958,
+        "final_cycle_p95_ms": 1.391542,
+        "initial_rss": 47841280.0,
+        "final_rss": 15269888.0,
+        "ratios": {
+          "animation_ms": 1.0,
+          "commit_ms": 0.9775999999999999,
+          "controller_ms": 1.0,
+          "cycle_ms": 0.9690687332080743,
+          "digest_ms": 0.9272727272727272,
+          "ecs_ms": 1.0,
+          "other_ms": 0.7590361445783133,
+          "physics_ms": 1.0,
+          "post_physics_ms": 1.0,
+          "publish_ms": 1.0,
+          "rss_bytes": 0.31917808219178084,
+          "scheduler_ms": 0.952054794520548,
+          "tick_ms": 0.94733773804897
+        }
+      }
+    ],
+    "identical_digests": true,
+    "repeatable_over_20_percent": []
+  },
+  "chests_256": {
+    "pairs": [
+      {
+        "initial_tps": 1694.885332808228,
+        "final_tps": 13964.607609712673,
+        "initial_cycle_p95_ms": 97.162583,
+        "final_cycle_p95_ms": 8.850667,
+        "initial_rss": 56213504.0,
+        "final_rss": 23019520.0,
+        "ratios": {
+          "animation_ms": 1.0,
+          "commit_ms": 0.9047619047619049,
+          "controller_ms": 1.4880952380952381,
+          "cycle_ms": 0.09109131032467509,
+          "digest_ms": 0.010656294263283692,
+          "ecs_ms": 1.0,
+          "other_ms": 0.7123287671232877,
+          "physics_ms": 1.0,
+          "post_physics_ms": 1.0,
+          "publish_ms": 0.7891414141414143,
+          "rss_bytes": 0.40950160303118627,
+          "scheduler_ms": 0.8487272727272728,
+          "tick_ms": 0.01638156622623268
+        }
+      },
+      {
+        "initial_tps": 1643.1463750570408,
+        "final_tps": 19085.132845327546,
+        "initial_cycle_p95_ms": 77.66904199999999,
+        "final_cycle_p95_ms": 6.419083,
+        "initial_rss": 56770560.0,
+        "final_rss": 23789568.0,
+        "ratios": {
+          "animation_ms": 1.0,
+          "commit_ms": 0.8955,
+          "controller_ms": 1.0,
+          "cycle_ms": 0.08264660970068358,
+          "digest_ms": 0.010008321944222678,
+          "ecs_ms": 1.0,
+          "other_ms": 0.6028708133971291,
+          "physics_ms": 1.0,
+          "post_physics_ms": 1.0,
+          "publish_ms": 0.8561643835616438,
+          "rss_bytes": 0.41904761904761906,
+          "scheduler_ms": 0.8088642659279778,
+          "tick_ms": 0.015612450980062706
+        }
+      },
+      {
+        "initial_tps": 1685.1282814717174,
+        "final_tps": 19070.915684692638,
+        "initial_cycle_p95_ms": 72.41491699999999,
+        "final_cycle_p95_ms": 6.403875,
+        "initial_rss": 55721984.0,
+        "final_rss": 23035904.0,
+        "ratios": {
+          "animation_ms": 1.0,
+          "commit_ms": 0.9352818371607515,
+          "controller_ms": 1.0,
+          "cycle_ms": 0.08843309176201916,
+          "digest_ms": 0.01057987443781745,
+          "ecs_ms": 1.0,
+          "other_ms": 0.6057692307692307,
+          "physics_ms": 1.0,
+          "post_physics_ms": 1.0,
+          "publish_ms": 0.9225092250922511,
+          "rss_bytes": 0.4134078212290503,
+          "scheduler_ms": 0.8808837656099903,
+          "tick_ms": 0.016492765147998745
+        }
+      }
+    ],
+    "identical_digests": true,
+    "repeatable_over_20_percent": []
+  }
+}
