@@ -1,0 +1,77 @@
+{
+  "assets": [
+    {
+      "glb": "assets/runtime/hero/model.glb",
+      "id": "hero",
+      "license": "LicenseRef-Ronin-Local",
+      "manifest": "assets/runtime/hero/model.ronin.json",
+      "profile": "game-character",
+      "source": "assets/source/hero.glb",
+      "source_hash": "c043dcf468a2a538cf8a21be5cec050869c9240068677c46be5b504a41fb7b47"
+    },
+    {
+      "glb": "assets/runtime/gate_frame/model.glb",
+      "id": "gate_frame",
+      "license": "LicenseRef-Ronin-Local",
+      "manifest": "assets/runtime/gate_frame/model.ronin.json",
+      "profile": "game-static",
+      "source": "assets/source/gate_frame.forge.json",
+      "source_hash": "d4f43b77ae2cc023112dee878fb670ff34b3a85fc54cd4395fbc96d154f02c4f"
+    },
+    {
+      "glb": "assets/runtime/narrow/model.glb",
+      "id": "narrow",
+      "license": "LicenseRef-Ronin-Local",
+      "manifest": "assets/runtime/narrow/model.ronin.json",
+      "profile": "game-static",
+      "source": "assets/source/narrow.forge.json",
+      "source_hash": "bf7e0e0e362e3f289fcc89d079add5b092aeedb9acb4e84a9da13849257a839c"
+    },
+    {
+      "glb": "assets/runtime/chest_oak/model.glb",
+      "id": "chest_oak",
+      "license": "LicenseRef-Ronin-Local",
+      "manifest": "assets/runtime/chest_oak/model.ronin.json",
+      "profile": "game-static",
+      "source": "assets/source/chest_oak.forge.json",
+      "source_hash": "bd70ad4cd7ee5727bf356eb667b9521e805bead9e6270e169ccb2e16fd6cdce8"
+    },
+    {
+      "glb": "assets/runtime/key/model.glb",
+      "id": "key",
+      "license": "LicenseRef-Ronin-Local",
+      "manifest": "assets/runtime/key/model.ronin.json",
+      "profile": "game-static",
+      "source": "assets/source/key.forge.json",
+      "source_hash": "a1cfd8dd46ed6fe196261b5a4325a90c44ee8af0e626de70651ac36e4bb85c9f"
+    },
+    {
+      "glb": "assets/runtime/altar/model.glb",
+      "id": "altar",
+      "license": "LicenseRef-Ronin-Local",
+      "manifest": "assets/runtime/altar/model.ronin.json",
+      "profile": "game-static",
+      "source": "assets/source/altar.forge.json",
+      "source_hash": "3d92acc514cd48670bbb975dc5a84a3b919169711f1899a12a0bbe30f03b9afb"
+    },
+    {
+      "glb": "assets/runtime/floor/model.glb",
+      "id": "floor",
+      "license": "LicenseRef-Ronin-Local",
+      "manifest": "assets/runtime/floor/model.ronin.json",
+      "profile": "game-static",
+      "source": "assets/source/floor.forge.json",
+      "source_hash": "fb0a162d1adfbb821d5a8a4ec9142d8cf5de7db4ba44eb7799f698253842e81e"
+    },
+    {
+      "glb": "assets/runtime/wall/model.glb",
+      "id": "wall",
+      "license": "LicenseRef-Ronin-Local",
+      "manifest": "assets/runtime/wall/model.ronin.json",
+      "profile": "game-static",
+      "source": "assets/source/wall.forge.json",
+      "source_hash": "d0416d759327655844c6232bd68b2044c86786cb921168d184889baa7b2c1fd4"
+    }
+  ],
+  "schema_version": 1
+}

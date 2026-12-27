@@ -36,10 +36,19 @@ fn safe_id(id: &str) -> bool {
 }
 pub fn check(root: &Path) -> Result<Value> {
     let p = ronin_project::load(root)?;
-    for (id,spec) in &p.manifest {
-        let native=ronin_forge_bridge::prepare_input(&root.join(&spec.source),&spec.profile)?;
-        let current=&p.assets[id];
-        ensure!(native.revision==current.revision.0 && native.nodes==current.bundle.nodes && native.meshes==current.bundle.meshes && native.clips==current.bundle.clips && native.colliders==current.bundle.colliders && native.skins==current.bundle.skins && native.lods==current.bundle.lods,"E_INTEGRITY: source and bake disagree for {id}");
+    for (id, spec) in &p.manifest {
+        let native = ronin_forge_bridge::prepare_input(&root.join(&spec.source), &spec.profile)?;
+        let current = &p.assets[id];
+        ensure!(
+            native.revision == current.revision.0
+                && native.nodes == current.bundle.nodes
+                && native.meshes == current.bundle.meshes
+                && native.clips == current.bundle.clips
+                && native.colliders == current.bundle.colliders
+                && native.skins == current.bundle.skins
+                && native.lods == current.bundle.lods,
+            "E_INTEGRITY: source and bake disagree for {id}"
+        );
     }
     let mut scenes = BTreeMap::new();
     for entry in fs::read_dir(root.join("scenes"))? {

@@ -987,6 +987,7 @@ dependencies = [
  "glam 0.30.10",
  "ronin-assets",
  "ronin-core",
+ "ronin-forge-bridge",
  "ronin-project",
  "ronin-scene",
  "ronin-sim",

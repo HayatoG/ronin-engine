@@ -12,3 +12,4 @@ cargo test --locked -p ronin-sim --no-default-features
 cargo xtask verify-forge
 cargo xtask verify-swap
 cargo xtask test-headless
+cargo xtask verify-schemas

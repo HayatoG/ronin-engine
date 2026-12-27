@@ -1,0 +1,13 @@
+{
+  "components": {
+    "Interaction": {
+      "range_m": 1.5
+    },
+    "Renderable": {
+      "asset": "chest_oak"
+    }
+  },
+  "extends": "chest",
+  "prefab_id": "chest_oak",
+  "schema_version": 1
+}

@@ -1,0 +1,15 @@
+{
+  "components": {
+    "Collider": {
+      "source": "asset"
+    },
+    "Renderable": {
+      "asset": "wall"
+    },
+    "Tag": {
+      "value": "wall"
+    }
+  },
+  "prefab_id": "wall",
+  "schema_version": 1
+}

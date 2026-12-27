@@ -1,0 +1,188 @@
+{
+  "entities": [
+    {
+      "components": {
+        "Animator": {
+          "autoplay": false,
+          "clip": "turn"
+        },
+        "Collider": {
+          "source": "capsule"
+        },
+        "Renderable": {
+          "asset": "hero"
+        },
+        "RigidBody": {
+          "kind": "kinematic"
+        },
+        "Tag": {
+          "value": "player"
+        },
+        "Transform": {
+          "translation": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "id": "player"
+    },
+    {
+      "components": {
+        "Camera": {
+          "follow": "player",
+          "fov_deg": 60
+        },
+        "Transform": {
+          "translation": [
+            0,
+            2.5,
+            5
+          ]
+        }
+      },
+      "id": "player_camera"
+    },
+    {
+      "components": {
+        "Light": {
+          "color": [
+            1,
+            0.95,
+            0.86
+          ],
+          "intensity": 1.25
+        },
+        "Transform": {
+          "rotation_xyzw": [
+            -0.38268343,
+            0,
+            0,
+            0.92387953
+          ]
+        }
+      },
+      "id": "sun"
+    },
+    {
+      "components": {
+        "Collider": {
+          "source": "asset"
+        },
+        "Renderable": {
+          "asset": "floor"
+        },
+        "Transform": {
+          "translation": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "id": "ground"
+    },
+    {
+      "components": {
+        "Transform": {
+          "translation": [
+            -3.32,
+            0,
+            0
+          ]
+        }
+      },
+      "id": "wall_left",
+      "prefab": "wall"
+    },
+    {
+      "components": {
+        "Tag": {
+          "value": "east_wall"
+        },
+        "Transform": {
+          "translation": [
+            3.32,
+            0,
+            0
+          ]
+        }
+      },
+      "id": "wall_right",
+      "prefab": "wall"
+    },
+    {
+      "components": {
+        "Animator": {
+          "autoplay": false,
+          "clip": "open"
+        },
+        "Collider": {
+          "source": "asset"
+        },
+        "Interaction": {
+          "action": "open",
+          "range_m": 1.5
+        },
+        "Renderable": {
+          "asset": "gate_frame"
+        },
+        "RigidBody": {
+          "kind": "kinematic"
+        },
+        "Tag": {
+          "value": "gate"
+        },
+        "Transform": {
+          "translation": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "id": "gate_frame"
+    },
+    {
+      "components": {
+        "Transform": {
+          "translation": [
+            0,
+            0,
+            -6
+          ]
+        }
+      },
+      "id": "reward_chest",
+      "prefab": "chest_oak"
+    },
+    {
+      "components": {
+        "Collider": {
+          "source": "asset"
+        },
+        "Interaction": {
+          "action": "offer",
+          "range_m": 1.5
+        },
+        "Renderable": {
+          "asset": "altar"
+        },
+        "Tag": {
+          "value": "altar"
+        },
+        "Transform": {
+          "translation": [
+            3,
+            0,
+            -6
+          ]
+        }
+      },
+      "id": "altar"
+    }
+  ],
+  "scene_id": "locked_gate",
+  "schema_version": 1
+}

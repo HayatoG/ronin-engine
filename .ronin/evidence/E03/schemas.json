@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "schemas": {
+    "assets.v1.json": "8177d67d28acab9aed2fe36827ea98d72c1649a82126be119a75f0a3192ffe5c",
+    "input.v1.json": "665c7e5690f4f048cd83e5b5708730bfeacb2d48879378e34e861b58035fcd48",
+    "prefab.v1.json": "2884fc8522c7db619ed0b053a8ac0e324046bece45a807a9425e3e418ebdbc4c",
+    "project.v1.json": "e12dd33a37cdbb81e8e9e6b098076635149f6b662141ff875a126b11177a5fc2",
+    "scene.v1.json": "840483654128cb072098c40e8179892e0c98aa6cb5b220b9404914e72fffb788"
+  }
+}

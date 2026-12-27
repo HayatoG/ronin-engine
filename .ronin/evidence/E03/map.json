@@ -1,0 +1,923 @@
+{
+  "artifacts": [],
+  "changed": [],
+  "code": "OK",
+  "diagnostics": [],
+  "metrics": {},
+  "ok": true,
+  "result": {
+    "count": 10,
+    "entities": {
+      "altar": {
+        "asset": "altar",
+        "bounds": {
+          "max": [
+            3.8350000381469727,
+            1.8949999809265137,
+            -5.375
+          ],
+          "min": [
+            2.1649999618530273,
+            0.0,
+            -6.625
+          ]
+        },
+        "collider_count": 11,
+        "components": {
+          "Collider": {
+            "source": "asset"
+          },
+          "Interaction": {
+            "action": "offer",
+            "range_m": 1.5,
+            "target": null
+          },
+          "Renderable": {
+            "asset": "altar"
+          },
+          "Tag": {
+            "value": "altar"
+          }
+        },
+        "id": "altar",
+        "origins": {
+          "Collider": {
+            "source": "instance:altar"
+          },
+          "Interaction": {
+            "action": "instance:altar",
+            "range_m": "instance:altar",
+            "target": "default"
+          },
+          "Renderable": {
+            "asset": "instance:altar"
+          },
+          "Tag": {
+            "value": "instance:altar"
+          },
+          "Transform": {
+            "rotation_xyzw": "default",
+            "scale": "default",
+            "translation": "instance:altar"
+          }
+        },
+        "parent": null,
+        "position": [
+          3.0,
+          0.0,
+          -6.0
+        ],
+        "revision": "rev_2a0495143c91bc71c295d79bd22b5a5e40f1562a807ee12f5d02a677ea526c3a",
+        "transform": {
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "translation": [
+            3.0,
+            0.0,
+            -6.0
+          ]
+        },
+        "world": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          3.0,
+          0.0,
+          -6.0,
+          1.0
+        ]
+      },
+      "gate_frame": {
+        "asset": "gate_frame",
+        "bounds": {
+          "max": [
+            0.7899999618530273,
+            2.572000026702881,
+            0.3499999940395355
+          ],
+          "min": [
+            -0.7899999618530273,
+            0.0,
+            -0.052000001072883606
+          ]
+        },
+        "collider_count": 25,
+        "components": {
+          "Animator": {
+            "autoplay": false,
+            "clip": "open"
+          },
+          "Collider": {
+            "source": "asset"
+          },
+          "Interaction": {
+            "action": "open",
+            "range_m": 1.5,
+            "target": null
+          },
+          "Renderable": {
+            "asset": "gate_frame"
+          },
+          "RigidBody": {
+            "kind": "kinematic",
+            "mass_kg": 1.0
+          },
+          "Tag": {
+            "value": "gate"
+          }
+        },
+        "id": "gate_frame",
+        "origins": {
+          "Animator": {
+            "autoplay": "instance:gate_frame",
+            "clip": "instance:gate_frame"
+          },
+          "Collider": {
+            "source": "instance:gate_frame"
+          },
+          "Interaction": {
+            "action": "instance:gate_frame",
+            "range_m": "instance:gate_frame",
+            "target": "default"
+          },
+          "Renderable": {
+            "asset": "instance:gate_frame"
+          },
+          "RigidBody": {
+            "kind": "instance:gate_frame",
+            "mass_kg": "default"
+          },
+          "Tag": {
+            "value": "instance:gate_frame"
+          },
+          "Transform": {
+            "rotation_xyzw": "default",
+            "scale": "default",
+            "translation": "instance:gate_frame"
+          }
+        },
+        "parent": null,
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "revision": "rev_875d06722f7b5143f0d3200625af97b5fc26055e92f170d0b4e9e4e8049dd32c",
+        "transform": {
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "world": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "ground": {
+        "asset": "floor",
+        "bounds": {
+          "max": [
+            6.0,
+            0.0,
+            8.0
+          ],
+          "min": [
+            -6.0,
+            -0.2939999997615814,
+            -10.0
+          ]
+        },
+        "collider_count": 163,
+        "components": {
+          "Collider": {
+            "source": "asset"
+          },
+          "Renderable": {
+            "asset": "floor"
+          }
+        },
+        "id": "ground",
+        "origins": {
+          "Collider": {
+            "source": "instance:ground"
+          },
+          "Renderable": {
+            "asset": "instance:ground"
+          },
+          "Transform": {
+            "rotation_xyzw": "default",
+            "scale": "default",
+            "translation": "instance:ground"
+          }
+        },
+        "parent": null,
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "revision": "rev_d98983f516eb9b3a1424847426c09273892a99fadd3b66debdcf429ca8854514",
+        "transform": {
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "world": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "key": {
+        "asset": "key",
+        "bounds": {
+          "max": [
+            0.18208001554012299,
+            1.292080044746399,
+            2.049999952316284
+          ],
+          "min": [
+            -0.1820799857378006,
+            0.5550000071525574,
+            1.9500000476837158
+          ]
+        },
+        "collider_count": 12,
+        "components": {
+          "Interaction": {
+            "action": "pickup",
+            "range_m": 1.5,
+            "target": null
+          },
+          "Renderable": {
+            "asset": "key"
+          },
+          "Tag": {
+            "value": "key"
+          }
+        },
+        "id": "key",
+        "origins": {
+          "Interaction": {
+            "action": "instance:key",
+            "range_m": "instance:key",
+            "target": "default"
+          },
+          "Renderable": {
+            "asset": "instance:key"
+          },
+          "Tag": {
+            "value": "instance:key"
+          },
+          "Transform": {
+            "rotation_xyzw": "default",
+            "scale": "default",
+            "translation": "instance:key"
+          }
+        },
+        "parent": null,
+        "position": [
+          0.0,
+          0.0,
+          2.0
+        ],
+        "revision": "rev_6dc3c8c3440682b73fb44414da28216eece5e19e9e3a243199daf119f1cacf29",
+        "transform": {
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            2.0
+          ]
+        },
+        "world": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          1.0
+        ]
+      },
+      "player": {
+        "asset": "hero",
+        "bounds": {
+          "max": [
+            0.9000000357627869,
+            1.8200000524520874,
+            4.019999980926514
+          ],
+          "min": [
+            -0.2199999988079071,
+            0.0,
+            3.9000000953674316
+          ]
+        },
+        "collider_count": 3,
+        "components": {
+          "Animator": {
+            "autoplay": false,
+            "clip": "turn"
+          },
+          "Collider": {
+            "source": "capsule"
+          },
+          "Renderable": {
+            "asset": "hero"
+          },
+          "RigidBody": {
+            "kind": "kinematic",
+            "mass_kg": 1.0
+          },
+          "Tag": {
+            "value": "player"
+          }
+        },
+        "id": "player",
+        "origins": {
+          "Animator": {
+            "autoplay": "instance:player",
+            "clip": "instance:player"
+          },
+          "Collider": {
+            "source": "instance:player"
+          },
+          "Renderable": {
+            "asset": "instance:player"
+          },
+          "RigidBody": {
+            "kind": "instance:player",
+            "mass_kg": "default"
+          },
+          "Tag": {
+            "value": "instance:player"
+          },
+          "Transform": {
+            "rotation_xyzw": "default",
+            "scale": "default",
+            "translation": "instance:player"
+          }
+        },
+        "parent": null,
+        "position": [
+          0.0,
+          0.0,
+          4.0
+        ],
+        "revision": "c043dcf468a2a538cf8a21be5cec050869c9240068677c46be5b504a41fb7b47",
+        "transform": {
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            4.0
+          ]
+        },
+        "world": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          4.0,
+          1.0
+        ]
+      },
+      "player_camera": {
+        "asset": null,
+        "bounds": null,
+        "components": {
+          "Camera": {
+            "far_m": 1000.0,
+            "follow": "player",
+            "fov_deg": 60.0,
+            "near_m": 0.1
+          }
+        },
+        "id": "player_camera",
+        "origins": {
+          "Camera": {
+            "far_m": "default",
+            "follow": "instance:player_camera",
+            "fov_deg": "instance:player_camera",
+            "near_m": "default"
+          },
+          "Transform": {
+            "rotation_xyzw": "default",
+            "scale": "default",
+            "translation": "instance:player_camera"
+          }
+        },
+        "parent": null,
+        "position": [
+          0.0,
+          2.5,
+          8.0
+        ],
+        "revision": null,
+        "transform": {
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "translation": [
+            0.0,
+            2.5,
+            8.0
+          ]
+        },
+        "world": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          2.5,
+          8.0,
+          1.0
+        ]
+      },
+      "reward_chest": {
+        "asset": "chest_oak",
+        "bounds": {
+          "max": [
+            0.6200000047683716,
+            0.6599999666213989,
+            -5.5945000648498535
+          ],
+          "min": [
+            -0.6200000047683716,
+            0.0,
+            -6.372499942779541
+          ]
+        },
+        "collider_count": 29,
+        "components": {
+          "Animator": {
+            "autoplay": false,
+            "clip": "open"
+          },
+          "Collider": {
+            "source": "asset"
+          },
+          "Interaction": {
+            "action": "open",
+            "range_m": 1.5,
+            "target": null
+          },
+          "Renderable": {
+            "asset": "chest_oak"
+          },
+          "Tag": {
+            "value": "chest"
+          }
+        },
+        "id": "reward_chest",
+        "origins": {
+          "Animator": {
+            "autoplay": "prefab:chest",
+            "clip": "prefab:chest"
+          },
+          "Collider": {
+            "source": "prefab:chest"
+          },
+          "Interaction": {
+            "action": "prefab:chest",
+            "range_m": "variant:chest_oak",
+            "target": "default"
+          },
+          "Renderable": {
+            "asset": "variant:chest_oak"
+          },
+          "Tag": {
+            "value": "prefab:chest"
+          },
+          "Transform": {
+            "rotation_xyzw": "default",
+            "scale": "default",
+            "translation": "instance:reward_chest"
+          }
+        },
+        "parent": null,
+        "position": [
+          0.0,
+          0.0,
+          -6.0
+        ],
+        "revision": "rev_487fc48af0547021fd95d84e4ea5b88a72ca22d82f5396ad5087bc7b5fc6d45c",
+        "transform": {
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            -6.0
+          ]
+        },
+        "world": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -6.0,
+          1.0
+        ]
+      },
+      "sun": {
+        "asset": null,
+        "bounds": null,
+        "components": {
+          "Light": {
+            "color": [
+              1.0,
+              0.95,
+              0.86
+            ],
+            "intensity": 1.25
+          }
+        },
+        "id": "sun",
+        "origins": {
+          "Light": {
+            "color": "instance:sun",
+            "intensity": "instance:sun"
+          },
+          "Transform": {
+            "rotation_xyzw": "instance:sun",
+            "scale": "default",
+            "translation": "default"
+          }
+        },
+        "parent": null,
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "revision": null,
+        "transform": {
+          "rotation_xyzw": [
+            -0.3826834261417389,
+            0.0,
+            0.0,
+            0.9238795042037964
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "world": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.7071067094802856,
+          -0.7071069478988647,
+          0.0,
+          0.0,
+          0.7071069478988647,
+          0.7071067094802856,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "wall_left": {
+        "asset": "wall",
+        "bounds": {
+          "max": [
+            -0.6099998950958252,
+            2.765000104904175,
+            0.4449999928474426
+          ],
+          "min": [
+            -6.029999732971191,
+            0.0,
+            -0.38999998569488525
+          ]
+        },
+        "collider_count": 46,
+        "components": {
+          "Collider": {
+            "source": "asset"
+          },
+          "Renderable": {
+            "asset": "wall"
+          },
+          "Tag": {
+            "value": "wall"
+          }
+        },
+        "id": "wall_left",
+        "origins": {
+          "Collider": {
+            "source": "prefab:wall"
+          },
+          "Renderable": {
+            "asset": "prefab:wall"
+          },
+          "Tag": {
+            "value": "prefab:wall"
+          },
+          "Transform": {
+            "rotation_xyzw": "default",
+            "scale": "default",
+            "translation": "instance:wall_left"
+          }
+        },
+        "parent": null,
+        "position": [
+          -3.319999933242798,
+          0.0,
+          0.0
+        ],
+        "revision": "rev_783c6271784a7d67fca0f528be71c658bb896d9c143b2a8c333607d0bf782eac",
+        "transform": {
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "translation": [
+            -3.319999933242798,
+            0.0,
+            0.0
+          ]
+        },
+        "world": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          -3.319999933242798,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "wall_right": {
+        "asset": "wall",
+        "bounds": {
+          "max": [
+            6.029999732971191,
+            2.765000104904175,
+            0.4449999928474426
+          ],
+          "min": [
+            0.6099998950958252,
+            0.0,
+            -0.38999998569488525
+          ]
+        },
+        "collider_count": 46,
+        "components": {
+          "Collider": {
+            "source": "asset"
+          },
+          "Renderable": {
+            "asset": "wall"
+          },
+          "Tag": {
+            "value": "east_wall"
+          }
+        },
+        "id": "wall_right",
+        "origins": {
+          "Collider": {
+            "source": "prefab:wall"
+          },
+          "Renderable": {
+            "asset": "prefab:wall"
+          },
+          "Tag": {
+            "value": "instance:wall_right"
+          },
+          "Transform": {
+            "rotation_xyzw": "default",
+            "scale": "default",
+            "translation": "instance:wall_right"
+          }
+        },
+        "parent": null,
+        "position": [
+          3.319999933242798,
+          0.0,
+          0.0
+        ],
+        "revision": "rev_783c6271784a7d67fca0f528be71c658bb896d9c143b2a8c333607d0bf782eac",
+        "transform": {
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "translation": [
+            3.319999933242798,
+            0.0,
+            0.0
+          ]
+        },
+        "world": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          3.319999933242798,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    "migrated": [],
+    "project_id": "courtyard",
+    "revision": "7fdbd438b941a176731a0ac1b3f6ac95b5f04d605df8f020ff0f5cba3f4911c5",
+    "scene": "courtyard",
+    "units": "m"
+  },
+  "revision": "7fdbd438b941a176731a0ac1b3f6ac95b5f04d605df8f020ff0f5cba3f4911c5",
+  "schema_version": 1,
+  "unverified": []
+}

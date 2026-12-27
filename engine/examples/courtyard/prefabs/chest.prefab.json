@@ -1,0 +1,20 @@
+{
+  "components": {
+    "Animator": {
+      "autoplay": false,
+      "clip": "open"
+    },
+    "Collider": {
+      "source": "asset"
+    },
+    "Interaction": {
+      "action": "open",
+      "range_m": 1.25
+    },
+    "Tag": {
+      "value": "chest"
+    }
+  },
+  "prefab_id": "chest",
+  "schema_version": 1
+}

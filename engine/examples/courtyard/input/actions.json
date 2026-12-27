@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "actions": {
+    "move_x": { "negative": "KeyA", "positive": "KeyD", "gamepad": "LeftStickX" },
+    "move_y": { "negative": "KeyS", "positive": "KeyW", "gamepad": "LeftStickY" },
+    "look_x": { "mouse": "DeltaX", "gamepad": "RightStickX" },
+    "look_y": { "mouse": "DeltaY", "gamepad": "RightStickY" },
+    "interact": { "keyboard": "KeyE", "gamepad": "South" }
+  }
+}

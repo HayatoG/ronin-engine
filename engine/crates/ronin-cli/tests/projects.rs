@@ -76,18 +76,27 @@ fn clean_templates_and_stable_scene_ids() {
                 );
                 assert_eq!(e.get("key").is_none(), name == "locked_gate");
             }
-            let prefab=root.join("prefabs/wall.prefab.json");
-            let inherited=fs::read(&prefab).unwrap();
-            let mut wall:Value=serde_json::from_slice(&inherited).unwrap();
-            wall["components"]["Tag"]["value"]=json!("inherited");
-            fs::write(&prefab,serde_json::to_vec(&wall).unwrap()).unwrap();
-            let updated=run(&root,&["inspect"],true);
-            let items=&updated["result"]["entities"];
-            assert_eq!(items["wall_left"]["components"]["Tag"]["value"],"inherited");
-            assert_eq!(items["wall_right"]["components"]["Tag"]["value"],"east_wall");
-            assert_eq!(items["wall_left"]["revision"],items["wall_right"]["revision"]);
-            assert_ne!(map["revision"],updated["revision"]);
-            fs::write(prefab,inherited).unwrap();
+            let prefab = root.join("prefabs/wall.prefab.json");
+            let inherited = fs::read(&prefab).unwrap();
+            let mut wall: Value = serde_json::from_slice(&inherited).unwrap();
+            wall["components"]["Tag"]["value"] = json!("inherited");
+            fs::write(&prefab, serde_json::to_vec(&wall).unwrap()).unwrap();
+            let updated = run(&root, &["inspect"], true);
+            let items = &updated["result"]["entities"];
+            assert_eq!(
+                items["wall_left"]["components"]["Tag"]["value"],
+                "inherited"
+            );
+            assert_eq!(
+                items["wall_right"]["components"]["Tag"]["value"],
+                "east_wall"
+            );
+            assert_eq!(
+                items["wall_left"]["revision"],
+                items["wall_right"]["revision"]
+            );
+            assert_ne!(map["revision"], updated["revision"]);
+            fs::write(prefab, inherited).unwrap();
             let file = root.join("scenes/courtyard.scene.json");
             let original = fs::read(&file).unwrap();
             let mut v: Value = serde_json::from_slice(&original).unwrap();
