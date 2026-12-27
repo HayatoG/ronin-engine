@@ -19,3 +19,6 @@ ronin-fixtures = {path="../crates/ronin-fixtures"}
 schemars.workspace = true
 ronin-document = { path = "../crates/ronin-document" }
 ronin-forge={path="../crates/ronin-forge"}
+ronin-asset = { path = "../crates/ronin-asset" }
+ronin-gltf = { path = "../crates/ronin-gltf" }
+image.workspace = true
