@@ -307,22 +307,41 @@ impl Host {
 }
 
 #[cfg(test)]
-mod tests{
- use super::*;
- #[test]
- fn quota_cancel_and_read_only() ->Result<()>{
-   let root=tempfile::tempdir()?;
-   let hub=Hub::new(root.path(),true,|_,_,_|unreachable!())?;
-   assert!(!hub.tools().iter().any(|v|v["name"]=="ronin_apply"));
-   let request=|name:&str,v:Value,flag|hub.call(name,v,Arc::new(AtomicBool::new(flag))).1;
-   assert_eq!(request("ronin_query",json!({}),true)["code"],"E_CANCELLED");
-   assert_eq!(request("ronin_forge",json!({"action":"apply"}),false)["code"],"E_CAPABILITY");
-   assert_eq!(request("ronin_project",json!({"action":"create"}),false)["code"],"E_CAPABILITY");
-   assert_eq!(request("ronin_capabilities",json!({"request_id":"../escape"}),false)["code"],"E_CONTRACT");
-   assert_eq!(request("ronin_capabilities",json!({"k":"A".repeat(4<<20)}),false)["code"],"E_LIMIT");
-   let caps=request("ronin_capabilities",json!({}),false);
-   assert_eq!(caps["result"]["read_only"],true);
-   Ok(())
- }
+mod tests {
+    use super::*;
+    #[test]
+    fn quota_cancel_and_read_only() -> Result<()> {
+        let root = tempfile::tempdir()?;
+        let hub = Hub::new(root.path(), true, |_, _, _| unreachable!())?;
+        assert!(!hub.tools().iter().any(|v| v["name"] == "ronin_apply"));
+        let request =
+            |name: &str, v: Value, flag| hub.call(name, v, Arc::new(AtomicBool::new(flag))).1;
+        assert_eq!(
+            request("ronin_query", json!({}), true)["code"],
+            "E_CANCELLED"
+        );
+        assert_eq!(
+            request("ronin_forge", json!({"action":"apply"}), false)["code"],
+            "E_CAPABILITY"
+        );
+        assert_eq!(
+            request("ronin_project", json!({"action":"create"}), false)["code"],
+            "E_CAPABILITY"
+        );
+        assert_eq!(
+            request(
+                "ronin_capabilities",
+                json!({"request_id":"../escape"}),
+                false
+            )["code"],
+            "E_CONTRACT"
+        );
+        assert_eq!(
+            request("ronin_capabilities", json!({"k":"A".repeat(4<<20)}), false)["code"],
+            "E_LIMIT"
+        );
+        let caps = request("ronin_capabilities", json!({}), false);
+        assert_eq!(caps["result"]["read_only"], true);
+        Ok(())
+    }
 }
-

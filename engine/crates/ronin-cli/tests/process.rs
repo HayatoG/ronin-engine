@@ -82,3 +82,34 @@ fn input_reaches_tick_across_processes() {
         "E_INPUT"
     );
 }
+
+#[test]
+fn documented_discovery_and_local_config() {
+    let schema = invoke(&["schema", "ronin_query"], 0);
+    assert_eq!(schema["result"]["inputSchema"]["type"], "object");
+    let root = tempfile::tempdir().unwrap();
+    let path = root.path().to_str().unwrap();
+    let config = invoke(
+        &[
+            "codex-config",
+            "--root",
+            path,
+            "--executable",
+            env!("CARGO_BIN_EXE_ronin"),
+        ],
+        0,
+    );
+    let example = config["result"]["toml"].as_str().unwrap();
+    assert!(example.contains("--stdio") && example.contains("cwd = ") && example.contains("ronin"));
+    assert_eq!(root.path().read_dir().unwrap().count(), 0);
+    let completion = Command::new(env!("CARGO_BIN_EXE_ronin"))
+        .args(["completions", "zsh"])
+        .output()
+        .unwrap();
+    assert!(
+        completion.status.success()
+            && String::from_utf8(completion.stdout)
+                .unwrap()
+                .contains("rpc")
+    );
+}

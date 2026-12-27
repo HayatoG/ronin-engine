@@ -76,7 +76,10 @@ pub fn create(root: &Path, template: &str) -> Result<()> {
             config
         };
         fs::write(dir.join("ronin.toml"), config)?;
-        fs::write(dir.join("AGENTS.md"), include_str!("../templates/AGENTS.md"))?;
+        fs::write(
+            dir.join("AGENTS.md"),
+            include_str!("../templates/AGENTS.md"),
+        )?;
         fs::write(dir.join(".gitignore"), "/.ronin/\n/dist/\n/target/\n")?;
         let (rules, actions) = if template == "empty" {
             (
