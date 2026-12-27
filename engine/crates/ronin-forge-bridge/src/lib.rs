@@ -1,6 +1,7 @@
 //! Compare the four M12 authoring fixtures to the shipped GLB/manifest pairs.
 //! Runtime decoding belongs to ronin-asset-io. Only the authoring path bakes.
 pub mod avatar;
+pub mod editor;
 pub mod source;
 use anyhow::{Context, Result, ensure};
 use glam::{Mat4, Vec3};
