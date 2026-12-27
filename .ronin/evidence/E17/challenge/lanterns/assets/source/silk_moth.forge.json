@@ -1,0 +1,1133 @@
+{
+  "schema_version": 1,
+  "parameters": {},
+  "seed": 48291,
+  "materials": {
+    "aura": [
+      1.0,
+      0.35,
+      0.015,
+      0.055
+    ],
+    "bronze": [
+      0.42,
+      0.15,
+      0.052,
+      1.0
+    ],
+    "gold": [
+      0.85,
+      0.4,
+      0.052,
+      1.0
+    ],
+    "heart": [
+      1.0,
+      0.61,
+      0.083,
+      1.0
+    ],
+    "honey": [
+      1.0,
+      0.28,
+      0.018,
+      0.11
+    ],
+    "knot": [
+      0.73,
+      0.024,
+      0.038,
+      1.0
+    ],
+    "lemon": [
+      1.0,
+      0.87,
+      0.36,
+      1.0
+    ],
+    "silk": [
+      1.0,
+      0.2,
+      0.013,
+      1.0
+    ],
+    "soot": [
+      0.012,
+      0.013,
+      0.033,
+      1.0
+    ],
+    "vermilion": [
+      0.62,
+      0.06,
+      0.018,
+      1.0
+    ]
+  },
+  "nodes": {
+    "base": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.33,
+        0.055,
+        0.33
+      ],
+      "pivot": [
+        0.0,
+        0.79,
+        0.0
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "soot",
+      "segments": 12,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "breath": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.97,
+        1.08,
+        0.97
+      ],
+      "pivot": [
+        0.0,
+        1.15,
+        0.0
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "aura",
+      "segments": 12,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "brim": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.51,
+        0.065,
+        0.51
+      ],
+      "pivot": [
+        0.0,
+        1.46,
+        0.0
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "bronze",
+      "segments": 12,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "echo": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        2.25,
+        0.008,
+        2.25
+      ],
+      "pivot": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "aura",
+      "segments": 28,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "flare": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.124,
+        0.124,
+        0.018
+      ],
+      "pivot": [
+        0.0,
+        1.15,
+        0.324
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.38268343,
+        0.9238795
+      ],
+      "material": "lemon",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": {
+        "kind": "radial",
+        "count": 6,
+        "center": [
+          0.0,
+          1.15,
+          0.0
+        ],
+        "step_rad": 1.0471976
+      }
+    },
+    "folds": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.6,
+        0.75,
+        0.6
+      ],
+      "pivot": [
+        0.0,
+        1.15,
+        0.0
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "silk",
+      "segments": 12,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "grip": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.108,
+        0.108,
+        0.108
+      ],
+      "pivot": [
+        0.0,
+        0.69,
+        0.0
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "knot",
+      "segments": 12,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "handle_0": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.054,
+        0.025,
+        0.025
+      ],
+      "pivot": [
+        0.14617787,
+        1.5731523,
+        0.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.76040596,
+        0.64944804
+      ],
+      "material": "bronze",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "handle_1": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.054,
+        0.025,
+        0.025
+      ],
+      "pivot": [
+        0.13186896,
+        1.6171906,
+        0.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.85264015,
+        0.52249855
+      ],
+      "material": "bronze",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "handle_2": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.054,
+        0.025,
+        0.025
+      ],
+      "pivot": [
+        0.1046518,
+        1.6546518,
+        0.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.9238795,
+        0.38268343
+      ],
+      "material": "bronze",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "handle_3": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.054,
+        0.025,
+        0.025
+      ],
+      "pivot": [
+        0.067190595,
+        1.6818689,
+        0.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.9723699,
+        0.23344536
+      ],
+      "material": "bronze",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "handle_4": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.054,
+        0.025,
+        0.025
+      ],
+      "pivot": [
+        0.023152301,
+        1.6961778,
+        0.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.9969173,
+        0.0784591
+      ],
+      "material": "bronze",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "handle_5": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.054,
+        0.025,
+        0.025
+      ],
+      "pivot": [
+        -0.023152301,
+        1.6961778,
+        0.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.9969173,
+        -0.0784591
+      ],
+      "material": "bronze",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "handle_6": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.054,
+        0.025,
+        0.025
+      ],
+      "pivot": [
+        -0.067190595,
+        1.6818689,
+        0.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.9723699,
+        -0.23344536
+      ],
+      "material": "bronze",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "handle_7": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.054,
+        0.025,
+        0.025
+      ],
+      "pivot": [
+        -0.1046518,
+        1.6546518,
+        0.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.9238795,
+        -0.38268343
+      ],
+      "material": "bronze",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "handle_8": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.054,
+        0.025,
+        0.025
+      ],
+      "pivot": [
+        -0.13186896,
+        1.6171906,
+        0.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.85264015,
+        -0.52249855
+      ],
+      "material": "bronze",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "handle_9": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.054,
+        0.025,
+        0.025
+      ],
+      "pivot": [
+        -0.14617787,
+        1.5731523,
+        0.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.76040596,
+        -0.64944804
+      ],
+      "material": "bronze",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "lower_ribs": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.013,
+        0.12,
+        0.026
+      ],
+      "pivot": [
+        0.269,
+        0.887,
+        0.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        -0.3334871,
+        0.9427547
+      ],
+      "material": "gold",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": {
+        "kind": "radial",
+        "count": 6,
+        "center": [
+          0.0,
+          0.887,
+          0.0
+        ],
+        "step_rad": 1.0471976
+      }
+    },
+    "neck": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.335,
+        0.085,
+        0.335
+      ],
+      "pivot": [
+        0.0,
+        1.515,
+        0.0
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "soot",
+      "segments": 12,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "paper": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.62,
+        0.46,
+        0.62
+      ],
+      "pivot": [
+        0.0,
+        1.15,
+        0.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.13052619,
+        0.0,
+        0.9914449
+      ],
+      "material": "heart",
+      "segments": 12,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "ribs": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.023,
+        0.47,
+        0.026
+      ],
+      "pivot": [
+        0.303,
+        1.15,
+        0.0
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "bronze",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": {
+        "kind": "radial",
+        "count": 6,
+        "center": [
+          0.0,
+          1.15,
+          0.0
+        ],
+        "step_rad": 1.0471976
+      }
+    },
+    "rim": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.48,
+        0.065,
+        0.48
+      ],
+      "pivot": [
+        0.0,
+        0.84,
+        0.0
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "gold",
+      "segments": 12,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "seal": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.21,
+        0.21,
+        0.019
+      ],
+      "pivot": [
+        0.0,
+        1.15,
+        0.307
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.38268343,
+        0.9238795
+      ],
+      "material": "vermilion",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": {
+        "kind": "radial",
+        "count": 6,
+        "center": [
+          0.0,
+          1.15,
+          0.0
+        ],
+        "step_rad": 1.0471976
+      }
+    },
+    "spark_0": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "pivot": [
+        0.46,
+        0.59,
+        0.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.38268343,
+        0.9238795
+      ],
+      "material": "lemon",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "spark_1": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.045,
+        0.045,
+        0.045
+      ],
+      "pivot": [
+        -0.32972848,
+        0.78,
+        0.26147914
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.38268343,
+        0.9238795
+      ],
+      "material": "heart",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "spark_2": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "pivot": [
+        0.012699455,
+        0.97,
+        -0.37485707
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.38268343,
+        0.9238795
+      ],
+      "material": "lemon",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "spark_3": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.045,
+        0.045,
+        0.045
+      ],
+      "pivot": [
+        0.3115225,
+        1.16,
+        0.27591673
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.38268343,
+        0.9238795
+      ],
+      "material": "heart",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "spark_4": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "pivot": [
+        -0.4592988,
+        1.35,
+        -0.02069774
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.38268343,
+        0.9238795
+      ],
+      "material": "lemon",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "spark_5": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.045,
+        0.045,
+        0.045
+      ],
+      "pivot": [
+        0.34692922,
+        1.54,
+        -0.2462444
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.38268343,
+        0.9238795
+      ],
+      "material": "heart",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "spark_6": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "pivot": [
+        -0.038059648,
+        1.73,
+        0.37371424
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.38268343,
+        0.9238795
+      ],
+      "material": "lemon",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "stem": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.12,
+        0.075,
+        0.12
+      ],
+      "pivot": [
+        0.0,
+        0.746,
+        0.0
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "gold",
+      "segments": 12,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tail": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.088,
+        0.226,
+        0.088
+      ],
+      "pivot": [
+        0.0,
+        0.54,
+        0.0
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "knot",
+      "segments": 12,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "tip": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.092,
+        0.037,
+        0.092
+      ],
+      "pivot": [
+        0.0,
+        0.446,
+        0.0
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "gold",
+      "segments": 12,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "upper_ribs": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.013,
+        0.12,
+        0.026
+      ],
+      "pivot": [
+        0.269,
+        1.416,
+        0.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.3334871,
+        0.9427547
+      ],
+      "material": "gold",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": {
+        "kind": "radial",
+        "count": 6,
+        "center": [
+          0.0,
+          1.416,
+          0.0
+        ],
+        "step_rad": 1.0471976
+      }
+    },
+    "warmth": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        1.56,
+        0.009,
+        1.56
+      ],
+      "pivot": [
+        0.0,
+        0.046,
+        0.0
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "honey",
+      "segments": 28,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "wire": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.634,
+        0.021,
+        0.634
+      ],
+      "pivot": [
+        0.0,
+        0.94,
+        0.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.13052619,
+        0.0,
+        0.9914449
+      ],
+      "material": "vermilion",
+      "segments": 12,
+      "profile": null,
+      "mirror": null,
+      "array": {
+        "kind": "linear",
+        "count": 2,
+        "step": [
+          0.0,
+          0.42,
+          0.0
+        ]
+      }
+    }
+  },
+  "surfaces": {
+    "aura": {
+      "emissive": [
+        0.09,
+        0.012,
+        0.0
+      ],
+      "alpha_mode": "auto",
+      "alpha_cutoff": 0.5,
+      "double_sided": false,
+      "normal_scale": 1.0,
+      "occlusion_strength": 1.0,
+      "base_color_texture": null,
+      "metallic_roughness_texture": null,
+      "normal_texture": null,
+      "occlusion_texture": null,
+      "emissive_texture": null
+    },
+    "gold": {
+      "emissive": [
+        0.12,
+        0.036,
+        0.001
+      ],
+      "alpha_mode": "auto",
+      "alpha_cutoff": 0.5,
+      "double_sided": false,
+      "normal_scale": 1.0,
+      "occlusion_strength": 1.0,
+      "base_color_texture": null,
+      "metallic_roughness_texture": null,
+      "normal_texture": null,
+      "occlusion_texture": null,
+      "emissive_texture": null
+    },
+    "heart": {
+      "emissive": [
+        1.0,
+        0.45,
+        0.05
+      ],
+      "alpha_mode": "auto",
+      "alpha_cutoff": 0.5,
+      "double_sided": false,
+      "normal_scale": 1.0,
+      "occlusion_strength": 1.0,
+      "base_color_texture": null,
+      "metallic_roughness_texture": null,
+      "normal_texture": null,
+      "occlusion_texture": null,
+      "emissive_texture": null
+    },
+    "honey": {
+      "emissive": [
+        0.38,
+        0.08,
+        0.001
+      ],
+      "alpha_mode": "auto",
+      "alpha_cutoff": 0.5,
+      "double_sided": false,
+      "normal_scale": 1.0,
+      "occlusion_strength": 1.0,
+      "base_color_texture": null,
+      "metallic_roughness_texture": null,
+      "normal_texture": null,
+      "occlusion_texture": null,
+      "emissive_texture": null
+    },
+    "lemon": {
+      "emissive": [
+        1.0,
+        0.8,
+        0.37
+      ],
+      "alpha_mode": "auto",
+      "alpha_cutoff": 0.5,
+      "double_sided": false,
+      "normal_scale": 1.0,
+      "occlusion_strength": 1.0,
+      "base_color_texture": null,
+      "metallic_roughness_texture": null,
+      "normal_texture": null,
+      "occlusion_texture": null,
+      "emissive_texture": null
+    },
+    "silk": {
+      "emissive": [
+        0.9,
+        0.08,
+        0.004
+      ],
+      "alpha_mode": "auto",
+      "alpha_cutoff": 0.5,
+      "double_sided": false,
+      "normal_scale": 1.0,
+      "occlusion_strength": 1.0,
+      "base_color_texture": null,
+      "metallic_roughness_texture": null,
+      "normal_texture": null,
+      "occlusion_texture": null,
+      "emissive_texture": null
+    }
+  }
+}

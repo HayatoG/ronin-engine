@@ -1,0 +1,51 @@
+{
+  "artifacts": [
+    "reference.json",
+    "success/job.json",
+    "success/report.json",
+    "success/receipt.json",
+    "parallel/job.json",
+    "parallel/report.json",
+    "parallel/receipt.json",
+    "cancelled/job.json",
+    "cancelled/report.json",
+    "cancelled/receipt.json",
+    "timeout/job.json",
+    "timeout/report.json",
+    "timeout/receipt.json",
+    "failed/job.json",
+    "failed/report.json",
+    "failed/receipt.json"
+  ],
+  "assertions": 10,
+  "code": "OK",
+  "equivalent": true,
+  "input_hash": "fbb9d4de605d1cf59c3f0714b669ac3589290947302fad1cb122ed261b9799d5",
+  "ok": true,
+  "out": "target/job-smoke/r18-41fvkX",
+  "outcomes": {
+    "cancelled": "E_CANCELLED",
+    "failed": "E_ASSERTION",
+    "parallel": "OK",
+    "success": "OK",
+    "timeout": "E_TIMEOUT"
+  },
+  "policy": {
+    "backend": "sandbox-exec",
+    "copied_bytes": 1417491,
+    "copied_files": 32,
+    "ephemeral": true,
+    "inherited_env": false,
+    "max_output_bytes": 65536,
+    "network": false,
+    "read_only": true,
+    "timeout_ms": 15000
+  },
+  "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+  "seed": 91071,
+  "success_hashes": {
+    "job.json": "2e68de75ed9a42eff70e53eba48de52cd5b5023460cc02153c197f3fa493c4c7",
+    "receipt.json": "3a08ab05ef2b9c156c7dc8c102d53a2ae706e5c02472b118cbe517bda5507d0c",
+    "report.json": "5b48499f48b33fb0632ce0b1560aa088de0432c212ee5952e41d41cbfa50c129"
+  }
+}

@@ -1,0 +1,761 @@
+{
+  "schema_version": 1,
+  "scene_id": "main",
+  "entities": [
+    {
+      "id": "player",
+      "components": {
+        "Animator": {
+          "autoplay": false,
+          "clip": "idle"
+        },
+        "Collider": {
+          "source": "capsule"
+        },
+        "Renderable": {
+          "asset": "ronin"
+        },
+        "RigidBody": {
+          "kind": "kinematic"
+        },
+        "Tag": {
+          "value": "player"
+        },
+        "Transform": {
+          "rotation_xyzw": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "translation": [
+            0,
+            0,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "id": "player_camera",
+      "components": {
+        "Camera": {
+          "follow": "player",
+          "fov_deg": 60
+        },
+        "Transform": {
+          "translation": [
+            0,
+            2.5,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "id": "sun",
+      "components": {
+        "Light": {
+          "color": [
+            0.96,
+            0.56,
+            0.395
+          ],
+          "intensity": 0.62
+        },
+        "Transform": {
+          "rotation_xyzw": [
+            -0.16671786102178285,
+            0,
+            0,
+            0.9860046423908568
+          ]
+        }
+      }
+    },
+    {
+      "id": "garden",
+      "components": {
+        "Renderable": {
+          "asset": "garden"
+        },
+        "Transform": {
+          "translation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "Collider": {
+          "source": "asset"
+        },
+        "Renderable": {
+          "asset": "floor"
+        },
+        "Transform": {
+          "translation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "reed",
+      "prefab": "lantern",
+      "components": {
+        "Transform": {
+          "translation": [
+            1.55,
+            0,
+            0.35
+          ]
+        }
+      }
+    },
+    {
+      "id": "bloom_reed",
+      "components": {
+        "Collider": {
+          "source": "asset"
+        },
+        "Renderable": {
+          "asset": "lotus_stone"
+        },
+        "Transform": {
+          "translation": [
+            1.55,
+            0,
+            0.35
+          ]
+        }
+      }
+    },
+    {
+      "id": "brook",
+      "prefab": "lantern",
+      "components": {
+        "Transform": {
+          "translation": [
+            -1.55,
+            0,
+            -3.3
+          ]
+        }
+      }
+    },
+    {
+      "id": "bloom_brook",
+      "components": {
+        "Collider": {
+          "source": "asset"
+        },
+        "Renderable": {
+          "asset": "lotus_stone"
+        },
+        "Transform": {
+          "translation": [
+            -1.55,
+            0,
+            -3.3
+          ]
+        }
+      }
+    },
+    {
+      "id": "moon",
+      "prefab": "lantern",
+      "components": {
+        "Transform": {
+          "translation": [
+            0,
+            0,
+            -7
+          ]
+        }
+      }
+    },
+    {
+      "id": "bloom_moon",
+      "components": {
+        "Collider": {
+          "source": "asset"
+        },
+        "Renderable": {
+          "asset": "lotus_stone"
+        },
+        "Transform": {
+          "translation": [
+            0,
+            0,
+            -7
+          ]
+        }
+      }
+    },
+    {
+      "id": "west_0",
+      "components": {
+        "Collider": {
+          "source": "asset"
+        },
+        "Renderable": {
+          "asset": "eaves"
+        },
+        "Transform": {
+          "translation": [
+            -4.39,
+            0,
+            -7.1
+          ]
+        }
+      }
+    },
+    {
+      "id": "west_1",
+      "components": {
+        "Collider": {
+          "source": "asset"
+        },
+        "Renderable": {
+          "asset": "eaves"
+        },
+        "Transform": {
+          "translation": [
+            -4.39,
+            0,
+            -2.3199999999999994
+          ]
+        }
+      }
+    },
+    {
+      "id": "west_2",
+      "components": {
+        "Collider": {
+          "source": "asset"
+        },
+        "Renderable": {
+          "asset": "eaves"
+        },
+        "Transform": {
+          "translation": [
+            -4.39,
+            0,
+            2.460000000000001
+          ]
+        }
+      }
+    },
+    {
+      "id": "east_0",
+      "components": {
+        "Collider": {
+          "source": "asset"
+        },
+        "Renderable": {
+          "asset": "eaves"
+        },
+        "Transform": {
+          "translation": [
+            4.39,
+            0,
+            -7.1
+          ]
+        }
+      }
+    },
+    {
+      "id": "east_1",
+      "components": {
+        "Collider": {
+          "source": "asset"
+        },
+        "Renderable": {
+          "asset": "eaves"
+        },
+        "Transform": {
+          "translation": [
+            4.39,
+            0,
+            -2.3199999999999994
+          ]
+        }
+      }
+    },
+    {
+      "id": "east_2",
+      "components": {
+        "Collider": {
+          "source": "asset"
+        },
+        "Renderable": {
+          "asset": "eaves"
+        },
+        "Transform": {
+          "translation": [
+            4.39,
+            0,
+            2.460000000000001
+          ]
+        }
+      }
+    },
+    {
+      "id": "path",
+      "components": {
+        "Renderable": {
+          "asset": "night_path"
+        },
+        "Transform": {
+          "translation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "leaf_0_-1",
+      "components": {
+        "Renderable": {
+          "asset": "rushes"
+        },
+        "Transform": {
+          "translation": [
+            -3.41,
+            0,
+            -8.92
+          ]
+        }
+      }
+    },
+    {
+      "id": "leaf_0_1",
+      "components": {
+        "Renderable": {
+          "asset": "rushes"
+        },
+        "Transform": {
+          "translation": [
+            3.41,
+            0,
+            -8.08
+          ]
+        }
+      }
+    },
+    {
+      "id": "leaf_1_-1",
+      "components": {
+        "Renderable": {
+          "asset": "rushes"
+        },
+        "Transform": {
+          "translation": [
+            -3.41,
+            0,
+            -6.449999999999999
+          ]
+        }
+      }
+    },
+    {
+      "id": "leaf_1_1",
+      "components": {
+        "Renderable": {
+          "asset": "rushes"
+        },
+        "Transform": {
+          "translation": [
+            3.41,
+            0,
+            -5.609999999999999
+          ]
+        }
+      }
+    },
+    {
+      "id": "leaf_2_-1",
+      "components": {
+        "Renderable": {
+          "asset": "rushes"
+        },
+        "Transform": {
+          "translation": [
+            -3.41,
+            0,
+            -3.9799999999999995
+          ]
+        }
+      }
+    },
+    {
+      "id": "leaf_2_1",
+      "components": {
+        "Renderable": {
+          "asset": "rushes"
+        },
+        "Transform": {
+          "translation": [
+            3.41,
+            0,
+            -3.1399999999999997
+          ]
+        }
+      }
+    },
+    {
+      "id": "leaf_3_-1",
+      "components": {
+        "Renderable": {
+          "asset": "rushes"
+        },
+        "Transform": {
+          "translation": [
+            -3.41,
+            0,
+            -1.5099999999999998
+          ]
+        }
+      }
+    },
+    {
+      "id": "leaf_3_1",
+      "components": {
+        "Renderable": {
+          "asset": "rushes"
+        },
+        "Transform": {
+          "translation": [
+            3.41,
+            0,
+            -0.6699999999999999
+          ]
+        }
+      }
+    },
+    {
+      "id": "leaf_4_-1",
+      "components": {
+        "Renderable": {
+          "asset": "rushes"
+        },
+        "Transform": {
+          "translation": [
+            -3.41,
+            0,
+            0.9600000000000009
+          ]
+        }
+      }
+    },
+    {
+      "id": "leaf_4_1",
+      "components": {
+        "Renderable": {
+          "asset": "rushes"
+        },
+        "Transform": {
+          "translation": [
+            3.41,
+            0,
+            1.8000000000000007
+          ]
+        }
+      }
+    },
+    {
+      "id": "leaf_5_-1",
+      "components": {
+        "Renderable": {
+          "asset": "rushes"
+        },
+        "Transform": {
+          "translation": [
+            -3.41,
+            0,
+            3.4300000000000015
+          ]
+        }
+      }
+    },
+    {
+      "id": "leaf_5_1",
+      "components": {
+        "Renderable": {
+          "asset": "rushes"
+        },
+        "Transform": {
+          "translation": [
+            3.41,
+            0,
+            4.270000000000001
+          ]
+        }
+      }
+    },
+    {
+      "id": "evening",
+      "components": {
+        "Renderable": {
+          "asset": "evening"
+        },
+        "Transform": {
+          "translation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "iris_west0",
+      "components": {
+        "Renderable": {
+          "asset": "water_lily"
+        },
+        "Transform": {
+          "scale": [
+            1.1321873621876577,
+            1.1321873621876577,
+            1.1321873621876577
+          ],
+          "translation": [
+            -3.28,
+            0,
+            -8.74
+          ]
+        }
+      }
+    },
+    {
+      "id": "iris_east0",
+      "components": {
+        "Renderable": {
+          "asset": "water_lily"
+        },
+        "Transform": {
+          "scale": [
+            1.1321873621876577,
+            1.1321873621876577,
+            1.1321873621876577
+          ],
+          "translation": [
+            3.28,
+            0,
+            -7.9
+          ]
+        }
+      }
+    },
+    {
+      "id": "iris_west1",
+      "components": {
+        "Renderable": {
+          "asset": "water_lily"
+        },
+        "Transform": {
+          "scale": [
+            0.8723717171966665,
+            0.8723717171966665,
+            0.8723717171966665
+          ],
+          "translation": [
+            -3.28,
+            0,
+            -6.27
+          ]
+        }
+      }
+    },
+    {
+      "id": "iris_east1",
+      "components": {
+        "Renderable": {
+          "asset": "water_lily"
+        },
+        "Transform": {
+          "scale": [
+            0.8634822028361457,
+            0.8634822028361457,
+            0.8634822028361457
+          ],
+          "translation": [
+            3.28,
+            0,
+            -5.43
+          ]
+        }
+      }
+    },
+    {
+      "id": "iris_west2",
+      "components": {
+        "Renderable": {
+          "asset": "water_lily"
+        },
+        "Transform": {
+          "scale": [
+            1.1228484448480007,
+            1.1228484448480007,
+            1.1228484448480007
+          ],
+          "translation": [
+            -3.28,
+            0,
+            -3.8
+          ]
+        }
+      }
+    },
+    {
+      "id": "iris_east2",
+      "components": {
+        "Renderable": {
+          "asset": "water_lily"
+        },
+        "Transform": {
+          "scale": [
+            1.1406120973809113,
+            1.1406120973809113,
+            1.1406120973809113
+          ],
+          "translation": [
+            3.28,
+            0,
+            -2.96
+          ]
+        }
+      }
+    },
+    {
+      "id": "iris_west3",
+      "components": {
+        "Renderable": {
+          "asset": "water_lily"
+        },
+        "Transform": {
+          "scale": [
+            0.8821438839952417,
+            0.8821438839952417,
+            0.8821438839952417
+          ],
+          "translation": [
+            -3.28,
+            0,
+            -1.33
+          ]
+        }
+      }
+    },
+    {
+      "id": "iris_east3",
+      "components": {
+        "Renderable": {
+          "asset": "water_lily"
+        },
+        "Transform": {
+          "scale": [
+            0.8555368190700183,
+            0.8555368190700183,
+            0.8555368190700183
+          ],
+          "translation": [
+            3.28,
+            0,
+            -0.49000000000000016
+          ]
+        }
+      }
+    },
+    {
+      "id": "iris_west4",
+      "components": {
+        "Renderable": {
+          "asset": "water_lily"
+        },
+        "Transform": {
+          "scale": [
+            1.1126599315020775,
+            1.1126599315020775,
+            1.1126599315020775
+          ],
+          "translation": [
+            -3.28,
+            0,
+            1.1400000000000006
+          ]
+        }
+      }
+    },
+    {
+      "id": "iris_east4",
+      "components": {
+        "Renderable": {
+          "asset": "water_lily"
+        },
+        "Transform": {
+          "scale": [
+            1.1480643865939548,
+            1.1480643865939548,
+            1.1480643865939548
+          ],
+          "translation": [
+            3.28,
+            0,
+            1.9800000000000004
+          ]
+        }
+      }
+    },
+    {
+      "id": "iris_west5",
+      "components": {
+        "Renderable": {
+          "asset": "water_lily"
+        },
+        "Transform": {
+          "scale": [
+            0.8927311208225469,
+            0.8927311208225469,
+            0.8927311208225469
+          ],
+          "translation": [
+            -3.28,
+            0,
+            3.610000000000001
+          ]
+        }
+      }
+    },
+    {
+      "id": "iris_east5",
+      "components": {
+        "Renderable": {
+          "asset": "water_lily"
+        },
+        "Transform": {
+          "scale": [
+            0.8485905146306374,
+            0.8485905146306374,
+            0.8485905146306374
+          ],
+          "translation": [
+            3.28,
+            0,
+            4.450000000000001
+          ]
+        }
+      }
+    }
+  ]
+}

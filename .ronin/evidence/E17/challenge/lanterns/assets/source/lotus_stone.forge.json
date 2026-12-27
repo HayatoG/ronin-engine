@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "parameters": {},
+  "seed": 48291,
+  "materials": {
+    "bronze": [
+      0.42,
+      0.15,
+      0.052,
+      1.0
+    ],
+    "gold": [
+      0.85,
+      0.4,
+      0.052,
+      1.0
+    ],
+    "ink": [
+      0.011,
+      0.022,
+      0.065,
+      1.0
+    ],
+    "pearl": [
+      0.14,
+      0.15,
+      0.23,
+      1.0
+    ],
+    "roof": [
+      0.022,
+      0.052,
+      0.105,
+      1.0
+    ]
+  },
+  "nodes": {
+    "inlay": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.825,
+        0.036,
+        0.825
+      ],
+      "pivot": [
+        0.0,
+        0.174,
+        0.0
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "bronze",
+      "segments": 12,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "petals": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.16,
+        0.091,
+        0.33
+      ],
+      "pivot": [
+        0.0,
+        0.253,
+        0.205
+      ],
+      "offset": null,
+      "rotation": [
+        -0.19376653,
+        0.0,
+        0.0,
+        0.9810477
+      ],
+      "material": "pearl",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": {
+        "kind": "radial",
+        "count": 8,
+        "center": [
+          0.0,
+          0.253,
+          0.0
+        ],
+        "step_rad": 0.7853982
+      }
+    },
+    "pollen": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.24,
+        0.042,
+        0.24
+      ],
+      "pivot": [
+        0.0,
+        0.247,
+        0.0
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "gold",
+      "segments": 12,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "rock": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.84,
+        0.16,
+        0.84
+      ],
+      "pivot": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "ink",
+      "segments": 12,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "step": {
+      "kind": "cylinder",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.71,
+        0.04,
+        0.71
+      ],
+      "pivot": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "roof",
+      "segments": 12,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    }
+  },
+  "surfaces": {
+    "gold": {
+      "emissive": [
+        0.12,
+        0.036,
+        0.001
+      ],
+      "alpha_mode": "auto",
+      "alpha_cutoff": 0.5,
+      "double_sided": false,
+      "normal_scale": 1.0,
+      "occlusion_strength": 1.0,
+      "base_color_texture": null,
+      "metallic_roughness_texture": null,
+      "normal_texture": null,
+      "occlusion_texture": null,
+      "emissive_texture": null
+    }
+  }
+}

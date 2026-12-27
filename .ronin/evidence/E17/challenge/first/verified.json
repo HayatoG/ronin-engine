@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "seed": 48291,
+  "inputs": 380,
+  "strictReplays": 2,
+  "packageVerified": true,
+  "assertions": 35,
+  "victoryAt": 365,
+  "lanterns": 3,
+  "negative": false,
+  "sourceDigest": "8cafd36562eba1f840cdf838de5282dd49a65db11679827e114d22032cd0de41",
+  "releaseDigest": "8efcc6a5ea0d2e37daee28c2356857355358d855f7e5804f287550753b83da19",
+  "matchingAllGameFieldsExcept": [
+    "digest",
+    "revision"
+  ]
+}

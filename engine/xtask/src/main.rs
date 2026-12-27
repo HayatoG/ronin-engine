@@ -10,6 +10,7 @@ mod cargo;
 mod contract;
 mod creation;
 mod desktop;
+mod documentation;
 mod headless;
 mod inventory;
 mod journey;
@@ -29,6 +30,7 @@ mod swaps;
 
 fn execute(command: &str) -> Result<Value> {
     match command {
+        "test-docs" => documentation::verify(&package::prepare()?.0),
         "host-tools" => Ok(package::prepare()?.1),
         "sdk" => {
             let _ = package::prepare()?;
@@ -66,9 +68,7 @@ fn execute(command: &str) -> Result<Value> {
             let cases = ronin_forge_bridge::verify()?;
             Ok(json!({"schema_version":1,"ok":true,"provenance":provenance,"comparison":cases}))
         }
-        _ => bail!(
-            "unknown engine task {command:?}, expected verify-forge, verify-swap, test-headless or inventory"
-        ),
+        _ => bail!("unknown engine task {command:?}, see README.md for developer commands"),
     }
 }
 

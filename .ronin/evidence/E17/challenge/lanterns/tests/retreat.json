@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "retreat",
+  "fixture": "main",
+  "seed": 48291,
+  "max_ticks": 121,
+  "inputs": [
+    {
+      "tick": 1,
+      "action": "move_x",
+      "value": 1
+    },
+    {
+      "tick": 1,
+      "action": "move_y",
+      "value": 1
+    },
+    {
+      "tick": 19,
+      "action": "move_x",
+      "value": 0
+    },
+    {
+      "tick": 47,
+      "action": "move_y",
+      "value": 0
+    },
+    {
+      "tick": 51,
+      "action": "interact",
+      "value": 1
+    },
+    {
+      "tick": 53,
+      "action": "move_y",
+      "value": -1
+    },
+    {
+      "tick": 90,
+      "action": "move_y",
+      "value": 0
+    },
+    {
+      "tick": 109,
+      "action": "interact",
+      "value": 0
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "flag_throughout",
+      "name": "victory",
+      "equals": false
+    },
+    {
+      "kind": "item_at_end",
+      "name": "lanterna",
+      "equals": 0
+    },
+    {
+      "kind": "event_count",
+      "name": "breath_started",
+      "equals": 1
+    },
+    {
+      "kind": "event_count",
+      "name": "breath_broken",
+      "equals": 1
+    },
+    {
+      "kind": "event_count",
+      "name": "lantern_collected",
+      "equals": 0
+    }
+  ]
+}

@@ -1,0 +1,1334 @@
+{
+  "a": {
+    "failed": {
+      "assertions": [
+        {
+          "actual": 1,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "key_collected",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 1,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "gate_opened",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 0,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "gate_crossed",
+          "ok": false,
+          "to_tick": 360
+        },
+        {
+          "actual": 0,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "seal_collected",
+          "ok": false,
+          "to_tick": 360
+        },
+        {
+          "actual": 0,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "victory",
+          "ok": false,
+          "to_tick": 360
+        },
+        {
+          "actual": false,
+          "equals": true,
+          "from_tick": 360,
+          "kind": "flag_at_end",
+          "name": "crossed",
+          "ok": false,
+          "to_tick": 360
+        },
+        {
+          "actual": false,
+          "equals": true,
+          "from_tick": 360,
+          "kind": "flag_at_end",
+          "name": "chest_open",
+          "ok": false,
+          "to_tick": 360
+        },
+        {
+          "actual": false,
+          "equals": true,
+          "from_tick": 360,
+          "kind": "flag_at_end",
+          "name": "victory",
+          "ok": false,
+          "to_tick": 360
+        },
+        {
+          "actual": 0,
+          "equals": 0,
+          "from_tick": 360,
+          "kind": "inventory_at_end",
+          "name": "seal",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": true,
+          "entity": "gate_frame",
+          "equals": false,
+          "first_contact": {
+            "name": "gate_frame/pillar_left",
+            "position": [
+              -0.00005742875509895384,
+              5.960464477539063e-8,
+              0.45693302154541016
+            ],
+            "tick": 137
+          },
+          "from_tick": 126,
+          "kind": "contact_seen",
+          "ok": false,
+          "to_tick": 245
+        }
+      ],
+      "code": "E_PASSAGE_BLOCKED",
+      "events": [
+        {
+          "events": [
+            "key_collected"
+          ],
+          "position": [
+            -0.00007824852946214378,
+            5.960464477539063e-8,
+            2.8491432666778564
+          ],
+          "tick": 24
+        },
+        {
+          "events": [
+            "gate_opened"
+          ],
+          "position": [
+            -0.00021424230362754315,
+            5.960464477539063e-8,
+            1.049320936203003
+          ],
+          "tick": 62
+        },
+        {
+          "events": [
+            "interaction_denied"
+          ],
+          "position": [
+            5.222405889071524e-6,
+            5.960464477539063e-8,
+            0.45694372057914734
+          ],
+          "tick": 248
+        },
+        {
+          "events": [
+            "interaction_denied"
+          ],
+          "position": [
+            2.5972506999969482,
+            5.960464477539063e-8,
+            0.7778570652008057
+          ],
+          "tick": 322
+        }
+      ],
+      "final": {
+        "clear_width_m": 0.6499999761581421,
+        "clips": {
+          "gate_frame": [
+            "open",
+            62
+          ]
+        },
+        "contacts": [
+          "ground/surface"
+        ],
+        "crossing": false,
+        "custom_flags": {},
+        "digest": "fc73887a2d5e8b148df307dd40b369804d92686f49e4411854e34f31bb3edec3",
+        "event_data": {},
+        "events": [],
+        "flags": {
+          "chest_open": false,
+          "crossed": false,
+          "gate_open": true,
+          "key_taken": true,
+          "victory": false
+        },
+        "gate_ticks": 60,
+        "grounded": true,
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "items": {},
+        "lid_ticks": 0,
+        "locomotion": {
+          "cursor": 0,
+          "fade": 0
+        },
+        "objective": null,
+        "pitch": 0.0,
+        "position": [
+          2.5972506999969482,
+          5.960464477539063e-8,
+          0.7778570652008057
+        ],
+        "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+        "scene": "narrow_gate",
+        "script_state": {},
+        "target": null,
+        "tick": 360,
+        "vertical_velocity": 0.0,
+        "walking": false,
+        "yaw": 0.0
+      },
+      "input_hash": "fbb9d4de605d1cf59c3f0714b669ac3589290947302fad1cb122ed261b9799d5",
+      "measurements": {
+        "capsule_radius_m": 0.35,
+        "clear_width_m": 0.6499999761581421,
+        "first_gate_contact": {
+          "part": "gate_frame/pillar_left",
+          "position": [
+            -0.00005742875509895384,
+            5.960464477539063e-8,
+            0.45693302154541016
+          ],
+          "tick": 137
+        },
+        "margin_per_side_m": 0.02,
+        "passage_blocked": true,
+        "required_width_m": 0.74
+      },
+      "ok": false,
+      "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+      "scenario": "regression_gate",
+      "scene": "narrow_gate",
+      "seed": 48291
+    },
+    "negative_pass": true,
+    "reproduction": {
+      "assertion": "assertions[2].event_count.gate_crossed",
+      "classification": "failure",
+      "code": "E_PASSAGE_BLOCKED",
+      "diagnosis": {
+        "capsule_radius_m": 0.35,
+        "clear_width_m": 0.6499999761581421,
+        "crossed": false,
+        "first_failed": {
+          "actual": 0,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "gate_crossed",
+          "ok": false,
+          "to_tick": 360
+        },
+        "first_gate_contact": {
+          "part": "gate_frame/pillar_left",
+          "position": [
+            -0.00005742875509895384,
+            5.960464477539063e-8,
+            0.45693302154541016
+          ],
+          "tick": 137
+        },
+        "gate_open": true,
+        "gate_ticks": 60,
+        "invariant": null,
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "last_progress_tick": 122,
+        "loop": {
+          "from_tick": 138,
+          "suspected": true,
+          "threshold": 30,
+          "ticks": 108,
+          "to_tick": 245
+        },
+        "margin_per_side_m": 0.02,
+        "passage_blocked": true,
+        "position": [
+          2.5972506999969482,
+          5.960464477539063e-8,
+          0.7778570652008057
+        ],
+        "required_width_m": 0.74,
+        "victory": false
+      },
+      "digest": "fc73887a2d5e8b148df307dd40b369804d92686f49e4411854e34f31bb3edec3",
+      "fixture": "narrow_gate",
+      "index": 0,
+      "input_hash": "fbb9d4de605d1cf59c3f0714b669ac3589290947302fad1cb122ed261b9799d5",
+      "mutate": false,
+      "mutations": [],
+      "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+      "reduction": {
+        "assertion": "assertions[2].event_count.gate_crossed",
+        "budget_exhausted": false,
+        "classification": "failure",
+        "code": "E_PASSAGE_BLOCKED",
+        "diagnosis": {
+          "capsule_radius_m": 0.35,
+          "clear_width_m": 0.6499999761581421,
+          "crossed": false,
+          "first_failed": {
+            "actual": 0,
+            "equals": 1,
+            "from_tick": 1,
+            "kind": "event_count",
+            "name": "gate_crossed",
+            "ok": false,
+            "to_tick": 245
+          },
+          "first_gate_contact": {
+            "part": "gate_frame/pillar_left",
+            "position": [
+              -0.00005742875509895384,
+              5.960464477539063e-8,
+              0.45693302154541016
+            ],
+            "tick": 137
+          },
+          "gate_open": true,
+          "gate_ticks": 60,
+          "invariant": null,
+          "inventory": {
+            "key": 0,
+            "seal": 0
+          },
+          "last_progress_tick": 122,
+          "loop": {
+            "from_tick": 138,
+            "suspected": true,
+            "threshold": 30,
+            "ticks": 108,
+            "to_tick": 245
+          },
+          "margin_per_side_m": 0.02,
+          "passage_blocked": true,
+          "position": [
+            -0.000058027770137414336,
+            0.0,
+            0.4567795395851135
+          ],
+          "required_width_m": 0.74,
+          "victory": false
+        },
+        "digest": "fb610a555d54d18808fe18ef24722587bbefe80a50ad9dc259ba335c0aa82194",
+        "fixture": "narrow_gate",
+        "input_hash": "06f2cc8b062f3f74da3769703f16da57ac0f744c1874f15b4f02067626ff5130",
+        "max_trials": 48,
+        "minimum_timeline_ticks": 245,
+        "mutate": false,
+        "original_input_hash": "fbb9d4de605d1cf59c3f0714b669ac3589290947302fad1cb122ed261b9799d5",
+        "original_mutations": [],
+        "original_ticks": 360,
+        "project_revision": "5a08f6a93e733d11d79ee48123164f688cdd140f8ef89b91595cbaf73793eee6",
+        "replay": "reduced.replay.json",
+        "retained_ticks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244,
+          245
+        ],
+        "retested": true,
+        "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+        "scenario": "regression_gate",
+        "seed": 48291,
+        "ticks": 245,
+        "trials": 1,
+        "victory": false
+      },
+      "reproduced": true,
+      "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
+      "scenario": "regression_gate",
+      "seed": 48291,
+      "ticks": 360,
+      "victory": false
+    }
+  },
+  "b": {
+    "applied": [
+      {
+        "after": "97db5f9d165686b1933aa3985de608fa786c549f6f8d144a1ed45e7603e02fa0",
+        "before": "b2e25b322c562bef7aa7835cf259a0ea7edbaa3fc62cf855b6ab982e107193ea",
+        "path": "assets/manifest.json"
+      },
+      {
+        "after": "75231009a8e904febcfb34b03409e958a8f98b2e34487cdd4ab5c070c8f00bbe",
+        "before": "3a5536af0188af15e30b6af235a5c7506fab25460259fad0119d373be26bedf0",
+        "path": "assets/runtime/narrow/model.glb"
+      },
+      {
+        "after": "42afa463cbf5ac0fd0a6de5f5adc6a8d5016aff49da756f1f32375fa2afa2199",
+        "before": "f401c69f7f7a48d9a03b29f50b18ccdac657c189187426355713d29f1f3ff85e",
+        "path": "assets/runtime/narrow/model.ronin.json"
+      },
+      {
+        "after": "eebde8aa9d724212d3cd83a0e328cb89cfdee45ea3682a58fa91ab645c444992",
+        "before": "bf7e0e0e362e3f289fcc89d079add5b092aeedb9acb4e84a9da13849257a839c",
+        "path": "assets/source/narrow.forge.json"
+      }
+    ],
+    "batch": {
+      "expected_revision": "a5e97f7991f27d034271de43c99cd4cc90c634ecb84d641ac695eb0c372cd368",
+      "operations": [
+        {
+          "asset_id": "narrow",
+          "expected_asset_revision": "rev_6beff39573daaf155e43d9565737c8e4b12215e98017287218fa9109a5e11e46",
+          "op": "forge.set_parameter",
+          "parameter": "clear_width_m",
+          "value": 0.9
+        },
+        {
+          "asset_id": "narrow",
+          "op": "asset.rebuild_and_bind",
+          "scope": "all_instances"
+        }
+      ],
+      "project_id": "courtyard",
+      "request_id": "codex-widen-narrow-01",
+      "schema_version": 1
+    },
+    "cross_revision": {
+      "cross": true,
+      "equal": false,
+      "first": {
+        "entity": "player",
+        "field": "/position/0",
+        "kind": "gameplay",
+        "left": -0.00005742875509895384,
+        "left_present": true,
+        "left_scene": "narrow_gate",
+        "right": -0.00018877515685744584,
+        "right_present": true,
+        "right_scene": "narrow_gate",
+        "tick": 137
+      },
+      "left_ticks": 360,
+      "replayed_ticks": 137,
+      "right_ticks": 360
+    },
+    "first_motion": {
+      "from": [
+        -0.00005742875509895384,
+        5.960464477539063e-8,
+        0.45693302154541016
+      ],
+      "tick": 137,
+      "to": [
+        -0.00018877515685744584,
+        0.0,
+        0.4496094286441803
+      ]
+    },
+    "passed": {
+      "assertions": [
+        {
+          "actual": 1,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "key_collected",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 1,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "gate_opened",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 1,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "gate_crossed",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 1,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "seal_collected",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 1,
+          "equals": 1,
+          "from_tick": 1,
+          "kind": "event_count",
+          "name": "victory",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": true,
+          "equals": true,
+          "from_tick": 360,
+          "kind": "flag_at_end",
+          "name": "crossed",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": true,
+          "equals": true,
+          "from_tick": 360,
+          "kind": "flag_at_end",
+          "name": "chest_open",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": true,
+          "equals": true,
+          "from_tick": 360,
+          "kind": "flag_at_end",
+          "name": "victory",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": 0,
+          "equals": 0,
+          "from_tick": 360,
+          "kind": "inventory_at_end",
+          "name": "seal",
+          "ok": true,
+          "to_tick": 360
+        },
+        {
+          "actual": false,
+          "entity": "gate_frame",
+          "equals": false,
+          "from_tick": 126,
+          "kind": "contact_seen",
+          "ok": true,
+          "to_tick": 245
+        }
+      ],
+      "code": "OK",
+      "events": [
+        {
+          "events": [
+            "key_collected"
+          ],
+          "position": [
+            -0.00007824852946214378,
+            5.960464477539063e-8,
+            2.8491432666778564
+          ],
+          "tick": 24
+        },
+        {
+          "events": [
+            "gate_opened"
+          ],
+          "position": [
+            -0.00021424230362754315,
+            5.960464477539063e-8,
+            1.049320936203003
+          ],
+          "tick": 62
+        },
+        {
+          "events": [
+            "gate_crossed"
+          ],
+          "position": [
+            0.00012661688379012048,
+            0.0,
+            -0.5498512983322144
+          ],
+          "tick": 157
+        },
+        {
+          "events": [
+            "seal_collected"
+          ],
+          "position": [
+            0.00021090226073283702,
+            5.960464477539063e-8,
+            -4.947860240936279
+          ],
+          "tick": 248
+        },
+        {
+          "events": [
+            "victory"
+          ],
+          "position": [
+            2.9502243995666504,
+            0.0,
+            -4.947813987731934
+          ],
+          "tick": 322
+        }
+      ],
+      "final": {
+        "clear_width_m": 0.8999999761581421,
+        "clips": {
+          "gate_frame": [
+            "open",
+            62
+          ],
+          "reward_chest": [
+            "open",
+            248
+          ]
+        },
+        "contacts": [
+          "ground/surface"
+        ],
+        "crossing": true,
+        "custom_flags": {},
+        "digest": "e7b3b4bedbf98c62d049d2d398cecd5ab870102e40de6396ec34cee2550b23df",
+        "event_data": {},
+        "events": [],
+        "flags": {
+          "chest_open": true,
+          "crossed": true,
+          "gate_open": true,
+          "key_taken": true,
+          "victory": true
+        },
+        "gate_ticks": 60,
+        "grounded": true,
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "items": {},
+        "lid_ticks": 60,
+        "locomotion": {
+          "cursor": 0,
+          "fade": 0
+        },
+        "objective": null,
+        "pitch": 0.0,
+        "position": [
+          2.9502243995666504,
+          0.0,
+          -4.947813987731934
+        ],
+        "revision": "8a5621eacd85a3766779eb18d67ca4faaf395f6ca78fb8a18a286eb549712fac",
+        "scene": "narrow_gate",
+        "script_state": {},
+        "target": null,
+        "tick": 360,
+        "vertical_velocity": 0.0,
+        "walking": false,
+        "yaw": 0.0
+      },
+      "input_hash": "fbb9d4de605d1cf59c3f0714b669ac3589290947302fad1cb122ed261b9799d5",
+      "measurements": {
+        "capsule_radius_m": 0.35,
+        "clear_width_m": 0.8999999761581421,
+        "first_gate_contact": null,
+        "margin_per_side_m": 0.02,
+        "passage_blocked": false,
+        "required_width_m": 0.74
+      },
+      "ok": true,
+      "revision": "8a5621eacd85a3766779eb18d67ca4faaf395f6ca78fb8a18a286eb549712fac",
+      "scenario": "regression_gate",
+      "scene": "narrow_gate",
+      "seed": 48291
+    }
+  },
+  "c": {
+    "attempts": [
+      {
+        "contacts": [
+          "ground/surface"
+        ],
+        "distance_m": 1.0533627271652222,
+        "entity_position_m": [
+          3.0,
+          0.0,
+          -6.0
+        ],
+        "events": [
+          "interaction_denied"
+        ],
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "line_of_sight": true,
+        "near": "altar",
+        "position_m": [
+          2.9502243995666504,
+          0.0,
+          -4.947813987731934
+        ],
+        "range_m": 1.5,
+        "selected_target": null,
+        "tick": 361,
+        "victory": true
+      },
+      {
+        "contacts": [
+          "ground/surface",
+          "reward_chest/keyhole",
+          "reward_chest/latch"
+        ],
+        "distance_m": 0.7727959156036377,
+        "entity_position_m": [
+          0.0,
+          0.0,
+          -6.0
+        ],
+        "events": [
+          "interaction_denied"
+        ],
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "line_of_sight": true,
+        "near": "reward_chest",
+        "position_m": [
+          -0.09511275589466095,
+          0.0,
+          -5.233079433441162
+        ],
+        "range_m": 1.5,
+        "selected_target": null,
+        "tick": 435,
+        "victory": true
+      },
+      {
+        "contacts": [
+          "ground/surface",
+          "reward_chest/latch"
+        ],
+        "distance_m": 0.7730942964553833,
+        "entity_position_m": [
+          0.0,
+          0.0,
+          -6.0
+        ],
+        "events": [
+          "interaction_denied"
+        ],
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "line_of_sight": true,
+        "near": "reward_chest",
+        "position_m": [
+          -0.10435453057289124,
+          0.0,
+          -5.233981132507324
+        ],
+        "range_m": 1.5,
+        "selected_target": null,
+        "tick": 437,
+        "victory": true
+      }
+    ],
+    "cadences": [
+      {
+        "after_load": {
+          "digest": "cf43db8eae9715be8de198264033df2661637ef7c4fed4ce58448acabfe1aef5",
+          "frames": 41,
+          "idle_frames": 0,
+          "peak_lag_ticks": 0,
+          "peak_ticks_per_frame": 2,
+          "ticks": 82
+        },
+        "before_save": {
+          "digest": "e7b3b4bedbf98c62d049d2d398cecd5ab870102e40de6396ec34cee2550b23df",
+          "frames": 180,
+          "idle_frames": 0,
+          "peak_lag_ticks": 0,
+          "peak_ticks_per_frame": 2,
+          "ticks": 360
+        },
+        "presentation_hz": 30
+      },
+      {
+        "after_load": {
+          "digest": "cf43db8eae9715be8de198264033df2661637ef7c4fed4ce58448acabfe1aef5",
+          "frames": 82,
+          "idle_frames": 0,
+          "peak_lag_ticks": 0,
+          "peak_ticks_per_frame": 1,
+          "ticks": 82
+        },
+        "before_save": {
+          "digest": "e7b3b4bedbf98c62d049d2d398cecd5ab870102e40de6396ec34cee2550b23df",
+          "frames": 360,
+          "idle_frames": 0,
+          "peak_lag_ticks": 0,
+          "peak_ticks_per_frame": 1,
+          "ticks": 360
+        },
+        "presentation_hz": 60
+      },
+      {
+        "after_load": {
+          "digest": "cf43db8eae9715be8de198264033df2661637ef7c4fed4ce58448acabfe1aef5",
+          "frames": 197,
+          "idle_frames": 115,
+          "peak_lag_ticks": 0,
+          "peak_ticks_per_frame": 1,
+          "ticks": 82
+        },
+        "before_save": {
+          "digest": "e7b3b4bedbf98c62d049d2d398cecd5ab870102e40de6396ec34cee2550b23df",
+          "frames": 864,
+          "idle_frames": 504,
+          "peak_lag_ticks": 0,
+          "peak_ticks_per_frame": 1,
+          "ticks": 360
+        },
+        "presentation_hz": 144
+      },
+      {
+        "after_load": {
+          "digest": "cf43db8eae9715be8de198264033df2661637ef7c4fed4ce58448acabfe1aef5",
+          "frames": 28,
+          "idle_frames": 1,
+          "peak_lag_ticks": 4,
+          "peak_ticks_per_frame": 8,
+          "ticks": 82
+        },
+        "before_save": {
+          "digest": "e7b3b4bedbf98c62d049d2d398cecd5ab870102e40de6396ec34cee2550b23df",
+          "frames": 113,
+          "idle_frames": 13,
+          "peak_lag_ticks": 4,
+          "peak_ticks_per_frame": 8,
+          "ticks": 360
+        },
+        "presentation_hz": null
+      }
+    ],
+    "clear_width_m": 0.8999999761581421,
+    "digest": "cf43db8eae9715be8de198264033df2661637ef7c4fed4ce58448acabfe1aef5",
+    "fixture": "narrow_gate",
+    "input_hash": "fbb9d4de605d1cf59c3f0714b669ac3589290947302fad1cb122ed261b9799d5",
+    "irregular_frame_ms": [
+      7,
+      24,
+      190,
+      3,
+      42
+    ],
+    "milestones": [
+      {
+        "event": "seal_collected",
+        "seal": 1,
+        "target": "reward_chest",
+        "tick": 248
+      },
+      {
+        "event": "victory",
+        "seal": 0,
+        "target": "altar",
+        "tick": 322
+      }
+    ],
+    "ok": true,
+    "return_input_hash": "8466bb1cf579eb383064921067caa0f23b00274dd15f420350535c3f15bae845",
+    "return_runs": [
+      {
+        "input": {
+          "held": [
+            "interact"
+          ],
+          "look": [
+            0.0,
+            0.0
+          ],
+          "movement": [
+            0.0,
+            0.0
+          ]
+        },
+        "ticks": 1
+      },
+      {
+        "input": {
+          "held": [],
+          "look": [
+            0.0,
+            0.0
+          ],
+          "movement": [
+            0.0,
+            0.0
+          ]
+        },
+        "ticks": 1
+      },
+      {
+        "input": {
+          "held": [],
+          "look": [
+            0.0,
+            0.0
+          ],
+          "movement": [
+            -1.0,
+            0.0
+          ]
+        },
+        "ticks": 60
+      },
+      {
+        "input": {
+          "held": [],
+          "look": [
+            0.0,
+            0.0
+          ],
+          "movement": [
+            0.0,
+            1.0
+          ]
+        },
+        "ticks": 12
+      },
+      {
+        "input": {
+          "held": [
+            "interact"
+          ],
+          "look": [
+            0.0,
+            0.0
+          ],
+          "movement": [
+            0.0,
+            1.0
+          ]
+        },
+        "ticks": 1
+      },
+      {
+        "input": {
+          "held": [],
+          "look": [
+            0.0,
+            0.0
+          ],
+          "movement": [
+            0.0,
+            1.0
+          ]
+        },
+        "ticks": 1
+      },
+      {
+        "input": {
+          "held": [
+            "interact"
+          ],
+          "look": [
+            0.0,
+            0.0
+          ],
+          "movement": [
+            0.0,
+            1.0
+          ]
+        },
+        "ticks": 1
+      },
+      {
+        "input": {
+          "held": [],
+          "look": [
+            0.0,
+            0.0
+          ],
+          "movement": [
+            0.0,
+            0.0
+          ]
+        },
+        "ticks": 5
+      }
+    ],
+    "save": {
+      "digest": "e7b3b4bedbf98c62d049d2d398cecd5ab870102e40de6396ec34cee2550b23df",
+      "inventory": {
+        "key": 0,
+        "seal": 0
+      },
+      "load": {
+        "migrated_from": null,
+        "ok": true,
+        "recovered": false,
+        "schema_version": 1,
+        "tick": 360
+      },
+      "position_m": [
+        2.9502243995666504,
+        0.0,
+        -4.947813987731934
+      ],
+      "victory": true,
+      "write": {
+        "backup": false,
+        "blake3": "3dcd8f219afa27cb74864ab538f6b2000878c449d2621034268eeed2a866d0a6",
+        "bytes": 5622,
+        "ok": true,
+        "scene": "narrow_gate",
+        "schema_version": 1,
+        "tick": 360
+      }
+    },
+    "seed": 48291,
+    "trajectory_hash": "fb4211157f4332c1289780efae23b4ea027af99c754a6b2305f0195061849705",
+    "verified_ticks": 442
+  },
+  "controller": {
+    "height_m": 1.8,
+    "look_radians_per_unit": 0.003,
+    "margin_m": 0.02,
+    "max_slope_deg": 45,
+    "radius_m": 0.35,
+    "speed_m_s": 3.0,
+    "step_height_m": 0.25
+  },
+  "frozen_files": 51,
+  "input_hash": "fbb9d4de605d1cf59c3f0714b669ac3589290947302fad1cb122ed261b9799d5",
+  "ok": true,
+  "reconcile": {
+    "concurrent": "4a8e10392f4b6d6a66c3af1938dd64d70ae1e19d4b12c036f4fec3fca810e811",
+    "conflicts": [
+      {
+        "id": "gate_frame",
+        "kind": "asset",
+        "left": 1.75,
+        "reason": "dependency",
+        "right": 0.8199999928474426,
+        "via": {
+          "id": "gate_frame",
+          "kind": "entity",
+          "scene": "courtyard"
+        }
+      }
+    ],
+    "gameplay": "3aaed9b7268f1b1a831179fa6220888e8d37af38c3baa60e0c5edf2024ad453f",
+    "interaction_range_m": 1.75,
+    "material": "a216042a6771600d6e25382547b1267f57aea473b4f0a8a167e162c4aefb1172",
+    "oak": [
+      0.3199999928474426,
+      0.18000000715255737,
+      0.07000000029802322,
+      1.0
+    ],
+    "ok": true,
+    "revision": "226167546633e6c4d9f96a8a4c2ea231f736828cb79948470d151d61f49d8f93",
+    "revision_before": "a5e97f7991f27d034271de43c99cd4cc90c634ecb84d641ac695eb0c372cd368",
+    "tests": [
+      {
+        "code": "OK",
+        "first_failure": null,
+        "id": "complete_run",
+        "input_hash": "fbb9d4de605d1cf59c3f0714b669ac3589290947302fad1cb122ed261b9799d5",
+        "ok": true,
+        "revision": "b9de88cc0c3eae8a5861baab88f2a1aa96faed05e429839ce243f2a89900ee5a",
+        "seed": 48291,
+        "ticks": 360
+      },
+      {
+        "code": "OK",
+        "first_failure": null,
+        "id": "locked_gate",
+        "input_hash": "5f9e663ac58f774513c1ea21d3b0cdc6899fcf51236130e617fb1170a95b9616",
+        "ok": true,
+        "revision": "80293eb8c42691a899df1a54dc474f82d916f81ab5d3057162833ecfb69f91d1",
+        "seed": 48291,
+        "ticks": 120
+      },
+      {
+        "code": "OK",
+        "first_failure": null,
+        "id": "narrow_gate",
+        "input_hash": "fbb9d4de605d1cf59c3f0714b669ac3589290947302fad1cb122ed261b9799d5",
+        "ok": true,
+        "revision": "63b4d1d46fb97f7d7211f36267290488cc934158eca24a69ef8162df349ca192",
+        "seed": 48291,
+        "ticks": 360
+      }
+    ]
+  },
+  "schema_version": 1,
+  "seed": 48291
+}

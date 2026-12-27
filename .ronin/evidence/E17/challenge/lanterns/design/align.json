@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "project_id": "lanterns",
+  "expected_revision": "e0e26b9f29460fa364469753fbec1d58c655e009ddd4d519a2ed397c268784d8",
+  "request_id": "align-moon",
+  "operations": [
+    {
+      "op": "component.set",
+      "scene": "main",
+      "entity_id": "moon",
+      "component": "Transform",
+      "value": {
+        "translation": [
+          0,
+          0,
+          -7
+        ]
+      }
+    },
+    {
+      "op": "component.set",
+      "scene": "main",
+      "entity_id": "bloom_moon",
+      "component": "Transform",
+      "value": {
+        "translation": [
+          0,
+          0,
+          -7
+        ]
+      }
+    }
+  ]
+}

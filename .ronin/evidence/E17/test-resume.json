@@ -1,0 +1,25 @@
+{
+  "collision": {
+    "contacts": true,
+    "digest": "45c10039d32ae929d8e65226b3fabd934fe5caa29b1154452468bb072ac7267a",
+    "fast_seek": false,
+    "restored": 175,
+    "timer": false,
+    "transition": {
+      "261": "courtyard"
+    },
+    "verified_suffix": 755,
+    "walk": true
+  },
+  "ok": true,
+  "timer": {
+    "contacts": false,
+    "digest": "582d6f4f16fdd59bc0d45f9b0b5831e9f1564014f2457120a75d6459e488fa75",
+    "fast_seek": false,
+    "restored": 83,
+    "timer": true,
+    "transition": {},
+    "verified_suffix": 847,
+    "walk": true
+  }
+}

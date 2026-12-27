@@ -1,0 +1,617 @@
+{
+  "captures": [
+    {
+      "file": "intro.png",
+      "hash": "033cac1955ae071015285a4adf010b8d8aa692a0c9136b71a616c2c7a68215ff",
+      "tick": 0,
+      "tree": {
+        "actions": [
+          "start",
+          "load",
+          "quit"
+        ],
+        "children": [
+          {
+            "action": null,
+            "focused": false,
+            "id": "title",
+            "index": null,
+            "label": "A Vigília das Lanternas",
+            "rect": [
+              836.0,
+              206.0,
+              388.0,
+              118.0
+            ],
+            "role": "heading"
+          },
+          {
+            "action": "start",
+            "focused": true,
+            "id": "start",
+            "index": 0,
+            "label": "Jogar",
+            "rect": [
+              864.0,
+              376.0,
+              332.0,
+              51.0
+            ],
+            "role": "button"
+          },
+          {
+            "action": "load",
+            "focused": false,
+            "id": "load",
+            "index": 1,
+            "label": "Carregar partida",
+            "rect": [
+              864.0,
+              433.0,
+              332.0,
+              51.0
+            ],
+            "role": "button"
+          },
+          {
+            "action": "quit",
+            "focused": false,
+            "id": "quit",
+            "index": 2,
+            "label": "Sair",
+            "rect": [
+              864.0,
+              490.0,
+              332.0,
+              51.0
+            ],
+            "role": "button"
+          },
+          {
+            "action": null,
+            "focused": false,
+            "id": "navigation",
+            "index": null,
+            "label": "Setas para navegar · Enter para confirmar",
+            "rect": [
+              857.0,
+              624.0,
+              346.0,
+              32.0
+            ],
+            "role": "hint"
+          }
+        ],
+        "focus": 0,
+        "height": 720,
+        "id": "hud",
+        "origin": "top_left",
+        "rect_format": "xywh",
+        "role": "screen",
+        "scale": 1.0,
+        "schema_version": 1,
+        "screen": "start",
+        "units": "pixels",
+        "width": 1280
+      }
+    },
+    {
+      "file": "play.png",
+      "hash": "64050655f3e8216d9db050cab602bdc8d6bb428be0dc8641abd03d35f287adec",
+      "tick": 6,
+      "tree": {
+        "actions": [],
+        "children": [
+          {
+            "action": null,
+            "focused": false,
+            "id": "title",
+            "index": null,
+            "label": "A Vigília das Lanternas",
+            "rect": [
+              33.0,
+              26.0,
+              490.0,
+              28.0
+            ],
+            "role": "heading"
+          },
+          {
+            "action": null,
+            "focused": false,
+            "id": "objective",
+            "index": null,
+            "label": "0/3  |  Recolha as lanternas com E",
+            "rect": [
+              33.0,
+              56.0,
+              490.0,
+              61.0
+            ],
+            "role": "objective"
+          },
+          {
+            "action": null,
+            "focused": false,
+            "id": "move",
+            "index": null,
+            "label": "WASD   Mover",
+            "rect": [
+              32.0,
+              669.0,
+              160.0,
+              29.0
+            ],
+            "role": "hint"
+          },
+          {
+            "action": null,
+            "focused": false,
+            "id": "pause",
+            "index": null,
+            "label": "Esc   Pausar",
+            "rect": [
+              1116.0,
+              669.0,
+              132.0,
+              29.0
+            ],
+            "role": "hint"
+          }
+        ],
+        "focus": null,
+        "height": 720,
+        "id": "hud",
+        "origin": "top_left",
+        "rect_format": "xywh",
+        "role": "screen",
+        "scale": 1.0,
+        "schema_version": 1,
+        "screen": "playing",
+        "units": "pixels",
+        "width": 1280
+      }
+    },
+    {
+      "file": "middle.png",
+      "hash": "1a9a78a3ad7e51605e1c960045ce27faece71d48bc6cfa2a141f334e962a35ca",
+      "tick": 178,
+      "tree": {
+        "actions": [],
+        "children": [
+          {
+            "action": null,
+            "focused": false,
+            "id": "title",
+            "index": null,
+            "label": "A Vigília das Lanternas",
+            "rect": [
+              33.0,
+              26.0,
+              490.0,
+              28.0
+            ],
+            "role": "heading"
+          },
+          {
+            "action": null,
+            "focused": false,
+            "id": "objective",
+            "index": null,
+            "label": "1/3  |  Recolha as lanternas com E",
+            "rect": [
+              33.0,
+              56.0,
+              490.0,
+              61.0
+            ],
+            "role": "objective"
+          },
+          {
+            "action": null,
+            "focused": false,
+            "id": "inventory",
+            "index": null,
+            "label": "lanterna × 1",
+            "rect": [
+              1040.0,
+              26.0,
+              208.0,
+              44.0
+            ],
+            "role": "inventory"
+          },
+          {
+            "action": null,
+            "focused": false,
+            "id": "move",
+            "index": null,
+            "label": "WASD   Mover",
+            "rect": [
+              32.0,
+              669.0,
+              160.0,
+              29.0
+            ],
+            "role": "hint"
+          },
+          {
+            "action": null,
+            "focused": false,
+            "id": "pause",
+            "index": null,
+            "label": "Esc   Pausar",
+            "rect": [
+              1116.0,
+              669.0,
+              132.0,
+              29.0
+            ],
+            "role": "hint"
+          }
+        ],
+        "focus": null,
+        "height": 720,
+        "id": "hud",
+        "origin": "top_left",
+        "rect_format": "xywh",
+        "role": "screen",
+        "scale": 1.0,
+        "schema_version": 1,
+        "screen": "playing",
+        "units": "pixels",
+        "width": 1280
+      }
+    },
+    {
+      "file": "finish.png",
+      "hash": "b09b062cf4e5531a2549e8cc54a25f0493ead8c8e8eb41994630dcb84883cd2a",
+      "tick": 356,
+      "tree": {
+        "actions": [
+          "restart",
+          "quit"
+        ],
+        "children": [
+          {
+            "action": null,
+            "focused": false,
+            "id": "project",
+            "index": null,
+            "label": "A Vigília das Lanternas",
+            "rect": [
+              849.0,
+              238.0,
+              362.0,
+              30.0
+            ],
+            "role": "caption"
+          },
+          {
+            "action": null,
+            "focused": false,
+            "id": "title",
+            "index": null,
+            "label": "Vitória",
+            "rect": [
+              844.0,
+              271.0,
+              372.0,
+              64.0
+            ],
+            "role": "heading"
+          },
+          {
+            "action": null,
+            "focused": false,
+            "id": "objective",
+            "index": null,
+            "label": "3/3  |  O pórtico voltou a brilhar!",
+            "rect": [
+              845.0,
+              338.0,
+              370.0,
+              61.0
+            ],
+            "role": "objective"
+          },
+          {
+            "action": "restart",
+            "focused": true,
+            "id": "restart",
+            "index": 0,
+            "label": "Reiniciar",
+            "rect": [
+              864.0,
+              414.0,
+              332.0,
+              51.0
+            ],
+            "role": "button"
+          },
+          {
+            "action": "quit",
+            "focused": false,
+            "id": "quit",
+            "index": 1,
+            "label": "Sair",
+            "rect": [
+              864.0,
+              471.0,
+              332.0,
+              51.0
+            ],
+            "role": "button"
+          },
+          {
+            "action": null,
+            "focused": false,
+            "id": "navigation",
+            "index": null,
+            "label": "Setas para navegar · Enter para confirmar",
+            "rect": [
+              857.0,
+              624.0,
+              346.0,
+              32.0
+            ],
+            "role": "hint"
+          }
+        ],
+        "focus": 0,
+        "height": 720,
+        "id": "hud",
+        "origin": "top_left",
+        "rect_format": "xywh",
+        "role": "screen",
+        "scale": 1.0,
+        "schema_version": 1,
+        "screen": "victory",
+        "units": "pixels",
+        "width": 1280
+      }
+    }
+  ],
+  "ok": true,
+  "preview": {
+    "artifacts": [
+      "dist/dev/Lanternas/ronin-player",
+      "dist/dev/Lanternas/inputs.json",
+      "dist/dev/Lanternas/request.json"
+    ],
+    "preview": "dist/dev/Lanternas",
+    "record": {
+      "final": "3b3ffb44c2de42866dc3716932f2c259b54839661e88e0664851a3515f26d5bb",
+      "frames": "inputs.json",
+      "input_hash": "43f8602f371fa64767915ffe21114acbb41b742d091d3f4b9563e6234b0a5243",
+      "revision": "24db53f36bf03407217993f8cfba2e73ea4eb3e3b7e8408432ac77bfcf2d81c2",
+      "scenario": "complete_run",
+      "scene": "main",
+      "schema_version": 1,
+      "seed": 48291,
+      "ticks": 356
+    },
+    "revision": "145e0f20776151bcb4c32fefc88bc08fe99cb686e52a8f48e891235b398a9997"
+  },
+  "window": {
+    "adapter": "Apple M4",
+    "audio": {
+      "active_voices": 1,
+      "backend": "cpal",
+      "channels": 2,
+      "dropped": 0,
+      "duplicates": 0,
+      "effects": 17,
+      "fallback": null,
+      "ignored": 3,
+      "last_tick": 356,
+      "output_frames": 585216,
+      "peak": 0.3558383584022522,
+      "resets": 0,
+      "sample_rate": 48000,
+      "silent": false,
+      "spatial": 17,
+      "ui": 0,
+      "volumes": {
+        "effects": 0.800000011920929,
+        "ui": 0.6499999761581421
+      },
+      "xruns": 0
+    },
+    "backend": "Metal",
+    "frames": 66,
+    "game": {
+      "clear_width_m": 0.0,
+      "clips": {},
+      "contacts": [
+        "ground/surface"
+      ],
+      "crossing": false,
+      "custom_flags": {
+        "luz_flor": true,
+        "luz_lua": true,
+        "luz_mare": true
+      },
+      "digest": "3b3ffb44c2de42866dc3716932f2c259b54839661e88e0664851a3515f26d5bb",
+      "event_data": {},
+      "events": [],
+      "flags": {
+        "chest_open": false,
+        "crossed": false,
+        "gate_open": false,
+        "key_taken": false,
+        "victory": true
+      },
+      "gate_ticks": 0,
+      "grounded": true,
+      "inventory": {
+        "key": 0,
+        "seal": 0
+      },
+      "items": {
+        "lanterna": 3
+      },
+      "lid_ticks": 0,
+      "locomotion": {
+        "cursor": 0,
+        "fade": 0
+      },
+      "objective": "3/3  |  O pórtico voltou a brilhar!",
+      "pitch": 0.0,
+      "position": [
+        -0.7783726453781128,
+        0.0,
+        -6.464229583740234
+      ],
+      "revision": "d087add656bbbceb9790e02c1cd8627612ca308bc5d797ed03e88af690097766",
+      "scene": "main",
+      "script_state": {
+        "aviso": "3/3  |  O pórtico voltou a brilhar!",
+        "mensagem_ate": 277
+      },
+      "target": null,
+      "tick": 356,
+      "vertical_velocity": 0.0,
+      "walking": false,
+      "yaw": 0.0
+    },
+    "gamepad": false,
+    "height": 540,
+    "hud": {
+      "actions": [
+        "restart",
+        "quit"
+      ],
+      "children": [
+        {
+          "action": null,
+          "focused": false,
+          "id": "project",
+          "index": null,
+          "label": "A Vigília das Lanternas",
+          "rect": [
+            636.75,
+            178.5,
+            271.5,
+            22.5
+          ],
+          "role": "caption"
+        },
+        {
+          "action": null,
+          "focused": false,
+          "id": "title",
+          "index": null,
+          "label": "Vitória",
+          "rect": [
+            633.0,
+            203.25,
+            279.0,
+            48.0
+          ],
+          "role": "heading"
+        },
+        {
+          "action": null,
+          "focused": false,
+          "id": "objective",
+          "index": null,
+          "label": "3/3  |  O pórtico voltou a brilhar!",
+          "rect": [
+            633.75,
+            253.5,
+            277.5,
+            45.75
+          ],
+          "role": "objective"
+        },
+        {
+          "action": "restart",
+          "focused": true,
+          "id": "restart",
+          "index": 0,
+          "label": "Reiniciar",
+          "rect": [
+            648.0,
+            310.5,
+            249.0,
+            38.25
+          ],
+          "role": "button"
+        },
+        {
+          "action": "quit",
+          "focused": false,
+          "id": "quit",
+          "index": 1,
+          "label": "Sair",
+          "rect": [
+            648.0,
+            353.25,
+            249.0,
+            38.25
+          ],
+          "role": "button"
+        },
+        {
+          "action": null,
+          "focused": false,
+          "id": "navigation",
+          "index": null,
+          "label": "Setas para navegar · Enter para confirmar",
+          "rect": [
+            642.75,
+            468.0,
+            259.5,
+            24.0
+          ],
+          "role": "hint"
+        }
+      ],
+      "focus": 0,
+      "height": 540,
+      "id": "hud",
+      "origin": "top_left",
+      "rect_format": "xywh",
+      "role": "screen",
+      "scale": 0.75,
+      "schema_version": 1,
+      "screen": "victory",
+      "units": "pixels",
+      "width": 960
+    },
+    "lag_ticks": 0,
+    "load": null,
+    "max_lag_ticks": 8,
+    "ok": true,
+    "recoveries": 0,
+    "renderer": {
+      "allocations": 747,
+      "backend": "Metal",
+      "buffer_allocations": 737,
+      "buffer_reuses": 47085,
+      "device": "Apple M4",
+      "device_lost": false,
+      "device_type": "IntegratedGpu",
+      "draw_calls": 394,
+      "driver": "",
+      "driver_info": "",
+      "estimated_bytes": 28346464,
+      "frames": 66,
+      "instances": 353,
+      "recoveries": 0,
+      "reuses": 126835,
+      "shadow_resolution": 2048,
+      "texture_allocations": 10,
+      "texture_decodes": 0,
+      "texture_reuses": 79750,
+      "triangles": 13626
+    },
+    "resize": 0,
+    "retries": 1,
+    "save": null,
+    "tick_hz": 60,
+    "ticks": 357,
+    "width": 960
+  }
+}

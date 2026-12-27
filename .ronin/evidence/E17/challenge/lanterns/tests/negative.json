@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "id": "negative",
+  "fixture": "main",
+  "seed": 48291,
+  "max_ticks": 307,
+  "inputs": [
+    {
+      "tick": 1,
+      "action": "move_x",
+      "value": 1
+    },
+    {
+      "tick": 1,
+      "action": "move_y",
+      "value": 1
+    },
+    {
+      "tick": 4,
+      "action": "interact",
+      "value": 1
+    },
+    {
+      "tick": 10,
+      "action": "interact",
+      "value": 0
+    },
+    {
+      "tick": 19,
+      "action": "move_x",
+      "value": 0
+    },
+    {
+      "tick": 47,
+      "action": "move_y",
+      "value": 0
+    },
+    {
+      "tick": 51,
+      "action": "interact",
+      "value": 1
+    },
+    {
+      "tick": 61,
+      "action": "interact",
+      "value": 0
+    },
+    {
+      "tick": 63,
+      "action": "interact",
+      "value": 1
+    },
+    {
+      "tick": 103,
+      "action": "interact",
+      "value": 0
+    },
+    {
+      "tick": 108,
+      "action": "move_y",
+      "value": 1
+    },
+    {
+      "tick": 154,
+      "action": "move_x",
+      "value": -1
+    },
+    {
+      "tick": 188,
+      "action": "move_x",
+      "value": 0
+    },
+    {
+      "tick": 188,
+      "action": "move_y",
+      "value": 0
+    },
+    {
+      "tick": 195,
+      "action": "interact",
+      "value": 1
+    },
+    {
+      "tick": 239,
+      "action": "interact",
+      "value": 0
+    },
+    {
+      "tick": 250,
+      "action": "interact",
+      "value": 1
+    },
+    {
+      "tick": 300,
+      "action": "interact",
+      "value": 0
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "flag_throughout",
+      "name": "victory",
+      "equals": false
+    },
+    {
+      "kind": "event_count",
+      "name": "victory",
+      "equals": 0
+    },
+    {
+      "kind": "item_at_end",
+      "name": "lanterna",
+      "equals": 2
+    },
+    {
+      "kind": "custom_flag_at_end",
+      "name": "kept_reed",
+      "equals": true
+    },
+    {
+      "kind": "custom_flag_at_end",
+      "name": "kept_brook",
+      "equals": true
+    },
+    {
+      "kind": "custom_flag_at_end",
+      "name": "kept_moon",
+      "equals": false
+    },
+    {
+      "kind": "event_count",
+      "name": "breath_broken",
+      "equals": 1
+    },
+    {
+      "kind": "event_count",
+      "name": "empty_reach",
+      "equals": 2
+    },
+    {
+      "kind": "event_count",
+      "name": "lantern_collected",
+      "equals": 0,
+      "from_tick": 1,
+      "to_tick": 96
+    },
+    {
+      "kind": "event_count",
+      "name": "lantern_collected",
+      "equals": 2
+    },
+    {
+      "kind": "event_count",
+      "name": "lantern_collected",
+      "equals": 0,
+      "from_tick": 231,
+      "to_tick": 307
+    }
+  ]
+}

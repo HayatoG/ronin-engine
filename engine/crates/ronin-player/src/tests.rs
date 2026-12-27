@@ -97,7 +97,19 @@ fn desktop_navigation_freezes_ticks_and_reuses_cached_hud() -> Result<()> {
 
 #[test]
 fn complete_a_public_scenario_click_restart_and_win_again() -> Result<()> {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../examples/lanterns");
+    let examples = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../examples");
+    for project in ["lanterns", "courtyard"] {
+        verify_restart(examples.join(project))?;
+    }
+    // A kit-created game can exercise the actual menu path as well. Input
+    // replays intentionally bypass player controls such as pause and restart.
+    if let Some(path) = std::env::var_os("RONIN_TEST_RESTART_PROJECT") {
+        verify_restart(PathBuf::from(path))?;
+    }
+    Ok(())
+}
+
+fn verify_restart(root: PathBuf) -> Result<()> {
     let spec = ronin_testkit::load(&root, "complete_run")?;
     let game = Game::open(&root, &spec.fixture, spec.seed)?;
     let frames = spec.frames()?;

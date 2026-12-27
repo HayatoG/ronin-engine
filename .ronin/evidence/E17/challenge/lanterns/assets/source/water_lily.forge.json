@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "parameters": {},
+  "seed": 0,
+  "materials": {
+    "apricot": [
+      1.0,
+      0.29,
+      0.16,
+      1.0
+    ],
+    "coral": [
+      0.89,
+      0.076,
+      0.13,
+      1.0
+    ],
+    "fern": [
+      0.03,
+      0.19,
+      0.116,
+      1.0
+    ],
+    "nectar": [
+      1.0,
+      0.67,
+      0.089,
+      1.0
+    ],
+    "reed": [
+      0.15,
+      0.34,
+      0.13,
+      1.0
+    ],
+    "shadow": [
+      0.023,
+      0.098,
+      0.105,
+      1.0
+    ]
+  },
+  "nodes": {
+    "blade": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.179,
+        0.12,
+        0.56
+      ],
+      "pivot": [
+        0.0,
+        0.196,
+        0.206
+      ],
+      "offset": null,
+      "rotation": [
+        -0.24255632,
+        0.0,
+        0.0,
+        0.9701373
+      ],
+      "material": "fern",
+      "segments": 7,
+      "profile": null,
+      "mirror": null,
+      "array": {
+        "kind": "radial",
+        "count": 7,
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "step_rad": 0.8975979
+      }
+    },
+    "center": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.124,
+        0.192,
+        0.124
+      ],
+      "pivot": [
+        0.0,
+        0.424,
+        0.0
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "nectar",
+      "segments": 8,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "crown": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.168,
+        0.106,
+        0.243
+      ],
+      "pivot": [
+        0.0,
+        0.34,
+        0.081
+      ],
+      "offset": null,
+      "rotation": [
+        -0.23818827,
+        0.0,
+        0.0,
+        0.971219
+      ],
+      "material": "coral",
+      "segments": 7,
+      "profile": null,
+      "mirror": null,
+      "array": {
+        "kind": "radial",
+        "count": 6,
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "step_rad": 1.0471976
+      }
+    },
+    "flame": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.113,
+        0.12,
+        0.207
+      ],
+      "pivot": [
+        0.0,
+        0.392,
+        0.079
+      ],
+      "offset": null,
+      "rotation": [
+        -0.47106698,
+        0.0,
+        0.0,
+        0.8820974
+      ],
+      "material": "apricot",
+      "segments": 7,
+      "profile": null,
+      "mirror": null,
+      "array": {
+        "kind": "radial",
+        "count": 5,
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "step_rad": 1.2566371
+      }
+    },
+    "leaf": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.27,
+        0.105,
+        0.608
+      ],
+      "pivot": [
+        0.0,
+        0.123,
+        0.199
+      ],
+      "offset": null,
+      "rotation": [
+        -0.13954312,
+        0.0,
+        0.0,
+        0.990216
+      ],
+      "material": "shadow",
+      "segments": 7,
+      "profile": null,
+      "mirror": null,
+      "array": {
+        "kind": "radial",
+        "count": 5,
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "step_rad": 1.2566371
+      }
+    },
+    "shoot": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.12,
+        0.083,
+        0.431
+      ],
+      "pivot": [
+        0.0,
+        0.253,
+        0.132
+      ],
+      "offset": null,
+      "rotation": [
+        -0.37231305,
+        0.0,
+        0.0,
+        0.9281072
+      ],
+      "material": "reed",
+      "segments": 7,
+      "profile": null,
+      "mirror": null,
+      "array": {
+        "kind": "radial",
+        "count": 4,
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "step_rad": 1.5707964
+      }
+    }
+  },
+  "surfaces": {
+    "apricot": {
+      "emissive": [
+        0.14,
+        0.021,
+        0.003
+      ],
+      "alpha_mode": "auto",
+      "alpha_cutoff": 0.5,
+      "double_sided": false,
+      "normal_scale": 1.0,
+      "occlusion_strength": 1.0,
+      "base_color_texture": null,
+      "metallic_roughness_texture": null,
+      "normal_texture": null,
+      "occlusion_texture": null,
+      "emissive_texture": null
+    },
+    "nectar": {
+      "emissive": [
+        1.0,
+        0.33,
+        0.02
+      ],
+      "alpha_mode": "auto",
+      "alpha_cutoff": 0.5,
+      "double_sided": false,
+      "normal_scale": 1.0,
+      "occlusion_strength": 1.0,
+      "base_color_texture": null,
+      "metallic_roughness_texture": null,
+      "normal_texture": null,
+      "occlusion_texture": null,
+      "emissive_texture": null
+    }
+  }
+}

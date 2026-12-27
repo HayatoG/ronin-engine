@@ -1,0 +1,9 @@
+   Compiling ronin-testkit v1.0.0-rc.1 (./engine/crates/ronin-testkit)
+   Compiling ronin-player v1.0.0-rc.1 (./engine/crates/ronin-player)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.48s
+     Running unittests src/lib.rs (target/debug/deps/ronin_player-c437a5129781e26e)
+
+running 1 test
+test tests::complete_a_public_scenario_click_restart_and_win_again ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 3.29s

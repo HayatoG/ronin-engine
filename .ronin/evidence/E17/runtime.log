@@ -1,14 +1,14 @@
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
      Running unittests src/lib.rs (./integrations/consumer-rust/target/debug/deps/ronin_consumer-b44fa7e57880f6b3)
 
 running 5 tests
-test tests::instances_and_stable_ids_survive_valid_replacement ... ok
 test tests::hero_skin_uv_orientation_pose_and_shared_lods ... ok
+test tests::instances_and_stable_ids_survive_valid_replacement ... ok
 test tests::bad_updates_do_not_mutate_snapshot_instances_or_last_change ... ok
 test tests::t16_mismatched_manifest_and_out_of_range_table_are_atomic ... ok
 test tests::hinges_and_local_colliders_follow_animation ... ok
 
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
 
      Running unittests src/main.rs (./integrations/consumer-rust/target/debug/deps/ronin_consumer-8b4f37006c9d523b)
 

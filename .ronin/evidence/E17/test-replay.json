@@ -1,0 +1,624 @@
+{
+  "difference": {
+    "artifacts": [
+      "minimal/left.json",
+      "minimal/right.json"
+    ],
+    "cross": false,
+    "equal": false,
+    "first": {
+      "entity": "player",
+      "field": "/position/1",
+      "kind": "gameplay",
+      "left": 0.0,
+      "left_present": true,
+      "left_scene": "courtyard",
+      "right": 5.960464477539063e-8,
+      "right_present": true,
+      "right_scene": "courtyard",
+      "tick": 184
+    },
+    "left_ticks": 360,
+    "reduced_through": 184,
+    "replayed_ticks": 184,
+    "right_ticks": 360
+  },
+  "marked": {
+    "frames": [
+      {
+        "clips": {
+          "gate_frame": [
+            "open",
+            62
+          ]
+        },
+        "contacts": [
+          "ground/surface"
+        ],
+        "crossing": true,
+        "custom_flags": {},
+        "event_data": {},
+        "events": [],
+        "flags": {
+          "chest_open": false,
+          "crossed": true,
+          "gate_open": true,
+          "key_taken": true,
+          "victory": false
+        },
+        "gate_ticks": 60,
+        "grounded": true,
+        "input": {
+          "held": [],
+          "look": [
+            0.0,
+            0.0
+          ],
+          "movement": [
+            0.0,
+            1.0
+          ]
+        },
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "items": {},
+        "lid_ticks": 0,
+        "local_tick": 176,
+        "locomotion": {
+          "cursor": 11,
+          "fade": 10
+        },
+        "objective": null,
+        "pitch": 0.0,
+        "position": [
+          0.00012050650548189878,
+          5.960464477539063e-8,
+          -1.4998873472213745
+        ],
+        "scene": "courtyard",
+        "script_state": {},
+        "target": null,
+        "tick": 176,
+        "vertical_velocity": 0.0,
+        "walking": true,
+        "yaw": 0.0
+      },
+      {
+        "clips": {
+          "gate_frame": [
+            "open",
+            62
+          ]
+        },
+        "contacts": [
+          "ground/surface"
+        ],
+        "crossing": true,
+        "custom_flags": {},
+        "event_data": {},
+        "events": [],
+        "flags": {
+          "chest_open": false,
+          "crossed": true,
+          "gate_open": true,
+          "key_taken": true,
+          "victory": false
+        },
+        "gate_ticks": 60,
+        "grounded": true,
+        "input": {
+          "held": [],
+          "look": [
+            0.0,
+            0.0
+          ],
+          "movement": [
+            0.0,
+            1.0
+          ]
+        },
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "items": {},
+        "lid_ticks": 0,
+        "local_tick": 177,
+        "locomotion": {
+          "cursor": 12,
+          "fade": 10
+        },
+        "objective": null,
+        "pitch": 0.0,
+        "position": [
+          0.00012050643272232264,
+          0.0,
+          -1.5499080419540405
+        ],
+        "scene": "courtyard",
+        "script_state": {},
+        "target": null,
+        "tick": 177,
+        "vertical_velocity": 0.0,
+        "walking": true,
+        "yaw": 0.0
+      },
+      {
+        "clips": {
+          "gate_frame": [
+            "open",
+            62
+          ]
+        },
+        "contacts": [
+          "ground/surface"
+        ],
+        "crossing": true,
+        "custom_flags": {},
+        "event_data": {},
+        "events": [],
+        "flags": {
+          "chest_open": false,
+          "crossed": true,
+          "gate_open": true,
+          "key_taken": true,
+          "victory": false
+        },
+        "gate_ticks": 60,
+        "grounded": true,
+        "input": {
+          "held": [],
+          "look": [
+            0.0,
+            0.0
+          ],
+          "movement": [
+            0.0,
+            1.0
+          ]
+        },
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "items": {},
+        "lid_ticks": 0,
+        "local_tick": 178,
+        "locomotion": {
+          "cursor": 13,
+          "fade": 10
+        },
+        "objective": null,
+        "pitch": 0.0,
+        "position": [
+          0.00010107909474754706,
+          0.0,
+          -1.5999274253845215
+        ],
+        "scene": "courtyard",
+        "script_state": {},
+        "target": null,
+        "tick": 178,
+        "vertical_velocity": 0.0,
+        "walking": true,
+        "yaw": 0.0
+      },
+      {
+        "clips": {
+          "gate_frame": [
+            "open",
+            62
+          ]
+        },
+        "contacts": [
+          "ground/surface"
+        ],
+        "crossing": true,
+        "custom_flags": {},
+        "event_data": {},
+        "events": [],
+        "flags": {
+          "chest_open": false,
+          "crossed": true,
+          "gate_open": true,
+          "key_taken": true,
+          "victory": false
+        },
+        "gate_ticks": 60,
+        "grounded": true,
+        "input": {
+          "held": [],
+          "look": [
+            0.0,
+            0.0
+          ],
+          "movement": [
+            0.0,
+            1.0
+          ]
+        },
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "items": {},
+        "lid_ticks": 0,
+        "local_tick": 179,
+        "locomotion": {
+          "cursor": 14,
+          "fade": 10
+        },
+        "objective": null,
+        "pitch": 0.0,
+        "position": [
+          0.00009999028407037258,
+          0.0,
+          -1.6499271392822266
+        ],
+        "scene": "courtyard",
+        "script_state": {},
+        "target": null,
+        "tick": 179,
+        "vertical_velocity": 0.0,
+        "walking": true,
+        "yaw": 0.0
+      },
+      {
+        "clips": {
+          "gate_frame": [
+            "open",
+            62
+          ]
+        },
+        "contacts": [
+          "ground/surface"
+        ],
+        "crossing": true,
+        "custom_flags": {},
+        "event_data": {},
+        "events": [],
+        "flags": {
+          "chest_open": false,
+          "crossed": true,
+          "gate_open": true,
+          "key_taken": true,
+          "victory": false
+        },
+        "gate_ticks": 60,
+        "grounded": true,
+        "input": {
+          "held": [],
+          "look": [
+            0.0,
+            0.0
+          ],
+          "movement": [
+            0.0,
+            1.0
+          ]
+        },
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "items": {},
+        "lid_ticks": 0,
+        "local_tick": 180,
+        "locomotion": {
+          "cursor": 15,
+          "fade": 10
+        },
+        "objective": null,
+        "pitch": 0.0,
+        "position": [
+          0.00008669809903949499,
+          5.960464477539063e-8,
+          -1.6999309062957764
+        ],
+        "scene": "courtyard",
+        "script_state": {},
+        "target": null,
+        "tick": 180,
+        "vertical_velocity": 0.0,
+        "walking": true,
+        "yaw": 0.0
+      },
+      {
+        "clips": {
+          "gate_frame": [
+            "open",
+            62
+          ]
+        },
+        "contacts": [
+          "ground/surface"
+        ],
+        "crossing": true,
+        "custom_flags": {},
+        "event_data": {},
+        "events": [],
+        "flags": {
+          "chest_open": false,
+          "crossed": true,
+          "gate_open": true,
+          "key_taken": true,
+          "victory": false
+        },
+        "gate_ticks": 60,
+        "grounded": true,
+        "input": {
+          "held": [],
+          "look": [
+            0.0,
+            0.0
+          ],
+          "movement": [
+            0.0,
+            1.0
+          ]
+        },
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "items": {},
+        "lid_ticks": 0,
+        "local_tick": 181,
+        "locomotion": {
+          "cursor": 16,
+          "fade": 10
+        },
+        "objective": null,
+        "pitch": 0.0,
+        "position": [
+          0.0000781429189373739,
+          0.0,
+          -1.749927043914795
+        ],
+        "scene": "courtyard",
+        "script_state": {},
+        "target": null,
+        "tick": 181,
+        "vertical_velocity": 0.0,
+        "walking": true,
+        "yaw": 0.0
+      },
+      {
+        "clips": {
+          "gate_frame": [
+            "open",
+            62
+          ]
+        },
+        "contacts": [
+          "ground/surface"
+        ],
+        "crossing": true,
+        "custom_flags": {},
+        "event_data": {},
+        "events": [],
+        "flags": {
+          "chest_open": false,
+          "crossed": true,
+          "gate_open": true,
+          "key_taken": true,
+          "victory": false
+        },
+        "gate_ticks": 60,
+        "grounded": true,
+        "input": {
+          "held": [],
+          "look": [
+            0.0,
+            0.0
+          ],
+          "movement": [
+            0.0,
+            1.0
+          ]
+        },
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "items": {},
+        "lid_ticks": 0,
+        "local_tick": 182,
+        "locomotion": {
+          "cursor": 17,
+          "fade": 10
+        },
+        "objective": null,
+        "pitch": 0.0,
+        "position": [
+          0.00006733846385031939,
+          5.960464477539063e-8,
+          -1.799908995628357
+        ],
+        "scene": "courtyard",
+        "script_state": {},
+        "target": null,
+        "tick": 182,
+        "vertical_velocity": 0.0,
+        "walking": true,
+        "yaw": 0.0
+      },
+      {
+        "clips": {
+          "gate_frame": [
+            "open",
+            62
+          ]
+        },
+        "contacts": [
+          "ground/surface"
+        ],
+        "crossing": true,
+        "custom_flags": {},
+        "event_data": {},
+        "events": [],
+        "flags": {
+          "chest_open": false,
+          "crossed": true,
+          "gate_open": true,
+          "key_taken": true,
+          "victory": false
+        },
+        "gate_ticks": 60,
+        "grounded": true,
+        "input": {
+          "held": [],
+          "look": [
+            0.0,
+            0.0
+          ],
+          "movement": [
+            0.0,
+            1.0
+          ]
+        },
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "items": {},
+        "lid_ticks": 0,
+        "local_tick": 183,
+        "locomotion": {
+          "cursor": 18,
+          "fade": 10
+        },
+        "objective": null,
+        "pitch": 0.0,
+        "position": [
+          -0.00005004132253816351,
+          5.960464477539063e-8,
+          -1.8497916460037231
+        ],
+        "scene": "courtyard",
+        "script_state": {},
+        "target": null,
+        "tick": 183,
+        "vertical_velocity": 0.0,
+        "walking": true,
+        "yaw": 0.0
+      },
+      {
+        "clips": {
+          "gate_frame": [
+            "open",
+            62
+          ]
+        },
+        "contacts": [
+          "ground/surface"
+        ],
+        "crossing": true,
+        "custom_flags": {},
+        "event_data": {},
+        "events": [],
+        "flags": {
+          "chest_open": false,
+          "crossed": true,
+          "gate_open": true,
+          "key_taken": true,
+          "victory": false
+        },
+        "gate_ticks": 60,
+        "grounded": true,
+        "input": {
+          "held": [],
+          "look": [
+            0.0,
+            0.0
+          ],
+          "movement": [
+            0.0,
+            1.0
+          ]
+        },
+        "inventory": {
+          "key": 0,
+          "seal": 0
+        },
+        "items": {},
+        "lid_ticks": 0,
+        "local_tick": 184,
+        "locomotion": {
+          "cursor": 19,
+          "fade": 10
+        },
+        "objective": null,
+        "pitch": 0.0,
+        "position": [
+          -0.00005004132253816351,
+          0.0,
+          -1.8997915983200073
+        ],
+        "scene": "courtyard",
+        "script_state": {},
+        "target": null,
+        "tick": 184,
+        "vertical_velocity": 0.0,
+        "walking": true,
+        "yaw": 0.0
+      }
+    ],
+    "from": 176,
+    "from_origin": true,
+    "markers": [
+      {
+        "label": "mark_at",
+        "tick": 184
+      }
+    ],
+    "replayed_ticks": 184,
+    "through": 184,
+    "tick": 184,
+    "truncated": false
+  },
+  "ok": true,
+  "scene_change": {
+    "contacts": true,
+    "digest": "45c10039d32ae929d8e65226b3fabd934fe5caa29b1154452468bb072ac7267a",
+    "fast_seek": false,
+    "restored": 175,
+    "timer": false,
+    "transition": {
+      "261": "courtyard"
+    },
+    "verified_suffix": 755,
+    "walk": true
+  },
+  "script": {
+    "contacts": false,
+    "digest": "582d6f4f16fdd59bc0d45f9b0b5831e9f1564014f2457120a75d6459e488fa75",
+    "fast_seek": false,
+    "restored": 83,
+    "timer": true,
+    "transition": {},
+    "verified_suffix": 847,
+    "walk": true
+  },
+  "seek": {
+    "checkpoint": "origin",
+    "seek_origin": 0,
+    "seek_us": 660171,
+    "stepped": 184
+  },
+  "session": {
+    "markers": [
+      {
+        "label": "check",
+        "tick": 184
+      }
+    ],
+    "ok": true,
+    "tick": 184
+  },
+  "strict": "E_REPLAY_INCOMPATIBLE",
+  "ticks": 360,
+  "window": true
+}

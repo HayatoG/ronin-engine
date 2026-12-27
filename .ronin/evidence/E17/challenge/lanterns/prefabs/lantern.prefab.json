@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "prefab_id": "lantern",
+  "components": {
+    "Interaction": {
+      "action": "Recolher",
+      "range_m": 1.55
+    },
+    "Renderable": {
+      "asset": "silk_moth"
+    },
+    "Tag": {
+      "value": "lantern"
+    }
+  }
+}

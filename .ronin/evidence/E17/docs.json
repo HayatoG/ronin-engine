@@ -1,0 +1,26 @@
+{
+  "complete_run": "000a4799b237836d1c8f2ce91ed32dd7aed9137be69930ccb0acf689b1d17492",
+  "edit": {
+    "negative_control": "E_ASSERTION",
+    "plan_matched_apply": true,
+    "restored": true
+  },
+  "first_contact": {
+    "part": "gate_frame/pillar_left",
+    "position": [
+      -0.00005742875509895384,
+      5.960464477539063e-8,
+      0.45693302154541016
+    ],
+    "tick": 137
+  },
+  "input_hash": "fbb9d4de605d1cf59c3f0714b669ac3589290947302fad1cb122ed261b9799d5",
+  "ok": true,
+  "reference": {
+    "commands_including_subcommands": 36,
+    "long_options": 72,
+    "syntax_only": 4
+  },
+  "replay_tick": 184,
+  "walk": 65
+}

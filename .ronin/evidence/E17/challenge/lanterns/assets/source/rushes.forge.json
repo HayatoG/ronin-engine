@@ -1,0 +1,324 @@
+{
+  "schema_version": 1,
+  "parameters": {},
+  "seed": 48291,
+  "materials": {
+    "bud": [
+      0.84,
+      0.31,
+      0.22,
+      1.0
+    ],
+    "grass": [
+      0.055,
+      0.29,
+      0.2,
+      1.0
+    ],
+    "heart": [
+      1.0,
+      0.61,
+      0.083,
+      1.0
+    ],
+    "moss": [
+      0.025,
+      0.17,
+      0.137,
+      1.0
+    ]
+  },
+  "nodes": {
+    "dew_0": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.088,
+        0.09,
+        0.088
+      ],
+      "pivot": [
+        0.1885,
+        0.45,
+        0.0
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "heart",
+      "segments": 6,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "dew_3": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.088,
+        0.09,
+        0.088
+      ],
+      "pivot": [
+        0.11512253,
+        0.4612042,
+        0.36424604
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "bud",
+      "segments": 6,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "dew_6": {
+      "kind": "sphere",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.088,
+        0.09,
+        0.088
+      ],
+      "pivot": [
+        -0.04788254,
+        0.459227,
+        0.44491166
+      ],
+      "offset": null,
+      "rotation": null,
+      "material": "bud",
+      "segments": 6,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "reed_0": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.064,
+        0.45,
+        0.101
+      ],
+      "pivot": [
+        0.29,
+        0.225,
+        0.0
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.2299244,
+        0.9732085
+      ],
+      "material": "moss",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "reed_1": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.064,
+        0.36940953,
+        0.101
+      ],
+      "pivot": [
+        -0.21364819,
+        0.18470477,
+        0.3110521
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        -0.17008759,
+        0.9854289
+      ],
+      "material": "grass",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "reed_2": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.064,
+        0.4601076,
+        0.101
+      ],
+      "pivot": [
+        0.024796879,
+        0.2300538,
+        -0.4583153
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.019836202,
+        0.99980325
+      ],
+      "material": "moss",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "reed_3": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.064,
+        0.4612042,
+        0.101
+      ],
+      "pivot": [
+        0.17711158,
+        0.2306021,
+        0.36424604
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.14121565,
+        0.98997885
+      ],
+      "material": "grass",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "reed_4": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.064,
+        0.5469457,
+        0.101
+      ],
+      "pivot": [
+        -0.28575942,
+        0.27347285,
+        -0.07837786
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        -0.22662151,
+        0.97398293
+      ],
+      "material": "moss",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "reed_5": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.064,
+        0.34514078,
+        0.101
+      ],
+      "pivot": [
+        0.24393657,
+        0.17257039,
+        -0.24876131
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        0.19391295,
+        0.9810187
+      ],
+      "material": "grass",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    },
+    "reed_6": {
+      "kind": "box",
+      "instance": null,
+      "parent": null,
+      "size": [
+        0.064,
+        0.459227,
+        0.101
+      ],
+      "pivot": [
+        -0.07366544,
+        0.2296135,
+        0.44491166
+      ],
+      "offset": null,
+      "rotation": [
+        0.0,
+        0.0,
+        -0.058898248,
+        0.998264
+      ],
+      "material": "moss",
+      "segments": null,
+      "profile": null,
+      "mirror": null,
+      "array": null
+    }
+  },
+  "surfaces": {
+    "bud": {
+      "emissive": [
+        0.15,
+        0.036,
+        0.033
+      ],
+      "alpha_mode": "auto",
+      "alpha_cutoff": 0.5,
+      "double_sided": false,
+      "normal_scale": 1.0,
+      "occlusion_strength": 1.0,
+      "base_color_texture": null,
+      "metallic_roughness_texture": null,
+      "normal_texture": null,
+      "occlusion_texture": null,
+      "emissive_texture": null
+    },
+    "heart": {
+      "emissive": [
+        1.0,
+        0.45,
+        0.05
+      ],
+      "alpha_mode": "auto",
+      "alpha_cutoff": 0.5,
+      "double_sided": false,
+      "normal_scale": 1.0,
+      "occlusion_strength": 1.0,
+      "base_color_texture": null,
+      "metallic_roughness_texture": null,
+      "normal_texture": null,
+      "occlusion_texture": null,
+      "emissive_texture": null
+    }
+  }
+}

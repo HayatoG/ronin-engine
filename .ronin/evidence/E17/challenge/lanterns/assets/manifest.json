@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "id": "floor",
+      "source": "assets/source/floor.forge.json",
+      "source_hash": "1923752b57b5ebf4fa80e375998881b0c76f75c3e2ce67e70e7d0c84c3518a97",
+      "profile": "game-static",
+      "license": "LicenseRef-Ronin-Local",
+      "glb": "assets/runtime/floor/model.glb",
+      "manifest": "assets/runtime/floor/model.ronin.json"
+    },
+    {
+      "id": "garden",
+      "source": "assets/source/garden.forge.json",
+      "source_hash": "c465af3ff417ab963e4f2f11f49f9e724b27410c15169e42b1884696267ddcae",
+      "profile": "game-static",
+      "license": "LicenseRef-Ronin-Local",
+      "glb": "assets/runtime/garden/model.glb",
+      "manifest": "assets/runtime/garden/model.ronin.json"
+    },
+    {
+      "id": "ronin",
+      "source": "assets/source/ronin.glb",
+      "source_hash": "eb9bbd25a17f643bef1f342b0938ba8530e114466b9c8d4d763b08fce0b0f01d",
+      "profile": "game-character",
+      "license": "LicenseRef-Ronin-Local",
+      "glb": "assets/runtime/ronin/model.glb",
+      "manifest": "assets/runtime/ronin/model.ronin.json"
+    },
+    {
+      "id": "silk_moth",
+      "source": "assets/source/silk_moth.forge.json",
+      "source_hash": "306e4c82042ccd3f16b30e57efccbc3c72facbf41015469f9f00ca922f14e906",
+      "profile": "game-static",
+      "license": "LicenseRef-Ronin-Local",
+      "glb": "assets/runtime/silk_moth/model.glb",
+      "manifest": "assets/runtime/silk_moth/model.ronin.json"
+    },
+    {
+      "id": "lotus_stone",
+      "source": "assets/source/lotus_stone.forge.json",
+      "source_hash": "f7f9970f7ad0d9e36eb12428cd32e4ab4b22e833a6be46eab786abdef541be26",
+      "profile": "game-static",
+      "license": "LicenseRef-Ronin-Local",
+      "glb": "assets/runtime/lotus_stone/model.glb",
+      "manifest": "assets/runtime/lotus_stone/model.ronin.json"
+    },
+    {
+      "id": "eaves",
+      "source": "assets/source/eaves.forge.json",
+      "source_hash": "7aa01e151bb15f94c70f0b6e14a6a5dbebe7b2f28b5aa458a2c28e8bbae8cd0e",
+      "profile": "game-static",
+      "license": "LicenseRef-Ronin-Local",
+      "glb": "assets/runtime/eaves/model.glb",
+      "manifest": "assets/runtime/eaves/model.ronin.json"
+    },
+    {
+      "id": "night_path",
+      "source": "assets/source/night_path.forge.json",
+      "source_hash": "2279df5f33ab364ff61c951fcc0f0b439d0222259fee34d9e3ca22062aaea563",
+      "profile": "game-static",
+      "license": "LicenseRef-Ronin-Local",
+      "glb": "assets/runtime/night_path/model.glb",
+      "manifest": "assets/runtime/night_path/model.ronin.json"
+    },
+    {
+      "id": "rushes",
+      "source": "assets/source/rushes.forge.json",
+      "source_hash": "bd127cba9bec32cca124d0436486e69b2d9f36e1db3ade3d0005af136c91f9e9",
+      "profile": "game-static",
+      "license": "LicenseRef-Ronin-Local",
+      "glb": "assets/runtime/rushes/model.glb",
+      "manifest": "assets/runtime/rushes/model.ronin.json"
+    },
+    {
+      "id": "evening",
+      "source": "assets/source/evening.forge.json",
+      "source_hash": "937f9bdea4462539bbb291852fef94c852bdf9096912ea3b0e15687f0437bdf7",
+      "profile": "game-static",
+      "license": "LicenseRef-Ronin-Local",
+      "glb": "assets/runtime/evening/model.glb",
+      "manifest": "assets/runtime/evening/model.ronin.json"
+    },
+    {
+      "id": "water_lily",
+      "source": "assets/source/water_lily.forge.json",
+      "source_hash": "9f00f5791855e3510ef7f759c527def92f91982f47ae5e62b8ebf520a52c3865",
+      "profile": "game-static",
+      "license": "LicenseRef-Ronin-Local",
+      "glb": "assets/runtime/water_lily/model.glb",
+      "manifest": "assets/runtime/water_lily/model.ronin.json"
+    }
+  ]
+}

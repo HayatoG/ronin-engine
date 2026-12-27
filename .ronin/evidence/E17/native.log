@@ -1,5 +1,17 @@
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.17s
-     Running unittests src/lib.rs (target/debug/deps/ronin_agent-13bc2afda3d4305a)
+   Compiling ronin-player v1.0.0-rc.1 (./engine/crates/ronin-player)
+   Compiling xtask v1.0.0-rc.1 (./engine/xtask)
+   Compiling ronin-agent v1.0.0-rc.1 (./engine/crates/ronin-agent)
+   Compiling ronin-platform v1.0.0-rc.1 (./engine/crates/ronin-platform)
+   Compiling ronin-cli v1.0.0-rc.1 (./engine/crates/ronin-cli)
+   Compiling ronin-ui v1.0.0-rc.1 (./engine/crates/ronin-ui)
+   Compiling ronin-render v1.0.0-rc.1 (./engine/crates/ronin-render)
+   Compiling ronin-replay v1.0.0-rc.1 (./engine/crates/ronin-replay)
+   Compiling ronin-authoring v1.0.0-rc.1 (./engine/crates/ronin-authoring)
+   Compiling ronin-testkit v1.0.0-rc.1 (./engine/crates/ronin-testkit)
+   Compiling ronin-game v1.0.0-rc.1 (./engine/crates/ronin-game)
+   Compiling ronin-script v1.0.0-rc.1 (./engine/crates/ronin-script)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 19.46s
+     Running unittests src/lib.rs (target/debug/deps/ronin_agent-2ecd88ea776be81a)
 
 running 2 tests
 test isolation::macos::tests::operating_system_denies_sibling_read_and_project_writes ... ok
@@ -30,27 +42,27 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; fini
 running 1 test
 test tests::local_muted_output_probe ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.58s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 1.53s
 
-     Running unittests src/lib.rs (target/debug/deps/ronin_authoring-ce3d53b651e9f24b)
+     Running unittests src/lib.rs (target/debug/deps/ronin_authoring-44556c40dcb5effc)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
 
-     Running unittests src/main.rs (target/debug/deps/ronin-d30504917a1e932e)
+     Running unittests src/main.rs (target/debug/deps/ronin-12eb8e63280d5884)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
 
-     Running tests/process.rs (target/debug/deps/process-748adc95214800ee)
+     Running tests/process.rs (target/debug/deps/process-86d46e50bb2e37e6)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
 
-     Running tests/projects.rs (target/debug/deps/projects-0598d9aef085f768)
+     Running tests/projects.rs (target/debug/deps/projects-6343fd725d915a9b)
 
 running 0 tests
 
@@ -62,7 +74,7 @@ running 2 tests
 test tests::real_iife_source_map_declaration_and_strict_diagnostics ... ok
 test tests::reject_import_escape_and_suppression_before_type_checking ... ok
 
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 2.88s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 6.09s
 
      Running unittests src/lib.rs (target/debug/deps/ronin_core-f514c179d8fd0de5)
 
@@ -88,13 +100,13 @@ running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
 
-     Running unittests src/lib.rs (target/debug/deps/ronin_game-49da803f9d410ce0)
+     Running unittests src/lib.rs (target/debug/deps/ronin_game-e260ab171d142056)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
 
-     Running tests/controls.rs (target/debug/deps/controls-08de19ffe764542a)
+     Running tests/controls.rs (target/debug/deps/controls-d9501374343470fe)
 
 running 0 tests
 
@@ -112,19 +124,19 @@ running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
 
-     Running unittests src/lib.rs (target/debug/deps/ronin_platform-aba02952040a03c3)
+     Running unittests src/lib.rs (target/debug/deps/ronin_platform-2a0e92a12bea1acc)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s
 
-     Running unittests src/lib.rs (target/debug/deps/ronin_player-f2ad8044881e14c0)
+     Running unittests src/lib.rs (target/debug/deps/ronin_player-8a356467e1ed7b60)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
 
-     Running unittests src/main.rs (target/debug/deps/ronin_player-e5da066ff8cbb03a)
+     Running unittests src/main.rs (target/debug/deps/ronin_player-95173fc13f0ac3ec)
 
 running 0 tests
 
@@ -141,7 +153,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; fini
 running 1 test
 test standalone_clean_home_save_survives_a_compatible_update ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 6.44s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 13.79s
 
      Running tests/open.rs (target/debug/deps/open-d0c2e9363d796394)
 
@@ -149,7 +161,7 @@ running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s
 
-     Running unittests src/lib.rs (target/debug/deps/ronin_render-a6fe733f7ecd0d55)
+     Running unittests src/lib.rs (target/debug/deps/ronin_render-cb0503a415a033d8)
 
 running 5 tests
 test gpu::profile::scene_timestamps_leave_color_depth_and_ids_unchanged ... ok
@@ -158,9 +170,9 @@ test images::tests::repeat_capture_noise ... ok
 test skinning::tests::four_weights_second_stream_and_morph_only_share_one_dispatch ... ok
 test skinning::tests::hero_body_and_helmet_match_forge_and_rendered_corners ... ok
 
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 22 filtered out; finished in 4.45s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 22 filtered out; finished in 6.11s
 
-     Running unittests src/lib.rs (target/debug/deps/ronin_replay-ea28cbe908321fdd)
+     Running unittests src/lib.rs (target/debug/deps/ronin_replay-325094db787cd454)
 
 running 0 tests
 
@@ -172,11 +184,11 @@ running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
 
-     Running unittests src/lib.rs (target/debug/deps/ronin_script-2f09ac9f2936d64c)
+     Running unittests src/lib.rs (target/debug/deps/ronin_script-9e63b83318a213db)
 
 running 0 tests
 
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
 
      Running unittests src/lib.rs (target/debug/deps/ronin_sdk-a73f12715e46bf99)
 
@@ -197,19 +209,19 @@ running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
 
-     Running unittests src/lib.rs (target/debug/deps/ronin_testkit-78f1c4b44a53d25d)
+     Running unittests src/lib.rs (target/debug/deps/ronin_testkit-38cf86e4e641b353)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
 
-     Running tests/scenario.rs (target/debug/deps/scenario-49e0130586d4cbd1)
+     Running tests/scenario.rs (target/debug/deps/scenario-d45b80c281a2d9d9)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
 
-     Running unittests src/lib.rs (target/debug/deps/ronin_ui-c742e11b7e651890)
+     Running unittests src/lib.rs (target/debug/deps/ronin_ui-66956aca0ab246ba)
 
 running 0 tests
 
@@ -221,13 +233,13 @@ running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
 
-     Running unittests src/main.rs (target/debug/deps/xtask-77c57b7b0679a7de)
+     Running unittests src/main.rs (target/debug/deps/xtask-ffbdd6418c31b9fd)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
 
-     Running tests/world.rs (target/debug/deps/world-4c0b2c083f9e85a0)
+     Running tests/world.rs (target/debug/deps/world-4667da8a11182af2)
 
 running 0 tests
 

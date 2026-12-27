@@ -1,0 +1,17 @@
+[project]
+title = "A Vigília das Lanternas"
+schema_version = 1
+id = "lanterns"
+entry_scene = "scenes/main.scene.json"
+
+[simulation]
+tick_hz = 60
+seed = 48291
+
+[gameplay]
+language = "typescript"
+entry = "src/main.ts"
+sdk_major = 1
+
+[assets]
+manifest = "assets/manifest.json"

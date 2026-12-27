@@ -1,0 +1,451 @@
+{
+  "away": {
+    "backend": "Metal",
+    "bytes": 2013,
+    "camera": {
+      "eye": [
+        0.0,
+        1.600000023841858,
+        -1.5
+      ],
+      "height": 360,
+      "orthographic": false,
+      "target": [
+        0.0,
+        1.600000023841858,
+        5.0
+      ],
+      "view_projection_columns": [
+        -1.1532959938049316,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.0503039360046387,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0004501342773438,
+        1.0,
+        0.0,
+        -3.2804863452911377,
+        1.4556549787521362,
+        1.5
+      ],
+      "width": 640
+    },
+    "cpu": {
+      "blockers": [],
+      "center_world": [
+        0.0,
+        0.32999998331069946,
+        -5.983500003814697
+      ],
+      "depth_m": -4.483500003814697,
+      "distance_m": 4.659900665283203,
+      "far_m": 100.0,
+      "id": "reward_chest",
+      "method": "collider_rays",
+      "projected_center": null,
+      "samples": 0,
+      "status": "outside_frustum",
+      "visible_samples": 0
+    },
+    "ids": {
+      "entity": "reward_chest",
+      "fraction": 0.0,
+      "id": 16260076,
+      "pixels": 0,
+      "rect": null,
+      "visible": false
+    },
+    "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14"
+  },
+  "before": {
+    "backend": "Metal",
+    "bytes": 2295,
+    "camera": {
+      "eye": [
+        0.0,
+        1.600000023841858,
+        -1.5
+      ],
+      "height": 360,
+      "orthographic": false,
+      "target": [
+        0.0,
+        0.5799999833106995,
+        -6.0
+      ],
+      "view_projection_columns": [
+        1.1532959938049316,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.9995802640914917,
+        -0.22115853428840637,
+        -0.22105902433395386,
+        0.0,
+        -0.45323818922042847,
+        -0.9756994247436523,
+        -0.9752604365348816,
+        0.0,
+        -3.879185676574707,
+        -1.154715657234192,
+        -1.1091961860656738
+      ],
+      "width": 640
+    },
+    "cpu": {
+      "blockers": [],
+      "center_world": [
+        0.0,
+        0.32999998331069946,
+        -5.983500003814697
+      ],
+      "depth_m": 4.653325080871582,
+      "distance_m": 4.659900665283203,
+      "far_m": 100.0,
+      "id": "reward_chest",
+      "method": "collider_rays",
+      "projected_bounds_xyxy": [
+        265.533447265625,
+        168.06724548339844,
+        374.466552734375,
+        235.63461303710938
+      ],
+      "projected_center": [
+        320.0,
+        199.626220703125,
+        0.9907753467559814
+      ],
+      "samples": 27,
+      "status": "visible",
+      "visible_sample_ratio": 1.0,
+      "visible_samples": 27
+    },
+    "ids": {
+      "entity": "reward_chest",
+      "fraction": 0.028081597222222223,
+      "id": 16260076,
+      "pixels": 6470,
+      "rect": [
+        266,
+        168,
+        108,
+        66
+      ],
+      "visible": true
+    },
+    "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14"
+  },
+  "comparisons": {
+    "loss": {
+      "changed": true,
+      "changed_fraction": 1.0,
+      "changed_pixels": 6470,
+      "comparable": true,
+      "compared_pixels": 6470,
+      "height": 360,
+      "left_backend": "Metal",
+      "left_pixels": 6470,
+      "left_tick": 0,
+      "mask_changed_pixels": 6470,
+      "mask_iou": 0.0,
+      "max_channel_delta": 193,
+      "mean_abs_error": 55.380757341576505,
+      "object": "reward_chest",
+      "right_backend": "Metal",
+      "right_pixels": 0,
+      "right_tick": 0,
+      "rmse": 78.36284940534172,
+      "tolerance": {
+        "allowed_pixels": 0,
+        "channel_delta": 1,
+        "mask_exact": true,
+        "profile": "metal",
+        "units": "rgba8"
+      },
+      "width": 640
+    },
+    "restored": {
+      "changed": false,
+      "changed_fraction": 0.0,
+      "changed_pixels": 0,
+      "comparable": true,
+      "compared_pixels": 6470,
+      "height": 360,
+      "left_backend": "Metal",
+      "left_pixels": 6470,
+      "left_tick": 0,
+      "mask_changed_pixels": 0,
+      "mask_iou": 1.0,
+      "max_channel_delta": 0,
+      "mean_abs_error": 0.0,
+      "object": "reward_chest",
+      "right_backend": "Metal",
+      "right_pixels": 6470,
+      "right_tick": 0,
+      "rmse": 0.0,
+      "tolerance": {
+        "allowed_pixels": 0,
+        "channel_delta": 1,
+        "mask_exact": true,
+        "profile": "metal",
+        "units": "rgba8"
+      },
+      "width": 640
+    },
+    "sheet": {
+      "artifacts": [
+        "sheet.png"
+      ],
+      "columns": 2,
+      "frames": 4,
+      "height": 644,
+      "ok": true,
+      "rows": 2,
+      "ticks": [
+        24,
+        137,
+        248,
+        322
+      ],
+      "width": 996
+    }
+  },
+  "far": {
+    "backend": "Metal",
+    "bytes": 2087,
+    "camera": {
+      "eye": [
+        0.0,
+        1.600000023841858,
+        110.0
+      ],
+      "height": 360,
+      "orthographic": false,
+      "target": [
+        0.0,
+        0.5799999833106995,
+        -6.0
+      ],
+      "view_projection_columns": [
+        1.1532959938049316,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.050224542617798,
+        -0.008796721696853638,
+        -0.008792763575911522,
+        0.0,
+        -0.018027838319540024,
+        -1.0004113912582397,
+        -0.9999613165855408,
+        0.0,
+        -1.2972973585128784,
+        110.01431274414062,
+        110.00981140136719
+      ],
+      "width": 640
+    },
+    "cpu": {
+      "blockers": [],
+      "center_world": [
+        0.0,
+        0.32999998331069946,
+        -5.983500003814697
+      ],
+      "depth_m": 115.99018096923828,
+      "distance_m": 115.9904556274414,
+      "far_m": 100.0,
+      "id": "reward_chest",
+      "method": "collider_rays",
+      "projected_center": [
+        320.0,
+        180.79586791992188,
+        1.0000619888305664
+      ],
+      "samples": 0,
+      "status": "too_far",
+      "visible_samples": 0
+    },
+    "ids": {
+      "entity": "reward_chest",
+      "fraction": 0.0,
+      "id": 16260076,
+      "pixels": 0,
+      "rect": null,
+      "visible": false
+    },
+    "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14"
+  },
+  "fixed": {
+    "backend": "Metal",
+    "bytes": 2295,
+    "camera": {
+      "eye": [
+        0.0,
+        1.600000023841858,
+        -1.5
+      ],
+      "height": 360,
+      "orthographic": false,
+      "target": [
+        0.0,
+        0.5799999833106995,
+        -6.0
+      ],
+      "view_projection_columns": [
+        1.1532959938049316,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.9995802640914917,
+        -0.22115853428840637,
+        -0.22105902433395386,
+        0.0,
+        -0.45323818922042847,
+        -0.9756994247436523,
+        -0.9752604365348816,
+        0.0,
+        -3.879185676574707,
+        -1.154715657234192,
+        -1.1091961860656738
+      ],
+      "width": 640
+    },
+    "cpu": {
+      "blockers": [],
+      "center_world": [
+        0.0,
+        0.32999998331069946,
+        -5.983500003814697
+      ],
+      "depth_m": 4.653325080871582,
+      "distance_m": 4.659900665283203,
+      "far_m": 100.0,
+      "id": "reward_chest",
+      "method": "collider_rays",
+      "projected_bounds_xyxy": [
+        265.533447265625,
+        168.06724548339844,
+        374.466552734375,
+        235.63461303710938
+      ],
+      "projected_center": [
+        320.0,
+        199.626220703125,
+        0.9907753467559814
+      ],
+      "samples": 27,
+      "status": "visible",
+      "visible_sample_ratio": 1.0,
+      "visible_samples": 27
+    },
+    "ids": {
+      "entity": "reward_chest",
+      "fraction": 0.028081597222222223,
+      "id": 16260076,
+      "pixels": 6470,
+      "rect": [
+        266,
+        168,
+        108,
+        66
+      ],
+      "visible": true
+    },
+    "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14"
+  },
+  "garden": {
+    "bytes": 9934,
+    "count": 169
+  },
+  "gpu": true,
+  "hidden": {
+    "backend": "Metal",
+    "bytes": 2159,
+    "camera": {
+      "eye": [
+        0.0,
+        1.600000023841858,
+        -1.5
+      ],
+      "height": 360,
+      "orthographic": false,
+      "target": [
+        0.0,
+        0.5799999833106995,
+        -6.0
+      ],
+      "view_projection_columns": [
+        1.1532959938049316,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.9995802640914917,
+        -0.22115853428840637,
+        -0.22105902433395386,
+        0.0,
+        -0.45323818922042847,
+        -0.9756994247436523,
+        -0.9752604365348816,
+        0.0,
+        -3.879185676574707,
+        -1.154715657234192,
+        -1.1091961860656738
+      ],
+      "width": 640
+    },
+    "cpu": {
+      "blockers": [
+        {
+          "id": "wall_left",
+          "rays": 27
+        }
+      ],
+      "center_world": [
+        0.0,
+        0.32999998331069946,
+        -5.983500003814697
+      ],
+      "depth_m": 4.653325080871582,
+      "distance_m": 4.659900665283203,
+      "far_m": 100.0,
+      "id": "reward_chest",
+      "method": "collider_rays",
+      "projected_bounds_xyxy": [
+        265.533447265625,
+        168.06724548339844,
+        374.466552734375,
+        235.63461303710938
+      ],
+      "projected_center": [
+        320.0,
+        199.626220703125,
+        0.9907753467559814
+      ],
+      "samples": 27,
+      "status": "occluded",
+      "visible_sample_ratio": 0.0,
+      "visible_samples": 0
+    },
+    "ids": {
+      "entity": "reward_chest",
+      "fraction": 0.0,
+      "id": 16260076,
+      "pixels": 0,
+      "rect": null,
+      "visible": false
+    },
+    "revision": "42781d7d96fa73cd1721ceb1c8d6ca76d520985ea4a78c262d85d3e1089e2eeb"
+  },
+  "ok": true,
+  "schema_version": 1
+}

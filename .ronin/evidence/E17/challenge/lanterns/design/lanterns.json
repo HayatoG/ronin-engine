@@ -1,0 +1,4524 @@
+{
+  "schema_version": 1,
+  "project_id": "lanterns",
+  "request_id": "evening-v1",
+  "expected_revision": "b04853a78c1f7e321003fde23c9c3fb1cf37d9db98366443a4c09d5b57468e00",
+  "operations": [
+    {
+      "op": "forge.create",
+      "asset_id": "silk_moth",
+      "recipe": {
+        "schema_version": 1,
+        "seed": 48291,
+        "parameters": {},
+        "materials": {
+          "honey": [
+            1,
+            0.28,
+            0.018,
+            0.11
+          ],
+          "aura": [
+            1,
+            0.35,
+            0.015,
+            0.055
+          ],
+          "heart": [
+            1,
+            0.61,
+            0.083,
+            1
+          ],
+          "silk": [
+            1,
+            0.2,
+            0.013,
+            1
+          ],
+          "soot": [
+            0.012,
+            0.013,
+            0.033,
+            1
+          ],
+          "bronze": [
+            0.42,
+            0.15,
+            0.052,
+            1
+          ],
+          "gold": [
+            0.85,
+            0.4,
+            0.052,
+            1
+          ],
+          "knot": [
+            0.73,
+            0.024,
+            0.038,
+            1
+          ],
+          "vermilion": [
+            0.62,
+            0.06,
+            0.018,
+            1
+          ],
+          "lemon": [
+            1,
+            0.87,
+            0.36,
+            1
+          ]
+        },
+        "surfaces": {
+          "honey": {
+            "emissive": [
+              0.38,
+              0.08,
+              0.001
+            ]
+          },
+          "aura": {
+            "emissive": [
+              0.09,
+              0.012,
+              0
+            ]
+          },
+          "heart": {
+            "emissive": [
+              1,
+              0.45,
+              0.05
+            ]
+          },
+          "silk": {
+            "emissive": [
+              0.9,
+              0.08,
+              0.004
+            ]
+          },
+          "gold": {
+            "emissive": [
+              0.12,
+              0.036,
+              0.001
+            ]
+          },
+          "lemon": {
+            "emissive": [
+              1,
+              0.8,
+              0.37
+            ]
+          }
+        },
+        "nodes": {
+          "paper": {
+            "kind": "cylinder",
+            "material": "heart",
+            "pivot": [
+              0,
+              1.15,
+              0
+            ],
+            "size": [
+              0.62,
+              0.46,
+              0.62
+            ],
+            "rotation": [
+              0,
+              0.13052619222005157,
+              0,
+              0.9914448613738104
+            ],
+            "segments": 12
+          },
+          "folds": {
+            "kind": "sphere",
+            "material": "silk",
+            "pivot": [
+              0,
+              1.15,
+              0
+            ],
+            "size": [
+              0.6,
+              0.75,
+              0.6
+            ],
+            "segments": 12
+          },
+          "neck": {
+            "kind": "cylinder",
+            "material": "soot",
+            "pivot": [
+              0,
+              1.515,
+              0
+            ],
+            "size": [
+              0.335,
+              0.085,
+              0.335
+            ],
+            "segments": 12
+          },
+          "brim": {
+            "kind": "cylinder",
+            "material": "bronze",
+            "pivot": [
+              0,
+              1.46,
+              0
+            ],
+            "size": [
+              0.51,
+              0.065,
+              0.51
+            ],
+            "segments": 12
+          },
+          "rim": {
+            "kind": "cylinder",
+            "material": "gold",
+            "pivot": [
+              0,
+              0.84,
+              0
+            ],
+            "size": [
+              0.48,
+              0.065,
+              0.48
+            ],
+            "segments": 12
+          },
+          "base": {
+            "kind": "cylinder",
+            "material": "soot",
+            "pivot": [
+              0,
+              0.79,
+              0
+            ],
+            "size": [
+              0.33,
+              0.055,
+              0.33
+            ],
+            "segments": 12
+          },
+          "stem": {
+            "kind": "cylinder",
+            "material": "gold",
+            "pivot": [
+              0,
+              0.746,
+              0
+            ],
+            "size": [
+              0.12,
+              0.075,
+              0.12
+            ],
+            "segments": 12
+          },
+          "grip": {
+            "kind": "sphere",
+            "material": "knot",
+            "pivot": [
+              0,
+              0.69,
+              0
+            ],
+            "size": [
+              0.108,
+              0.108,
+              0.108
+            ],
+            "segments": 12
+          },
+          "tail": {
+            "kind": "cylinder",
+            "material": "knot",
+            "pivot": [
+              0,
+              0.54,
+              0
+            ],
+            "size": [
+              0.088,
+              0.226,
+              0.088
+            ],
+            "segments": 12
+          },
+          "tip": {
+            "kind": "cylinder",
+            "material": "gold",
+            "pivot": [
+              0,
+              0.446,
+              0
+            ],
+            "size": [
+              0.092,
+              0.037,
+              0.092
+            ],
+            "segments": 12
+          },
+          "ribs": {
+            "kind": "box",
+            "material": "bronze",
+            "pivot": [
+              0.303,
+              1.15,
+              0
+            ],
+            "size": [
+              0.023,
+              0.47,
+              0.026
+            ],
+            "array": {
+              "kind": "radial",
+              "count": 6,
+              "center": [
+                0,
+                1.15,
+                0
+              ],
+              "step_rad": 1.0471975511965976
+            }
+          },
+          "upper_ribs": {
+            "kind": "box",
+            "material": "gold",
+            "pivot": [
+              0.269,
+              1.416,
+              0
+            ],
+            "size": [
+              0.013,
+              0.12,
+              0.026
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3334870921408144,
+              0.9427546655283462
+            ],
+            "array": {
+              "kind": "radial",
+              "count": 6,
+              "center": [
+                0,
+                1.416,
+                0
+              ],
+              "step_rad": 1.0471975511965976
+            }
+          },
+          "lower_ribs": {
+            "kind": "box",
+            "material": "gold",
+            "pivot": [
+              0.269,
+              0.887,
+              0
+            ],
+            "size": [
+              0.013,
+              0.12,
+              0.026
+            ],
+            "rotation": [
+              0,
+              0,
+              -0.3334870921408144,
+              0.9427546655283462
+            ],
+            "array": {
+              "kind": "radial",
+              "count": 6,
+              "center": [
+                0,
+                0.887,
+                0
+              ],
+              "step_rad": 1.0471975511965976
+            }
+          },
+          "wire": {
+            "kind": "cylinder",
+            "material": "vermilion",
+            "pivot": [
+              0,
+              0.94,
+              0
+            ],
+            "size": [
+              0.634,
+              0.021,
+              0.634
+            ],
+            "rotation": [
+              0,
+              0.13052619222005157,
+              0,
+              0.9914448613738104
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 2,
+              "step": [
+                0,
+                0.42,
+                0
+              ]
+            },
+            "segments": 12
+          },
+          "seal": {
+            "kind": "box",
+            "material": "vermilion",
+            "pivot": [
+              0,
+              1.15,
+              0.307
+            ],
+            "size": [
+              0.21,
+              0.21,
+              0.019
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ],
+            "array": {
+              "kind": "radial",
+              "count": 6,
+              "center": [
+                0,
+                1.15,
+                0
+              ],
+              "step_rad": 1.0471975511965976
+            }
+          },
+          "flare": {
+            "kind": "box",
+            "material": "lemon",
+            "pivot": [
+              0,
+              1.15,
+              0.324
+            ],
+            "size": [
+              0.124,
+              0.124,
+              0.018
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ],
+            "array": {
+              "kind": "radial",
+              "count": 6,
+              "center": [
+                0,
+                1.15,
+                0
+              ],
+              "step_rad": 1.0471975511965976
+            }
+          },
+          "handle_0": {
+            "kind": "box",
+            "material": "bronze",
+            "pivot": [
+              0.1461778744080804,
+              1.5731523008259543,
+              0
+            ],
+            "size": [
+              0.054,
+              0.025,
+              0.025
+            ],
+            "rotation": [
+              0,
+              0,
+              0.7604059656000309,
+              0.6494480483301837
+            ]
+          },
+          "handle_1": {
+            "kind": "box",
+            "material": "bronze",
+            "pivot": [
+              0.13186896557987846,
+              1.617190593961453,
+              0
+            ],
+            "size": [
+              0.054,
+              0.025,
+              0.025
+            ],
+            "rotation": [
+              0,
+              0,
+              0.8526401643540922,
+              0.5224985647159489
+            ]
+          },
+          "handle_2": {
+            "kind": "box",
+            "material": "bronze",
+            "pivot": [
+              0.10465180361560904,
+              1.654651803615609,
+              0
+            ],
+            "size": [
+              0.054,
+              0.025,
+              0.025
+            ],
+            "rotation": [
+              0,
+              0,
+              0.9238795325112867,
+              0.38268343236508984
+            ]
+          },
+          "handle_3": {
+            "kind": "box",
+            "material": "bronze",
+            "pivot": [
+              0.06719059396145294,
+              1.6818689655798784,
+              0
+            ],
+            "size": [
+              0.054,
+              0.025,
+              0.025
+            ],
+            "rotation": [
+              0,
+              0,
+              0.9723699203976766,
+              0.23344536385590547
+            ]
+          },
+          "handle_4": {
+            "kind": "box",
+            "material": "bronze",
+            "pivot": [
+              0.023152300825954177,
+              1.6961778744080804,
+              0
+            ],
+            "size": [
+              0.054,
+              0.025,
+              0.025
+            ],
+            "rotation": [
+              0,
+              0,
+              0.996917333733128,
+              0.078459095727845
+            ]
+          },
+          "handle_5": {
+            "kind": "box",
+            "material": "bronze",
+            "pivot": [
+              -0.023152300825954125,
+              1.6961778744080804,
+              0
+            ],
+            "size": [
+              0.054,
+              0.025,
+              0.025
+            ],
+            "rotation": [
+              0,
+              0,
+              0.996917333733128,
+              -0.07845909572784487
+            ]
+          },
+          "handle_6": {
+            "kind": "box",
+            "material": "bronze",
+            "pivot": [
+              -0.06719059396145291,
+              1.6818689655798784,
+              0
+            ],
+            "size": [
+              0.054,
+              0.025,
+              0.025
+            ],
+            "rotation": [
+              0,
+              0,
+              0.9723699203976767,
+              -0.23344536385590534
+            ]
+          },
+          "handle_7": {
+            "kind": "box",
+            "material": "bronze",
+            "pivot": [
+              -0.10465180361560902,
+              1.654651803615609,
+              0
+            ],
+            "size": [
+              0.054,
+              0.025,
+              0.025
+            ],
+            "rotation": [
+              0,
+              0,
+              0.9238795325112867,
+              -0.3826834323650897
+            ]
+          },
+          "handle_8": {
+            "kind": "box",
+            "material": "bronze",
+            "pivot": [
+              -0.13186896557987843,
+              1.617190593961453,
+              0
+            ],
+            "size": [
+              0.054,
+              0.025,
+              0.025
+            ],
+            "rotation": [
+              0,
+              0,
+              0.8526401643540923,
+              -0.5224985647159488
+            ]
+          },
+          "handle_9": {
+            "kind": "box",
+            "material": "bronze",
+            "pivot": [
+              -0.14617787440808036,
+              1.5731523008259543,
+              0
+            ],
+            "size": [
+              0.054,
+              0.025,
+              0.025
+            ],
+            "rotation": [
+              0,
+              0,
+              0.760405965600031,
+              -0.6494480483301835
+            ]
+          },
+          "breath": {
+            "kind": "sphere",
+            "material": "aura",
+            "pivot": [
+              0,
+              1.15,
+              0
+            ],
+            "size": [
+              0.97,
+              1.08,
+              0.97
+            ],
+            "segments": 12
+          },
+          "warmth": {
+            "kind": "cylinder",
+            "material": "honey",
+            "pivot": [
+              0,
+              0.046,
+              0
+            ],
+            "size": [
+              1.56,
+              0.009,
+              1.56
+            ],
+            "segments": 28
+          },
+          "echo": {
+            "kind": "cylinder",
+            "material": "aura",
+            "pivot": [
+              0,
+              0.035,
+              0
+            ],
+            "size": [
+              2.25,
+              0.008,
+              2.25
+            ],
+            "segments": 28
+          },
+          "spark_0": {
+            "kind": "box",
+            "material": "lemon",
+            "pivot": [
+              0.46,
+              0.59,
+              0
+            ],
+            "size": [
+              0.028,
+              0.028,
+              0.028
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ]
+          },
+          "spark_1": {
+            "kind": "box",
+            "material": "heart",
+            "pivot": [
+              -0.32972848635180974,
+              0.78,
+              0.26147915184747667
+            ],
+            "size": [
+              0.045,
+              0.045,
+              0.045
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ]
+          },
+          "spark_2": {
+            "kind": "box",
+            "material": "lemon",
+            "pivot": [
+              0.0126994552689373,
+              0.97,
+              -0.37485706500531957
+            ],
+            "size": [
+              0.028,
+              0.028,
+              0.028
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ]
+          },
+          "spark_3": {
+            "kind": "box",
+            "material": "heart",
+            "pivot": [
+              0.3115225204243349,
+              1.1600000000000001,
+              0.2759167292068101
+            ],
+            "size": [
+              0.045,
+              0.045,
+              0.045
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ]
+          },
+          "spark_4": {
+            "kind": "box",
+            "material": "lemon",
+            "pivot": [
+              -0.45929879928640116,
+              1.35,
+              -0.02069774143165294
+            ],
+            "size": [
+              0.028,
+              0.028,
+              0.028
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ]
+          },
+          "spark_5": {
+            "kind": "box",
+            "material": "heart",
+            "pivot": [
+              0.3469292094535294,
+              1.54,
+              -0.24624440332350522
+            ],
+            "size": [
+              0.045,
+              0.045,
+              0.045
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ]
+          },
+          "spark_6": {
+            "kind": "box",
+            "material": "lemon",
+            "pivot": [
+              -0.038059648993347135,
+              1.73,
+              0.37371423873801823
+            ],
+            "size": [
+              0.028,
+              0.028,
+              0.028
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ]
+          }
+        }
+      }
+    },
+    {
+      "op": "forge.create",
+      "asset_id": "lotus_stone",
+      "recipe": {
+        "schema_version": 1,
+        "seed": 48291,
+        "parameters": {},
+        "materials": {
+          "ink": [
+            0.011,
+            0.022,
+            0.065,
+            1
+          ],
+          "bronze": [
+            0.42,
+            0.15,
+            0.052,
+            1
+          ],
+          "roof": [
+            0.022,
+            0.052,
+            0.105,
+            1
+          ],
+          "pearl": [
+            0.14,
+            0.15,
+            0.23,
+            1
+          ],
+          "gold": [
+            0.85,
+            0.4,
+            0.052,
+            1
+          ]
+        },
+        "surfaces": {
+          "gold": {
+            "emissive": [
+              0.12,
+              0.036,
+              0.001
+            ]
+          }
+        },
+        "nodes": {
+          "rock": {
+            "kind": "cylinder",
+            "material": "ink",
+            "pivot": [
+              0,
+              0.1,
+              0
+            ],
+            "size": [
+              0.84,
+              0.16,
+              0.84
+            ],
+            "segments": 12
+          },
+          "inlay": {
+            "kind": "cylinder",
+            "material": "bronze",
+            "pivot": [
+              0,
+              0.174,
+              0
+            ],
+            "size": [
+              0.825,
+              0.036,
+              0.825
+            ],
+            "segments": 12
+          },
+          "step": {
+            "kind": "cylinder",
+            "material": "roof",
+            "pivot": [
+              0,
+              0.2,
+              0
+            ],
+            "size": [
+              0.71,
+              0.04,
+              0.71
+            ],
+            "segments": 12
+          },
+          "petals": {
+            "kind": "sphere",
+            "material": "pearl",
+            "pivot": [
+              0,
+              0.253,
+              0.205
+            ],
+            "size": [
+              0.16,
+              0.091,
+              0.33
+            ],
+            "rotation": [
+              -0.19376653496242194,
+              0,
+              0,
+              0.9810476695495772
+            ],
+            "array": {
+              "kind": "radial",
+              "count": 8,
+              "center": [
+                0,
+                0.253,
+                0
+              ],
+              "step_rad": 0.7853981633974483
+            },
+            "segments": 8
+          },
+          "pollen": {
+            "kind": "cylinder",
+            "material": "gold",
+            "pivot": [
+              0,
+              0.247,
+              0
+            ],
+            "size": [
+              0.24,
+              0.042,
+              0.24
+            ],
+            "segments": 12
+          }
+        }
+      }
+    },
+    {
+      "op": "prefab.create",
+      "prefab": {
+        "schema_version": 1,
+        "prefab_id": "lantern",
+        "components": {
+          "Tag": {
+            "value": "lantern"
+          },
+          "Renderable": {
+            "asset": "silk_moth"
+          },
+          "Interaction": {
+            "action": "collect",
+            "range_m": 1.55
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "reed",
+        "prefab": "lantern",
+        "components": {
+          "Transform": {
+            "translation": [
+              1.55,
+              0,
+              0.35
+            ]
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "bloom_reed",
+        "components": {
+          "Transform": {
+            "translation": [
+              1.55,
+              0,
+              0.35
+            ]
+          },
+          "Renderable": {
+            "asset": "lotus_stone"
+          },
+          "Collider": {
+            "source": "asset"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "brook",
+        "prefab": "lantern",
+        "components": {
+          "Transform": {
+            "translation": [
+              -1.55,
+              0,
+              -3.3
+            ]
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "bloom_brook",
+        "components": {
+          "Transform": {
+            "translation": [
+              -1.55,
+              0,
+              -3.3
+            ]
+          },
+          "Renderable": {
+            "asset": "lotus_stone"
+          },
+          "Collider": {
+            "source": "asset"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "moon",
+        "prefab": "lantern",
+        "components": {
+          "Transform": {
+            "translation": [
+              1.55,
+              0,
+              -7
+            ]
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "bloom_moon",
+        "components": {
+          "Transform": {
+            "translation": [
+              1.55,
+              0,
+              -7
+            ]
+          },
+          "Renderable": {
+            "asset": "lotus_stone"
+          },
+          "Collider": {
+            "source": "asset"
+          }
+        }
+      }
+    },
+    {
+      "op": "forge.create",
+      "asset_id": "eaves",
+      "recipe": {
+        "schema_version": 1,
+        "seed": 48291,
+        "parameters": {},
+        "materials": {
+          "slate": [
+            0.063,
+            0.082,
+            0.158,
+            1
+          ],
+          "bronze": [
+            0.42,
+            0.15,
+            0.052,
+            1
+          ],
+          "cedar": [
+            0.22,
+            0.036,
+            0.034,
+            1
+          ],
+          "gold": [
+            0.85,
+            0.4,
+            0.052,
+            1
+          ],
+          "soot": [
+            0.012,
+            0.013,
+            0.033,
+            1
+          ],
+          "roof": [
+            0.022,
+            0.052,
+            0.105,
+            1
+          ],
+          "ink": [
+            0.011,
+            0.022,
+            0.065,
+            1
+          ],
+          "vermilion": [
+            0.62,
+            0.06,
+            0.018,
+            1
+          ],
+          "silk": [
+            1,
+            0.2,
+            0.013,
+            1
+          ],
+          "heart": [
+            1,
+            0.61,
+            0.083,
+            1
+          ]
+        },
+        "surfaces": {
+          "gold": {
+            "emissive": [
+              0.12,
+              0.036,
+              0.001
+            ]
+          },
+          "silk": {
+            "emissive": [
+              0.9,
+              0.08,
+              0.004
+            ]
+          },
+          "heart": {
+            "emissive": [
+              1,
+              0.45,
+              0.05
+            ]
+          }
+        },
+        "nodes": {
+          "plinth": {
+            "kind": "box",
+            "material": "slate",
+            "pivot": [
+              0,
+              0.15,
+              -1.84
+            ],
+            "size": [
+              0.63,
+              0.3,
+              0.63
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 2,
+              "step": [
+                0,
+                0,
+                3.68
+              ]
+            }
+          },
+          "cap": {
+            "kind": "box",
+            "material": "bronze",
+            "pivot": [
+              0,
+              0.305,
+              -1.84
+            ],
+            "size": [
+              0.4,
+              0.078,
+              0.4
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 2,
+              "step": [
+                0,
+                0,
+                3.68
+              ]
+            }
+          },
+          "pillar": {
+            "kind": "cylinder",
+            "material": "cedar",
+            "pivot": [
+              0,
+              1.52,
+              -1.84
+            ],
+            "size": [
+              0.265,
+              2.42,
+              0.265
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 2,
+              "step": [
+                0,
+                0,
+                3.68
+              ]
+            },
+            "segments": 12
+          },
+          "brace": {
+            "kind": "cylinder",
+            "material": "gold",
+            "pivot": [
+              0,
+              2.46,
+              -1.84
+            ],
+            "size": [
+              0.28,
+              0.092,
+              0.28
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 2,
+              "step": [
+                0,
+                0,
+                3.68
+              ]
+            },
+            "segments": 12
+          },
+          "shoe": {
+            "kind": "cylinder",
+            "material": "soot",
+            "pivot": [
+              0,
+              0.53,
+              -1.84
+            ],
+            "size": [
+              0.292,
+              0.37,
+              0.292
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 2,
+              "step": [
+                0,
+                0,
+                3.68
+              ]
+            },
+            "segments": 12
+          },
+          "shoulder": {
+            "kind": "box",
+            "material": "cedar",
+            "pivot": [
+              0,
+              2.645,
+              -1.84
+            ],
+            "size": [
+              1.12,
+              0.137,
+              0.39
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 2,
+              "step": [
+                0,
+                0,
+                3.68
+              ]
+            }
+          },
+          "lintel": {
+            "kind": "box",
+            "material": "cedar",
+            "pivot": [
+              0,
+              2.789,
+              0
+            ],
+            "size": [
+              0.6,
+              0.17,
+              4.2
+            ]
+          },
+          "bead": {
+            "kind": "box",
+            "material": "bronze",
+            "pivot": [
+              0,
+              2.896,
+              0
+            ],
+            "size": [
+              1.2,
+              0.046,
+              4.56
+            ]
+          },
+          "jade-1": {
+            "kind": "box",
+            "material": "roof",
+            "pivot": [
+              -0.395,
+              3.084,
+              0
+            ],
+            "size": [
+              0.9,
+              0.136,
+              4.64
+            ],
+            "rotation": [
+              0,
+              0,
+              0.15931820661424598,
+              0.9872272833756269
+            ]
+          },
+          "lip-1": {
+            "kind": "box",
+            "material": "ink",
+            "pivot": [
+              -0.907,
+              2.997,
+              0
+            ],
+            "size": [
+              0.265,
+              0.112,
+              4.73
+            ],
+            "rotation": [
+              0,
+              0,
+              -0.14251313023335946,
+              0.9897929115280072
+            ]
+          },
+          "edge-1": {
+            "kind": "box",
+            "material": "gold",
+            "pivot": [
+              -1.027,
+              3.02,
+              0
+            ],
+            "size": [
+              0.032,
+              0.069,
+              4.758
+            ]
+          },
+          "bracket-1": {
+            "kind": "box",
+            "material": "vermilion",
+            "pivot": [
+              -0.308,
+              2.501,
+              -1.84
+            ],
+            "size": [
+              0.51,
+              0.113,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              -0.29073985012364273,
+              0.9568021423210139
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 2,
+              "step": [
+                0,
+                0,
+                3.68
+              ]
+            }
+          },
+          "fret-1": {
+            "kind": "box",
+            "material": "cedar",
+            "pivot": [
+              0,
+              1.61,
+              -1.53
+            ],
+            "size": [
+              0.103,
+              2,
+              0.077
+            ]
+          },
+          "grille-1": {
+            "kind": "box",
+            "material": "vermilion",
+            "pivot": [
+              0,
+              1.68,
+              -1.23
+            ],
+            "size": [
+              0.086,
+              1.97,
+              0.045
+            ]
+          },
+          "jade1": {
+            "kind": "box",
+            "material": "roof",
+            "pivot": [
+              0.395,
+              3.084,
+              0
+            ],
+            "size": [
+              0.9,
+              0.136,
+              4.64
+            ],
+            "rotation": [
+              0,
+              0,
+              -0.15931820661424598,
+              0.9872272833756269
+            ]
+          },
+          "lip1": {
+            "kind": "box",
+            "material": "ink",
+            "pivot": [
+              0.907,
+              2.997,
+              0
+            ],
+            "size": [
+              0.265,
+              0.112,
+              4.73
+            ],
+            "rotation": [
+              0,
+              0,
+              0.14251313023335946,
+              0.9897929115280072
+            ]
+          },
+          "edge1": {
+            "kind": "box",
+            "material": "gold",
+            "pivot": [
+              1.027,
+              3.02,
+              0
+            ],
+            "size": [
+              0.032,
+              0.069,
+              4.758
+            ]
+          },
+          "bracket1": {
+            "kind": "box",
+            "material": "vermilion",
+            "pivot": [
+              0.308,
+              2.501,
+              -1.84
+            ],
+            "size": [
+              0.51,
+              0.113,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0.29073985012364273,
+              0.9568021423210139
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 2,
+              "step": [
+                0,
+                0,
+                3.68
+              ]
+            }
+          },
+          "fret1": {
+            "kind": "box",
+            "material": "cedar",
+            "pivot": [
+              0,
+              1.61,
+              1.53
+            ],
+            "size": [
+              0.103,
+              2,
+              0.077
+            ]
+          },
+          "grille1": {
+            "kind": "box",
+            "material": "vermilion",
+            "pivot": [
+              0,
+              1.68,
+              1.23
+            ],
+            "size": [
+              0.086,
+              1.97,
+              0.045
+            ]
+          },
+          "rail": {
+            "kind": "box",
+            "material": "cedar",
+            "pivot": [
+              0,
+              0.72,
+              0
+            ],
+            "size": [
+              0.14,
+              0.14,
+              3.6
+            ]
+          },
+          "low": {
+            "kind": "box",
+            "material": "cedar",
+            "pivot": [
+              0,
+              0.49,
+              0
+            ],
+            "size": [
+              0.11,
+              0.078,
+              3.6
+            ]
+          },
+          "spindle": {
+            "kind": "box",
+            "material": "cedar",
+            "pivot": [
+              0,
+              0.62,
+              -1.5
+            ],
+            "size": [
+              0.061,
+              0.23,
+              0.061
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 11,
+              "step": [
+                0,
+                0,
+                0.3
+              ]
+            }
+          },
+          "ridge": {
+            "kind": "cylinder",
+            "material": "ink",
+            "pivot": [
+              0,
+              3.287,
+              0
+            ],
+            "size": [
+              0.187,
+              4.59,
+              0.187
+            ],
+            "rotation": [
+              0.7071067811865475,
+              0,
+              0,
+              0.7071067811865476
+            ],
+            "segments": 12
+          },
+          "wire": {
+            "kind": "box",
+            "material": "bronze",
+            "pivot": [
+              0,
+              2.461,
+              -0.78
+            ],
+            "size": [
+              0.023,
+              0.5,
+              0.023
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 5,
+              "step": [
+                0,
+                0,
+                0.39
+              ]
+            }
+          },
+          "slip": {
+            "kind": "box",
+            "material": "silk",
+            "pivot": [
+              0,
+              2.13,
+              -0.78
+            ],
+            "size": [
+              0.15,
+              0.41,
+              0.151
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 5,
+              "step": [
+                0,
+                0,
+                0.39
+              ]
+            }
+          },
+          "knot": {
+            "kind": "box",
+            "material": "soot",
+            "pivot": [
+              0,
+              1.927,
+              -0.78
+            ],
+            "size": [
+              0.17,
+              0.048,
+              0.17
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 5,
+              "step": [
+                0,
+                0,
+                0.39
+              ]
+            }
+          },
+          "star": {
+            "kind": "box",
+            "material": "heart",
+            "pivot": [
+              0,
+              2.15,
+              -0.78
+            ],
+            "size": [
+              0.159,
+              0.15,
+              0.159
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 5,
+              "step": [
+                0,
+                0,
+                0.39
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "west_0",
+        "components": {
+          "Transform": {
+            "translation": [
+              -4.39,
+              0,
+              -7.1
+            ]
+          },
+          "Renderable": {
+            "asset": "eaves"
+          },
+          "Collider": {
+            "source": "asset"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "west_1",
+        "components": {
+          "Transform": {
+            "translation": [
+              -4.39,
+              0,
+              -2.3199999999999994
+            ]
+          },
+          "Renderable": {
+            "asset": "eaves"
+          },
+          "Collider": {
+            "source": "asset"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "west_2",
+        "components": {
+          "Transform": {
+            "translation": [
+              -4.39,
+              0,
+              2.460000000000001
+            ]
+          },
+          "Renderable": {
+            "asset": "eaves"
+          },
+          "Collider": {
+            "source": "asset"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "east_0",
+        "components": {
+          "Transform": {
+            "translation": [
+              4.39,
+              0,
+              -7.1
+            ]
+          },
+          "Renderable": {
+            "asset": "eaves"
+          },
+          "Collider": {
+            "source": "asset"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "east_1",
+        "components": {
+          "Transform": {
+            "translation": [
+              4.39,
+              0,
+              -2.3199999999999994
+            ]
+          },
+          "Renderable": {
+            "asset": "eaves"
+          },
+          "Collider": {
+            "source": "asset"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "east_2",
+        "components": {
+          "Transform": {
+            "translation": [
+              4.39,
+              0,
+              2.460000000000001
+            ]
+          },
+          "Renderable": {
+            "asset": "eaves"
+          },
+          "Collider": {
+            "source": "asset"
+          }
+        }
+      }
+    },
+    {
+      "op": "forge.create",
+      "asset_id": "night_path",
+      "recipe": {
+        "schema_version": 1,
+        "seed": 48291,
+        "parameters": {},
+        "materials": {
+          "water": [
+            0.014,
+            0.069,
+            0.145,
+            1
+          ],
+          "soot": [
+            0.012,
+            0.013,
+            0.033,
+            1
+          ],
+          "dusk": [
+            0.03,
+            0.052,
+            0.118,
+            1
+          ],
+          "slate": [
+            0.063,
+            0.082,
+            0.158,
+            1
+          ],
+          "pearl": [
+            0.14,
+            0.15,
+            0.23,
+            1
+          ],
+          "bronze": [
+            0.42,
+            0.15,
+            0.052,
+            1
+          ],
+          "pool": [
+            0.024,
+            0.103,
+            0.14,
+            1
+          ],
+          "gold": [
+            0.85,
+            0.4,
+            0.052,
+            1
+          ],
+          "grass": [
+            0.055,
+            0.29,
+            0.2,
+            1
+          ],
+          "bud": [
+            0.84,
+            0.31,
+            0.22,
+            1
+          ],
+          "moss": [
+            0.025,
+            0.17,
+            0.137,
+            1
+          ]
+        },
+        "surfaces": {
+          "gold": {
+            "emissive": [
+              0.12,
+              0.036,
+              0.001
+            ]
+          },
+          "bud": {
+            "emissive": [
+              0.15,
+              0.036,
+              0.033
+            ]
+          }
+        },
+        "nodes": {
+          "canal": {
+            "kind": "box",
+            "material": "water",
+            "pivot": [
+              0,
+              0.004,
+              -1
+            ],
+            "size": [
+              11.972,
+              0.005,
+              17.957
+            ]
+          },
+          "path": {
+            "kind": "box",
+            "material": "soot",
+            "pivot": [
+              0,
+              0.009,
+              -1
+            ],
+            "size": [
+              5.88,
+              0.005,
+              17.954
+            ]
+          },
+          "paver-2_0": {
+            "kind": "box",
+            "material": "dusk",
+            "pivot": [
+              -2.172,
+              0.015,
+              -9.5
+            ],
+            "size": [
+              1.068,
+              0.008,
+              0.983
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 9,
+              "step": [
+                0,
+                0,
+                2
+              ]
+            }
+          },
+          "paver-2_1": {
+            "kind": "box",
+            "material": "slate",
+            "pivot": [
+              -2.172,
+              0.015,
+              -8.5
+            ],
+            "size": [
+              1.068,
+              0.008,
+              0.983
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 9,
+              "step": [
+                0,
+                0,
+                2
+              ]
+            }
+          },
+          "paver-1_0": {
+            "kind": "box",
+            "material": "dusk",
+            "pivot": [
+              -1.086,
+              0.015,
+              -9.5
+            ],
+            "size": [
+              1.068,
+              0.008,
+              0.983
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 9,
+              "step": [
+                0,
+                0,
+                2
+              ]
+            }
+          },
+          "paver-1_1": {
+            "kind": "box",
+            "material": "slate",
+            "pivot": [
+              -1.086,
+              0.015,
+              -8.5
+            ],
+            "size": [
+              1.068,
+              0.008,
+              0.983
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 9,
+              "step": [
+                0,
+                0,
+                2
+              ]
+            }
+          },
+          "paver0_0": {
+            "kind": "box",
+            "material": "slate",
+            "pivot": [
+              0,
+              0.015,
+              -9.5
+            ],
+            "size": [
+              1.068,
+              0.008,
+              0.983
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 9,
+              "step": [
+                0,
+                0,
+                2
+              ]
+            }
+          },
+          "paver0_1": {
+            "kind": "box",
+            "material": "pearl",
+            "pivot": [
+              0,
+              0.015,
+              -8.5
+            ],
+            "size": [
+              1.068,
+              0.008,
+              0.983
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 9,
+              "step": [
+                0,
+                0,
+                2
+              ]
+            }
+          },
+          "paver1_0": {
+            "kind": "box",
+            "material": "dusk",
+            "pivot": [
+              1.086,
+              0.015,
+              -9.5
+            ],
+            "size": [
+              1.068,
+              0.008,
+              0.983
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 9,
+              "step": [
+                0,
+                0,
+                2
+              ]
+            }
+          },
+          "paver1_1": {
+            "kind": "box",
+            "material": "slate",
+            "pivot": [
+              1.086,
+              0.015,
+              -8.5
+            ],
+            "size": [
+              1.068,
+              0.008,
+              0.983
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 9,
+              "step": [
+                0,
+                0,
+                2
+              ]
+            }
+          },
+          "paver2_0": {
+            "kind": "box",
+            "material": "dusk",
+            "pivot": [
+              2.172,
+              0.015,
+              -9.5
+            ],
+            "size": [
+              1.068,
+              0.008,
+              0.983
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 9,
+              "step": [
+                0,
+                0,
+                2
+              ]
+            }
+          },
+          "paver2_1": {
+            "kind": "box",
+            "material": "slate",
+            "pivot": [
+              2.172,
+              0.015,
+              -8.5
+            ],
+            "size": [
+              1.068,
+              0.008,
+              0.983
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 9,
+              "step": [
+                0,
+                0,
+                2
+              ]
+            }
+          },
+          "line-1_0": {
+            "kind": "box",
+            "material": "bronze",
+            "pivot": [
+              -2.76,
+              0.016,
+              -1
+            ],
+            "size": [
+              0.046,
+              0.012,
+              17.95
+            ]
+          },
+          "line-1_1": {
+            "kind": "box",
+            "material": "bronze",
+            "pivot": [
+              -2.86,
+              0.016,
+              -1
+            ],
+            "size": [
+              0.015,
+              0.012,
+              17.95
+            ]
+          },
+          "river-1": {
+            "kind": "box",
+            "material": "pool",
+            "pivot": [
+              -4.34,
+              0.009,
+              -9.6
+            ],
+            "size": [
+              2.74,
+              0.004,
+              0.56
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 18,
+              "step": [
+                0,
+                0,
+                1
+              ]
+            }
+          },
+          "stepping-1": {
+            "kind": "box",
+            "material": "gold",
+            "pivot": [
+              -2.816,
+              0.025,
+              -9
+            ],
+            "size": [
+              0.157,
+              0.015,
+              0.157
+            ],
+            "rotation": [
+              0,
+              0.3826834323650898,
+              0,
+              0.9238795325112867
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 9,
+              "step": [
+                0,
+                0,
+                2
+              ]
+            }
+          },
+          "trim-1": {
+            "kind": "box",
+            "material": "bronze",
+            "pivot": [
+              -0.685,
+              0.023,
+              -8.996
+            ],
+            "size": [
+              0.93,
+              0.004,
+              0.022
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 8,
+              "step": [
+                0,
+                0,
+                2
+              ]
+            }
+          },
+          "line1_0": {
+            "kind": "box",
+            "material": "bronze",
+            "pivot": [
+              2.76,
+              0.016,
+              -1
+            ],
+            "size": [
+              0.046,
+              0.012,
+              17.95
+            ]
+          },
+          "line1_1": {
+            "kind": "box",
+            "material": "bronze",
+            "pivot": [
+              2.86,
+              0.016,
+              -1
+            ],
+            "size": [
+              0.015,
+              0.012,
+              17.95
+            ]
+          },
+          "river1": {
+            "kind": "box",
+            "material": "pool",
+            "pivot": [
+              4.34,
+              0.009,
+              -9.6
+            ],
+            "size": [
+              2.74,
+              0.004,
+              0.56
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 18,
+              "step": [
+                0,
+                0,
+                1
+              ]
+            }
+          },
+          "stepping1": {
+            "kind": "box",
+            "material": "gold",
+            "pivot": [
+              2.816,
+              0.025,
+              -9
+            ],
+            "size": [
+              0.157,
+              0.015,
+              0.157
+            ],
+            "rotation": [
+              0,
+              0.3826834323650898,
+              0,
+              0.9238795325112867
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 9,
+              "step": [
+                0,
+                0,
+                2
+              ]
+            }
+          },
+          "trim1": {
+            "kind": "box",
+            "material": "bronze",
+            "pivot": [
+              0.685,
+              0.023,
+              -8.996
+            ],
+            "size": [
+              0.93,
+              0.004,
+              0.022
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 8,
+              "step": [
+                0,
+                0,
+                2
+              ]
+            }
+          },
+          "north": {
+            "kind": "box",
+            "material": "bronze",
+            "pivot": [
+              0,
+              0.023,
+              -9
+            ],
+            "size": [
+              0.29,
+              0.004,
+              0.29
+            ],
+            "rotation": [
+              0,
+              0.3826834323650898,
+              0,
+              0.9238795325112867
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 8,
+              "step": [
+                0,
+                0,
+                2
+              ]
+            }
+          },
+          "inlay": {
+            "kind": "box",
+            "material": "dusk",
+            "pivot": [
+              0,
+              0.029,
+              -9
+            ],
+            "size": [
+              0.207,
+              0.004,
+              0.207
+            ],
+            "rotation": [
+              0,
+              0.3826834323650898,
+              0,
+              0.9238795325112867
+            ],
+            "array": {
+              "kind": "linear",
+              "count": 8,
+              "step": [
+                0,
+                0,
+                2
+              ]
+            }
+          },
+          "pad0": {
+            "kind": "cylinder",
+            "material": "grass",
+            "pivot": [
+              -3.58,
+              0.025,
+              -9.3
+            ],
+            "size": [
+              0.45,
+              0.019,
+              0.45
+            ],
+            "segments": 8
+          },
+          "blossom0": {
+            "kind": "sphere",
+            "material": "bud",
+            "pivot": [
+              -3.58,
+              0.114,
+              -9.3
+            ],
+            "size": [
+              0.176,
+              0.172,
+              0.194
+            ],
+            "segments": 8
+          },
+          "pad1": {
+            "kind": "cylinder",
+            "material": "moss",
+            "pivot": [
+              3.766320245560373,
+              0.025,
+              -8.496
+            ],
+            "size": [
+              0.26038883334271745,
+              0.019,
+              0.26038883334271745
+            ],
+            "segments": 8
+          },
+          "pad2": {
+            "kind": "cylinder",
+            "material": "moss",
+            "pivot": [
+              -3.3103059614375883,
+              0.025,
+              -7.692
+            ],
+            "size": [
+              0.3452352337551567,
+              0.019,
+              0.3452352337551567
+            ],
+            "segments": 8
+          },
+          "pad3": {
+            "kind": "cylinder",
+            "material": "grass",
+            "pivot": [
+              3.7840553371754044,
+              0.025,
+              -6.888000000000001
+            ],
+            "size": [
+              0.41203329271234423,
+              0.019,
+              0.41203329271234423
+            ],
+            "segments": 8
+          },
+          "blossom3": {
+            "kind": "sphere",
+            "material": "bud",
+            "pivot": [
+              3.7840553371754044,
+              0.114,
+              -6.888000000000001
+            ],
+            "size": [
+              0.176,
+              0.172,
+              0.194
+            ],
+            "segments": 8
+          },
+          "pad4": {
+            "kind": "cylinder",
+            "material": "moss",
+            "pivot": [
+              -3.554328884831883,
+              0.025,
+              -6.0840000000000005
+            ],
+            "size": [
+              0.23049832131765696,
+              0.019,
+              0.23049832131765696
+            ],
+            "segments": 8
+          },
+          "pad5": {
+            "kind": "cylinder",
+            "material": "moss",
+            "pivot": [
+              3.4131029796960006,
+              0.025,
+              -5.28
+            ],
+            "size": [
+              0.42646773257551424,
+              0.019,
+              0.42646773257551424
+            ],
+            "segments": 8
+          },
+          "pad6": {
+            "kind": "cylinder",
+            "material": "grass",
+            "pivot": [
+              -3.847250506041309,
+              0.025,
+              -4.476000000000001
+            ],
+            "size": [
+              0.32434173198149574,
+              0.019,
+              0.32434173198149574
+            ],
+            "segments": 8
+          },
+          "blossom6": {
+            "kind": "sphere",
+            "material": "bud",
+            "pivot": [
+              -3.847250506041309,
+              0.114,
+              -4.476000000000001
+            ],
+            "size": [
+              0.176,
+              0.172,
+              0.194
+            ],
+            "segments": 8
+          },
+          "pad7": {
+            "kind": "cylinder",
+            "material": "moss",
+            "pivot": [
+              3.360058391654949,
+              0.025,
+              -3.6720000000000006
+            ],
+            "size": [
+              0.276197230784223,
+              0.019,
+              0.276197230784223
+            ],
+            "segments": 8
+          },
+          "pad8": {
+            "kind": "cylinder",
+            "material": "moss",
+            "pivot": [
+              -3.6311096400828475,
+              0.025,
+              -2.8680000000000003
+            ],
+            "size": [
+              0.4480112297136565,
+              0.019,
+              0.4480112297136565
+            ],
+            "segments": 8
+          },
+          "pad9": {
+            "kind": "cylinder",
+            "material": "grass",
+            "pivot": [
+              3.7259616433554275,
+              0.025,
+              -2.064
+            ],
+            "size": [
+              0.24745913267774206,
+              0.019,
+              0.24745913267774206
+            ],
+            "segments": 8
+          },
+          "blossom9": {
+            "kind": "sphere",
+            "material": "bud",
+            "pivot": [
+              3.7259616433554275,
+              0.114,
+              -2.064
+            ],
+            "size": [
+              0.176,
+              0.172,
+              0.194
+            ],
+            "segments": 8
+          },
+          "pad10": {
+            "kind": "cylinder",
+            "material": "moss",
+            "pivot": [
+              -3.3176144196491566,
+              0.025,
+              -1.2599999999999998
+            ],
+            "size": [
+              0.3659394323045571,
+              0.019,
+              0.3659394323045571
+            ],
+            "segments": 8
+          },
+          "pad11": {
+            "kind": "cylinder",
+            "material": "moss",
+            "pivot": [
+              3.8138351232950964,
+              0.025,
+              -0.4559999999999995
+            ],
+            "size": [
+              0.39499416790055963,
+              0.019,
+              0.39499416790055963
+            ],
+            "segments": 8
+          },
+          "pad12": {
+            "kind": "cylinder",
+            "material": "grass",
+            "pivot": [
+              -3.5039149081513505,
+              0.025,
+              0.347999999999999
+            ],
+            "size": [
+              0.23445784286071486,
+              0.019,
+              0.23445784286071486
+            ],
+            "segments": 8
+          },
+          "blossom12": {
+            "kind": "sphere",
+            "material": "bud",
+            "pivot": [
+              -3.5039149081513505,
+              0.114,
+              0.347999999999999
+            ],
+            "size": [
+              0.176,
+              0.172,
+              0.194
+            ],
+            "segments": 8
+          },
+          "pad13": {
+            "kind": "cylinder",
+            "material": "moss",
+            "pivot": [
+              3.4562962026557673,
+              0.025,
+              1.1519999999999992
+            ],
+            "size": [
+              0.43777554594279916,
+              0.019,
+              0.43777554594279916
+            ],
+            "segments": 8
+          },
+          "pad14": {
+            "kind": "cylinder",
+            "material": "moss",
+            "pivot": [
+              -3.835143339603384,
+              0.025,
+              1.9559999999999995
+            ],
+            "size": [
+              0.30401442472003104,
+              0.019,
+              0.30401442472003104
+            ],
+            "segments": 8
+          },
+          "pad15": {
+            "kind": "cylinder",
+            "material": "grass",
+            "pivot": [
+              3.3343899986049483,
+              0.025,
+              2.76
+            ],
+            "size": [
+              0.29431270189123304,
+              0.019,
+              0.29431270189123304
+            ],
+            "segments": 8
+          },
+          "blossom15": {
+            "kind": "sphere",
+            "material": "bud",
+            "pivot": [
+              3.3343899986049483,
+              0.114,
+              2.76
+            ],
+            "size": [
+              0.176,
+              0.172,
+              0.194
+            ],
+            "segments": 8
+          },
+          "pad16": {
+            "kind": "cylinder",
+            "material": "moss",
+            "pivot": [
+              -3.6803711831921957,
+              0.025,
+              3.564
+            ],
+            "size": [
+              0.4421168317137502,
+              0.019,
+              0.4421168317137502
+            ],
+            "segments": 8
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "path",
+        "components": {
+          "Transform": {
+            "translation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "Renderable": {
+            "asset": "night_path"
+          }
+        }
+      }
+    },
+    {
+      "op": "forge.create",
+      "asset_id": "rushes",
+      "recipe": {
+        "schema_version": 1,
+        "seed": 48291,
+        "parameters": {},
+        "materials": {
+          "moss": [
+            0.025,
+            0.17,
+            0.137,
+            1
+          ],
+          "heart": [
+            1,
+            0.61,
+            0.083,
+            1
+          ],
+          "grass": [
+            0.055,
+            0.29,
+            0.2,
+            1
+          ],
+          "bud": [
+            0.84,
+            0.31,
+            0.22,
+            1
+          ]
+        },
+        "surfaces": {
+          "heart": {
+            "emissive": [
+              1,
+              0.45,
+              0.05
+            ]
+          },
+          "bud": {
+            "emissive": [
+              0.15,
+              0.036,
+              0.033
+            ]
+          }
+        },
+        "nodes": {
+          "reed_0": {
+            "kind": "box",
+            "material": "moss",
+            "pivot": [
+              0.29,
+              0.225,
+              0
+            ],
+            "size": [
+              0.064,
+              0.45,
+              0.101
+            ],
+            "rotation": [
+              0,
+              0,
+              0.22992439907208245,
+              0.9732084929301336
+            ]
+          },
+          "dew_0": {
+            "kind": "sphere",
+            "material": "heart",
+            "pivot": [
+              0.1885,
+              0.45,
+              0
+            ],
+            "size": [
+              0.088,
+              0.09,
+              0.088
+            ],
+            "segments": 6
+          },
+          "reed_1": {
+            "kind": "box",
+            "material": "grass",
+            "pivot": [
+              -0.2136481862951689,
+              0.184704762992848,
+              0.3110521087496263
+            ],
+            "size": [
+              0.064,
+              0.369409525985696,
+              0.101
+            ],
+            "rotation": [
+              0,
+              0,
+              -0.17008758550506006,
+              0.9854289488629095
+            ]
+          },
+          "reed_2": {
+            "kind": "box",
+            "material": "moss",
+            "pivot": [
+              0.024796879360104822,
+              0.23005380347829057,
+              -0.45831530260445036
+            ],
+            "size": [
+              0.064,
+              0.46010760695658115,
+              0.101
+            ],
+            "rotation": [
+              0,
+              0,
+              0.019836202416317443,
+              0.9998032431802264
+            ]
+          },
+          "reed_3": {
+            "kind": "box",
+            "material": "grass",
+            "pivot": [
+              0.17711157732229646,
+              0.2306021005836179,
+              0.3642460509245966
+            ],
+            "size": [
+              0.064,
+              0.4612042011672358,
+              0.101
+            ],
+            "rotation": [
+              0,
+              0,
+              0.1412156488616439,
+              0.9899788586210237
+            ]
+          },
+          "dew_3": {
+            "kind": "sphere",
+            "material": "bud",
+            "pivot": [
+              0.11512252525949271,
+              0.4612042011672358,
+              0.3642460509245966
+            ],
+            "size": [
+              0.088,
+              0.09,
+              0.088
+            ],
+            "segments": 6
+          },
+          "reed_4": {
+            "kind": "box",
+            "material": "moss",
+            "pivot": [
+              -0.28575941223448553,
+              0.27347283915652093,
+              -0.07837785701774132
+            ],
+            "size": [
+              0.064,
+              0.5469456783130419,
+              0.101
+            ],
+            "rotation": [
+              0,
+              0,
+              -0.22662150150033203,
+              0.9739829028569932
+            ]
+          },
+          "reed_5": {
+            "kind": "box",
+            "material": "grass",
+            "pivot": [
+              0.24393656157888532,
+              0.17257039698472268,
+              -0.24876131301051
+            ],
+            "size": [
+              0.064,
+              0.34514079396944536,
+              0.101
+            ],
+            "rotation": [
+              0,
+              0,
+              0.19391295344552473,
+              0.98101873911054
+            ]
+          },
+          "reed_6": {
+            "kind": "box",
+            "material": "moss",
+            "pivot": [
+              -0.07366544260971172,
+              0.22961349073291173,
+              0.44491167319084707
+            ],
+            "size": [
+              0.064,
+              0.45922698146582347,
+              0.101
+            ],
+            "rotation": [
+              0,
+              0,
+              -0.05889824778034394,
+              0.9982639913411708
+            ]
+          },
+          "dew_6": {
+            "kind": "sphere",
+            "material": "bud",
+            "pivot": [
+              -0.04788253769631262,
+              0.45922698146582347,
+              0.44491167319084707
+            ],
+            "size": [
+              0.088,
+              0.09,
+              0.088
+            ],
+            "segments": 6
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "leaf_0_-1",
+        "components": {
+          "Transform": {
+            "translation": [
+              -3.41,
+              0,
+              -8.92
+            ]
+          },
+          "Renderable": {
+            "asset": "rushes"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "leaf_0_1",
+        "components": {
+          "Transform": {
+            "translation": [
+              3.41,
+              0,
+              -8.08
+            ]
+          },
+          "Renderable": {
+            "asset": "rushes"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "leaf_1_-1",
+        "components": {
+          "Transform": {
+            "translation": [
+              -3.41,
+              0,
+              -6.449999999999999
+            ]
+          },
+          "Renderable": {
+            "asset": "rushes"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "leaf_1_1",
+        "components": {
+          "Transform": {
+            "translation": [
+              3.41,
+              0,
+              -5.609999999999999
+            ]
+          },
+          "Renderable": {
+            "asset": "rushes"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "leaf_2_-1",
+        "components": {
+          "Transform": {
+            "translation": [
+              -3.41,
+              0,
+              -3.9799999999999995
+            ]
+          },
+          "Renderable": {
+            "asset": "rushes"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "leaf_2_1",
+        "components": {
+          "Transform": {
+            "translation": [
+              3.41,
+              0,
+              -3.1399999999999997
+            ]
+          },
+          "Renderable": {
+            "asset": "rushes"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "leaf_3_-1",
+        "components": {
+          "Transform": {
+            "translation": [
+              -3.41,
+              0,
+              -1.5099999999999998
+            ]
+          },
+          "Renderable": {
+            "asset": "rushes"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "leaf_3_1",
+        "components": {
+          "Transform": {
+            "translation": [
+              3.41,
+              0,
+              -0.6699999999999999
+            ]
+          },
+          "Renderable": {
+            "asset": "rushes"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "leaf_4_-1",
+        "components": {
+          "Transform": {
+            "translation": [
+              -3.41,
+              0,
+              0.9600000000000009
+            ]
+          },
+          "Renderable": {
+            "asset": "rushes"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "leaf_4_1",
+        "components": {
+          "Transform": {
+            "translation": [
+              3.41,
+              0,
+              1.8000000000000007
+            ]
+          },
+          "Renderable": {
+            "asset": "rushes"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "leaf_5_-1",
+        "components": {
+          "Transform": {
+            "translation": [
+              -3.41,
+              0,
+              3.4300000000000015
+            ]
+          },
+          "Renderable": {
+            "asset": "rushes"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "leaf_5_1",
+        "components": {
+          "Transform": {
+            "translation": [
+              3.41,
+              0,
+              4.270000000000001
+            ]
+          },
+          "Renderable": {
+            "asset": "rushes"
+          }
+        }
+      }
+    },
+    {
+      "op": "forge.create",
+      "asset_id": "evening",
+      "recipe": {
+        "schema_version": 1,
+        "seed": 48291,
+        "parameters": {},
+        "materials": {
+          "haze0": [
+            0.96,
+            0.243,
+            0.14,
+            1
+          ],
+          "haze1": [
+            0.76,
+            0.151,
+            0.15,
+            1
+          ],
+          "haze2": [
+            0.53,
+            0.099,
+            0.146,
+            1
+          ],
+          "haze3": [
+            0.39,
+            0.077,
+            0.142,
+            1
+          ],
+          "haze4": [
+            0.26,
+            0.061,
+            0.152,
+            1
+          ],
+          "haze5": [
+            0.15,
+            0.043,
+            0.135,
+            1
+          ],
+          "haze6": [
+            0.095,
+            0.036,
+            0.116,
+            1
+          ],
+          "haze7": [
+            0.054,
+            0.028,
+            0.111,
+            1
+          ],
+          "haze8": [
+            0.034,
+            0.021,
+            0.095,
+            1
+          ],
+          "haze9": [
+            0.022,
+            0.017,
+            0.068,
+            1
+          ],
+          "lemon": [
+            1,
+            0.87,
+            0.36,
+            1
+          ],
+          "roof": [
+            0.022,
+            0.052,
+            0.105,
+            1
+          ],
+          "ink": [
+            0.011,
+            0.022,
+            0.065,
+            1
+          ],
+          "heart": [
+            1,
+            0.61,
+            0.083,
+            1
+          ],
+          "gold": [
+            0.85,
+            0.4,
+            0.052,
+            1
+          ]
+        },
+        "surfaces": {
+          "haze0": {
+            "emissive": [
+              0.35519999999999996,
+              0.08990999999999999,
+              0.051800000000000006
+            ]
+          },
+          "haze1": {
+            "emissive": [
+              0.2812,
+              0.055869999999999996,
+              0.0555
+            ]
+          },
+          "haze2": {
+            "emissive": [
+              0.1961,
+              0.03663,
+              0.05402
+            ]
+          },
+          "haze3": {
+            "emissive": [
+              0.1443,
+              0.028489999999999998,
+              0.052539999999999996
+            ]
+          },
+          "haze4": {
+            "emissive": [
+              0.09620000000000001,
+              0.02257,
+              0.05624
+            ]
+          },
+          "haze5": {
+            "emissive": [
+              0.0555,
+              0.015909999999999997,
+              0.04995
+            ]
+          },
+          "haze6": {
+            "emissive": [
+              0.03515,
+              0.013319999999999999,
+              0.04292
+            ]
+          },
+          "haze7": {
+            "emissive": [
+              0.01998,
+              0.01036,
+              0.04107
+            ]
+          },
+          "haze8": {
+            "emissive": [
+              0.012580000000000001,
+              0.00777,
+              0.03515
+            ]
+          },
+          "haze9": {
+            "emissive": [
+              0.00814,
+              0.0062900000000000005,
+              0.025160000000000002
+            ]
+          },
+          "lemon": {
+            "emissive": [
+              1,
+              0.8,
+              0.37
+            ]
+          },
+          "heart": {
+            "emissive": [
+              1,
+              0.45,
+              0.05
+            ]
+          },
+          "gold": {
+            "emissive": [
+              0.12,
+              0.036,
+              0.001
+            ]
+          }
+        },
+        "nodes": {
+          "haze0": {
+            "kind": "box",
+            "material": "haze0",
+            "pivot": [
+              0,
+              1.4549999999999998,
+              -18.5
+            ],
+            "size": [
+              41.2,
+              0.61,
+              0.064
+            ],
+            "array": {
+              "kind": "radial",
+              "count": 4,
+              "center": [
+                0,
+                0,
+                0
+              ],
+              "step_rad": 1.5707963267948966
+            }
+          },
+          "haze1": {
+            "kind": "box",
+            "material": "haze1",
+            "pivot": [
+              0,
+              2.06,
+              -18.5
+            ],
+            "size": [
+              41.2,
+              0.61,
+              0.064
+            ],
+            "array": {
+              "kind": "radial",
+              "count": 4,
+              "center": [
+                0,
+                0,
+                0
+              ],
+              "step_rad": 1.5707963267948966
+            }
+          },
+          "haze2": {
+            "kind": "box",
+            "material": "haze2",
+            "pivot": [
+              0,
+              2.665,
+              -18.5
+            ],
+            "size": [
+              41.2,
+              0.61,
+              0.064
+            ],
+            "array": {
+              "kind": "radial",
+              "count": 4,
+              "center": [
+                0,
+                0,
+                0
+              ],
+              "step_rad": 1.5707963267948966
+            }
+          },
+          "haze3": {
+            "kind": "box",
+            "material": "haze3",
+            "pivot": [
+              0,
+              3.27,
+              -18.5
+            ],
+            "size": [
+              41.2,
+              0.61,
+              0.064
+            ],
+            "array": {
+              "kind": "radial",
+              "count": 4,
+              "center": [
+                0,
+                0,
+                0
+              ],
+              "step_rad": 1.5707963267948966
+            }
+          },
+          "haze4": {
+            "kind": "box",
+            "material": "haze4",
+            "pivot": [
+              0,
+              3.875,
+              -18.5
+            ],
+            "size": [
+              41.2,
+              0.61,
+              0.064
+            ],
+            "array": {
+              "kind": "radial",
+              "count": 4,
+              "center": [
+                0,
+                0,
+                0
+              ],
+              "step_rad": 1.5707963267948966
+            }
+          },
+          "haze5": {
+            "kind": "box",
+            "material": "haze5",
+            "pivot": [
+              0,
+              4.4799999999999995,
+              -18.5
+            ],
+            "size": [
+              41.2,
+              0.61,
+              0.064
+            ],
+            "array": {
+              "kind": "radial",
+              "count": 4,
+              "center": [
+                0,
+                0,
+                0
+              ],
+              "step_rad": 1.5707963267948966
+            }
+          },
+          "haze6": {
+            "kind": "box",
+            "material": "haze6",
+            "pivot": [
+              0,
+              5.084999999999999,
+              -18.5
+            ],
+            "size": [
+              41.2,
+              0.61,
+              0.064
+            ],
+            "array": {
+              "kind": "radial",
+              "count": 4,
+              "center": [
+                0,
+                0,
+                0
+              ],
+              "step_rad": 1.5707963267948966
+            }
+          },
+          "haze7": {
+            "kind": "box",
+            "material": "haze7",
+            "pivot": [
+              0,
+              5.6899999999999995,
+              -18.5
+            ],
+            "size": [
+              41.2,
+              0.61,
+              0.064
+            ],
+            "array": {
+              "kind": "radial",
+              "count": 4,
+              "center": [
+                0,
+                0,
+                0
+              ],
+              "step_rad": 1.5707963267948966
+            }
+          },
+          "haze8": {
+            "kind": "box",
+            "material": "haze8",
+            "pivot": [
+              0,
+              6.295,
+              -18.5
+            ],
+            "size": [
+              41.2,
+              0.61,
+              0.064
+            ],
+            "array": {
+              "kind": "radial",
+              "count": 4,
+              "center": [
+                0,
+                0,
+                0
+              ],
+              "step_rad": 1.5707963267948966
+            }
+          },
+          "haze9": {
+            "kind": "box",
+            "material": "haze9",
+            "pivot": [
+              0,
+              17.595,
+              -18.5
+            ],
+            "size": [
+              41.2,
+              22,
+              0.064
+            ],
+            "array": {
+              "kind": "radial",
+              "count": 4,
+              "center": [
+                0,
+                0,
+                0
+              ],
+              "step_rad": 1.5707963267948966
+            }
+          },
+          "moon": {
+            "kind": "cylinder",
+            "material": "lemon",
+            "pivot": [
+              0.06,
+              3.09,
+              -17.86
+            ],
+            "size": [
+              2.05,
+              0.15,
+              2.05
+            ],
+            "rotation": [
+              0.7071067811865475,
+              0,
+              0,
+              0.7071067811865476
+            ],
+            "segments": 36
+          },
+          "hill0": {
+            "kind": "sphere",
+            "material": "roof",
+            "pivot": [
+              -16.25,
+              0.5,
+              -16.69
+            ],
+            "size": [
+              6.1,
+              7.3062499999999995,
+              2.27
+            ],
+            "rotation": [
+              0,
+              0,
+              0.08987854919801104,
+              0.9959527330119943
+            ],
+            "segments": 8
+          },
+          "hill1": {
+            "kind": "sphere",
+            "material": "ink",
+            "pivot": [
+              -13,
+              0.5,
+              -16.740566746354506
+            ],
+            "size": [
+              6.1,
+              5.227606284458754,
+              2.27
+            ],
+            "rotation": [
+              0,
+              0,
+              0.04860804576823485,
+              0.9988179302989074
+            ],
+            "segments": 8
+          },
+          "hill2": {
+            "kind": "sphere",
+            "material": "roof",
+            "pivot": [
+              -9.75,
+              0.5,
+              -16.845776152020186
+            ],
+            "size": [
+              6.1,
+              5.711248983439446,
+              2.27
+            ],
+            "rotation": [
+              0,
+              0,
+              -0.037444459695334574,
+              0.9992987103154514
+            ],
+            "segments": 8
+          },
+          "hill3": {
+            "kind": "sphere",
+            "material": "ink",
+            "pivot": [
+              -6.5,
+              0.5,
+              -16.90889917462605
+            ],
+            "size": [
+              6.1,
+              5.890851314532255,
+              2.27
+            ],
+            "rotation": [
+              0,
+              0,
+              -0.08898148283130829,
+              0.9960332804244754
+            ],
+            "segments": 8
+          },
+          "hill4": {
+            "kind": "sphere",
+            "material": "roof",
+            "pivot": [
+              -3.25,
+              0.5,
+              -16.871900798295
+            ],
+            "size": [
+              6.1,
+              3.956562144205872,
+              2.27
+            ],
+            "rotation": [
+              0,
+              0,
+              -0.058794000537615874,
+              0.9982701365365904
+            ],
+            "segments": 8
+          },
+          "hill5": {
+            "kind": "sphere",
+            "material": "ink",
+            "pivot": [
+              0,
+              0.5,
+              -16.768797159599046
+            ],
+            "size": [
+              6.1,
+              5.4438539587324914,
+              2.27
+            ],
+            "rotation": [
+              0,
+              0,
+              0.025526823585764673,
+              0.999674137545641
+            ],
+            "segments": 8
+          },
+          "hill6": {
+            "kind": "sphere",
+            "material": "roof",
+            "pivot": [
+              3.25,
+              0.5,
+              -16.69438126846846
+            ],
+            "size": [
+              6.1,
+              4.681432643786245,
+              2.27
+            ],
+            "rotation": [
+              0,
+              0,
+              0.08630781331205928,
+              0.9962685187043153
+            ],
+            "segments": 8
+          },
+          "hill7": {
+            "kind": "sphere",
+            "material": "ink",
+            "pivot": [
+              6.5,
+              0.5,
+              -16.717070752022238
+            ],
+            "size": [
+              6.1,
+              4.821821412588637,
+              2.27
+            ],
+            "rotation": [
+              0,
+              0,
+              0.06779915280706614,
+              0.9976989901160791
+            ],
+            "segments": 8
+          },
+          "hill8": {
+            "kind": "sphere",
+            "material": "roof",
+            "pivot": [
+              9.75,
+              0.5,
+              -16.81600500371895
+            ],
+            "size": [
+              6.1,
+              6.56297034669687,
+              2.27
+            ],
+            "rotation": [
+              0,
+              0,
+              -0.013094628792751088,
+              0.9999142616728597
+            ],
+            "segments": 8
+          },
+          "hill9": {
+            "kind": "sphere",
+            "material": "ink",
+            "pivot": [
+              13,
+              0.5,
+              -16.900224328807315
+            ],
+            "size": [
+              6.1,
+              5.04052822508588,
+              2.27
+            ],
+            "rotation": [
+              0,
+              0,
+              -0.08190985400147899,
+              0.9966397422426302
+            ],
+            "segments": 8
+          },
+          "hill10": {
+            "kind": "sphere",
+            "material": "roof",
+            "pivot": [
+              16.25,
+              0.5,
+              -16.892297868198412
+            ],
+            "size": [
+              6.1,
+              6.730429007336997,
+              2.27
+            ],
+            "rotation": [
+              0,
+              0,
+              -0.0754446830744876,
+              0.997149988615449
+            ],
+            "segments": 8
+          },
+          "star0": {
+            "kind": "box",
+            "material": "heart",
+            "pivot": [
+              -15,
+              5.16,
+              -18.1
+            ],
+            "size": [
+              0.1,
+              0.1,
+              0.053
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ]
+          },
+          "star1": {
+            "kind": "box",
+            "material": "gold",
+            "pivot": [
+              -13.6,
+              7.203419201456192,
+              -18.1
+            ],
+            "size": [
+              0.042,
+              0.042,
+              0.053
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ]
+          },
+          "star2": {
+            "kind": "box",
+            "material": "gold",
+            "pivot": [
+              -12.2,
+              7.5342850934916274,
+              -18.1
+            ],
+            "size": [
+              0.042,
+              0.042,
+              0.053
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ]
+          },
+          "star3": {
+            "kind": "box",
+            "material": "gold",
+            "pivot": [
+              -10.8,
+              5.213573069311667,
+              -18.1
+            ],
+            "size": [
+              0.042,
+              0.042,
+              0.053
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ]
+          },
+          "star4": {
+            "kind": "box",
+            "material": "heart",
+            "pivot": [
+              -9.4,
+              6.827654672332419,
+              -18.1
+            ],
+            "size": [
+              0.1,
+              0.1,
+              0.053
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ]
+          },
+          "star5": {
+            "kind": "box",
+            "material": "gold",
+            "pivot": [
+              -8,
+              7.795633596540279,
+              -18.1
+            ],
+            "size": [
+              0.042,
+              0.042,
+              0.053
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ]
+          },
+          "star6": {
+            "kind": "box",
+            "material": "gold",
+            "pivot": [
+              -6.600000000000001,
+              5.3703060636974,
+              -18.1
+            ],
+            "size": [
+              0.042,
+              0.042,
+              0.053
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ]
+          },
+          "star7": {
+            "kind": "box",
+            "material": "gold",
+            "pivot": [
+              -5.200000000000001,
+              6.434951032736439,
+              -18.1
+            ],
+            "size": [
+              0.042,
+              0.042,
+              0.053
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ]
+          },
+          "star8": {
+            "kind": "box",
+            "material": "heart",
+            "pivot": [
+              -3.8000000000000007,
+              7.968018541896138,
+              -18.1
+            ],
+            "size": [
+              0.1,
+              0.1,
+              0.053
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ]
+          },
+          "star9": {
+            "kind": "box",
+            "material": "gold",
+            "pivot": [
+              -2.4000000000000004,
+              5.618536944863242,
+              -18.1
+            ],
+            "size": [
+              0.042,
+              0.042,
+              0.053
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ]
+          },
+          "star10": {
+            "kind": "box",
+            "material": "gold",
+            "pivot": [
+              -1,
+              6.054528198366885,
+              -18.1
+            ],
+            "size": [
+              0.042,
+              0.042,
+              0.053
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ]
+          },
+          "star11": {
+            "kind": "box",
+            "material": "gold",
+            "pivot": [
+              0.3999999999999986,
+              8.038613275912208,
+              -18.1
+            ],
+            "size": [
+              0.042,
+              0.042,
+              0.053
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ]
+          },
+          "star12": {
+            "kind": "box",
+            "material": "heart",
+            "pivot": [
+              1.7999999999999972,
+              5.939795587528635,
+              -18.1
+            ],
+            "size": [
+              0.1,
+              0.1,
+              0.053
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ]
+          },
+          "star13": {
+            "kind": "box",
+            "material": "gold",
+            "pivot": [
+              3.1999999999999993,
+              5.714692306547966,
+              -18.1
+            ],
+            "size": [
+              0.042,
+              0.042,
+              0.053
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ]
+          },
+          "star14": {
+            "kind": "box",
+            "material": "gold",
+            "pivot": [
+              4.599999999999998,
+              8.0021650533406,
+              -18.1
+            ],
+            "size": [
+              0.042,
+              0.042,
+              0.053
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ]
+          },
+          "star15": {
+            "kind": "box",
+            "material": "gold",
+            "pivot": [
+              6,
+              6.310178086790143,
+              -18.1
+            ],
+            "size": [
+              0.042,
+              0.042,
+              0.053
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ]
+          },
+          "star16": {
+            "kind": "box",
+            "material": "heart",
+            "pivot": [
+              7.399999999999999,
+              5.440729540317174,
+              -18.1
+            ],
+            "size": [
+              0.1,
+              0.1,
+              0.053
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ]
+          },
+          "star17": {
+            "kind": "box",
+            "material": "gold",
+            "pivot": [
+              8.799999999999997,
+              7.861385878562027,
+              -18.1
+            ],
+            "size": [
+              0.042,
+              0.042,
+              0.053
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ]
+          },
+          "star18": {
+            "kind": "box",
+            "material": "gold",
+            "pivot": [
+              10.2,
+              6.702125376946696,
+              -18.1
+            ],
+            "size": [
+              0.042,
+              0.042,
+              0.053
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ]
+          },
+          "star19": {
+            "kind": "box",
+            "material": "gold",
+            "pivot": [
+              11.599999999999998,
+              5.253024658374658,
+              -18.1
+            ],
+            "size": [
+              0.042,
+              0.042,
+              0.053
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ]
+          },
+          "star20": {
+            "kind": "box",
+            "material": "heart",
+            "pivot": [
+              13,
+              7.62675071336545,
+              -18.1
+            ],
+            "size": [
+              0.1,
+              0.1,
+              0.053
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ]
+          },
+          "star21": {
+            "kind": "box",
+            "material": "gold",
+            "pivot": [
+              14.399999999999999,
+              7.086473820023185,
+              -18.1
+            ],
+            "size": [
+              0.042,
+              0.042,
+              0.053
+            ],
+            "rotation": [
+              0,
+              0,
+              0.3826834323650898,
+              0.9238795325112867
+            ]
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "evening",
+        "components": {
+          "Transform": {
+            "translation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "Renderable": {
+            "asset": "evening"
+          }
+        }
+      }
+    },
+    {
+      "op": "component.set",
+      "scene": "main",
+      "entity_id": "sun",
+      "component": "Light",
+      "value": {
+        "color": [
+          0.96,
+          0.56,
+          0.395
+        ],
+        "intensity": 0.62
+      }
+    },
+    {
+      "op": "component.set",
+      "scene": "main",
+      "entity_id": "sun",
+      "component": "Transform",
+      "value": {
+        "rotation_xyzw": [
+          -0.16671786102178285,
+          0,
+          0,
+          0.9860046423908568
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "compiler": {
+    "compile_failures": 2,
+    "duplicate_interactions": {
+      "commands": [
+        {
+          "key": "chest_open",
+          "op": "flag",
+          "value": true
+        },
+        {
+          "clip": "open",
+          "entity": "reward_chest",
+          "op": "play"
+        },
+        {
+          "delta": 1,
+          "entity": "player",
+          "item": "seal",
+          "op": "item"
+        },
+        {
+          "data": {
+            "actor": "player"
+          },
+          "name": "seal_collected",
+          "op": "emit"
+        }
+      ]
+    },
+    "script_hash": "becb3ecf079b85f270200ed0007928696ac68cecdd46e968a39e9aa7c382f6e0",
+    "sdk_hash": "f8fd9634ca0de5c9b2e7111932f2e496ae0cceb44fcb48c2972aeaae2a268320",
+    "source_error": "E_SCRIPT_RUNTIME: falha_mapeada at src/main.ts:3:24",
+    "tsc_declarations_bytes": 4050
+  },
+  "ok": true,
+  "oracle": [
+    {
+      "events": [
+        {
+          "events": [
+            "gate_denied"
+          ],
+          "tick": 10
+        }
+      ],
+      "name": "locked_gate",
+      "ticks": 120,
+      "vm": {
+        "bundle_bytes": 9311,
+        "call_us": 21035,
+        "calls": 120,
+        "commands": 1,
+        "engine": "QuickJS",
+        "failures": 0,
+        "heap_bytes": 156936,
+        "last_call_us": 176,
+        "limits": {
+          "bundle_bytes": 524288,
+          "call_ms": 25,
+          "clock": "thread_cpu",
+          "commands": 128,
+          "depth": 24,
+          "heap_bytes": 8388608,
+          "load_ms": 100,
+          "queue": 1024,
+          "request_bytes": 131072,
+          "response_bytes": 65536,
+          "source_map_bytes": 2097152,
+          "stack_bytes": 262144,
+          "wall_factor": 10
+        },
+        "load_us": 3045,
+        "max_call_us": 295,
+        "reloads": 0,
+        "request_bytes": 108432,
+        "response_bytes": 1865,
+        "source_map_bytes": 19211
+      }
+    },
+    {
+      "events": [
+        {
+          "events": [
+            "key_collected"
+          ],
+          "tick": 24
+        },
+        {
+          "events": [
+            "gate_opened"
+          ],
+          "tick": 62
+        },
+        {
+          "events": [
+            "interaction_denied"
+          ],
+          "tick": 248
+        },
+        {
+          "events": [
+            "interaction_denied"
+          ],
+          "tick": 322
+        }
+      ],
+      "name": "narrow_gate",
+      "ticks": 360,
+      "vm": {
+        "bundle_bytes": 9311,
+        "call_us": 68276,
+        "calls": 360,
+        "commands": 10,
+        "engine": "QuickJS",
+        "failures": 0,
+        "heap_bytes": 157248,
+        "last_call_us": 199,
+        "limits": {
+          "bundle_bytes": 524288,
+          "call_ms": 25,
+          "clock": "thread_cpu",
+          "commands": 128,
+          "depth": 24,
+          "heap_bytes": 8388608,
+          "load_ms": 100,
+          "queue": 1024,
+          "request_bytes": 131072,
+          "response_bytes": 65536,
+          "source_map_bytes": 2097152,
+          "stack_bytes": 262144,
+          "wall_factor": 10
+        },
+        "load_us": 2472,
+        "max_call_us": 574,
+        "reloads": 0,
+        "request_bytes": 359109,
+        "response_bytes": 5933,
+        "source_map_bytes": 19211
+      }
+    },
+    {
+      "events": [
+        {
+          "events": [
+            "key_collected"
+          ],
+          "tick": 24
+        },
+        {
+          "events": [
+            "gate_opened"
+          ],
+          "tick": 62
+        },
+        {
+          "events": [
+            "gate_crossed"
+          ],
+          "tick": 157
+        },
+        {
+          "events": [
+            "seal_collected"
+          ],
+          "tick": 248
+        },
+        {
+          "events": [
+            "victory"
+          ],
+          "tick": 322
+        }
+      ],
+      "name": "complete_run",
+      "ticks": 360,
+      "vm": {
+        "bundle_bytes": 9311,
+        "call_us": 90225,
+        "calls": 360,
+        "commands": 15,
+        "engine": "QuickJS",
+        "failures": 0,
+        "heap_bytes": 157248,
+        "last_call_us": 224,
+        "limits": {
+          "bundle_bytes": 524288,
+          "call_ms": 25,
+          "clock": "thread_cpu",
+          "commands": 128,
+          "depth": 24,
+          "heap_bytes": 8388608,
+          "load_ms": 100,
+          "queue": 1024,
+          "request_bytes": 131072,
+          "response_bytes": 65536,
+          "source_map_bytes": 2097152,
+          "stack_bytes": 262144,
+          "wall_factor": 10
+        },
+        "load_us": 2520,
+        "max_call_us": 563,
+        "reloads": 0,
+        "request_bytes": 358204,
+        "response_bytes": 6185,
+        "source_map_bytes": 19211
+      }
+    }
+  ],
+  "parameter": {
+    "event_changed": true,
+    "revision": {
+      "bytes": 9317,
+      "compiled": true,
+      "hash": "4aaadf4d29a57cbcfcb5c2ef1fccd72f92d2407cbe36b7b0143aa19dcc0853df",
+      "language": "typescript",
+      "map_bytes": 19219
+    },
+    "typescript_rollback": true
+  },
+  "player_without_path": {
+    "game": {
+      "clear_width_m": 0.8999999761581421,
+      "clips": {
+        "gate_frame": [
+          "open",
+          62
+        ],
+        "reward_chest": [
+          "open",
+          248
+        ]
+      },
+      "contacts": [
+        "ground/surface"
+      ],
+      "crossing": true,
+      "custom_flags": {},
+      "digest": "d904f97d23b1b2cbb1fb2c20f0abc1f118d33e7c3db43349f77b0b81e763b4fc",
+      "event_data": {},
+      "events": [],
+      "flags": {
+        "chest_open": true,
+        "crossed": true,
+        "gate_open": true,
+        "key_taken": true,
+        "victory": true
+      },
+      "gate_ticks": 60,
+      "grounded": true,
+      "inventory": {
+        "key": 0,
+        "seal": 0
+      },
+      "items": {},
+      "lid_ticks": 60,
+      "locomotion": {
+        "cursor": 0,
+        "fade": 0
+      },
+      "objective": null,
+      "pitch": 0.0,
+      "position": [
+        2.9502243995666504,
+        0.0,
+        -4.947813987731934
+      ],
+      "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+      "scene": "courtyard",
+      "script_state": {},
+      "target": null,
+      "tick": 360,
+      "vertical_velocity": 0.0,
+      "walking": false,
+      "yaw": 0.0
+    },
+    "mode": "headless",
+    "ok": true
+  },
+  "reload": {
+    "activation": {
+      "ok": true,
+      "previous": "becb3ecf079b85f270200ed0007928696ac68cecdd46e968a39e9aa7c382f6e0",
+      "revision": "3054b2beaf4942f7530b6400f1cb0466da81098fc57742d74fda0efc95dabbfa",
+      "tick": 25
+    },
+    "live_tick_reverted": true,
+    "rejections": [
+      "E_SCRIPT_TIMEOUT",
+      "E_SCRIPT_LIMIT",
+      "E_MIGRATION",
+      "E_SCRIPT_INVENTORY"
+    ]
+  }
+}

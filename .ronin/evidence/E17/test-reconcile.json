@@ -1,0 +1,61 @@
+{
+  "concurrent": "4a8e10392f4b6d6a66c3af1938dd64d70ae1e19d4b12c036f4fec3fca810e811",
+  "conflicts": [
+    {
+      "id": "gate_frame",
+      "kind": "asset",
+      "left": 1.75,
+      "reason": "dependency",
+      "right": 0.8199999928474426,
+      "via": {
+        "id": "gate_frame",
+        "kind": "entity",
+        "scene": "courtyard"
+      }
+    }
+  ],
+  "gameplay": "3aaed9b7268f1b1a831179fa6220888e8d37af38c3baa60e0c5edf2024ad453f",
+  "interaction_range_m": 1.75,
+  "material": "a216042a6771600d6e25382547b1267f57aea473b4f0a8a167e162c4aefb1172",
+  "oak": [
+    0.3199999928474426,
+    0.18000000715255737,
+    0.07000000029802322,
+    1.0
+  ],
+  "ok": true,
+  "revision": "226167546633e6c4d9f96a8a4c2ea231f736828cb79948470d151d61f49d8f93",
+  "revision_before": "a5e97f7991f27d034271de43c99cd4cc90c634ecb84d641ac695eb0c372cd368",
+  "tests": [
+    {
+      "code": "OK",
+      "first_failure": null,
+      "id": "complete_run",
+      "input_hash": "fbb9d4de605d1cf59c3f0714b669ac3589290947302fad1cb122ed261b9799d5",
+      "ok": true,
+      "revision": "b9de88cc0c3eae8a5861baab88f2a1aa96faed05e429839ce243f2a89900ee5a",
+      "seed": 48291,
+      "ticks": 360
+    },
+    {
+      "code": "OK",
+      "first_failure": null,
+      "id": "locked_gate",
+      "input_hash": "5f9e663ac58f774513c1ea21d3b0cdc6899fcf51236130e617fb1170a95b9616",
+      "ok": true,
+      "revision": "80293eb8c42691a899df1a54dc474f82d916f81ab5d3057162833ecfb69f91d1",
+      "seed": 48291,
+      "ticks": 120
+    },
+    {
+      "code": "OK",
+      "first_failure": null,
+      "id": "narrow_gate",
+      "input_hash": "fbb9d4de605d1cf59c3f0714b669ac3589290947302fad1cb122ed261b9799d5",
+      "ok": true,
+      "revision": "63b4d1d46fb97f7d7211f36267290488cc934158eca24a69ef8162df349ca192",
+      "seed": 48291,
+      "ticks": 360
+    }
+  ]
+}

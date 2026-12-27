@@ -1,0 +1,538 @@
+{
+  "schema_version": 1,
+  "project_id": "lanterns",
+  "request_id": "water-lilies",
+  "expected_revision": "c672e4605e2529db9294e437afb85807f86e3741e4fa55290d70cc962d8252a5",
+  "operations": [
+    {
+      "op": "prefab.set",
+      "prefab_id": "lantern",
+      "component": "Interaction",
+      "value": {
+        "action": "Recolher",
+        "range_m": 1.55
+      }
+    },
+    {
+      "op": "forge.create",
+      "asset_id": "water_lily",
+      "recipe": {
+        "schema_version": 1,
+        "materials": {
+          "fern": [
+            0.03,
+            0.19,
+            0.116,
+            1
+          ],
+          "reed": [
+            0.15,
+            0.34,
+            0.13,
+            1
+          ],
+          "shadow": [
+            0.023,
+            0.098,
+            0.105,
+            1
+          ],
+          "coral": [
+            0.89,
+            0.076,
+            0.13,
+            1
+          ],
+          "apricot": [
+            1,
+            0.29,
+            0.16,
+            1
+          ],
+          "nectar": [
+            1,
+            0.67,
+            0.089,
+            1
+          ]
+        },
+        "surfaces": {
+          "nectar": {
+            "emissive": [
+              1,
+              0.33,
+              0.02
+            ]
+          },
+          "apricot": {
+            "emissive": [
+              0.14,
+              0.021,
+              0.003
+            ]
+          }
+        },
+        "nodes": {
+          "leaf": {
+            "kind": "sphere",
+            "material": "shadow",
+            "size": [
+              0.27,
+              0.105,
+              0.608
+            ],
+            "pivot": [
+              0,
+              0.123,
+              0.199
+            ],
+            "rotation": [
+              -0.1395431146442365,
+              0,
+              0,
+              0.9902159962126371
+            ],
+            "segments": 7,
+            "array": {
+              "kind": "radial",
+              "count": 5,
+              "step_rad": 1.2566370614359172,
+              "center": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "blade": {
+            "kind": "sphere",
+            "material": "fern",
+            "size": [
+              0.179,
+              0.12,
+              0.56
+            ],
+            "pivot": [
+              0,
+              0.196,
+              0.206
+            ],
+            "rotation": [
+              -0.24255632478857206,
+              0,
+              0,
+              0.9701373249726354
+            ],
+            "segments": 7,
+            "array": {
+              "kind": "radial",
+              "count": 7,
+              "step_rad": 0.8975979010256552,
+              "center": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "shoot": {
+            "kind": "sphere",
+            "material": "reed",
+            "size": [
+              0.12,
+              0.083,
+              0.431
+            ],
+            "pivot": [
+              0,
+              0.253,
+              0.132
+            ],
+            "rotation": [
+              -0.3723130485585238,
+              0,
+              0,
+              0.9281072103335144
+            ],
+            "segments": 7,
+            "array": {
+              "kind": "radial",
+              "count": 4,
+              "step_rad": 1.5707963267948966,
+              "center": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "crown": {
+            "kind": "sphere",
+            "material": "coral",
+            "size": [
+              0.168,
+              0.106,
+              0.243
+            ],
+            "pivot": [
+              0,
+              0.34,
+              0.081
+            ],
+            "rotation": [
+              -0.2381882656814967,
+              0,
+              0,
+              0.9712190021265239
+            ],
+            "segments": 7,
+            "array": {
+              "kind": "radial",
+              "count": 6,
+              "step_rad": 1.0471975511965976,
+              "center": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "flame": {
+            "kind": "sphere",
+            "material": "apricot",
+            "size": [
+              0.113,
+              0.12,
+              0.207
+            ],
+            "pivot": [
+              0,
+              0.392,
+              0.079
+            ],
+            "rotation": [
+              -0.47106699575384636,
+              0,
+              0,
+              0.8820974353842356
+            ],
+            "segments": 7,
+            "array": {
+              "kind": "radial",
+              "count": 5,
+              "step_rad": 1.2566370614359172,
+              "center": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "center": {
+            "kind": "sphere",
+            "segments": 8,
+            "size": [
+              0.124,
+              0.192,
+              0.124
+            ],
+            "pivot": [
+              0,
+              0.424,
+              0
+            ],
+            "material": "nectar"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "iris_west0",
+        "components": {
+          "Transform": {
+            "translation": [
+              -3.28,
+              0,
+              -8.74
+            ],
+            "scale": [
+              1.1321873621876577,
+              1.1321873621876577,
+              1.1321873621876577
+            ]
+          },
+          "Renderable": {
+            "asset": "water_lily"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "iris_east0",
+        "components": {
+          "Transform": {
+            "translation": [
+              3.28,
+              0,
+              -7.9
+            ],
+            "scale": [
+              1.1321873621876577,
+              1.1321873621876577,
+              1.1321873621876577
+            ]
+          },
+          "Renderable": {
+            "asset": "water_lily"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "iris_west1",
+        "components": {
+          "Transform": {
+            "translation": [
+              -3.28,
+              0,
+              -6.27
+            ],
+            "scale": [
+              0.8723717171966665,
+              0.8723717171966665,
+              0.8723717171966665
+            ]
+          },
+          "Renderable": {
+            "asset": "water_lily"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "iris_east1",
+        "components": {
+          "Transform": {
+            "translation": [
+              3.28,
+              0,
+              -5.43
+            ],
+            "scale": [
+              0.8634822028361457,
+              0.8634822028361457,
+              0.8634822028361457
+            ]
+          },
+          "Renderable": {
+            "asset": "water_lily"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "iris_west2",
+        "components": {
+          "Transform": {
+            "translation": [
+              -3.28,
+              0,
+              -3.8
+            ],
+            "scale": [
+              1.1228484448480007,
+              1.1228484448480007,
+              1.1228484448480007
+            ]
+          },
+          "Renderable": {
+            "asset": "water_lily"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "iris_east2",
+        "components": {
+          "Transform": {
+            "translation": [
+              3.28,
+              0,
+              -2.96
+            ],
+            "scale": [
+              1.1406120973809113,
+              1.1406120973809113,
+              1.1406120973809113
+            ]
+          },
+          "Renderable": {
+            "asset": "water_lily"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "iris_west3",
+        "components": {
+          "Transform": {
+            "translation": [
+              -3.28,
+              0,
+              -1.33
+            ],
+            "scale": [
+              0.8821438839952417,
+              0.8821438839952417,
+              0.8821438839952417
+            ]
+          },
+          "Renderable": {
+            "asset": "water_lily"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "iris_east3",
+        "components": {
+          "Transform": {
+            "translation": [
+              3.28,
+              0,
+              -0.49000000000000016
+            ],
+            "scale": [
+              0.8555368190700183,
+              0.8555368190700183,
+              0.8555368190700183
+            ]
+          },
+          "Renderable": {
+            "asset": "water_lily"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "iris_west4",
+        "components": {
+          "Transform": {
+            "translation": [
+              -3.28,
+              0,
+              1.1400000000000006
+            ],
+            "scale": [
+              1.1126599315020775,
+              1.1126599315020775,
+              1.1126599315020775
+            ]
+          },
+          "Renderable": {
+            "asset": "water_lily"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "iris_east4",
+        "components": {
+          "Transform": {
+            "translation": [
+              3.28,
+              0,
+              1.9800000000000004
+            ],
+            "scale": [
+              1.1480643865939548,
+              1.1480643865939548,
+              1.1480643865939548
+            ]
+          },
+          "Renderable": {
+            "asset": "water_lily"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "iris_west5",
+        "components": {
+          "Transform": {
+            "translation": [
+              -3.28,
+              0,
+              3.610000000000001
+            ],
+            "scale": [
+              0.8927311208225469,
+              0.8927311208225469,
+              0.8927311208225469
+            ]
+          },
+          "Renderable": {
+            "asset": "water_lily"
+          }
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "scene": "main",
+      "entity": {
+        "id": "iris_east5",
+        "components": {
+          "Transform": {
+            "translation": [
+              3.28,
+              0,
+              4.450000000000001
+            ],
+            "scale": [
+              0.8485905146306374,
+              0.8485905146306374,
+              0.8485905146306374
+            ]
+          },
+          "Renderable": {
+            "asset": "water_lily"
+          }
+        }
+      }
+    }
+  ]
+}

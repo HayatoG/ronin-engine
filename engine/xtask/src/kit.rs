@@ -259,10 +259,6 @@ impl Kit<'_> {
             "jobs",
             "profiling",
             "adr/0005-scripting",
-        ] {
-            self.include(&format!("docs/{name}.md"))?;
-        }
-        for name in [
             "package",
             "package-test",
             "adr/0007-release",
@@ -273,14 +269,18 @@ impl Kit<'_> {
             "migrations",
             "limitations",
         ] {
-            let file = format!("docs/{name}.md");
-            if engine().join(&file).try_exists()? {
-                self.include(&file)?;
-            }
+            self.include(&format!("docs/{name}.md"))?;
         }
         self.put(
             "README.md",
-            "# Ronin SDK\n\n[Instalação e primeiro jogo](docs/kit.md)\n".as_bytes(),
+            r#"# Ronin SDK para macOS arm64
+
+- [Crie um jogo em cinco minutos](docs/quickstart.md) ou siga o [guia para agentes](docs/agent-start.md).
+- [Instale o kit e copie os exemplos](docs/kit.md).
+- Consulte os [comandos](docs/cli.md), a [API TypeScript](sdk/README.md) e os [schemas v1](schemas/).
+- [Gere uma pasta independente do jogo](docs/package.md).
+- Confira [limitações](docs/limitations.md), [migrações](docs/migrations.md), [dependências](docs/dependencies.md) e [licenças](docs/licenses.md).
+"#.as_bytes(),
             false,
         )?;
         for (file, source) in [
@@ -414,6 +414,14 @@ pub(crate) fn audit(dir: &Path) -> Result<()> {
         "bin/ronin-player",
         "bin/ronin-notices/player.txt",
         "bin/ronin-notices/sdk.txt",
+        "README.md",
+        "docs/quickstart.md",
+        "docs/agent-start.md",
+        "docs/cli.md",
+        "docs/limitations.md",
+        "docs/migrations.md",
+        "docs/dependencies.md",
+        "docs/adr/0007-release.md",
         "sdk/index.ts",
         "schemas/distribution.v1.json",
         "examples/courtyard/ronin.toml",
