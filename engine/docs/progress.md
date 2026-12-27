@@ -55,3 +55,9 @@ Player local de desenvolvimento em engine/dist/dev/Santuario. Jornada desktop no
 SDK 1, TypeScript 5.9.3, esbuild 0.25.12 e QuickJS via rquickjs 0.15.0. Paridade de flags, inventário, posição, eventos e fases nos 840 ticks de três cenários. Compilação inválida, loop, migração, sobrecarga e recompensa recusada preservaram estado. A localização no TS foi recuperada pelo mapa de origem. Player executado com ambiente vazio. Cenário completo em sandbox macOS, com sondas de leitura e escrita recusadas. [Provas](../../.ronin/evidence/E08/scripts.json), [isolamento](../../.ronin/evidence/E08/isolation.json) e [decisões](adr/0005-scripting.md).
 
 [Comandos e relatório](../../.ronin/evidence/E08/run-8dJCmj/summary.json). Próxima ação — Integrar autoria conjunta do Forge e da cena com histórico e recuperação atômica.
+
+## E09 · Resultado comprovado
+
+A transação do portão mudou a passagem física após o tick 130 e manteve a vitória na retomada. O primeiro lote de controle falhou na operação 2 por entidade ausente. A substituição correta, undo, redo e repetição idempotente passaram. A falha injetada de preparação gráfica manteve a revisão. Pedestais locais mediram 0,32 e 0,66 m. [Provas](../../.ronin/evidence/E09/authoring.json) e [desktop TypeScript](../../.ronin/evidence/E09/desktop.json). O leitor do diário recupera gravações interrompidas. Leitura direta sem o bloqueio pode observar substituições intermediárias.
+
+[Comandos e relatório](../../.ronin/evidence/E09/run-DtbbO5/summary.json). Próxima ação — Fechar CLI, sessão IPC e MCP.

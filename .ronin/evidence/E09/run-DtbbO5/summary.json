@@ -1,0 +1,52 @@
+{
+  "arch": "aarch64",
+  "blocked_checks": [],
+  "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask test-authoring",
+  "commands": [
+    [
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    [
+      "check",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--locked",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--no-default-features",
+      "--locked"
+    ],
+    [
+      "xtask",
+      "test-authoring"
+    ]
+  ],
+  "error": null,
+  "input_hash": "b41cc8e071a8dd97dcc96b9ca7945cd8e303c656619e8b21901f0b0418d29bc2",
+  "lockfile_hash": "9d0cb72d10052d64e769b54c2e34a5e0b70fb59c9c5c2da7ea49cd2dae100dd5",
+  "log": ".ronin/evidence/E09/run-DtbbO5/commands.log",
+  "log_hash": "01c92c7da67451a9b6f5508272e2fa49565152be8e75be000718ac052d449b6a",
+  "milestone": "E09",
+  "ok": true,
+  "os": "macos",
+  "schema_version": 1,
+  "source": "29e58b6ca0137acea9edc875692562f0f277db42"
+}
