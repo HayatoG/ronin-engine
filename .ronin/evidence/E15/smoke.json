@@ -1,0 +1,124 @@
+{
+  "agent": {
+    "calls": 20,
+    "paginated": 10,
+    "paginated_fraction": 0.5,
+    "summary": {
+      "bytes": {
+        "max": 3328.0,
+        "mean": 2454.55,
+        "p50": 1582.0,
+        "p95": 3328.0,
+        "p99": 3328.0,
+        "samples": 20
+      },
+      "latency_ms": {
+        "max": 19.702958,
+        "mean": 18.495870900000003,
+        "p50": 18.822084,
+        "p95": 19.544625,
+        "p99": 19.702958,
+        "samples": 20
+      }
+    },
+    "transport": "local session mailbox"
+  },
+  "cli_smoke_build": "debug",
+  "measurement_build": "release",
+  "ok": true,
+  "smoke": {
+    "chests_256": {
+      "bottleneck": {
+        "mean_ms": 0.7248472208333333,
+        "system": "restart_ms"
+      },
+      "digest": "f8eaa551b66204901fc6e040843da288e176632aaea320016675f5c8f832f2a4",
+      "ticks": 240
+    },
+    "complete_run": {
+      "bottleneck": {
+        "mean_ms": 0.2847338263888891,
+        "system": "digest_ms"
+      },
+      "digest": "d904f97d23b1b2cbb1fb2c20f0abc1f118d33e7c3db43349f77b0b81e763b4fc",
+      "ticks": 720
+    },
+    "empty": {
+      "bottleneck": {
+        "mean_ms": 0.05132746249999997,
+        "system": "digest_ms"
+      },
+      "digest": "e72e834355769204b2a97a7170698cad31e5348e3c461eeb6178be1091807186",
+      "ticks": 240
+    },
+    "hot_swap": {
+      "bottleneck": {
+        "mean_ms": 5.914979195833333,
+        "system": "asset_edit_ms"
+      },
+      "digest": "fb08015eaf11812130b24298b63d85820db54582141f17596476d58098eb7ccc",
+      "ticks": 240
+    }
+  },
+  "transform": {
+    "after": {
+      "allocations": 47,
+      "backend": "Metal",
+      "buffer_allocations": 38,
+      "buffer_reuses": 951,
+      "device": "Apple M4",
+      "device_lost": false,
+      "device_type": "IntegratedGpu",
+      "draw_calls": 31,
+      "driver": "",
+      "driver_info": "",
+      "estimated_bytes": 20632072,
+      "frames": 21,
+      "instances": 7424,
+      "recoveries": 0,
+      "reuses": 2605,
+      "shadow_resolution": 2048,
+      "texture_allocations": 9,
+      "texture_decodes": 0,
+      "texture_reuses": 1654,
+      "triangles": 279552
+    },
+    "before": {
+      "allocations": 47,
+      "backend": "Metal",
+      "buffer_allocations": 38,
+      "buffer_reuses": 11,
+      "device": "Apple M4",
+      "device_lost": false,
+      "device_type": "IntegratedGpu",
+      "draw_calls": 31,
+      "driver": "",
+      "driver_info": "",
+      "estimated_bytes": 20632072,
+      "frames": 1,
+      "instances": 7424,
+      "recoveries": 0,
+      "reuses": 85,
+      "shadow_resolution": 2048,
+      "texture_allocations": 9,
+      "texture_decodes": 0,
+      "texture_reuses": 74,
+      "triangles": 279552
+    },
+    "builds_at_start": 15,
+    "changes": 20,
+    "entity": "case_136",
+    "new_geometry": 0,
+    "texture_decodes": 0,
+    "timings": {
+      "step_and_extract_ms": {
+        "max": 1.805166,
+        "mean": 1.5129751000000002,
+        "p50": 1.483916,
+        "p95": 1.628333,
+        "p99": 1.805166,
+        "samples": 20
+      }
+    }
+  }
+}

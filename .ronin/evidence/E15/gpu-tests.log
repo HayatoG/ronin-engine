@@ -1,0 +1,6 @@
+
+running 3 tests
+.."Metal" "Apple M4": {"draw_calls":4,"encode_ms":0.585459,"frame":2,"gpu_method":"wgpu_timestamp_query","gpu_ms":1.780375,"gpu_scope":"scene_passes_excluding_hud_and_present","gpu_timestamp_period_ns":1.0,"graphics_bytes":31527396,"instances":1,"prepare_ms":0.12795800000000002,"shadows":true,"submitted_triangles":4,"tick":1,"triangles":1,"upload_bytes":372,"uploads":2,"wait_ms":3.035959}
+.
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 1.99s
+
