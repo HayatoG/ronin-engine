@@ -1,30 +1,33 @@
 //! Project-local developer commands. Never linked into the player.
 use anyhow::{Result, bail, ensure};
-use serde_json::{Value,json};
-use std::{env,path::Path};
+use serde_json::{Value, json};
+use std::{env, path::Path};
 
 mod contract;
 mod inventory;
 
-fn execute(command:&str) -> Result<Value> {
+fn execute(command: &str) -> Result<Value> {
     match command {
-        "inventory"=>inventory::resolve(),
+        "inventory" => inventory::resolve(),
         "verify-forge" => {
-            let provenance=contract::verify()?;
-            let cases=ronin_forge_bridge::verify()?;
+            let provenance = contract::verify()?;
+            let cases = ronin_forge_bridge::verify()?;
             Ok(json!({"schema_version":1,"ok":true,"provenance":provenance,"comparison":cases}))
         }
-        _=>bail!("unknown engine task {command:?}, expected verify-forge or inventory"),
+        _ => bail!("unknown engine task {command:?}, expected verify-forge or inventory"),
     }
 }
 
-fn main()->Result<()>{
-    let root=Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
-    ensure!(env::current_dir()?.canonicalize()? == root.canonicalize()?, "run cargo xtask from engine/");
-    let mut args=env::args().skip(1);
-    let name=args.next().unwrap_or_default();
-    ensure!(args.next().is_none(),"unexpected arguments");
-    let result=execute(&name)?;
-    println!("{}",serde_json::to_string_pretty(&result)?);
+fn main() -> Result<()> {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
+    ensure!(
+        env::current_dir()?.canonicalize()? == root.canonicalize()?,
+        "run cargo xtask from engine/"
+    );
+    let mut args = env::args().skip(1);
+    let name = args.next().unwrap_or_default();
+    ensure!(args.next().is_none(), "unexpected arguments");
+    let result = execute(&name)?;
+    println!("{}", serde_json::to_string_pretty(&result)?);
     Ok(())
 }
