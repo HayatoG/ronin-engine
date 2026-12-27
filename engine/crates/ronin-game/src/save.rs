@@ -193,6 +193,7 @@ impl Save {
         level.restore_pose(&self.progress)?;
         let sim = Simulation::from_logical(self.seed, scene.world, self.simulation)?;
         let mut game = Game {
+            timings: Default::default(),
             vm: super::script::load(&project)?,
             project,
             scene: self.scene,

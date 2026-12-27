@@ -5,6 +5,7 @@ pub mod live;
 mod rules;
 pub mod save;
 mod script;
+mod timings;
 
 use anyhow::{Context, Result, ensure};
 use glam::{Quat, Vec2, Vec3};
@@ -16,9 +17,13 @@ use ronin_sim::{DT_SECONDS, Phase};
 use ronin_world::{Command, World};
 pub use rules::{Flags, Inventory, Progress};
 use serde_json::{Value, json};
-use std::path::Path;
+use std::{
+    path::Path,
+    time::{Duration, Instant},
+};
 
 pub struct Game {
+    timings: timings::Timings,
     vm: Option<ronin_script::Vm>,
     pub project: Project,
     pub scene: String,
@@ -45,6 +50,7 @@ impl Game {
         }
         let sim = Simulation::from_world(seed, s.world)?;
         Ok(Self {
+            timings: Default::default(),
             vm: script::load(&project)?,
             project,
             scene: name.into(),
@@ -62,6 +68,8 @@ impl Game {
         self.sim.world()
     }
     pub fn step(&mut self, input: &InputFrame) -> Result<()> {
+        let start = Instant::now();
+        let mut js = Duration::ZERO;
         let level = &mut self.level;
         let player = EntityId::from("player");
         let mut next = self.state.clone();
@@ -145,7 +153,9 @@ impl Game {
                     }
                     next.target = next.find_target(c.world, level)?;
                     if let Some(engine) = vm.as_mut() {
+                        let bridge = Instant::now();
                         script::run(engine, &mut next, c, seed, project)?;
+                        js += bridge.elapsed();
                     } else if c.edges.pressed.contains("interact") {
                         let had_key = next.flags.key_taken;
                         next.interact();
@@ -183,7 +193,9 @@ impl Game {
                 }
                 Phase::PostPhysics if !playable => {
                     if let Some(engine) = vm.as_mut() {
+                        let bridge = Instant::now();
                         script::run(engine, &mut next, c, seed, project)?;
+                        js += bridge.elapsed();
                     }
                 }
                 Phase::Animation if playable => {
@@ -198,17 +210,25 @@ impl Game {
             }
             Ok(())
         };
-        if let Err(error) = self.sim.step_with(input, simulate) {
-            // The ECS, RNG, script state and queues remain at the committed tick.
-            // Recover Rapier and discard any VM-local mutations from the failed call.
-            let mut restored = Level::new(self.sim.world(), &project.assets)?;
-            restored.anchors.clone_from(&level.anchors);
-            restored.restore_pose(&self.state)?;
-            self.level = restored;
-            self.vm = script::load(project)?;
-            return Err(error);
-        }
+        let simulation = match self.sim.step_profiled(input, simulate) {
+            Ok(measured) => measured,
+            Err(error) => {
+                // The ECS, RNG, script state and queues remain at the committed tick.
+                // Recover Rapier and discard any VM-local mutations from the failed call.
+                let mut restored = Level::new(self.sim.world(), &project.assets)?;
+                restored.anchors.clone_from(&level.anchors);
+                restored.restore_pose(&self.state)?;
+                self.level = restored;
+                self.vm = script::load(project)?;
+                return Err(error);
+            }
+        };
         self.state = next;
+        self.timings = timings::Timings {
+            tick: start.elapsed(),
+            simulation,
+            js,
+        };
         Ok(())
     }
     pub fn snapshot(&self) -> Value {
