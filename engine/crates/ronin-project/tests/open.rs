@@ -1,0 +1,236 @@
+use anyhow::Result;
+use ronin_project::{load, load_runtime, read_local, schemas};
+use serde_json::{Value, json};
+use std::{fs, path::Path};
+use tempfile::{TempDir, tempdir};
+
+const CONFIG: &str = r#"
+[project]
+schema_version = 1
+id = "shrine"
+entry_scene = "scenes/courtyard.scene.json"
+[simulation]
+tick_hz = 60
+seed = 48291
+[gameplay]
+language = "rust"
+entry = "src/main.rs"
+sdk_major = 1
+[assets]
+manifest = "assets/manifest.json"
+"#;
+const RULE: &str = "fn main() {}";
+const SCENE: &str = r#"{"schema_version":1,"scene_id":"courtyard","entities":[]}"#;
+const SOURCE: &[u8] = include_bytes!("../../../../examples/chest/chest.forge.json");
+const GLB: &[u8] = include_bytes!("../../../../examples/game/chest/model.glb");
+const SIDECAR: &[u8] = include_bytes!("../../../../examples/game/chest/model.ronin.json");
+
+fn setup() -> Result<(TempDir, Value)> {
+    let dir = tempdir()?;
+    let root = dir.path();
+    for path in ["src", "assets/source", "assets/chest", "scenes"] {
+        fs::create_dir_all(root.join(path))?;
+    }
+    fs::write(root.join("ronin.toml"), CONFIG)?;
+    fs::write(root.join("src/main.rs"), RULE)?;
+    fs::write(root.join("scenes/courtyard.scene.json"), SCENE)?;
+    fs::write(root.join("assets/source/chest.forge.json"), SOURCE)?;
+    fs::write(root.join("assets/chest/model.glb"), GLB)?;
+    fs::write(root.join("assets/chest/model.ronin.json"), SIDECAR)?;
+    let data = json!({"schema_version":1,"assets":[{
+        "id":"chest_oak","source":"assets/source/chest.forge.json",
+        "source_hash":blake3::hash(SOURCE).to_hex().as_str(),
+        "profile":"game-static","license":"fixture","glb":"assets/chest/model.glb",
+        "manifest":"assets/chest/model.ronin.json"
+    }]});
+    save(root, &data)?;
+    Ok((dir, data))
+}
+
+fn save(root: &Path, data: &Value) -> Result<()> {
+    fs::write(root.join("assets/manifest.json"), serde_json::to_vec(data)?)?;
+    Ok(())
+}
+
+#[test]
+fn project_uses_real_forge_pair_without_mutating_sources() -> Result<()> {
+    let (dir, _) = setup()?;
+    let root = dir.path();
+    let first = load(root)?;
+    assert_eq!(first.id, "shrine");
+    assert_eq!(first.scene, "courtyard");
+    assert_eq!(first.seed, 48291);
+    assert_eq!(first.tick_hz, 60);
+    let asset = &first.assets["chest_oak"];
+    assert_eq!(asset.asset_id.as_ref(), "chest_oak");
+    assert!(asset.bindings.contains_key("lid"));
+    assert!(!asset.cpu.buffers.is_empty());
+    assert_eq!(first.revision.len(), 64);
+    assert_eq!(first.revision, load_runtime(root)?.revision);
+    assert_eq!(
+        fs::read(root.join("assets/source/chest.forge.json"))?,
+        SOURCE
+    );
+
+    fs::write(root.join("assets/source/chest.forge.json"), b"changed")?;
+    assert!(load(root).unwrap_err().to_string().contains("E_INTEGRITY"));
+    fs::remove_file(root.join("assets/source/chest.forge.json"))?;
+    assert!(load(root).is_err());
+    assert_eq!(first.revision, load_runtime(root)?.revision);
+    let mut bad = GLB.to_vec();
+    bad[200] ^= 1;
+    fs::write(root.join("assets/chest/model.glb"), bad)?;
+    assert!(
+        load_runtime(root)
+            .unwrap_err()
+            .to_string()
+            .contains("E_INTEGRITY")
+    );
+    assert!(first.assets["chest_oak"].bindings.contains_key("lid"));
+    Ok(())
+}
+
+#[test]
+fn empty_project_and_typescript_rule_revision() -> Result<()> {
+    let (dir, _) = setup()?;
+    let root = dir.path();
+    save(root, &json!({"schema_version":1,"assets":[]}))?;
+    let rust = load(root)?;
+    assert!(rust.assets.is_empty());
+    fs::write(root.join("src/main.ts"), "export function tick() {}")?;
+    fs::write(
+        root.join("ronin.toml"),
+        CONFIG
+            .replace("rust", "typescript")
+            .replace("main.rs", "main.ts"),
+    )?;
+    let ts = load(root)?;
+    assert_eq!(ts.language, "typescript");
+    assert_ne!(ts.revision, rust.revision);
+    fs::write(
+        root.join("src/main.ts"),
+        "export function tick() {return 1}",
+    )?;
+    let changed = load(root)?;
+    assert_ne!(changed.revision, ts.revision);
+    fs::write(
+        root.join("scenes/courtyard.scene.json"),
+        SCENE.replace("[]", "[{}]"),
+    )?;
+    assert_ne!(changed.revision, load(root)?.revision);
+    fs::write(root.join("src/main.ts"), " ")?;
+    assert!(load(root).unwrap_err().to_string().contains("E_ENTRY"));
+    Ok(())
+}
+
+#[test]
+fn inventory_checks_versions_profiles_ids_hashes_and_licenses() -> Result<()> {
+    let (dir, data) = setup()?;
+    let root = dir.path();
+    let mut duplicate = data.clone();
+    duplicate["assets"]
+        .as_array_mut()
+        .unwrap()
+        .push(data["assets"][0].clone());
+    save(root, &duplicate)?;
+    assert!(
+        load(root)
+            .unwrap_err()
+            .to_string()
+            .contains("E_DUPLICATE_ID")
+    );
+    for (key, value, code) in [
+        ("profile", "game-character", "E_PROFILE"),
+        ("profile", "unknown", "E_PROFILE"),
+        ("source_hash", "bad", "E_INTEGRITY"),
+        ("license", "  ", "E_LICENSE"),
+        ("id", "bad id", "E_ID"),
+        ("source", "../hero.glb", "E_PATH"),
+        ("glb", "https://example.invalid/model.glb", "E_PATH"),
+        ("manifest", "/tmp/model.ronin.json", "E_PATH"),
+        ("extra", "unsupported", "E_MANIFEST"),
+    ] {
+        let mut invalid = data.clone();
+        invalid["assets"][0][key] = json!(value);
+        save(root, &invalid)?;
+        let err = load_runtime(root).unwrap_err();
+        assert!(err.to_string().contains(code), "{key}: {err}");
+    }
+    save(root, &json!({"schema_version":2,"assets":[]}))?;
+    assert!(load(root).unwrap_err().to_string().contains("E_VERSION"));
+    Ok(())
+}
+
+#[test]
+fn project_checks_schema_sdk_rule_and_paths() -> Result<()> {
+    let (dir, _) = setup()?;
+    let root = dir.path();
+    for (old, new, code) in [
+        ("schema_version = 1", "schema_version = 0", "E_VERSION"),
+        ("schema_version = 1", "schema_version = 2", "E_VERSION"),
+        ("sdk_major = 1", "sdk_major = 2", "E_SDK"),
+        ("shrine", "shrine/child", "E_ID"),
+        ("tick_hz = 60", "tick_hz = 0", "E_TICK_HZ"),
+        ("rust", "unsupported", "E_LANGUAGE"),
+        ("main.rs", "main.ts", "E_ENTRY"),
+        ("src/main.rs", "../main.rs", "E_PATH"),
+        ("scenes/", "scenes/../scenes/", "E_PATH"),
+        ("assets/manifest.json", "C:/manifest.json", "E_PATH"),
+        ("[simulation]", "other = 1\n[simulation]", "E_PROJECT"),
+    ] {
+        fs::write(root.join("ronin.toml"), CONFIG.replace(old, new))?;
+        let err = load(root).unwrap_err();
+        assert!(err.to_string().contains(code), "{new}: {err}");
+    }
+    for invalid in [
+        r"..\main.rs",
+        "./src/main.rs",
+        "src//main.rs",
+        "src/./main.rs",
+        "src",
+    ] {
+        assert!(read_local(root, invalid, 1024).is_err());
+    }
+    assert!(
+        read_local(root, "src/main.rs", 2)
+            .unwrap_err()
+            .to_string()
+            .contains("E_LIMIT")
+    );
+    Ok(())
+}
+
+#[cfg(unix)]
+#[test]
+fn symlinks_are_rejected_including_intermediate_directories() -> Result<()> {
+    use std::os::unix::fs::symlink;
+    let (dir, _) = setup()?;
+    let root = dir.path();
+    symlink("src", root.join("other"))?;
+    symlink("src/main.rs", root.join("main.rs"))?;
+    for linked in ["other/main.rs", "main.rs"] {
+        fs::write(
+            root.join("ronin.toml"),
+            CONFIG.replace("src/main.rs", linked),
+        )?;
+        let err = load(root).unwrap_err();
+        assert!(err.to_string().contains("E_PATH"), "{err}");
+    }
+    Ok(())
+}
+
+#[test]
+fn schemas_are_closed_and_versioned() {
+    let docs = schemas();
+    assert_eq!(docs.len(), 2);
+    assert_eq!(docs["project.v1"]["additionalProperties"], false);
+    assert_eq!(docs["assets.v1"]["additionalProperties"], false);
+    assert_eq!(
+        docs["assets.v1"]["$defs"]["AssetSpec"]["properties"]["source_hash"]["pattern"],
+        "^[a-f0-9]{64}$"
+    );
+    assert_eq!(
+        docs["project.v1"]["$defs"]["Gameplay"]["properties"]["sdk_major"]["maximum"],
+        1
+    );
+}
