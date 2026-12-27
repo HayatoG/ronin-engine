@@ -218,6 +218,7 @@ impl Materials {
                 existing
             } else {
                 let image = Arc::new(upload(device, queue, bytes, srgb, mips)?);
+                stats.upload(image.bytes as u64);
                 self.images.insert(key, Arc::downgrade(&image));
                 stats.texture_allocations += 1;
                 image
@@ -261,6 +262,7 @@ impl Materials {
             usage: BufferUsages::UNIFORM,
         });
         stats.buffer_allocations += 1;
+        stats.upload(buffer.size());
         let mut entries = vec![BindGroupEntry {
             binding: 0,
             resource: buffer.as_entire_binding(),
