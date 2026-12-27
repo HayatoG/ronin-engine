@@ -2921,6 +2921,7 @@ dependencies = [
  "ronin-project",
  "ronin-scene",
  "ronin-sim",
+ "ronin-testkit",
  "ronin-world",
  "schemars",
  "serde",

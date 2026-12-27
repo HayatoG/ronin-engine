@@ -16,6 +16,7 @@ ronin-scene.workspace = true
 ronin-forge-bridge.workspace = true
 ronin-world.workspace = true
 ronin-game.workspace = true
+ronin-testkit.workspace = true
 ronin-sim.workspace = true
 ronin-asset.workspace = true
 tempfile.workspace = true
