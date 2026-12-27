@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "revision": 3,
+  "revision": 4,
   "phase": "forge",
-  "milestone": "M02",
+  "milestone": "M03",
   "status": "in_progress",
   "forge_root": ".",
   "engine_root": "engine",
   "last_verified": {
-    "milestone": "M01",
-    "input_hash": "bf09765585717d3ac9c47e92b435d4b8d7319f4e808a43e894b5ca5e737048d4",
-    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask verify-assets",
-    "evidence": ".ronin/evidence/M01/run-4KlpYk/summary.json",
-    "digest": "bb8fb093a446dcd2a1147ef9f07df919e6e3441a22d1f0a71a2efbf353b9293b"
+    "milestone": "M02",
+    "input_hash": "1ff794c2702b3c93c689973a5495e3ed17994a3d69c1b84e5dfa9396cbc4d05e",
+    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask check-schemas",
+    "evidence": ".ronin/evidence/M02/run-J2RYAC/summary.json",
+    "digest": "1ab2aba4172639d095219568db070598ab2d527fc886e3175fd54d400e46b0fe"
   },
   "handoff": null,
-  "next_action": "Importar por hash, mover o projeto e exportar bytes exatos",
+  "next_action": "Planejar e aplicar node.scale_local com revisão e histórico",
   "blocked_checks": [
     "Unity sem editor instalado"
   ]

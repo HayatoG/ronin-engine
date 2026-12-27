@@ -19,3 +19,9 @@ A verificação CPU passou nas duas configurações e em cópia limpa offline. O
 Gerador sintético, validação limitada, inspeção por ID e filtros. Khronos aceitou quatro GLBs sem erros ou avisos e detectou BUFFER_VIEW_TOO_LONG no negativo. [Resultados](../.ronin/evidence/M01/validator.json) e [inspeção](../.ronin/evidence/M01/hero.json). Em cópia limpa faltava o módulo do validador, restaurado com npm ci offline. O cache compartilhado guardou a raiz da cópia, corrigida para o diretório de execução. Testes repetidos na raiz com recompilação dos pacotes locais.
 
 [Comandos e relatório](../.ronin/evidence/M01/run-4KlpYk/summary.json). Próxima ação — Importar por hash, mover o projeto e exportar bytes exatos.
+
+## M02 · Resultado comprovado
+
+O teste T01, a alteração de pasta com caracteres Unicode, o conflito de publicação, a origem adulterada, a migração v0 e a recusa de versão futura passaram. O exemplo Bash confirmou igualdade byte a byte. O script PowerShell aguarda execução. O armazenamento local rejeita links simbólicos e ainda exige controle adicional contra troca hostil de diretório entre chamadas.
+
+[Comandos e relatório](../.ronin/evidence/M02/run-J2RYAC/summary.json). Próxima ação — Planejar e aplicar node.scale_local com revisão e histórico.

@@ -1,0 +1,52 @@
+{
+  "arch": "aarch64",
+  "blocked_checks": [],
+  "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask check-schemas",
+  "commands": [
+    [
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    [
+      "check",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--locked",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--no-default-features",
+      "--locked"
+    ],
+    [
+      "xtask",
+      "check-schemas"
+    ]
+  ],
+  "error": null,
+  "input_hash": "1ff794c2702b3c93c689973a5495e3ed17994a3d69c1b84e5dfa9396cbc4d05e",
+  "lockfile_hash": "3d10757335dec43411d36986d1ddd81027a1a9c0dcb511a4ecf3fff3e2357c8b",
+  "log": ".ronin/evidence/M02/run-J2RYAC/commands.log",
+  "log_hash": "fccbe125f945d57c76655f1b2f6a78b4423fcd583c26ccc4c67887fbbeb6e331",
+  "milestone": "M02",
+  "ok": true,
+  "os": "macos",
+  "schema_version": 1,
+  "source": "d5db15725991c17b4595ed93e0d7e6bcdce9ad10"
+}
