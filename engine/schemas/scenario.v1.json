@@ -146,6 +146,52 @@
         },
         {
           "additionalProperties": false,
+          "description": "A script-defined item has zero units until first granted.",
+          "properties": {
+            "equals": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "kind": {
+              "const": "item_at_end",
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "name",
+            "equals"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A script-defined flag is false until set.",
+          "properties": {
+            "equals": {
+              "type": "boolean"
+            },
+            "kind": {
+              "const": "custom_flag_at_end",
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "name",
+            "equals"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
           "properties": {
             "entity": {
               "description": "Match the entity ID before the first slash of entity/part.",

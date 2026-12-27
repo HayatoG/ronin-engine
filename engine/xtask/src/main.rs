@@ -8,6 +8,7 @@ use std::{env, path::Path};
 mod animation;
 mod cargo;
 mod contract;
+mod creation;
 mod desktop;
 mod headless;
 mod inventory;
@@ -20,6 +21,7 @@ mod swaps;
 
 fn execute(command: &str) -> Result<Value> {
     match command {
+        "test-guide" => creation::guide(),
         "test-agent" => agent::verify(),
         "test-authoring" => authoring::verify(),
         "test-script" => scripts::verify(),

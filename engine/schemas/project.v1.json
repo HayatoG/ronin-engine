@@ -54,6 +54,16 @@
           "maximum": 1,
           "minimum": 1,
           "type": "integer"
+        },
+        "title": {
+          "description": "Window and HUD title. Omitted projects keep their original identity.",
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[^\u0000-\u001f-]+$",
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "required": [
