@@ -16,7 +16,7 @@ fn execute(command: &str) -> Result<Value> {
     match command {
         "verify-schemas" => schemas::run(false),
         "schemas" => schemas::run(true),
-        "test-render"=>render::verify(),
+        "test-render" => render::verify(),
         "test-journey" => journey::verify(),
         "test-headless" => headless::verify(),
         "verify-swap" => swaps::verify(),

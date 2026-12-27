@@ -95,8 +95,16 @@ pub fn reply(result: Result<Value>) -> (u8, Value) {
                 .or(value.get("digest"))
                 .cloned()
                 .unwrap_or_default();
-            for field in ["metrics","artifacts","unverified","changed","diagnostics"]{
-                if let Some(details)=value.get(field){response[field]=details.clone();}
+            for field in [
+                "metrics",
+                "artifacts",
+                "unverified",
+                "changed",
+                "diagnostics",
+            ] {
+                if let Some(details) = value.get(field) {
+                    response[field] = details.clone();
+                }
             }
             let pass = value["ok"] != false;
             if !pass {
@@ -124,7 +132,11 @@ pub fn reply(result: Result<Value>) -> (u8, Value) {
             response["diagnostics"] = json!([{"code":code,"message":message}]);
             match code {
                 "E_USAGE" | "E_INPUT" | "E_SCHEMA" => 2,
-                "E_NO_RENDER_ADAPTER" | "E_VERSION" | "E_PROFILE" | "E_INTEGRITY" | "E_INCOMPATIBLE" => 3,
+                "E_NO_RENDER_ADAPTER"
+                | "E_VERSION"
+                | "E_PROFILE"
+                | "E_INTEGRITY"
+                | "E_INCOMPATIBLE" => 3,
                 "E_CONFLICT" | "E_STALE_PLAN" | "E_REVISION" => 5,
                 "E_LIMIT" | "E_IO" => 6,
                 "E_INTERNAL" => 7,

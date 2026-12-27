@@ -1,12 +1,12 @@
 //! An extracted frame owns every CPU resource required for its presentation.
-pub mod capture;
 pub mod camera;
-pub mod gpu;
+pub mod capture;
 pub mod extract;
+pub mod gpu;
+pub use capture::{Capture, Pending};
 pub use extract::Extractor;
-pub use gpu::Renderer;
-pub use capture::{Capture,Pending};
 use glam::{Mat4, Vec3};
+pub use gpu::Renderer;
 use std::{collections::BTreeMap, sync::Arc};
 
 #[repr(C)]
@@ -55,8 +55,27 @@ pub struct Frame {
 }
 
 impl Renderer {
-    pub fn offscreen()->anyhow::Result<Self>{
-        anyhow::ensure!(!wgpu::Instance::enabled_backend_features().is_empty(),"E_NO_RENDER_ADAPTER: no backend");
-        Self::new(&wgpu::Instance::default(),None)
+    pub fn offscreen() -> anyhow::Result<Self> {
+        Self::offscreen_with(wgpu::Backends::all())
     }
+    pub fn offscreen_with(backends: wgpu::Backends) -> anyhow::Result<Self> {
+        let mut descriptor = wgpu::InstanceDescriptor::new_without_display_handle();
+        descriptor.backends = backends & wgpu::Instance::enabled_backend_features();
+        anyhow::ensure!(
+            !descriptor.backends.is_empty(),
+            "E_NO_RENDER_ADAPTER: no compiled backend selected"
+        );
+        Self::new(&wgpu::Instance::new(descriptor), None)
+    }
+    pub fn recover_offscreen(&mut self) -> anyhow::Result<()> {
+        self.recover(&wgpu::Instance::default(), None)
+    }
+}
+
+#[test]
+fn no_backend_is_an_explicit_error() {
+    let Err(error) = Renderer::offscreen_with(wgpu::Backends::empty()) else {
+        panic!("empty mask must fail")
+    };
+    assert!(error.to_string().starts_with("E_NO_RENDER_ADAPTER"));
 }

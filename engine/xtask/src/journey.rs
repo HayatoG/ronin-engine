@@ -20,9 +20,14 @@ pub fn verify() -> Result<Value> {
             && json!(narrow.inputs) == frozen,
         "E_CHANGED_TEST: inputs changed"
     );
-    for template in ["complete_run","narrow_gate"]{
-        let check:ronin_testkit::Scenario=serde_json::from_slice(&fs::read(format!("crates/ronin-templates/templates/{template}.json"))?)?;
-        ensure!(check.seed==wide.seed && check.input_hash()?==input_hash,"E_CHANGED_TEST: template {template}");
+    for template in ["complete_run", "narrow_gate"] {
+        let check: ronin_testkit::Scenario = serde_json::from_slice(&fs::read(format!(
+            "crates/ronin-templates/templates/{template}.json"
+        ))?)?;
+        ensure!(
+            check.seed == wide.seed && check.input_hash()? == input_hash,
+            "E_CHANGED_TEST: template {template}"
+        );
     }
     let denied = Run::play(root, &locked)?;
     ensure!(denied.report["ok"] == true, "E_LOCK: {}", denied.report);
@@ -36,9 +41,14 @@ pub fn verify() -> Result<Value> {
         "E_NARROW: {}",
         blocked.report
     );
-    let stop=&blocked.timeline[244];
-    let touches=stop["contacts"].as_array().context("E_CONTACT")?;
-    ensure!(stop["gate_ticks"]==60 && touches.contains(&json!("gate_frame/pillar_left")) && touches.contains(&json!("gate_frame/pillar_right")),"E_DIAGNOSTIC: {stop}");
+    let stop = &blocked.timeline[244];
+    let touches = stop["contacts"].as_array().context("E_CONTACT")?;
+    ensure!(
+        stop["gate_ticks"] == 60
+            && touches.contains(&json!("gate_frame/pillar_left"))
+            && touches.contains(&json!("gate_frame/pillar_right")),
+        "E_DIAGNOSTIC: {stop}"
+    );
     let failed = wide.evaluate(&blocked.timeline)?;
     ensure!(failed["ok"] == false, "E_FALSE_POSITIVE");
     let mut corrected = project.clone();

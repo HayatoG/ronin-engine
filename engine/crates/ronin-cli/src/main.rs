@@ -71,8 +71,8 @@ enum Action {
 fn run(root: &std::path::Path, action: Action) -> Result<Value> {
     match action {
         Action::New { path, template } => agent::project::create(&root.join(path), &template),
-        Action::Play(p)=>p.run(root),
-        Action::Capture(c)=>c.run(root),
+        Action::Play(p) => p.run(root),
+        Action::Capture(c) => c.run(root),
         Action::Check => agent::project::check(root),
         Action::Capabilities => Ok(agent::capabilities()),
         Action::Inspect {

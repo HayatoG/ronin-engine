@@ -387,9 +387,15 @@ mod tests {
                 "scene {scene} open {open} at {feet:?} {contacts:?}"
             );
             assert!(
-                if passes { (feet[2]+2.).abs()<0.005 } else if open{
-                    (feet[2]-0.457).abs()<0.003 && contacts.contains("gate_frame/pillar_left")&&contacts.contains("gate_frame/pillar_right")
-                }else{(feet[2]-0.37).abs()<0.003},
+                if passes {
+                    (feet[2] + 2.).abs() < 0.005
+                } else if open {
+                    (feet[2] - 0.457).abs() < 0.003
+                        && contacts.contains("gate_frame/pillar_left")
+                        && contacts.contains("gate_frame/pillar_right")
+                } else {
+                    (feet[2] - 0.37).abs() < 0.003
+                },
                 "scene {scene} open {open} at {feet:?} {contacts:?}"
             );
         }
