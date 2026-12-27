@@ -40,16 +40,11 @@ pub fn check(root: &Path) -> Result<Value> {
         let native = ronin_forge_bridge::prepare_input(&root.join(&spec.source), &spec.profile)?;
         let current = &p.assets[id];
         ensure!(
-            native.revision == current.revision.0
-                && native.nodes == current.bundle.nodes
-                && native.meshes == current.bundle.meshes
-                && native.clips == current.bundle.clips
-                && native.colliders == current.bundle.colliders
-                && native.skins == current.bundle.skins
-                && native.lods == current.bundle.lods,
+            ronin_forge_bridge::same_content(&native,&current.bundle),
             "E_INTEGRITY: source and bake disagree for {id}"
         );
     }
+    let mut migrated=ronin_scene::validate_prefabs(root)?;
     let mut scenes = BTreeMap::new();
     for entry in fs::read_dir(root.join("scenes"))? {
         let e = entry?;
@@ -63,6 +58,7 @@ pub fn check(root: &Path) -> Result<Value> {
                 "E_LIMIT: scene files"
             );
             let map = describe(root, &p, id, None)?;
+            migrated.extend(map["migrated"].as_array().into_iter().flatten().filter_map(|v|v.as_str().map(String::from)));
             scenes.insert(
                 id.to_owned(),
                 json!({"entities":map["count"],"revision":map["revision"]}),
@@ -70,8 +66,9 @@ pub fn check(root: &Path) -> Result<Value> {
         }
     }
     ensure!(scenes.contains_key(&p.scene), "E_REFERENCE: entry scene");
+    migrated.sort(); migrated.dedup();
     let revision = ronin_core::digest(&(&p.revision, &scenes))?;
     Ok(
-        json!({"revision":revision,"project_id":p.id,"scene":p.scene,"seed":p.seed,"scenes":scenes,"assets":p.assets.len(),"tick_hz":p.tick_hz}),
+        json!({"revision":revision,"project_id":p.id,"scene":p.scene,"seed":p.seed,"scenes":scenes,"assets":p.assets.len(),"tick_hz":p.tick_hz,"migrated":migrated}),
     )
 }

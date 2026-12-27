@@ -76,6 +76,17 @@ fn clean_templates_and_stable_scene_ids() {
                 );
                 assert_eq!(e.get("key").is_none(), name == "locked_gate");
             }
+            let orphan=root.join("prefabs/orphan.prefab.json");
+            fs::write(&orphan,br#"{"schema_version":99,"prefab_id":"orphan","components":{}}"#).unwrap();
+            run(&root,&["check"],false);
+            fs::remove_file(orphan).unwrap();
+            let narrow=root.join("assets/source/narrow.forge.json");
+            let before=fs::read(&narrow).unwrap();
+            let mut v:Value=serde_json::from_slice(&before).unwrap();
+            v["parameters"]["clear_width_m"]=json!(0.9);
+            fs::write(&narrow,serde_json::to_vec(&v).unwrap()).unwrap();
+            run(&root,&["test","--scenario","narrow_gate"],false);
+            fs::write(&narrow,before).unwrap();
             let prefab = root.join("prefabs/wall.prefab.json");
             let inherited = fs::read(&prefab).unwrap();
             let mut wall: Value = serde_json::from_slice(&inherited).unwrap();
