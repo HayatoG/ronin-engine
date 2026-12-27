@@ -65,7 +65,16 @@ fn walk(root: &Path, dir: &Path, hasher: &mut blake3::Hasher, engine: bool) -> R
             Some("target" | "node_modules" | "dist" | ".git" | ".DS_Store" | ".ronin" | ".cairina")
         ) || matches!(
             rel.as_str(),
-            "out" | "fixtures/generated" | "docs/progress.md" | "engine/docs/progress.md"
+            "out"
+                | "fixtures/generated"
+                | "docs/progress.md"
+                | "engine/docs/progress.md"
+                | "integrations/unity/Library"
+                | "integrations/unity/Temp"
+                | "integrations/unity/Logs"
+                | "integrations/unity/Obj"
+                | "integrations/unity/UserSettings"
+                | "integrations/unity/ProjectSettings/PackageManager.policy"
         ) || (rel == "engine" && !engine)
         {
             continue;

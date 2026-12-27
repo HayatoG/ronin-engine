@@ -26,6 +26,9 @@ fn copy_tree(src: &Path, dst: &Path) -> Result<()> {
     fs::create_dir_all(dst)?;
     for e in fs::read_dir(src)? {
         let e = e?;
+        if e.file_name() == "PackageManager.policy" {
+            continue;
+        }
         let target = dst.join(e.file_name());
         if e.file_type()?.is_dir() {
             copy_tree(&e.path(), &target)?;
@@ -62,6 +65,11 @@ fn inputs() -> Result<String> {
             .collect::<std::io::Result<Vec<_>>>()?;
         entries.sort();
         for p in entries {
+            if p.file_name()
+                .is_some_and(|name| name == "PackageManager.policy")
+            {
+                continue;
+            }
             if p.is_dir() {
                 files(&p, h)?;
             } else {
