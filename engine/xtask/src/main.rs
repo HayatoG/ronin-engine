@@ -8,9 +8,12 @@ mod contract;
 mod headless;
 mod inventory;
 mod swaps;
+mod schemas;
 
 fn execute(command: &str) -> Result<Value> {
     match command {
+        "verify-schemas" =>schemas::run(false),
+        "schemas"=>schemas::run(true),
         "test-headless" => headless::verify(),
         "verify-swap" => swaps::verify(),
         "inventory" => inventory::resolve(),

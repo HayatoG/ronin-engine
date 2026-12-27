@@ -1,0 +1,44 @@
+use anyhow::{Result,Context,ensure};
+use ronin_project::Project;
+use serde_json::{Value,json};
+use std::{path::Path,fs,collections::BTreeMap};
+
+pub fn create(root:&Path,template:&str)->Result<Value>{
+    ronin_templates::create(root,template)?;
+    check(root)
+}
+pub fn inspect(root:&Path,scene:Option<&str>,entity:Option<&str>)->Result<Value>{
+    let project=ronin_project::load(root)?;
+    describe(root,&project,scene.unwrap_or(&project.scene),entity)
+}
+fn describe(root:&Path,p:&Project,scene:&str,entity:Option<&str>)->Result<Value>{
+    ensure!(safe_id(scene),"E_INPUT: invalid scene name");
+    let s=ronin_scene::load(root,scene)?;
+    let map=ronin_scene::bindings::map(&s,&p.assets)?;
+    let revision=ronin_core::digest(&(&p.revision,scene,&map))?;
+    let mut view=json!({"scene":scene,"units":"m","project_id":p.id,"revision":revision,"count":s.world.len(),"migrated":s.migrated});
+    if let Some(id)=entity{
+        view["entity"]=map.get(id).with_context(||format!("E_ENTITY: {id}"))?.clone();
+        view["id"]=json!(id);
+    }else{view["entities"]=map;}
+    Ok(view)
+}
+fn safe_id(id:&str)->bool{
+    !id.is_empty()&&id.bytes().all(|b|b.is_ascii_alphanumeric()||b==b'_'||b==b'-')
+}
+pub fn check(root:&Path)->Result<Value>{
+    let p=ronin_project::load(root)?;
+    let mut scenes=BTreeMap::new();
+    for entry in fs::read_dir(root.join("scenes"))?{
+        let e=entry?;
+        let name=e.file_name().into_string().map_err(|_|anyhow::anyhow!("E_INPUT: invalid scene path"))?;
+        if let Some(id)=name.strip_suffix(".scene.json"){
+            ensure!(e.file_type()?.is_file()&&scenes.len()<1024,"E_LIMIT: scene files");
+            let map=describe(root,&p,id,None)?;
+            scenes.insert(id.to_owned(),json!({"entities":map["count"],"revision":map["revision"]}));
+        }
+    }
+    ensure!(scenes.contains_key(&p.scene),"E_REFERENCE: entry scene");
+    let revision=ronin_core::digest(&(&p.revision,&scenes))?;
+    Ok(json!({"revision":revision,"project_id":p.id,"scene":p.scene,"seed":p.seed,"scenes":scenes,"assets":p.assets.len(),"tick_hz":p.tick_hz}))
+}
