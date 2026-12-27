@@ -22,3 +22,4 @@ ronin-forge={path="../crates/ronin-forge"}
 ronin-asset = { path = "../crates/ronin-asset" }
 ronin-gltf = { path = "../crates/ronin-gltf" }
 image.workspace = true
+roxmltree = "0.20"

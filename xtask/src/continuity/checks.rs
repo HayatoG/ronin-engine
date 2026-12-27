@@ -25,7 +25,7 @@ pub(super) fn transfer() -> Vec<Vec<String>> {
     checks.extend([
         "build --locked --workspace",
         "xtask fixtures", "xtask check-schemas", "xtask demo helmet", "xtask demo chest",
-        "xtask verify-assets", "xtask package-smoke",
+        "xtask verify-assets", "xtask verify-consumer", "xtask package-smoke",
         "test --locked --manifest-path integrations/consumer-rust/Cargo.toml --no-default-features --features runtime",
         "test --locked --manifest-path integrations/consumer-rust/Cargo.toml --no-default-features --features authoring",
         "tree --locked --manifest-path integrations/consumer-rust/Cargo.toml --no-default-features --features runtime -e normal",
@@ -215,6 +215,8 @@ pub(super) fn execute(
         if handoff {
             for file in [
                 "docs/engine-handoff.md",
+                "examples/game/checksums.json",
+                "schemas/manifest.v1.json",
                 "crates/ronin-asset/src/lib.rs",
                 "crates/ronin-forge/src/lib.rs",
                 "fixtures/manifest.json",
@@ -253,6 +255,13 @@ pub(super) fn execute(
     });
     if handoff {
         summary["checkpoints"] = json!(checkpoints);
+        if run.is_ok() {
+            summary["unity"] = if blocked.iter().any(|x| x.contains("Unity")) {
+                json!({"verified":false,"reason":blocked})
+            } else {
+                crate::unity::verified_record()?
+            };
+        }
         summary["contract"] = json!({"details":"docs/engine-handoff.md","profiles":["runtime","authoring"],
             "position_m":1e-5, "angle_rad":1e-4, "incompatibilities":"docs/engine-handoff.md"});
     }

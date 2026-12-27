@@ -1,0 +1,21 @@
+name: Independent Rust consumer
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  comparison:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo fmt --manifest-path integrations/consumer-rust/Cargo.toml --all -- --check
+      - run: cargo test --locked --manifest-path integrations/consumer-rust/Cargo.toml --no-default-features --features runtime
+      - run: cargo test --locked --manifest-path integrations/consumer-rust/Cargo.toml --no-default-features --features authoring
+      - run: cargo xtask verify-consumer
+      - uses: actions/upload-artifact@v4
+        with:
+          name: consumer-${{ matrix.os }}
+          path: target/consumer

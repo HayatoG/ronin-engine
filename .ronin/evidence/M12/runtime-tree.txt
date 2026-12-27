@@ -1,0 +1,72 @@
+ronin-consumer v0.1.0 (./integrations/consumer-rust)
+├── anyhow v1.0.105
+├── glam v0.30.10
+├── image v0.25.10
+│   ├── bytemuck v1.25.2
+│   ├── byteorder-lite v0.1.0
+│   ├── moxcms v0.8.2
+│   │   ├── num-traits v0.2.19
+│   │   └── pxfm v0.2.4
+│   ├── num-traits v0.2.19
+│   ├── png v0.18.1
+│   │   ├── bitflags v2.13.2
+│   │   ├── crc32fast v1.5.6
+│   │   │   └── cfg-if v1.0.5
+│   │   ├── fdeflate v0.3.7
+│   │   │   └── simd-adler32 v0.3.10
+│   │   ├── flate2 v1.1.11
+│   │   │   ├── crc32fast v1.5.6 (*)
+│   │   │   └── miniz_oxide v0.9.1
+│   │   │       ├── adler2 v2.0.1
+│   │   │       └── simd-adler32 v0.3.10
+│   │   └── miniz_oxide v0.8.9
+│   │       ├── adler2 v2.0.1
+│   │       └── simd-adler32 v0.3.10
+│   ├── zune-core v0.5.6
+│   └── zune-jpeg v0.5.19
+│       └── zune-core v0.5.6
+├── ronin-asset v0.1.0 (./crates/ronin-asset)
+│   ├── anyhow v1.0.105
+│   ├── glam v0.30.10
+│   └── serde v1.0.230
+│       ├── serde_core v1.0.230
+│       └── serde_derive v1.0.230 (proc-macro)
+│           ├── proc-macro2 v1.0.112
+│           │   └── unicode-ident v1.0.27
+│           ├── quote v1.0.47
+│           │   └── proc-macro2 v1.0.112 (*)
+│           └── syn v3.0.11
+│               ├── proc-macro2 v1.0.112 (*)
+│               ├── quote v1.0.47 (*)
+│               └── unicode-ident v1.0.27
+├── ronin-asset-io v0.1.0 (./crates/ronin-asset-io)
+│   ├── anyhow v1.0.105
+│   ├── blake3 v1.8.9
+│   │   ├── arrayvec v0.7.9
+│   │   ├── cfg-if v1.0.5
+│   │   └── constant_time_eq v0.6.2
+│   ├── gltf v1.4.1
+│   │   ├── byteorder v1.5.1
+│   │   ├── gltf-json v1.4.1
+│   │   │   ├── gltf-derive v1.4.1 (proc-macro)
+│   │   │   │   ├── inflections v1.1.1
+│   │   │   │   ├── proc-macro2 v1.0.112 (*)
+│   │   │   │   ├── quote v1.0.47 (*)
+│   │   │   │   └── syn v2.0.119
+│   │   │   │       ├── proc-macro2 v1.0.112 (*)
+│   │   │   │       ├── quote v1.0.47 (*)
+│   │   │   │       └── unicode-ident v1.0.27
+│   │   │   ├── serde v1.0.230 (*)
+│   │   │   ├── serde_derive v1.0.230 (proc-macro) (*)
+│   │   │   └── serde_json v1.0.157
+│   │   │       ├── itoa v1.0.19
+│   │   │       ├── memchr v2.8.4
+│   │   │       ├── serde_core v1.0.230
+│   │   │       └── zmij v1.0.23
+│   │   ├── lazy_static v1.5.1
+│   │   └── serde_json v1.0.157 (*)
+│   ├── imagesize v0.13.0
+│   ├── ronin-asset v0.1.0 (./crates/ronin-asset) (*)
+│   ├── serde v1.0.230 (*)
+│   └── serde_json v1.0.157 (*)
+└── serde_json v1.0.157 (*)

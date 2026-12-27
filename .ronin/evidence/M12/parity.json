@@ -1,0 +1,57 @@
+{
+  "authoring_tree": "authoring-tree.txt",
+  "client_lock_blake3": "a8e69919f44638719acfcbd1de61b096a108f3af41d679a88c151cd63f9c2909",
+  "ok": true,
+  "runtime_tree": "runtime-tree.txt",
+  "scenes": {
+    "chest": {
+      "clips": 1,
+      "colliders": 29,
+      "exact_fields": 1746,
+      "floating_fields": 57777,
+      "lods": 45,
+      "max_abs_error": 0.0,
+      "max_error_path": "",
+      "meshes": 15,
+      "nodes": 29,
+      "revision": "rev_487fc48af0547021fd95d84e4ea5b88a72ca22d82f5396ad5087bc7b5fc6d45c"
+    },
+    "door": {
+      "clips": 1,
+      "colliders": 25,
+      "exact_fields": 986,
+      "floating_fields": 16965,
+      "lods": 33,
+      "max_abs_error": 0.0,
+      "max_error_path": "",
+      "meshes": 11,
+      "nodes": 25,
+      "revision": "rev_875d06722f7b5143f0d3200625af97b5fc26055e92f170d0b4e9e4e8049dd32c"
+    },
+    "hero": {
+      "clips": 1,
+      "colliders": 3,
+      "exact_fields": 287,
+      "floating_fields": 1220,
+      "lods": 6,
+      "max_abs_error": 0.0,
+      "max_error_path": "",
+      "meshes": 2,
+      "nodes": 5,
+      "revision": "c043dcf468a2a538cf8a21be5cec050869c9240068677c46be5b504a41fb7b47"
+    },
+    "narrow": {
+      "clips": 1,
+      "colliders": 25,
+      "exact_fields": 986,
+      "floating_fields": 16965,
+      "lods": 33,
+      "max_abs_error": 0.0,
+      "max_error_path": "",
+      "meshes": 11,
+      "nodes": 25,
+      "revision": "rev_6beff39573daaf155e43d9565737c8e4b12215e98017287218fa9109a5e11e46"
+    }
+  },
+  "tolerance": 0.00001
+}
