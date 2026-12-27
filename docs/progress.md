@@ -43,3 +43,9 @@ A escala alterou somente o token selecionado. Testes T04–T06, histórico, desc
 T09, igualdade incremental e completa, reaproveitamento de malha, mudanças de pivô sem reempacotamento, perfis côncavos e limites de topologia passaram. [Khronos](../.ronin/evidence/M05/validation.json) aprovou os três modelos procedurais. Tangentes e UV ainda sem textura geram informações. Interseções entre faces 3D distintas ainda não são diagnosticadas em geral.
 
 [Comandos e relatório](../.ronin/evidence/M05/run-tmNfzl/summary.json). Próxima ação — Selecionar e editar regiões de malha sem destruir costuras.
+
+## M06 · Resultado comprovado
+
+T08, mapas topológicos, edição de instância, costuras e erros sem publicação passaram. [Seleção da placa](../.ronin/evidence/M06/top.json), [validação](../.ronin/evidence/M06/plate.json). O teste inicial de corte perdeu o vínculo da tampa, corrigido no mapeamento. Booleanas experimentais testadas com caixas, inclusive volume e faces coplanares.
+
+[Comandos e relatório](../.ronin/evidence/M06/run-JsbzH7/summary.json). Próxima ação — Renderizar o baú e as três poses com materiais e UVs.

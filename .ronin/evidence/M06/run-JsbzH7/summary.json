@@ -1,0 +1,56 @@
+{
+  "arch": "aarch64",
+  "blocked_checks": [],
+  "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo test -p ronin-geometry --locked --features experimental-booleans",
+  "commands": [
+    [
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    [
+      "check",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--locked",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--no-default-features",
+      "--locked"
+    ],
+    [
+      "test",
+      "-p",
+      "ronin-geometry",
+      "--locked",
+      "--features",
+      "experimental-booleans"
+    ]
+  ],
+  "error": null,
+  "input_hash": "955ce132f3152baf126a35f32516cab9fe548b1cbb8df5d45a228e4b8c3dc1b9",
+  "lockfile_hash": "e2070ae8e7e730056c8baae2bfb9ff56a63407d2646555d614bf45cc23a51f5f",
+  "log": ".ronin/evidence/M06/run-JsbzH7/commands.log",
+  "log_hash": "4ad78a7cf5315e334ef5d5388c3f6ebad11da7fd1382d011121a5b68ee64cf12",
+  "milestone": "M06",
+  "ok": true,
+  "os": "macos",
+  "schema_version": 1,
+  "source": "c75380689211f99a7b3d3e5e2662c8a668184173"
+}

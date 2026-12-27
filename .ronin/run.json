@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "revision": 7,
+  "revision": 8,
   "phase": "forge",
-  "milestone": "M06",
+  "milestone": "M07",
   "status": "in_progress",
   "forge_root": ".",
   "engine_root": "engine",
   "last_verified": {
-    "milestone": "M05",
-    "input_hash": "c921a13df2d68d8b9a6dc2e7c4ae7eeae99faf55cda689c53dfd543da80669f4",
-    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask verify-assets",
-    "evidence": ".ronin/evidence/M05/run-tmNfzl/summary.json",
-    "digest": "7ec13d6c6038173120e47ca683e1574a79d0000aca48d9a2a111dd7424e1f3bb"
+    "milestone": "M06",
+    "input_hash": "955ce132f3152baf126a35f32516cab9fe548b1cbb8df5d45a228e4b8c3dc1b9",
+    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo test -p ronin-geometry --locked --features experimental-booleans",
+    "evidence": ".ronin/evidence/M06/run-JsbzH7/summary.json",
+    "digest": "0ead4514edf8482f05ddcc405fe1ade64e3ca6df8d60c0670daf7f4fb1ff84d4"
   },
   "handoff": null,
-  "next_action": "Selecionar e editar regiões de malha sem destruir costuras",
+  "next_action": "Renderizar o baú e as três poses com materiais e UVs",
   "blocked_checks": [
     "Unity sem editor instalado"
   ]
