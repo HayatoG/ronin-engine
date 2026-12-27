@@ -163,7 +163,7 @@ impl Host {
         let fingerprint = ronin_core::digest(&(name, a))?;
         let cache = matches!(
             name,
-            "ronin_session" | "ronin_input" | "ronin_step" | "ronin_capture"
+            "ronin_session" | "ronin_input" | "ronin_step" | "ronin_capture" | "ronin_build"
         ) || name == "ronin_project" && a["action"] == "create"
             || name == "ronin_replay" && matches!(a["action"].as_str(), Some("export" | "mark"));
         if let Some((old, v, _)) = self.receipts.get(id) {
@@ -224,6 +224,18 @@ impl Host {
                 report["scene_revision"] = report["revision"].take();
                 report["revision"] = json!(rev);
                 Ok(report)
+            }
+            "ronin_build" => {
+                let id = text(a, "request_id")?;
+                let mut result = crate::build::package(
+                    root,
+                    &root.join("dist").join(id),
+                    a["game_version"].as_str().unwrap_or("1.0.0"),
+                    Some((text(a, "project_id")?, text(a, "expected_revision")?)),
+                    || check(cancel),
+                )?;
+                result["artifacts"] = json!([format!("dist/{id}/manifest.json")]);
+                Ok(result)
             }
             "ronin_profile" => {
                 let lock = Journal::open(root)?;
@@ -333,7 +345,11 @@ mod tests {
     fn quota_cancel_and_read_only() -> Result<()> {
         let root = tempfile::tempdir()?;
         let hub = Hub::new(root.path(), true, |_, _, _| unreachable!())?;
-        assert!(!hub.tools().iter().any(|v| v["name"] == "ronin_apply"));
+        assert!(
+            !hub.tools()
+                .iter()
+                .any(|v| v["name"] == "ronin_apply" || v["name"] == "ronin_build")
+        );
         let request =
             |name: &str, v: Value, flag| hub.call(name, v, Arc::new(AtomicBool::new(flag))).1;
         assert_eq!(

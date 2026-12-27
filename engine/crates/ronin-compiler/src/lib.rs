@@ -29,6 +29,13 @@ fn tools() -> Result<PathBuf> {
             .join("../tools/ts");
         if installed.join("node_modules").is_dir() {
             installed
+        } else if option_env!("RONIN_DISTRIBUTION").is_some() {
+            // A staging build in target/release may use the local toolchain.
+            // A moved SDK never consults the developer checkout.
+            let bin=exe.parent().context("E_PATH: compiler")?;
+            if bin.ends_with("target/release") {
+                bin.join("../../tools/ts")
+            } else {installed}
         } else {
             Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tools/ts")
         }
@@ -116,6 +123,15 @@ fn check_imports(stage: &Stage, modules: &Path) -> Result<()> {
 /// Validate a complete project snapshot, then bundle the entry as a single
 /// ES2020 script. The source map is external and uses project-relative names.
 pub fn compile(root: &Path, entry: &str, sdk: &str) -> Result<Bundle> {
+    compile_project(root, entry, sdk, false)
+}
+
+/// Use the same type checks and import policy for a release script. Discard
+/// source names, comments and the private source map before returning it.
+pub fn for_player(root: &Path, entry: &str, sdk: &str) -> Result<String> {
+    Ok(compile_project(root, entry, sdk, true)?.js)
+}
+fn compile_project(root: &Path, entry: &str, sdk: &str, release: bool) -> Result<Bundle> {
     let stage = Stage::new(Some((root, entry)), sdk)?;
     let modules = tools()?;
     check_imports(&stage, &modules)?;
@@ -143,6 +159,16 @@ pub fn compile(root: &Path, entry: &str, sdk: &str) -> Result<Bundle> {
             "--global-name=Ronin",
             "--target=es2020",
             "--tsconfig=tsconfig.json",
+            if release {
+                "--minify-whitespace"
+            } else {
+                "--minify-whitespace=false"
+            },
+            if release {
+                "--legal-comments=none"
+            } else {
+                "--legal-comments=inline"
+            },
             "--sourcemap=external",
             "--metafile=build.json",
             "--outfile=game.js",

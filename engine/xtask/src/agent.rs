@@ -6,7 +6,7 @@ use process::{Mcp, Rpc};
 use serde_json::{Value, json};
 use std::{env, path::Path, sync::Barrier, thread, time::Duration};
 
-const TOOLS: [&str; 15] = [
+const TOOLS: [&str; 17] = [
     "ronin_capabilities",
     "ronin_help",
     "ronin_project",
@@ -22,6 +22,8 @@ const TOOLS: [&str; 15] = [
     "ronin_capture",
     "ronin_test",
     "ronin_profile",
+    "ronin_build",
+    "ronin_replay",
 ];
 
 trait Client {

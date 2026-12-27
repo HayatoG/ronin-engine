@@ -75,6 +75,11 @@ const PUBLIC: &[Spec] = &[
         "request_id project_id action ?session_id ?expected_revision ?label ?recording ?other ?tick ?before ?cross_revision",
     ),
     (
+        "ronin_build",
+        "Create a host release in dist/<request_id> with just the entry scene and its dependencies.",
+        "request_id project_id expected_revision ?game_version",
+    ),
+    (
         "ronin_profile",
         "Profile one scenario without devices. Use the local CLI for native window profiles.",
         "request_id project_id scenario ?repetitions",
@@ -125,12 +130,13 @@ pub fn tools(read_only: bool) -> Vec<Value> {
     PUBLIC
         .iter()
         .copied()
-        .filter(|s| !read_only || !matches!(s.0, "ronin_apply" | "ronin_capture"))
+        .filter(|s| !read_only || !matches!(s.0, "ronin_apply" | "ronin_capture" | "ronin_build"))
         .map(tool)
         .collect()
 }
 pub fn schema(name: &str) -> Result<Value> {
     Ok(match name.strip_suffix(".v1").unwrap_or(name) {
+        "distribution" => ronin_project::distribution::schema(),
         "job" => crate::jobs::schema(),
         "replay" => json!(schemars::schema_for!(ronin_replay::Replay)),
         "batch" => ronin_authoring::schema(),
@@ -166,7 +172,7 @@ pub fn capabilities(read_only: bool) -> Value {
 pub(crate) fn validate(name: &str, args: &Value, read_only: bool) -> Result<()> {
     if read_only {
         ensure!(
-            !matches!(name, "ronin_apply" | "ronin_capture")
+            !matches!(name, "ronin_apply" | "ronin_capture" | "ronin_build")
                 && !(name == "ronin_replay" && args["action"] == "export")
                 && !(name == "ronin_forge" && args["action"] == "apply")
                 && !(name == "ronin_project" && args["action"] == "create"),

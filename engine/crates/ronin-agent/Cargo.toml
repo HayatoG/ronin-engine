@@ -9,6 +9,7 @@ publish.workspace=true
 workspace=true
 
 [dependencies]
+toml.workspace=true
 ronin-replay.workspace=true
 schemars.workspace=true
 ronin-authoring.workspace=true

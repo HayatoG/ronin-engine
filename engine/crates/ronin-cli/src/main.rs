@@ -92,6 +92,17 @@ enum Action {
         #[arg(long)]
         scenario: String,
     },
+    /// Assemble a host release in a new or empty folder
+    Build {
+        #[arg(long, default_value="host", value_parser=["host"])]
+        target: String,
+        #[arg(long, required = true)]
+        release: bool,
+        #[arg(long)]
+        out: PathBuf,
+        #[arg(long, default_value = "1.0.0")]
+        game_version: String,
+    },
     /// Prepare a development build with a verified input sequence and source
     Preview {
         #[arg(long)]
@@ -265,6 +276,9 @@ fn run(root: &std::path::Path, action: Action) -> Result<Value> {
                 author::apply(root, Mode::Apply, author::read(&path.batch)?, true)
             }
         },
+        Action::Build {
+            out, game_version, ..
+        } => agent::build::package(root, &out, &game_version, None, || Ok(())),
         Action::Preview { out, scenario } => agent::preview::build(root, &out, &scenario),
         Action::Example {
             command: Example::Copy { out, .. },
