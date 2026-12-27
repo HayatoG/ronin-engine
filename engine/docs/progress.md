@@ -37,3 +37,9 @@ Rapier 0.36.1, cápsula e ações reais a 60 Hz. A chave foi negada na fixture t
 Renderização wgpu 30 no Metal (Apple M4) e janela winit com 8 apresentações e resize real. O passe de IDs excluiu o alvo escondido, recuperou-o ao retirar a parede e acertou o quadrante e a profundidade na imagem assimétrica de 257 × 193. Cor e IDs iguais após recriar o dispositivo. Janela e captura usam os mesmos alvos, sem readback na apresentação. Testado erro de backend vazio. [Captura inicial](../../.ronin/evidence/E05/player.png), [relatório](../../.ronin/evidence/E05/render.json) e [formatos](render.md). Herói de calibração ainda simples e câmera ocluída ao cruzar o portal no tick 184, a integrar em E06.
 
 [Comandos e relatório](../../.ronin/evidence/E05/run-venMdJ/summary.json). Próxima ação — Integrar animação, câmera e troca atômica da cena.
+
+## E06 · Resultado comprovado
+
+O novo personagem original com ciclos de repouso e caminhada foi validado no Metal. Sete poses e 176.694 posições amostradas, erro máximo de 2,39 × 10⁻⁷ m. A câmera passou pelos 360 ticks e o baú está visível ao atravessar o portão. No tick 120 os dois baús passaram de 1,20 a 1,60 m na física e na GPU conservando 60% e 0% de abertura. Quatro falhas de substituição preservaram a revisão ativa. [Prova](../../.ronin/evidence/E06/animation.json), [travessia](../../.ronin/evidence/E06/tick-184.png) e [decisões](adr/0004-animation.md).
+
+[Comandos e relatório](../../.ronin/evidence/E06/run-lmYQpZ/summary.json). Próxima ação — Integrar HUD, saves, efeitos e distribuição local do player.

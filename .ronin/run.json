@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "revision": 23,
+  "revision": 24,
   "phase": "engine",
-  "milestone": "E06",
+  "milestone": "E07",
   "status": "in_progress",
   "forge_root": ".",
   "engine_root": "engine",
   "last_verified": {
-    "milestone": "E05",
-    "input_hash": "c2846b3751cb3639d349ae6c0329827f20753e13abeb2ff98365192759fbb8ed",
-    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask test-render",
-    "evidence": ".ronin/evidence/E05/run-venMdJ/summary.json",
-    "digest": "9f6d37c5cc0abbeac33d20e16b62ceca6b95ad51adc1d8002ed6157acf24d87d"
+    "milestone": "E06",
+    "input_hash": "65a25a0b92bfd9f400e0b319506bdd9ce63b6bfbf2cae43a46ac8ed0f3b98d0d",
+    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask test-animation",
+    "evidence": ".ronin/evidence/E06/run-lmYQpZ/summary.json",
+    "digest": "4761bc91030633d13d820876d779897678316ff5d8e1cfbcd1317195f43f2ac0"
   },
   "handoff": {
     "milestone": "F1-F6",
@@ -20,7 +20,7 @@
     "evidence": ".ronin/evidence/forge-handoff.json",
     "digest": "8e65d2015e759eaa10b7d34a56e4e1879cd9ae549b29afaebd73e1b1ad1081d3"
   },
-  "next_action": "Integrar animação, câmera e troca atômica da cena",
+  "next_action": "Integrar HUD, saves, efeitos e distribuição local do player",
   "blocked_checks": [
     "Execução nativa em Linux e Windows não verificada"
   ]
