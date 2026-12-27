@@ -10,6 +10,11 @@ mod macos;
 mod snapshot;
 #[cfg(target_os = "macos")]
 pub use macos::{check_child, run};
+#[cfg(target_os = "macos")]
+pub(crate) use {
+    macos::staged,
+    snapshot::{FILES, Snapshot, TOTAL},
+};
 
 #[cfg(not(target_os = "macos"))]
 pub fn run(_root: &Path, _scenario: &str) -> Result<Value> {

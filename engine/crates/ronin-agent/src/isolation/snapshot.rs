@@ -13,7 +13,8 @@ use tempfile::TempDir;
 // including if a project changes between directory enumeration and copying.
 const O_NOFOLLOW_ANY: i32 = 0x20000000;
 const O_NONBLOCK: i32 = 0x00000004;
-const TOTAL: u64 = 256 << 20;
+pub(crate) const TOTAL: u64 = 256 << 20;
+pub(crate) const FILES: usize = 4096;
 const DOCUMENT: u64 = 16 << 20;
 pub const PROBE: &str = ".ronin-child";
 pub const BLOCKED: &str = ".ronin-denied";
@@ -22,6 +23,7 @@ pub struct Snapshot {
     _dir: TempDir,
     pub root: PathBuf,
     pub files: usize,
+    pub paths: BTreeSet<String>,
     pub bytes: u64,
 }
 
@@ -51,7 +53,7 @@ impl Stage<'_> {
         if !self.copied.insert(path.to_owned()) {
             return Ok(());
         }
-        ensure!(self.copied.len() <= 4096, "E_SANDBOX_LIMIT: project files");
+        ensure!(self.copied.len() <= FILES, "E_SANDBOX_LIMIT: project files");
         let source = fs::OpenOptions::new()
             .read(true)
             .custom_flags(O_NOFOLLOW_ANY | O_NONBLOCK)
@@ -185,11 +187,12 @@ impl Snapshot {
             stage.tree(path, endings, 1)?;
         }
         stage.assets()?;
-        let (files, bytes) = (stage.copied.len(), stage.bytes);
+        let (paths, bytes) = (stage.copied, stage.bytes);
         Ok(Self {
             _dir: dir,
             root: project,
-            files,
+            files: paths.len(),
+            paths,
             bytes,
         })
     }

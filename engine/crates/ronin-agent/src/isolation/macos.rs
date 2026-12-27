@@ -8,6 +8,7 @@ use std::{
     env, fs,
     io::{self, Read},
     process::{Child, Command, ExitStatus, Stdio},
+    sync::atomic::{AtomicBool, Ordering},
     thread,
     time::{Duration, Instant},
 };
@@ -77,13 +78,29 @@ impl Drop for Reap {
     }
 }
 
+#[cfg(test)]
 fn execute(command: &mut Command, timeout: Duration, limit: u64) -> Result<(ExitStatus, Vec<u8>)> {
+    execute_with(command, timeout, limit, &AtomicBool::new(false), |_| {})
+}
+
+fn execute_with(
+    command: &mut Command,
+    timeout: Duration,
+    limit: u64,
+    cancel: &AtomicBool,
+    spawned: impl FnOnce(u32),
+) -> Result<(ExitStatus, Vec<u8>)> {
+    ensure!(
+        !cancel.load(Ordering::Acquire),
+        "E_CANCELLED: cancelled before launch"
+    );
     let start = Instant::now();
     let mut child = Reap(
         command
             .spawn()
             .context("E_SANDBOX_UNAVAILABLE: launch failed")?,
     );
+    spawned(child.0.id());
     let stdout = child
         .0
         .stdout
@@ -101,6 +118,11 @@ fn execute(command: &mut Command, timeout: Duration, limit: u64) -> Result<(Exit
             io::Result::Ok(data)
         })?;
     let status = loop {
+        if cancel.load(Ordering::Acquire) {
+            drop(child);
+            let _ = output.join();
+            bail!("E_CANCELLED: worker cancelled");
+        }
         if start.elapsed() >= timeout {
             drop(child);
             let _ = output.join();
@@ -130,6 +152,26 @@ fn execute(command: &mut Command, timeout: Duration, limit: u64) -> Result<(Exit
 /// the calling process when the operating system policy is missing or fails.
 pub fn run(root: &Path, scenario: &str) -> Result<Value> {
     let snapshot = Snapshot::new(root, scenario)?;
+    staged(
+        &snapshot,
+        scenario,
+        TIMEOUT,
+        OUTPUT,
+        &AtomicBool::new(false),
+        |_| {},
+    )
+}
+
+/// Launch exactly the already fingerprinted copy. No second read of the
+/// caller's checkout occurs between job validation and entering the policy.
+pub(crate) fn staged(
+    snapshot: &Snapshot,
+    scenario: &str,
+    timeout: Duration,
+    limit: u64,
+    cancel: &AtomicBool,
+    spawned: impl FnOnce(u32),
+) -> Result<Value> {
     let mut child = command(&snapshot.root)?;
     child.args([
         "sandbox-child",
@@ -139,7 +181,7 @@ pub fn run(root: &Path, scenario: &str) -> Result<Value> {
         ".",
         "--json",
     ]);
-    let (status, data) = execute(&mut child, TIMEOUT, OUTPUT)?;
+    let (status, data) = execute_with(&mut child, timeout, limit, cancel, spawned)?;
     ensure!(
         !data.is_empty(),
         "E_SANDBOX_UNAVAILABLE: child could not enter the restricted runtime ({status})"
@@ -167,7 +209,7 @@ pub fn run(root: &Path, scenario: &str) -> Result<Value> {
     );
     report["isolation"] = json!({"backend":"sandbox-exec","ephemeral":true,"read_only":true,
         "network":false,"inherited_env":false,"copied_files":snapshot.files,"copied_bytes":snapshot.bytes,
-        "timeout_ms":TIMEOUT.as_millis(),"max_output_bytes":OUTPUT});
+        "timeout_ms":timeout.as_millis(),"max_output_bytes":limit});
     Ok(report)
 }
 
