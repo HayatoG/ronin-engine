@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "revision": 19,
+  "revision": 20,
   "phase": "engine",
-  "milestone": "E02",
+  "milestone": "E03",
   "status": "in_progress",
   "forge_root": ".",
   "engine_root": "engine",
   "last_verified": {
-    "milestone": "E01",
-    "input_hash": "2ff7e6490f5147779a0c2dd39e08bbdf28d366c8e8f1d9daa6d8b1fe077eb617",
-    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask verify-swap",
-    "evidence": ".ronin/evidence/E01/run-BXSrKR/summary.json",
-    "digest": "c37b771e98d44d770e63fa19b7ec7215037a1a52239eb23e8feee8f9c74dfe5f"
+    "milestone": "E02",
+    "input_hash": "23c0bb53aa42e3dc0f241d525a836481ead8e053db0f22915f3dbd18d4b87c38",
+    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask test-headless",
+    "evidence": ".ronin/evidence/E02/run-msQymh/summary.json",
+    "digest": "b1b895f2265358389ee4b4cdf826ba93854eac9167849bfa55628b7756a904b9"
   },
   "handoff": {
     "milestone": "F1-F6",
@@ -20,7 +20,7 @@
     "evidence": ".ronin/evidence/forge-handoff.json",
     "digest": "8e65d2015e759eaa10b7d34a56e4e1879cd9ae549b29afaebd73e1b1ad1081d3"
   },
-  "next_action": "Implementar ECS, simulação fixa a 60 Hz e digest com inputs reproduzíveis",
+  "next_action": "Criar o projeto declarativo, validar prefabs e montar as três variantes do pátio",
   "blocked_checks": [
     "Execução nativa em Linux e Windows não verificada"
   ]

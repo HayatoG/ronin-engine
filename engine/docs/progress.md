@@ -13,3 +13,9 @@ Contrato v1 único, fachada limitada à ponte e verificação de origem ativa. A
 Dois baús compartilham a nova revisão de 1,60 m, mantendo posições e fases. A dobradiça em uso e o manifesto de outra porta foram recusados. Trinta séries de dez mil movimentos em release mantiveram buffers idênticos com zero preparo. A [prova](../../.ronin/evidence/E01/asset-diff.json) e o [consumidor mínimo](assets.md) registram a árvore sem autoria.
 
 [Comandos e relatório](../../.ronin/evidence/E01/run-BXSrKR/summary.json). Próxima ação — Implementar ECS, simulação fixa a 60 Hz e digest com inputs reproduzíveis.
+
+## E02 · Resultado comprovado
+
+ECS sem GPU e agendamento a 60 Hz. As dez trajetórias de 3.600 ticks coincidiram. O desvio no tick 184 aponta para a translação X do jogador. Vinte processos com entrada neutra repetiram o mesmo digest de seu cenário. [Prova](../../.ronin/evidence/E02/headless.json), [medição](../../.ronin/evidence/E02/metrics.json) e [decisões](adr/0002-headless.md).
+
+[Comandos e relatório](../../.ronin/evidence/E02/run-msQymh/summary.json). Próxima ação — Criar o projeto declarativo, validar prefabs e montar as três variantes do pátio.

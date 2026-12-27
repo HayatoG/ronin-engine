@@ -1,0 +1,375 @@
+$ cargo fmt --all -- --check
+
+
+exit status: 0 256.803667ms
+
+$ cargo check --workspace --locked
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s
+
+exit status: 0 74.983958ms
+
+$ cargo clippy --workspace --all-targets --locked -- -D warnings
+
+    Checking ronin-sim v1.0.0-rc.1 (./engine/crates/ronin-sim)
+    Checking ronin-agent v1.0.0-rc.1 (./engine/crates/ronin-agent)
+    Checking xtask v1.0.0-rc.1 (./engine/xtask)
+    Checking ronin-cli v1.0.0-rc.1 (./engine/crates/ronin-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.44s
+
+exit status: 0 498.298167ms
+
+$ cargo test --workspace --locked
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 10 tests
+test runtime::tests::collider_bounds_follow_rotated_nonuniform_scale ... ok
+test runtime::tests::unindexed_mesh_without_bake_data_and_distinct_reduced_geometry ... ok
+test registry::tests::publication_updates_all_users_and_retains_the_previous_frame ... ok
+test registry::tests::shared_content_releases_only_after_final_consumer_and_frame ... ok
+test registry::tests::stale_revision_binding_and_clock_reject_before_mutation ... ok
+test registry::tests::invalid_ids_and_malformed_maps_never_publish ... ok
+test runtime::tests::hero_is_independent_of_input_lifetime_and_keeps_its_pose_and_texture ... ok
+test runtime::tests::semantic_errors_are_diagnosed_after_byte_checks ... ok
+test runtime::tests::bad_pair_and_profile_leave_prepared_asset_usable ... ok
+test runtime::tests::reference_packages_retain_shared_draws_and_colliders ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 1 test
+test mixed_collision_cache_cannot_publish ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test cpu_contract ... ok
+test input_reaches_tick_across_processes ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+
+
+running 9 tests
+test clock::tests::recovers_without_dropping_steps_or_accumulating_roundoff ... ok
+test input::tests::axes_and_names_are_validated ... ok
+test digest::tests::invalid_numbers_are_never_coerced_to_null ... ok
+test clock::tests::invalid_settings_and_overflows_never_change_the_clock ... ok
+test digest::tests::stream_state_and_tick_input_affect_the_digest ... ok
+test rng::tests::stream_order_and_checkpoint_restore_are_independent ... ok
+test clock::tests::pause_does_not_consume_lag_and_manual_steps_survive_restore ... ok
+test input::tests::press_hold_and_release_are_ordered_and_replayable ... ok
+test digest::tests::sorted_objects_normalized_numbers_and_preserved_array_order ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test source::tests::character_uses_original_bytes_and_shares_preparation ... ok
+test source::tests::staged_recipe_preserves_disk_and_previous_shared_resources ... ok
+test source::tests::rejected_candidates_keep_last_valid_revision_and_binding ... ok
+test tests::verifies_all_m12_pairs_and_all_three_samples ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+
+running 2 tests
+test swapped_manifest_is_rejected ... ok
+test same_hinges_and_motion ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+running 6 tests
+test tests::invalid_input_or_future_transform_does_not_change_digest ... ok
+test tests::barriers_sort_input_and_contacts_before_game_rules ... ok
+test tests::failed_tick_keeps_transactions_rng_and_effects_pending ... ok
+test tests::state_and_future_work_affect_digest_while_presentation_does_not ... ok
+test tests::pause_catch_up_and_manual_ticks_follow_the_same_input_edges ... ok
+test tests::r04_ten_runs_and_one_changed_frame ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.88s
+
+
+running 5 tests
+test tests::ordered_dirty_subtrees_and_local_global_conversion ... ok
+test tests::fork_keeps_work_deferred_and_storage_independent ... ok
+test tests::snapshot_has_canonical_order_and_omits_visual_only_state_from_digest ... ok
+test tests::bad_batch_discards_all_edits_and_no_pending_reference_survives ... ok
+test tests::rejects_overflow_and_excessive_depth_before_publishing ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 3 tests
+test contract::tests::rejects_stale_or_changed_contract_without_editing_evidence ... ok
+test contract::tests::rejects_duplicate_asset_or_aliased_facade_outside_bridge ... ok
+test swaps::two_chests_keep_state ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+
+running 1 test
+test world_matches_forge_at_each_sample ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+   Compiling ronin-sim v1.0.0-rc.1 (./engine/crates/ronin-sim)
+   Compiling ronin-agent v1.0.0-rc.1 (./engine/crates/ronin-agent)
+   Compiling xtask v1.0.0-rc.1 (./engine/xtask)
+   Compiling ronin-cli v1.0.0-rc.1 (./engine/crates/ronin-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.88s
+     Running unittests src/lib.rs (target/debug/deps/ronin_agent-055732e2fa3d23ea)
+     Running unittests src/lib.rs (target/debug/deps/ronin_assets-60d6e3990f64de36)
+     Running tests/cache.rs (target/debug/deps/cache-d068e51e15a991c3)
+     Running unittests src/main.rs (target/debug/deps/ronin-650b4edc6712ac36)
+     Running tests/process.rs (target/debug/deps/process-857168bb5c00e9e8)
+     Running unittests src/lib.rs (target/debug/deps/ronin_core-7abc107a4544fcc6)
+     Running unittests src/lib.rs (target/debug/deps/ronin_forge_bridge-1e44dc75ff86df2d)
+     Running tests/boundary.rs (target/debug/deps/boundary-db46baacbc47e890)
+     Running unittests src/lib.rs (target/debug/deps/ronin_sim-53cee0cb3d1db6c7)
+     Running unittests src/lib.rs (target/debug/deps/ronin_world-bcc2091450ced060)
+     Running unittests src/main.rs (target/debug/deps/xtask-8f62e6209781c61e)
+     Running tests/world.rs (target/debug/deps/world-8da88571ba5b8d6a)
+   Doc-tests ronin_agent
+   Doc-tests ronin_assets
+   Doc-tests ronin_core
+   Doc-tests ronin_forge_bridge
+   Doc-tests ronin_sim
+   Doc-tests ronin_world
+
+exit status: 0 5.390273875s
+
+$ cargo test --workspace --no-default-features --locked
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 10 tests
+test runtime::tests::collider_bounds_follow_rotated_nonuniform_scale ... ok
+test runtime::tests::unindexed_mesh_without_bake_data_and_distinct_reduced_geometry ... ok
+test registry::tests::publication_updates_all_users_and_retains_the_previous_frame ... ok
+test registry::tests::shared_content_releases_only_after_final_consumer_and_frame ... ok
+test registry::tests::invalid_ids_and_malformed_maps_never_publish ... ok
+test registry::tests::stale_revision_binding_and_clock_reject_before_mutation ... ok
+test runtime::tests::hero_is_independent_of_input_lifetime_and_keeps_its_pose_and_texture ... ok
+test runtime::tests::semantic_errors_are_diagnosed_after_byte_checks ... ok
+test runtime::tests::bad_pair_and_profile_leave_prepared_asset_usable ... ok
+test runtime::tests::reference_packages_retain_shared_draws_and_colliders ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 1 test
+test mixed_collision_cache_cannot_publish ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test cpu_contract ... ok
+test input_reaches_tick_across_processes ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+
+running 9 tests
+test clock::tests::pause_does_not_consume_lag_and_manual_steps_survive_restore ... ok
+test clock::tests::recovers_without_dropping_steps_or_accumulating_roundoff ... ok
+test clock::tests::invalid_settings_and_overflows_never_change_the_clock ... ok
+test rng::tests::stream_order_and_checkpoint_restore_are_independent ... ok
+test input::tests::axes_and_names_are_validated ... ok
+test digest::tests::invalid_numbers_are_never_coerced_to_null ... ok
+test digest::tests::stream_state_and_tick_input_affect_the_digest ... ok
+test input::tests::press_hold_and_release_are_ordered_and_replayable ... ok
+test digest::tests::sorted_objects_normalized_numbers_and_preserved_array_order ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test source::tests::character_uses_original_bytes_and_shares_preparation ... ok
+test source::tests::staged_recipe_preserves_disk_and_previous_shared_resources ... ok
+test source::tests::rejected_candidates_keep_last_valid_revision_and_binding ... ok
+test tests::verifies_all_m12_pairs_and_all_three_samples ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+
+running 2 tests
+test swapped_manifest_is_rejected ... ok
+test same_hinges_and_motion ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 6 tests
+test tests::invalid_input_or_future_transform_does_not_change_digest ... ok
+test tests::barriers_sort_input_and_contacts_before_game_rules ... ok
+test tests::failed_tick_keeps_transactions_rng_and_effects_pending ... ok
+test tests::state_and_future_work_affect_digest_while_presentation_does_not ... ok
+test tests::pause_catch_up_and_manual_ticks_follow_the_same_input_edges ... ok
+test tests::r04_ten_runs_and_one_changed_frame ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.82s
+
+
+running 5 tests
+test tests::ordered_dirty_subtrees_and_local_global_conversion ... ok
+test tests::fork_keeps_work_deferred_and_storage_independent ... ok
+test tests::snapshot_has_canonical_order_and_omits_visual_only_state_from_digest ... ok
+test tests::bad_batch_discards_all_edits_and_no_pending_reference_survives ... ok
+test tests::rejects_overflow_and_excessive_depth_before_publishing ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test contract::tests::rejects_stale_or_changed_contract_without_editing_evidence ... ok
+test contract::tests::rejects_duplicate_asset_or_aliased_facade_outside_bridge ... ok
+test swaps::two_chests_keep_state ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+
+running 1 test
+test world_matches_forge_at_each_sample ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running unittests src/lib.rs (target/debug/deps/ronin_agent-055732e2fa3d23ea)
+     Running unittests src/lib.rs (target/debug/deps/ronin_assets-60d6e3990f64de36)
+     Running tests/cache.rs (target/debug/deps/cache-d068e51e15a991c3)
+     Running unittests src/main.rs (target/debug/deps/ronin-650b4edc6712ac36)
+     Running tests/process.rs (target/debug/deps/process-857168bb5c00e9e8)
+     Running unittests src/lib.rs (target/debug/deps/ronin_core-7abc107a4544fcc6)
+     Running unittests src/lib.rs (target/debug/deps/ronin_forge_bridge-1e44dc75ff86df2d)
+     Running tests/boundary.rs (target/debug/deps/boundary-db46baacbc47e890)
+     Running unittests src/lib.rs (target/debug/deps/ronin_sim-53cee0cb3d1db6c7)
+     Running unittests src/lib.rs (target/debug/deps/ronin_world-bcc2091450ced060)
+     Running unittests src/main.rs (target/debug/deps/xtask-8f62e6209781c61e)
+     Running tests/world.rs (target/debug/deps/world-8da88571ba5b8d6a)
+   Doc-tests ronin_agent
+   Doc-tests ronin_assets
+   Doc-tests ronin_core
+   Doc-tests ronin_forge_bridge
+   Doc-tests ronin_sim
+   Doc-tests ronin_world
+
+exit status: 0 2.657520583s
+
+$ cargo xtask test-headless
+{
+  "determinism": {
+    "digest": "1a9c916eb5dc0b0ae0c304ed0b974a7bf0708e1ee7eb7ab3c71589f34dc46a1b",
+    "divergence": {
+      "actual": 4.5334954261779785,
+      "entity": "player",
+      "expected": 4.497995376586914,
+      "path": "/entities/player/transform/translation/0",
+      "tick": 184
+    },
+    "first_divergent_tick": 184,
+    "ok": true,
+    "order": [
+      "begin",
+      "input",
+      "pre_physics",
+      "physics",
+      "post_physics",
+      "animation",
+      "commit"
+    ],
+    "runs": 10,
+    "same_environment_only": true,
+    "seed": 48291,
+    "ticks": 3600
+  },
+  "ok": true,
+  "profile": "sim",
+  "schema_version": 1,
+  "verification_us": 1809168
+}
+
+
+exit status: 0 2.679657917s
+
