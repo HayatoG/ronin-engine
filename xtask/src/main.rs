@@ -6,6 +6,7 @@ mod example;
 mod fixtures;
 mod game;
 mod helmet;
+mod package;
 mod schemas;
 mod unity;
 
@@ -43,6 +44,8 @@ fn main() -> anyhow::Result<()> {
                 .unwrap_or("fixtures/generated"),
         )),
         Some("verify-assets") => fixtures::verify(&args[1..]),
+        Some("package") => package::run(false, &args[1..]),
+        Some("package-smoke") => package::run(true, &args[1..]),
         Some("inventory") => {
             println!("{}", serde_json::to_string_pretty(&xtask::inventory()?)?);
             Ok(())

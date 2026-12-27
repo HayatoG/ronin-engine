@@ -1,0 +1,6 @@
+{
+  "command": "cargo test --locked --all-features --workspace",
+  "passed": 186,
+  "ignored": 0,
+  "failed": 0
+}

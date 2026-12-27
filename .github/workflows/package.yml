@@ -1,0 +1,14 @@
+name: Forge local packaging
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show active-toolchain
+      - run: cargo fetch --locked
+      - run: cargo xtask package-smoke
+        env:
+          CARGO_NET_OFFLINE: "true"

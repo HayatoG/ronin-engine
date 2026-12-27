@@ -7,13 +7,24 @@ try {
     $inputs = Join-Path $work 'input'
     New-Item -ItemType Directory -Path $work | Out-Null
     Write-Output "Working directory $work"
-    cargo xtask fixtures $inputs
-    if ($LASTEXITCODE -ne 0) { throw 'Fixture generation failed' }
-
+    $binaryName = if ($env:OS -eq 'Windows_NT') { 'ronin-forge.exe' } else { 'ronin-forge' }
+    $binary = Join-Path (Get-Location) "bin/$binaryName"
+    if (Test-Path -LiteralPath $binary -PathType Leaf) {
+        New-Item -ItemType Directory -Path $inputs | Out-Null
+        Copy-Item -LiteralPath 'fixtures/generated/hero.glb' -Destination $inputs
+    } else {
+        cargo xtask fixtures $inputs
+        if ($LASTEXITCODE -ne 0) { throw 'Fixture generation failed' }
+    }
     function Invoke-RoninForgeCli {
-        cargo run --quiet --locked -p ronin-cli -- @args --json
+        if (Test-Path -LiteralPath $binary -PathType Leaf) {
+            & $binary @args --json
+        } else {
+            cargo run --quiet --locked -p ronin-cli -- @args --json
+        }
         if ($LASTEXITCODE -ne 0) { throw "Forge command failed with exit code $LASTEXITCODE" }
     }
+
     function Get-RoninProjectRevision {
         (Get-Content -Raw -LiteralPath $project | ConvertFrom-Json).revision
     }

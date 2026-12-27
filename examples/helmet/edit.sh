@@ -6,13 +6,19 @@ work=$(mktemp -d)
 project="$work/hero.forge.json"
 batch=examples/helmet/scale.json
 echo "Working directory $work"
-cargo xtask fixtures "$work/input"
+if [[ -x bin/ronin-forge ]]; then
+  mkdir "$work/input"
+  cp fixtures/generated/hero.glb "$work/input/hero.glb"
+  run_forge_cli() { bin/ronin-forge "$@" --json; }
+else
+  cargo xtask fixtures "$work/input"
+  run_forge_cli() { cargo run --quiet --locked -p ronin-cli -- "$@" --json; }
+fi
 
-run_forge_cli() {
-  cargo run --quiet --locked -p ronin-cli -- "$@" --json
-}
 read_project_revision() {
-  node -p 'JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")).revision' "$project"
+  local rev
+  rev=$(sed -nE 's/^[[:space:]]*"revision":[[:space:]]*"(rev_[0-9a-f]{64})".*/\1/p' "$project")
+  test -n "$rev" && printf '%s\n' "$rev"
 }
 
 run_forge_cli import "$work/input/hero.glb" --out "$project"

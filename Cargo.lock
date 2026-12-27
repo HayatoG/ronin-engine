@@ -978,7 +978,7 @@ checksum = "19b30a45b0cd0bcca8037f3d0dc3421eaf95327a17cad11964fb8179b4fc4832"
 
 [[package]]
 name = "ronin-asset"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "glam",
@@ -988,7 +988,7 @@ dependencies = [
 
 [[package]]
 name = "ronin-asset-io"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "blake3",
@@ -1003,7 +1003,7 @@ dependencies = [
 
 [[package]]
 name = "ronin-bake"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "glam",
@@ -1016,7 +1016,7 @@ dependencies = [
 
 [[package]]
 name = "ronin-cli"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "blake3",
@@ -1031,7 +1031,7 @@ dependencies = [
 
 [[package]]
 name = "ronin-document"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "blake3",
@@ -1043,7 +1043,7 @@ dependencies = [
 
 [[package]]
 name = "ronin-fixtures"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "blake3",
@@ -1053,7 +1053,7 @@ dependencies = [
 
 [[package]]
 name = "ronin-forge"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "blake3",
@@ -1079,7 +1079,7 @@ dependencies = [
 
 [[package]]
 name = "ronin-geometry"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "glam",
@@ -1088,7 +1088,7 @@ dependencies = [
 
 [[package]]
 name = "ronin-gltf"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "glam",
@@ -1101,7 +1101,7 @@ dependencies = [
 
 [[package]]
 name = "ronin-mcp"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "base64",
@@ -1115,7 +1115,7 @@ dependencies = [
 
 [[package]]
 name = "ronin-preview"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "glam",
@@ -1124,7 +1124,7 @@ dependencies = [
 
 [[package]]
 name = "ronin-preview-gpu"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "bytemuck",
@@ -1135,7 +1135,7 @@ dependencies = [
 
 [[package]]
 name = "ronin-verify"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "glam",
@@ -1740,7 +1740,7 @@ dependencies = [
 
 [[package]]
 name = "xtask"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "blake3",

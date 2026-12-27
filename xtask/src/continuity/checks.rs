@@ -164,6 +164,9 @@ fn run_cargo(
         let cmd = format!("cargo {}", args.join(" "));
         writeln!(log, "$ {cmd}")?;
         let mut cargo = Command::new("cargo");
+        if fresh {
+            cargo.env("CARGO_NET_OFFLINE", "true");
+        }
         cargo
             .current_dir(dir)
             .args(args)
@@ -224,6 +227,14 @@ pub(super) fn execute(
         if handoff {
             for file in [
                 "docs/engine-handoff.md",
+                "docs/release.md",
+                "THIRD_PARTY_NOTICES.txt",
+                "LICENSE-STATUS.md",
+                "README.md",
+                "CHANGELOG.md",
+                "SECURITY.md",
+                "CONTRIBUTING.md",
+                "docs/guia.md",
                 "examples/game/checksums.json",
                 "schemas/manifest.v1.json",
                 "crates/ronin-asset/src/lib.rs",
@@ -264,6 +275,30 @@ pub(super) fn execute(
     });
     if handoff {
         summary["checkpoints"] = json!(checkpoints);
+        if run.is_ok() {
+            let release: Value = read(&root.join(".ronin/evidence/M13/package.json"))?;
+            ensure!(
+                release["ok"] == true
+                    && release["version"] == env!("CARGO_PKG_VERSION")
+                    && release["blake3"].as_str().is_some_and(|h| h.len() == 64)
+                    && release["smoke"].is_object(),
+                "missing promotion proof"
+            );
+            let consumer_lock = digest(&fs::read(
+                root.join("integrations/consumer-rust/Cargo.lock"),
+            )?);
+            let entries = |p: &str| -> Result<Value> {
+                Ok(json!({"file":p,"blake3":digest(&fs::read(root.join(p))?)}))
+            };
+            summary["checks"] = json!({
+                "F1":{"milestones":checkpoints.len(),"clean_build":true,"archive":release["archive"],"blake3":release["blake3"],"package_version":release["version"],"promotion":".ronin/evidence/M13/package.json"},
+                "F2":{"schema":entries("schemas/manifest.v1.json")?,"asset_version":ronin_asset::VERSION,"native":"crates/ronin-asset","facade":"crates/ronin-forge/src/bake.rs","reader":"crates/ronin-asset-io","coordinates":"right handed, Y up, metres, TRS, xyzw"},
+                "F3":{"workspace":"integrations/consumer-rust","lock_blake3":consumer_lock,"check":"cargo xtask verify-consumer","comparison":".ronin/evidence/M13/consumer/parity.json"},
+                "F4":{"corpus":entries("examples/game/checksums.json")?,"fixtures":entries("fixtures/manifest.json")?,"profiles":["game-static","game-character"]},
+                "F5":{"checks":["bad_updates_do_not_mutate_snapshot_instances_or_last_change","t16_mismatched_manifest_and_out_of_range_table_are_atomic","invalid_track_does_not_replace_open_clip","references_resolve_and_corruption_is_fatal"]},
+                "F6":{"handoff":entries("docs/engine-handoff.md")?,"matrix":entries("docs/format-matrix.md")?,"release":entries("docs/release.md")?}
+            });
+        }
         if run.is_ok() {
             summary["unity"] = if blocked.iter().any(|x| x.contains("Unity")) {
                 json!({"verified":false,"reason":blocked})

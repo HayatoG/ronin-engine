@@ -374,7 +374,7 @@ dependencies = [
 
 [[package]]
 name = "ronin-asset"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "glam",
@@ -384,7 +384,7 @@ dependencies = [
 
 [[package]]
 name = "ronin-asset-io"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "blake3",
@@ -397,7 +397,7 @@ dependencies = [
 
 [[package]]
 name = "ronin-bake"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "glam",
@@ -425,7 +425,7 @@ dependencies = [
 
 [[package]]
 name = "ronin-document"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "blake3",
@@ -437,7 +437,7 @@ dependencies = [
 
 [[package]]
 name = "ronin-fixtures"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "image",
@@ -446,7 +446,7 @@ dependencies = [
 
 [[package]]
 name = "ronin-forge"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "blake3",
@@ -470,7 +470,7 @@ dependencies = [
 
 [[package]]
 name = "ronin-geometry"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "glam",
@@ -479,7 +479,7 @@ dependencies = [
 
 [[package]]
 name = "ronin-gltf"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "glam",
@@ -491,7 +491,7 @@ dependencies = [
 
 [[package]]
 name = "ronin-preview"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "glam",
@@ -500,7 +500,7 @@ dependencies = [
 
 [[package]]
 name = "ronin-verify"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "glam",
