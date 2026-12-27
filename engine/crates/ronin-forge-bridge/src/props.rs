@@ -131,10 +131,20 @@ fn model(id: &str) -> Value {
 }
 
 pub fn install(root: &Path) -> Result<Vec<Value>> {
+    publish(root, &["key", "altar", "floor", "wall", "garden"])
+}
+
+/// Open playing area. The garden supplies the perimeter walls and trees
+/// beyond the paved floor. Neither recipe contains an interaction.
+pub fn install_environment(root: &Path) -> Result<Vec<Value>> {
+    publish(root, &["floor", "garden"])
+}
+
+fn publish(root: &Path, ids: &[&str]) -> Result<Vec<Value>> {
     fs::create_dir_all(root.join("assets/source"))?;
     fs::create_dir_all(root.join("assets/runtime"))?;
     let mut entries = vec![];
-    for id in ["key", "altar", "floor", "wall", "garden"] {
+    for &id in ids {
         let bytes = serde_json::to_vec_pretty(&model(id))?;
         let source = format!("assets/source/{id}.forge.json");
         let out = format!("assets/runtime/{id}");

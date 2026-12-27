@@ -37,10 +37,11 @@ fn generic_projects_compile_in_isolation_and_have_no_demo_rules() -> Result<()> 
         let config = fs::read_to_string(root.join("ronin.toml"))?;
         assert!(config.contains("scenes/main.scene.json"));
         assert!(config.contains("id = \"P_tio__"));
-        assert_eq!(read(&root, "assets/manifest.json")?["assets"], json!([]));
+        let assets = read(&root, "assets/manifest.json")?;
         let main = read(&root, "scenes/main.scene.json")?;
         let bindings = read(&root, "input/actions.json")?;
         if name == "empty" {
+            assert_eq!(assets["assets"], json!([]));
             assert_eq!(main["entities"], json!([]));
             assert_eq!(bindings["actions"], json!({}));
         } else {
@@ -48,8 +49,61 @@ fn generic_projects_compile_in_isolation_and_have_no_demo_rules() -> Result<()> 
                 entity(&main, "player_camera").unwrap()["components"]["Camera"]["follow"],
                 "player"
             );
-            assert!(entity(&main, "player").is_some());
+            let actor = &entity(&main, "player").unwrap()["components"];
+            assert_eq!(actor["Transform"]["translation"], json!([0, 0, 3]));
+            assert_eq!(actor["Renderable"]["asset"], "ronin");
+            assert_eq!(actor["Animator"]["clip"], "idle");
+            assert_eq!(
+                entity(&main, "ground").unwrap()["components"]["Collider"]["source"],
+                "asset"
+            );
             assert!(bindings["actions"]["move_x"].is_object());
+            assert_eq!(assets["assets"].as_array().unwrap().len(), 3);
+            for spec in assets["assets"].as_array().unwrap() {
+                let id = spec["id"].as_str().unwrap();
+                assert!(matches!(id, "floor" | "garden" | "ronin"));
+                let runtime = RuntimeSource {
+                    glb: &fs::read(root.join(spec["glb"].as_str().unwrap()))?,
+                    manifest: &fs::read(root.join(spec["manifest"].as_str().unwrap()))?,
+                }
+                .prepare(id.into())?;
+                match id {
+                    "ronin" => {
+                        for clip in ["idle", "walk"] {
+                            assert!(runtime.bundle.clips.iter().any(|c| c.id == clip));
+                        }
+                    }
+                    "floor" => assert!(!runtime.bundle.colliders.is_empty()),
+                    _ => (),
+                }
+            }
+            let script = fs::read_to_string(root.join("src/main.ts"))?;
+            assert!(script.contains("@ronin/sdk"));
+            assert_eq!(
+                fs::read_to_string(root.join("sdk.d.ts"))?,
+                ronin_sdk::DECLARATIONS
+            );
+            assert!(!root.join("src/main.rs").exists());
+            assert!(!root.join("scripts/game.json").exists());
+            assert!(
+                main["entities"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .all(|e| e["components"].get("Interaction").is_none())
+            );
+            for name in [
+                "gate_frame",
+                "reward_chest",
+                "altar",
+                "key_taken",
+                "seal",
+                "victory",
+            ] {
+                assert!(!script.contains(name));
+                assert!(entity(&main, name).is_none());
+            }
+            continue;
         }
         assert!(entity(&main, "reward_chest").is_none());
         let test = Command::new(env!("CARGO"))

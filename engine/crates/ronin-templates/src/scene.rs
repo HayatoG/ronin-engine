@@ -3,7 +3,8 @@ use super::*;
 fn third_person(start_z: i32) -> Vec<Value> {
     vec![
         json!({"id":"player","components":{
-            "Transform":{"translation":[0,0,start_z]},"Tag":{"value":"player"},
+            "Transform":{"translation":[0,0,start_z],"rotation_xyzw":[0,1,0,0]},"Tag":{"value":"player"},
+            "Renderable":{"asset":"ronin"},"Animator":{"clip":"idle","autoplay":false},
             "Collider":{"source":"capsule"},"RigidBody":{"kind":"kinematic"}
         }}),
         json!({"id":"player_camera","components":{
@@ -27,12 +28,25 @@ fn scene(root: &Path, id: &str, entities: Vec<Value>) -> Result<()> {
     )
 }
 
+fn environment() -> [Value; 2] {
+    [
+        json!({"id":"garden","components":{
+            "Transform":{"translation":[0,0,0]},"Renderable":{"asset":"garden"}
+        }}),
+        json!({"id":"ground","components":{
+            "Transform":{"translation":[0,0,0]},"Renderable":{"asset":"floor"},
+            "Collider":{"source":"asset"}
+        }}),
+    ]
+}
+
 pub(super) fn generic(root: &Path, controller: bool) -> Result<()> {
-    scene(
-        root,
-        "main",
-        if controller { third_person(0) } else { vec![] },
-    )
+    let mut entities = Vec::new();
+    if controller {
+        entities = third_person(3);
+        entities.extend(environment());
+    }
+    scene(root, "main", entities)
 }
 
 pub(super) fn courtyard(root: &Path) -> Result<()> {
@@ -73,23 +87,14 @@ pub(super) fn courtyard(root: &Path) -> Result<()> {
             "gate_frame"
         };
         let mut entities = third_person(if locked { 1 } else { 4 });
-        entities[0]["components"]["Renderable"] = json!({"asset":"ronin"});
-        entities[0]["components"]["Transform"]["rotation_xyzw"] = json!([0, 1, 0, 0]);
-        entities[0]["components"]["Animator"] = json!({"clip":"idle","autoplay":false});
         if !locked {
             entities.push(json!({"id":"key","components":{
                 "Transform":{"translation":[0,0,2]},"Tag":{"value":"key"},
                 "Renderable":{"asset":"key"},"Interaction":{"action":"pickup","range_m":1.5}
             }}));
         }
+        entities.extend(environment());
         entities.extend([
-            json!({"id":"garden","components":{
-                "Transform":{"translation":[0,0,0]},"Renderable":{"asset":"garden"}
-            }}),
-            json!({"id":"ground","components":{
-                "Transform":{"translation":[0,0,0]},"Renderable":{"asset":"floor"},
-                "Collider":{"source":"asset"}
-            }}),
             json!({"id":"wall_left","prefab":"wall","components":{
                 "Transform":{"translation":[-3.32,0,0]}
             }}),
