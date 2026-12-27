@@ -151,6 +151,7 @@ impl Indexed {
                     .all(|(i, n)| valid_id(&n.id) && asset.bindings.get(n.id.as_str()) == Some(&i)),
             "E_ID: stale or invalid part map"
         );
+        ensure!(asset.cpu.as_ref()==&crate::runtime::CpuAssets::prepare(b)?,"E_CPU_BINDINGS: cached buffers do not match the bundle");
         let hash = digest(&**b)?;
         let signatures = Arc::new(signatures(&asset)?);
         Ok(Self {
@@ -238,6 +239,7 @@ impl Registry {
         if let Some(&other) = slots.first() {
             let active = &self.slots[other].as_ref().unwrap().current;
             data.asset.bundle = Arc::clone(&active.asset.bundle);
+            data.asset.cpu = Arc::clone(&active.asset.cpu);
             data.signatures = Arc::clone(&active.signatures);
         }
         slots.insert(slot);
