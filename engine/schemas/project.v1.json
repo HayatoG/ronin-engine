@@ -56,10 +56,10 @@
           "type": "integer"
         },
         "title": {
-          "description": "Window and HUD title. Omitted projects keep their original identity.",
+          "description": "Window and HUD title. Omitting the title preserves existing revisions.",
           "maxLength": 64,
           "minLength": 1,
-          "pattern": "^[^\u0000-\u001f-]+$",
+          "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F]+$",
           "type": [
             "string",
             "null"

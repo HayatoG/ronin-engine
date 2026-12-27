@@ -1,0 +1,41 @@
+{
+  "task": "E11",
+  "started_utc": "2026-12-27T21:31:00Z",
+  "initial_game_directory": "empty",
+  "access": [
+    "installed commands",
+    "third-person assets",
+    "public SDK, schemas and guides",
+    "brief.md"
+  ],
+  "tools": {
+    "Ubuntu-Font.txt": "2f0015108d68627bd788d313f529c21ff4da2c2c42a5e1f3883acc83480f9002",
+    "bin/ronin": "01460de59ff8acd45d6681bdad9b93d042be427a75437f1341d645addf300a71",
+    "bin/ronin-player": "009aa6c0ed6051af2e3660d7827a9576e935b318777a377e36e62593f1972aa6",
+    "capabilities.json": "16df55357a4e66d41d5ec1199e0587235c7644b89f10b64d3d508f0e0dd5062c",
+    "docs/agents-en.md": "20c2f84c4ab82921c53e4ba40ed78e631de1f67547571f6dbfb6dfbb92620b3d",
+    "docs/agents.md": "fe84e8e4508f4cfbd32fa842b2010ff379d7dec422eedde364fae25bbc411dbb",
+    "docs/authoring.md": "35813cd259d75b3e362b032890f32cc8a42b10bd176c0cc63e60bcf45ca6753a",
+    "docs/making-games.md": "80a0334f4c20ff9740f32f7b6e7d8d28838c3c491b80cdcb917836d417c62a7f",
+    "schemas/assets.v1.json": "aa1a04c7fbb7c2fe5faa598000a3974ccf0db874fa50cc044ee86a4ffb0b78a9",
+    "schemas/batch.v1.json": "4f10421a07bb3e20ddcabee50112d615bc0a582a1b94b2507ac93b11b0818c9f",
+    "schemas/input.v1.json": "330de79e8dec29f077dbe8957b10e8ee73e29e7d4d7b2dfa534e6ff0d305c1f8",
+    "schemas/prefab.v1.json": "aafc526fdee305f0189cb6994e3cda0652d6ce3524d9317f9088add4973d8bca",
+    "schemas/project.v1.json": "7d9436b7f586581f9bca2cf8aa0eea607330843637b57e4d79d377a0d573aae6",
+    "schemas/scenario.v1.json": "a4b1f42073c54efcfb3dfceeeccd70795b2479a945421a6e2243145a2f774588",
+    "schemas/scene.v1.json": "cafc15eebdc5b76c47ae4c704a0d9a536be90ee9fb45955c9d84414dbf4b6c7d",
+    "schemas/sdk.v1.json": "b3d121369aafd71b5de4673b97bc70cccc4e89629986301b0ac6bf0d42bece56",
+    "schemas/tools.v1.json": "ddd5612f6ac63fe717b763635d8f15b4f7821cfc543c5413647b4bb4ff3935f9",
+    "sdk/README.md": "6d74daeea3f03f2520540ec980f214ac890afe9fcd72bf098475131bcd9e44d3",
+    "sdk/example.ts": "014ca4915207d8da0f5b03a448a68e677c2310d1b763ed1b81287cf138ebb489",
+    "sdk/index.ts": "2f37cf64c215d7349e11a02fb8e1e0b530746e87732844209f818bc4525734a1",
+    "sdk/sdk.d.ts": "aec5f80b88cc8e355a44fea5d3babc231721b0de1f8932266d7038fd0dfa1efa",
+    "tools/ts/.gitignore": "ca1838cde9e4cfb493f3ea87a08bf973a9d6102aac688fc8828107d5586042aa",
+    "tools/ts/README.md": "b0934450c84c492f23592157ffb750a7002f0504def7e2545fd405ad5d6af1e0",
+    "tools/ts/imports.cjs": "f77b602f654eb2c78cca70ebd990ff9a71777f93c6f4d14061afd6adabaef3ff",
+    "tools/ts/package-lock.json": "9b97ffcde6132497555ce50316c0fb010f0abe8a4845d019a511e42d721ec8aa",
+    "tools/ts/package.json": "c213dabe944c8aa4c60160cb5c5c8e9abfcf05f6368f6eb177662e9bbb8add37",
+    "tools/ts/tsconfig.json": "91993543665573db6dcabfb6caf50a9b6068637e892f8deae634f3f93aea1202"
+  },
+  "algorithm": "SHA256"
+}
