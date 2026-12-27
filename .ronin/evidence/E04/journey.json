@@ -155,7 +155,8 @@
       "contacts": [
         "ground/surface"
       ],
-      "digest": "057a29850d8c80c97194935cd0c851aa8806f18438136a3b92566d0e8dba736f",
+      "crossing": true,
+      "digest": "6e1248f2d9da053ae6786e419db7d0efbc05ce373ad7627026fe9a7c9fc0c8ed",
       "events": [],
       "flags": {
         "chest_open": true,
@@ -177,10 +178,11 @@
         0.0,
         -4.94849967956543
       ],
-      "revision": "7fdbd438b941a176731a0ac1b3f6ac95b5f04d605df8f020ff0f5cba3f4911c5",
+      "revision": "71751dbbe63485ae71f3057532132ad80c36e45e0b24aee273f7150d90e0c4ff",
       "scene": "courtyard",
       "target": "altar",
       "tick": 360,
+      "vertical_velocity": 0.0,
       "walking": false,
       "yaw": 0.0
     },
@@ -194,7 +196,7 @@
       "required_width_m": 0.74
     },
     "ok": true,
-    "revision": "7fdbd438b941a176731a0ac1b3f6ac95b5f04d605df8f020ff0f5cba3f4911c5",
+    "revision": "71751dbbe63485ae71f3057532132ad80c36e45e0b24aee273f7150d90e0c4ff",
     "scenario": "complete_run",
     "scene": "courtyard",
     "seed": 48291
@@ -372,7 +374,8 @@
         "contacts": [
           "ground/surface"
         ],
-        "digest": "16e66a6328d05d9781bca440386e4b082fa9ad35b3b2ba969ddba22b4cce056f",
+        "crossing": true,
+        "digest": "ee02d48caaed31bc47665fee8327e34f11ef5334128d450f1c6a7b3ce24e0639",
         "events": [],
         "flags": {
           "chest_open": true,
@@ -394,10 +397,11 @@
           0.0,
           -4.94849967956543
         ],
-        "revision": "2a3eda84f104d7e74cd8ac816ada293103a634f028ba4b155c1778f33cc24ae3",
+        "revision": "02144693d8b4d5c96ff04a1a903f5814fb76abe8657a06b079a4de67b93bd16a",
         "scene": "narrow_gate",
         "target": "altar",
         "tick": 360,
+        "vertical_velocity": 0.0,
         "walking": false,
         "yaw": 0.0
       },
@@ -411,7 +415,7 @@
         "required_width_m": 0.74
       },
       "ok": true,
-      "revision": "2a3eda84f104d7e74cd8ac816ada293103a634f028ba4b155c1778f33cc24ae3",
+      "revision": "02144693d8b4d5c96ff04a1a903f5814fb76abe8657a06b079a4de67b93bd16a",
       "scenario": "complete_run",
       "scene": "narrow_gate",
       "seed": 48291
@@ -424,7 +428,7 @@
     "game": "3dea78aee451c566fc6089aec1a36260e0f6e0c16113318fc4fb25384ff8243e",
     "input_map": "500df1dd37d85ecb6b0cbef54bd6ddf634e125a66c101c376f223ca3dbae9333",
     "physics": "f8c0f30bc8b799a5ec224dfeba284b2408d8b98db43526180733062cfd95e639",
-    "rules": "578483fcdfb6bfee5b2946835f8143b02ee4e01127f5172e659dc83fff809dfe"
+    "rules": "8c1f87a9187e17c9e1fc5c017abea7e25a695ea77ad20504926967ed4241dec1"
   },
   "locked_gate": {
     "assertions": [
@@ -454,6 +458,24 @@
         "name": "victory",
         "ok": true,
         "to_tick": 120
+      },
+      {
+        "actual": false,
+        "equals": false,
+        "from_tick": 1,
+        "kind": "flag_throughout",
+        "name": "gate_open",
+        "ok": true,
+        "to_tick": 120
+      },
+      {
+        "actual": 1,
+        "equals": 1,
+        "from_tick": 10,
+        "kind": "event_count",
+        "name": "gate_denied",
+        "ok": true,
+        "to_tick": 10
       }
     ],
     "code": "OK",
@@ -475,7 +497,8 @@
       "contacts": [
         "ground/surface"
       ],
-      "digest": "4a722378bde295e7ee890fe1e3051439b44123b536c6c6e8d08413a99b4f04f8",
+      "crossing": false,
+      "digest": "e2fb9d4d42e3762414369482aa0ca7537a06b0d3420f54f469f61b0340444395",
       "events": [],
       "flags": {
         "chest_open": false,
@@ -497,10 +520,11 @@
         0.0,
         1.0
       ],
-      "revision": "c2faf16cbbc6b24fd5c5a772332b57b3def780d94130cab8df90fbecb315b012",
+      "revision": "be4b382eca02b35a22be2efb66768319ad3a8e63323e96c475a6d487c6faf311",
       "scene": "locked_gate",
       "target": "gate_frame",
       "tick": 120,
+      "vertical_velocity": 0.0,
       "walking": false,
       "yaw": 0.0
     },
@@ -514,7 +538,7 @@
       "required_width_m": 0.74
     },
     "ok": true,
-    "revision": "c2faf16cbbc6b24fd5c5a772332b57b3def780d94130cab8df90fbecb315b012",
+    "revision": "be4b382eca02b35a22be2efb66768319ad3a8e63323e96c475a6d487c6faf311",
     "scenario": "locked_gate",
     "scene": "locked_gate",
     "seed": 48291
@@ -778,7 +802,8 @@
       "contacts": [
         "ground/surface"
       ],
-      "digest": "91aed6516c43117a2e10bb7280105e5034b8c2b533c66472ad9807cfc6b9ba13",
+      "crossing": false,
+      "digest": "23742e323cd888d31c670a7f062d901150e81f503c73def9455058fd07dcfd62",
       "events": [],
       "flags": {
         "chest_open": false,
@@ -800,10 +825,11 @@
         5.960464477539063e-8,
         0.7774052619934082
       ],
-      "revision": "829c77f75bd121395c790ca338fc1663620685fb889286464cb1d69ef15f1b69",
+      "revision": "9d08215992c0fda124bd52c604c916bb2956b56592cda808e4050b13919e9c64",
       "scene": "narrow_gate",
       "target": null,
       "tick": 360,
+      "vertical_velocity": 0.0,
       "walking": false,
       "yaw": 0.0
     },
@@ -825,7 +851,7 @@
       "required_width_m": 0.74
     },
     "ok": true,
-    "revision": "829c77f75bd121395c790ca338fc1663620685fb889286464cb1d69ef15f1b69",
+    "revision": "9d08215992c0fda124bd52c604c916bb2956b56592cda808e4050b13919e9c64",
     "scenario": "narrow_gate",
     "scene": "narrow_gate",
     "seed": 48291
