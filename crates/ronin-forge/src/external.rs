@@ -433,13 +433,20 @@ pub fn pack(path: &Path) -> Result<Vec<u8>> {
         check_cancel()?;
         let view = &doc["bufferViews"][number(&img["bufferView"])?];
         let start = view.get("byteOffset").map(number).transpose()?.unwrap_or(0);
+        let length = number(&view["byteLength"])?;
         let data = raw
             .bin
             .get(start..)
-            .and_then(|p| p.get(..view["byteLength"].as_u64()? as usize))
+            .and_then(|p| p.get(..length))
             .context("E_IMAGE: invalid embedded range")?;
+        let format = match img["mimeType"].as_str() {
+            Some("image/png") => image::ImageFormat::Png,
+            Some("image/jpeg") => image::ImageFormat::Jpeg,
+            _ => bail!("E_IMAGE_UNSUPPORTED: expected PNG or JPEG"),
+        };
         crate::activity::add(|v|v.image_decodes+=1);
-        image::load_from_memory(data).context("E_IMAGE: malformed image data")?;
+        image::load_from_memory_with_format(data, format)
+            .context("E_IMAGE: malformed image data")?;
     }
     check_cancel()?;
     Ok(bytes)
@@ -594,6 +601,33 @@ mod tests {
         File::create(&sparse)?.set_len((MAX_BYTES + 1) as u64)?;
         assert_eq!(reject(&simple("large"))?, "E_LIMIT");
         assert_eq!(crate::error_code(&pack(&sparse).unwrap_err()), "E_LIMIT");
+        Ok(())
+    }
+
+    #[test]
+    fn checks_image_payload_mime_type_and_dimensions() -> Result<()> {
+        let dir = tempdir()?;
+        let root = dir.path();
+        let image = root.join("image");
+        image::RgbImage::new(2, 2).save_with_format(&image, image::ImageFormat::Jpeg)?;
+        let doc = json!({"asset":{"version":"2.0"},"images":[{"uri":"image"}]});
+        let model = write(root, &doc)?;
+        let (packed, _) = ronin_gltf::parse(&pack(&model)?)?;
+        assert_eq!(packed["images"][0]["mimeType"], "image/jpeg");
+        let mut mismatch = doc.clone();
+        mismatch["images"][0]["mimeType"] = json!("image/png");
+        assert_eq!(
+            crate::error_code(&pack(&write(root, &mismatch)?).unwrap_err()),
+            "E_IMAGE"
+        );
+        write(root, &doc)?;
+        image::RgbImage::new(8193, 1).save_with_format(&image, image::ImageFormat::Png)?;
+        assert_eq!(crate::error_code(&pack(&model).unwrap_err()), "E_LIMIT");
+        image::RgbImage::new(4, 4).save_with_format(&image, image::ImageFormat::Png)?;
+        let mut png = fs::read(&image)?;
+        png.truncate(png.len() - 22);
+        fs::write(&image, png)?;
+        assert_eq!(crate::error_code(&pack(&model).unwrap_err()), "E_IMAGE");
         Ok(())
     }
 
