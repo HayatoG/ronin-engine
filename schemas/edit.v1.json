@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EditBatch",
+  "type": "object",
+  "properties": {
+    "expected_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Operation"
+      },
+      "maxItems": 256,
+      "minItems": 1
+    },
+    "policy": {
+      "type": "string",
+      "pattern": "^strict$"
+    },
+    "schema_version": {
+      "type": "integer",
+      "format": "uint32",
+      "maximum": 1,
+      "minimum": 1
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "expected_revision",
+    "policy",
+    "operations"
+  ],
+  "$defs": {
+    "Operation": {
+      "oneOf": [
+        {
+          "description": "Component-wise, dimensionless scaling about the existing local origin.",
+          "type": "object",
+          "properties": {
+            "factor": {
+              "description": "Three positive finite factors, in X, Y, Z order.",
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 3.4028234663852886e+38
+              },
+              "maxItems": 3,
+              "minItems": 3
+            },
+            "op": {
+              "type": "string",
+              "const": "node.scale_local"
+            },
+            "pivot": {
+              "$ref": "#/$defs/Pivot"
+            },
+            "scope": {
+              "$ref": "#/$defs/Scope"
+            },
+            "target": {
+              "description": "Stable node ID or a unique name in this revision.",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "target",
+            "factor",
+            "pivot",
+            "scope"
+          ]
+        }
+      ]
+    },
+    "Pivot": {
+      "type": "string",
+      "enum": [
+        "local_origin"
+      ]
+    },
+    "Scope": {
+      "type": "string",
+      "enum": [
+        "instance"
+      ]
+    }
+  }
+}

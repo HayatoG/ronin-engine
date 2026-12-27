@@ -1,7 +1,7 @@
 mod continuity;
+mod example;
 mod fixtures;
 mod schemas;
-mod example;
 
 fn main() -> anyhow::Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();

@@ -21,10 +21,26 @@ struct Cli {
 enum Action {
     /// Report supported operations on this host.
     Capabilities,
-    Plan {project:std::path::PathBuf,#[arg(long)]batch:std::path::PathBuf},
-    Apply {project:std::path::PathBuf,#[arg(long)]batch:std::path::PathBuf},
-    Undo {project:std::path::PathBuf,#[arg(long)]expected_revision:String},
-    Redo {project:std::path::PathBuf,#[arg(long)]expected_revision:String},
+    Plan {
+        project: std::path::PathBuf,
+        #[arg(long)]
+        batch: std::path::PathBuf,
+    },
+    Apply {
+        project: std::path::PathBuf,
+        #[arg(long)]
+        batch: std::path::PathBuf,
+    },
+    Undo {
+        project: std::path::PathBuf,
+        #[arg(long)]
+        expected_revision: String,
+    },
+    Redo {
+        project: std::path::PathBuf,
+        #[arg(long)]
+        expected_revision: String,
+    },
     Import {
         input: std::path::PathBuf,
         #[arg(long)]
@@ -59,10 +75,20 @@ fn execute(command: Action) -> Result<Value> {
             policy,
             out,
         } => ronin_forge::export(&project, &policy, &out),
-        Action::Plan{project,batch}=>ronin_forge::plan(&project,&ronin_forge::read_batch(&batch)?),
-        Action::Apply{project,batch}=>ronin_forge::apply(&project,&ronin_forge::read_batch(&batch)?),
-        Action::Undo{project,expected_revision}=>ronin_forge::history(&project,&expected_revision,false),
-        Action::Redo{project,expected_revision}=>ronin_forge::history(&project,&expected_revision,true),
+        Action::Plan { project, batch } => {
+            ronin_forge::plan(&project, &ronin_forge::read_batch(&batch)?)
+        }
+        Action::Apply { project, batch } => {
+            ronin_forge::apply(&project, &ronin_forge::read_batch(&batch)?)
+        }
+        Action::Undo {
+            project,
+            expected_revision,
+        } => ronin_forge::history(&project, &expected_revision, false),
+        Action::Redo {
+            project,
+            expected_revision,
+        } => ronin_forge::history(&project, &expected_revision, true),
         Action::Capabilities => Ok(ronin_forge::capabilities()),
         Action::Inspect {
             input,

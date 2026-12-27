@@ -1,0 +1,18 @@
+{
+  "expected_revision": "rev_8f75f89031298079308cb3af4266a270caae6a399236aa8ac23d5bf547e83f27",
+  "operations": [
+    {
+      "factor": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "op": "node.scale_local",
+      "pivot": "local_origin",
+      "scope": "instance",
+      "target": "node_c043dcf468a2a538cf8a21be5cec050869c9240068677c46be5b504a41fb7b47_3"
+    }
+  ],
+  "policy": "strict",
+  "schema_version": 1
+}

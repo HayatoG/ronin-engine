@@ -118,7 +118,17 @@ impl SourceAsset {
 }
 
 pub fn capabilities() -> Value {
-    let commands = ["capabilities", "inspect", "import", "export.exact","plan","apply","undo","redo","node.scale_local"];
+    let commands = [
+        "capabilities",
+        "inspect",
+        "import",
+        "export.exact",
+        "plan",
+        "apply",
+        "undo",
+        "redo",
+        "node.scale_local",
+    ];
     json!({"version":env!("CARGO_PKG_VERSION"),"compiled":commands,
         "available":commands, "requires_display":false,
         "limits":{"file_bytes":ronin_gltf::MAX_BYTES,"depth":256,"nodes":100000}})
