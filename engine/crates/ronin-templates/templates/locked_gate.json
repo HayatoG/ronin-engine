@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "locked_gate",
+  "fixture": "locked_gate",
+  "seed": 48291,
+  "max_ticks": 120,
+  "inputs": [
+    { "tick": 10, "action": "interact", "value": 1 },
+    { "tick": 11, "action": "interact", "value": 0 }
+  ],
+  "assertions": [
+    { "kind": "event_count", "name": "gate_denied", "equals": 1 },
+    { "kind": "flag_at_end", "name": "gate_open", "equals": false },
+    { "kind": "event_count", "name": "victory", "equals": 0 }
+  ]
+}

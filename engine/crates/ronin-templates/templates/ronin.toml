@@ -1,0 +1,16 @@
+[project]
+schema_version = 1
+id = "@id@"
+entry_scene = "scenes/@scene@.scene.json"
+
+[simulation]
+tick_hz = 60
+seed = 48291
+
+[gameplay]
+language = "rust"
+entry = "src/main.rs"
+sdk_major = 1
+
+[assets]
+manifest = "assets/manifest.json"

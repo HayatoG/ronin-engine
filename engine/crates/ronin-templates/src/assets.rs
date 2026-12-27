@@ -1,0 +1,78 @@
+//! Original Forge sources and the corresponding M12 distribution pairs.
+use super::*;
+use ronin_assets::{AssetSource, runtime::RuntimeSource};
+use ronin_forge_bridge::{props, source::hero_bytes};
+
+macro_rules! pair {
+    ($name:literal) => {
+        RuntimeSource {
+            glb: include_bytes!(concat!("../../../../examples/game/", $name, "/model.glb")),
+            manifest: include_bytes!(concat!(
+                "../../../../examples/game/",
+                $name,
+                "/model.ronin.json"
+            )),
+        }
+    };
+}
+
+pub(super) fn install(root: &Path) -> Result<Vec<Value>> {
+    let checksums: Value =
+        serde_json::from_str(include_str!("../../../../examples/game/checksums.json"))?;
+    let hero = hero_bytes()?;
+    let embedded = [
+        ("hero", "hero", hero.as_slice(), pair!("hero")),
+        (
+            "gate_frame",
+            "door",
+            include_bytes!("../../../../examples/door/door.forge.json").as_slice(),
+            pair!("door"),
+        ),
+        (
+            "narrow",
+            "narrow",
+            include_bytes!("../../../../examples/door/narrow.forge.json").as_slice(),
+            pair!("narrow"),
+        ),
+        (
+            "chest_oak",
+            "chest",
+            include_bytes!("../../../../examples/chest/chest.forge.json").as_slice(),
+            pair!("chest"),
+        ),
+    ];
+    let mut entries = Vec::new();
+    for (id, fixture, bytes, runtime) in embedded {
+        let (ext, profile) = if id == "hero" {
+            ("glb", "game-character")
+        } else {
+            ("forge.json", "game-static")
+        };
+        let source = format!("assets/source/{id}.{ext}");
+        let out = format!("assets/runtime/{id}");
+        let info: Value = serde_json::from_slice(runtime.manifest)?;
+        ensure!(info["profile"] == profile, "E_PROFILE: {id}");
+        runtime.prepare(id.into())?;
+        fs::write(root.join(&source), bytes)?;
+        fs::create_dir(root.join(&out))?;
+        for (name, data) in [
+            ("model.glb", runtime.glb),
+            ("model.ronin.json", runtime.manifest),
+        ] {
+            ensure!(
+                checksums["algorithm"] == "blake3"
+                    && checksums["files"][format!("{fixture}/{name}")]
+                        == blake3::hash(data).to_hex().as_str(),
+                "E_INTEGRITY: {fixture}/{name}"
+            );
+            fs::write(root.join(&out).join(name), data)?;
+        }
+        entries.push(json!({
+            "id":id,"source":source,"source_hash":blake3::hash(bytes).to_hex().as_str(),
+            "profile":profile,"license":"LicenseRef-Ronin-Local",
+            "glb":format!("{out}/model.glb"),"manifest":format!("{out}/model.ronin.json")
+        }));
+    }
+    entries.extend(props::install(root)?);
+    Ok(entries)
+}
