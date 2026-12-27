@@ -65,6 +65,48 @@ fn migrate_entity(row: &mut Value) -> Result<()> {
     Ok(())
 }
 
+/// Check every prefab, even if no scene instantiates it. Resolve inheritance
+/// and children using the normal loader. Final required fields and external
+/// entity references depend on the instance and are checked by scene load.
+pub fn validate_prefabs(root: &Path) -> Result<Vec<String>> {
+    let mut resolver = Resolver::new(root)?;
+    let dir = resolver.root.join("prefabs");
+    match fs::symlink_metadata(&dir) {
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
+        meta => ensure!(meta?.is_dir(), "E_PATH: invalid prefabs directory"),
+    }
+    let mut ids = BTreeSet::new();
+    for entry in fs::read_dir(dir)? {
+        let name = entry?.file_name();
+        if let Some(id) = name
+            .to_str()
+            .context("E_PATH: non-UTF8 prefab name")?
+            .strip_suffix(".prefab.json")
+        {
+            valid(id)?;
+            ids.insert(id.to_owned());
+        }
+    }
+    for id in ids {
+        let instance = Entity {
+            id: id.clone(),
+            prefab: Some(id.clone()),
+            ..Default::default()
+        };
+        resolver.expand(
+            id.clone(),
+            None,
+            vec![(&instance, format!("instance:{id}"))],
+            1,
+        )?;
+        // Discard the staged instance without resolving scene-local references.
+        resolver.world = World::default();
+        resolver.origins = json!({});
+    }
+    resolver.migrated.sort();
+    Ok(resolver.migrated)
+}
+
 pub(super) struct Resolver {
     root: PathBuf,
     migrated: Vec<String>,
@@ -230,6 +272,7 @@ impl Resolver {
         }
         let transform: Transform = serde_json::from_value(fields.remove("Transform").unwrap())
             .with_context(|| format!("E_TRANSFORM: {id}"))?;
+        transform.matrix()?;
         let parent = fields
             .remove("Parent")
             .and_then(|v| v["entity"].as_str().map(EntityId::from));
@@ -318,7 +361,22 @@ fn apply(
             Value::String(_) => value.as_str().is_some_and(|v| !v.trim().is_empty()),
             _ => false,
         };
-        ensure!(valid, "E_COMPONENT: invalid {name}.{key} in {source}");
+        let spec = &registry()[name];
+        let allowed = spec["choices"][key]
+            .as_array()
+            .is_none_or(|items| items.contains(value));
+        let in_range = spec["ranges"][key].as_array().is_none_or(|range| {
+            let min = range[0].as_f64().unwrap();
+            let max = range[1].as_f64().unwrap();
+            let fits = |v: &Value| v.as_f64().is_some_and(|n| (min..=max).contains(&n));
+            value
+                .as_array()
+                .map_or_else(|| fits(value), |items| items.iter().all(fits))
+        });
+        ensure!(
+            valid && allowed && in_range,
+            "E_COMPONENT: invalid {name}.{key} in {source}"
+        );
         current[key] = value.clone();
         origins[name][key] = json!(source);
     }

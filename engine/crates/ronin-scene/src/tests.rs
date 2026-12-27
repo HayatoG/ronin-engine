@@ -198,3 +198,96 @@ fn generated_contract_has_recursive_children_and_partial_component_fields() {
         );
     }
 }
+
+#[test]
+fn standalone_prefab_checks_accept_external_references_and_migrate_in_memory() -> Result<()> {
+    let dir = tempdir()?;
+    let root = dir.path();
+    assert!(validate_prefabs(root)?.is_empty());
+    write(
+        root,
+        BASE,
+        json!({"schema_version":0,"id":"chest",
+            "parent":"external_parent","components":{"Interaction":{"target":"external_target"}}
+        }),
+    )?;
+    let original = fs::read(root.join(BASE))?;
+    write(
+        root,
+        "prefabs/variant.prefab.json",
+        json!({
+            "schema_version":0,"id":"variant","base":"chest",
+            "components":{"Interaction":{"action":"open"}}
+        }),
+    )?;
+    assert_eq!(
+        validate_prefabs(root)?,
+        [BASE, "prefabs/variant.prefab.json"]
+    );
+    assert_eq!(fs::read(root.join(BASE))?, original);
+    Ok(())
+}
+
+#[test]
+fn reject_unreferenced_prefabs_with_invalid_versions_cycles_or_structure() -> Result<()> {
+    let dir = fixture()?;
+    let root = dir.path();
+    const UNUSED: &str = "prefabs/unused.prefab.json";
+    for (data, code) in [
+        (
+            json!({"schema_version":99,"prefab_id":"unused"}),
+            "E_VERSION",
+        ),
+        (json!({"schema_version":1,"prefab_id":"chest"}), "E_ID"),
+        (
+            json!({"schema_version":1,"prefab_id":"unused","extends":"missing"}),
+            "E_REFERENCE",
+        ),
+        (
+            json!({"schema_version":1,"prefab_id":"unused","children":[{"id":"nested","prefab":"unused"}]}),
+            "E_PREFAB_CYCLE",
+        ),
+        (
+            json!({"schema_version":1,"prefab_id":"unused","children":[{"id":"lid"},{"id":"lid"}]}),
+            "E_ID",
+        ),
+        (
+            json!({"schema_version":1,"prefab_id":"unused","extra":true}),
+            "E_PREFAB",
+        ),
+        (
+            json!({"schema_version":1,"prefab_id":"unused","components":{"RigidBody":{"kind":"ghost"}}}),
+            "E_COMPONENT",
+        ),
+        (
+            json!({"schema_version":1,"prefab_id":"unused","components":{"Light":{"color":[0,1,2]}}}),
+            "E_COMPONENT",
+        ),
+        (
+            json!({"schema_version":1,"prefab_id":"unused","components":{"Transform":{"scale":[1,0,1]}}}),
+            "E_TRANSFORM",
+        ),
+    ] {
+        write(root, UNUSED, data)?;
+        let err = validate_prefabs(root).unwrap_err();
+        assert!(err.to_string().contains(code), "{err}");
+    }
+    write(
+        root,
+        UNUSED,
+        json!({"schema_version":1,"prefab_id":"unused","extends":"cycle"}),
+    )?;
+    write(
+        root,
+        "prefabs/cycle.prefab.json",
+        json!({"schema_version":1,"prefab_id":"cycle","extends":"unused"}),
+    )?;
+    assert!(load(root, "main").is_ok());
+    assert!(
+        validate_prefabs(root)
+            .unwrap_err()
+            .to_string()
+            .contains("E_PREFAB_CYCLE")
+    );
+    Ok(())
+}
