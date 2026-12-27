@@ -13,7 +13,7 @@ pub const SEED: u64 = 48291;
 
 pub fn capabilities() -> Value {
     json!({"name":"ronin","version":env!("CARGO_PKG_VERSION"),"profiles":["sim"],
-        "commands":["capabilities","new","check","inspect","simulate"],"templates":["empty","third-person","courtyard"],"tick_hz":60,"max_ticks":MAX_TICKS,
+        "commands":["capabilities","new","check","inspect","simulate","test"],"templates":["empty","third-person","courtyard"],"tick_hz":60,"max_ticks":MAX_TICKS,
         "components":ronin_world::registry().as_object().unwrap().keys().collect::<Vec<_>>(),"max_input_bytes":MAX_INPUT_BYTES,"input_ticks":"one_based","headless":true})
 }
 
@@ -76,6 +76,12 @@ pub fn inspect(seed: u64, entity: Option<&str>) -> Result<Value> {
     Ok(json!({"tick":state["tick"],"entity":value,"id":id}))
 }
 
+pub fn scenario(root:&Path,id:&str,seed:Option<u64>)->Result<Value>{
+    let mut spec=ronin_testkit::load(root,id)?;
+    if let Some(value)=seed{ spec.seed=value; }
+    Ok(ronin_testkit::Run::play(root,&spec)?.report)
+}
+
 pub fn reply(result: Result<Value>) -> (u8, Value) {
     let mut response = json!({"schema_version":1,"ok":true,"code":"OK","revision":null,
         "changed":[],"diagnostics":[],"artifacts":[],"metrics":{},"unverified":[]});
@@ -86,8 +92,14 @@ pub fn reply(result: Result<Value>) -> (u8, Value) {
                 .or(value.get("digest"))
                 .cloned()
                 .unwrap_or_default();
+            let pass=value["ok"]!=false;
+            if !pass{
+                response["code"]=value["code"].clone();
+                response["ok"]=json!(false);
+                response["diagnostics"]=json!([{"code":value["code"],"details":value["measurements"]}]);
+            }
             response["result"] = value;
-            0
+            if pass {0}else{4}
         }
         Err(e) => {
             let message = format!("{e:#}");

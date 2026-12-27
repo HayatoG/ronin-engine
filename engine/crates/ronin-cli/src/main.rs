@@ -39,12 +39,17 @@ enum Action {
         #[arg(long,default_value_t=SEED)]
         seed: u64,
     },
-    /// Step the reference world without opening devices
+    /// Evaluate an input-only scenario from tests/
+    Test {
+        #[arg(long)] scenario:String,
+        #[arg(long)] seed:Option<u64>,
+        #[arg(long)] headless:bool,
+    },
+    /// Step a game or the reference world without opening devices
     Simulate {
-        #[arg(long, default_value_t = 60)]
-        ticks: u64,
-        #[arg(long,default_value_t=SEED)]
-        seed: u64,
+        #[arg(long,conflicts_with_all=["ticks","input"])] scenario:Option<String>,
+        #[arg(long)]ticks:Option<u64>,
+        #[arg(long)]seed:Option<u64>,
         #[arg(long)]
         input: Option<PathBuf>,
         #[arg(long)]
@@ -69,9 +74,8 @@ fn run(root: &std::path::Path, action: Action) -> Result<Value> {
             }
             None => agent::inspect(seed, entity.as_deref()),
         },
-        Action::Simulate {
-            ticks, seed, input, ..
-        } => agent::simulate(seed, ticks, input.as_deref()),
+        Action::Test{scenario,seed,..}|Action::Simulate{scenario:Some(scenario),seed,..}=>agent::scenario(root,&scenario,seed),
+        Action::Simulate{ticks,seed,input,..} => agent::simulate(seed.unwrap_or(SEED),ticks.unwrap_or(60),input.as_deref()),
     }
 }
 fn main() -> ExitCode {
