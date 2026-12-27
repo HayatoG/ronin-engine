@@ -3,6 +3,7 @@ pub mod camera;
 pub mod capture;
 pub mod extract;
 pub mod gpu;
+pub mod skinning;
 pub use capture::{Capture, Pending};
 pub use extract::Extractor;
 use glam::{Mat4, Vec3};
