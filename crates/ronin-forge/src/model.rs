@@ -51,6 +51,7 @@ fn key(p: &Part, seed: u64, steps: &[Modifier]) -> Result<String> {
 }
 
 fn generate(p: &Part) -> Result<Editable> {
+    crate::activity::add(|v| v.mesh_rebuilds += 1);
     ensure!(
         p.size.iter().all(|s| s.is_finite() && *s > 0.),
         "E_CONTRACT: non-positive size in {}",
@@ -87,6 +88,11 @@ fn generate(p: &Part) -> Result<Editable> {
 }
 
 fn load_cache(file: &Path, key: &str) -> Result<Editable> {
+    let meta = std::fs::symlink_metadata(file)?;
+    ensure!(
+        meta.is_file() && meta.len() <= QUOTA as u64,
+        "invalid cache file"
+    );
     let input = read_limited(file)?;
     let (digest, payload) = input.split_at_checked(64).context("corrupt cache")?;
     let mut h = blake3::Hasher::new();
@@ -114,8 +120,16 @@ fn store_cache(path: &Path, key: &str, mesh: &Editable) -> Result<()> {
     let mut bytes = h.finalize().to_hex().as_bytes().to_vec();
     bytes.extend(payload);
     let target = path.join(format!("{key}.mesh"));
-    if !target.exists() {
-        storage::publish(&target, &bytes, false)?;
+    // A competing writer may have finished since the first read. Repair only
+    // invalid regular entries generated in this content-addressed namespace.
+    match std::fs::symlink_metadata(&target) {
+        Ok(meta) if meta.is_file() && load_cache(&target, key).is_err() => {
+            storage::publish(&target, &bytes, true)?
+        }
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+            storage::publish(&target, &bytes, false)?
+        }
+        _ => {}
     }
     Ok(())
 }

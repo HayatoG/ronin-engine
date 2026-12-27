@@ -73,6 +73,7 @@ pub fn import(input: &Path, out: &Path) -> Result<Value> {
         "E_CONTRACT: project must end in .forge.json"
     );
     ensure!(!out.try_exists()?, "E_DESTINATION_EXISTS: project exists");
+    let external=input.extension().is_some_and(|x|x.eq_ignore_ascii_case("gltf"));
     let source = SourceAsset::open(input)?;
     let document = ForgeDocument::new(source.hash(), source.json())?;
     let bytes = serde_json::to_vec_pretty(&document)?;
@@ -81,7 +82,9 @@ pub fn import(input: &Path, out: &Path) -> Result<Value> {
     storage::publish(out, &bytes, false)?;
     Ok(
         json!({"revision_before":null,"revision":document.revision,"source_hash":source.hash(),
-        "changed":["/"],"preserved":["source"],"losses":[],"unverified":["external_validation"],
+        "changed":["/"],"preserved":[if external{"packed_glb"}else{"source"}],
+        "losses":if external{vec!["external_file_layout","json_formatting"]}else{vec![]},
+        "unverified":["external_validation"],
         "diagnostics":[],"artifacts":[out,document.source_path]}),
     )
 }

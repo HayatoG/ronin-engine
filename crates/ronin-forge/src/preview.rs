@@ -56,6 +56,7 @@ fn triangles(asset: &SourceAsset, time: f32) -> Result<Vec<Triangle>> {
                     let data = bin
                         .get(view.offset()..view.offset() + view.length())
                         .context("E_IMAGE: range")?;
+                    crate::activity::add(|v| v.image_decodes += 1);
                     slot.insert(Arc::new(image::load_from_memory(data)?.into_rgba8()));
                 }
                 Some(Arc::clone(&textures[&id]))

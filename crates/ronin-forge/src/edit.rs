@@ -127,7 +127,7 @@ fn resolve(source: &SourceAsset, nodes: &[Value], target: &str, op: usize) -> Re
 
 pub fn scales(source: &SourceAsset, operations: &[Operation]) -> Result<BTreeMap<usize, [f32; 3]>> {
     validate_operations(operations)?;
-    let info = source.inspect()?;
+    let info = source.inspection()?;
     ensure!(
         info["exact_only"] != true,
         "E_UNSUPPORTED_EXTENSION: only exact copying available"

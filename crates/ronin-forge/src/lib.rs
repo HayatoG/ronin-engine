@@ -1,9 +1,12 @@
 //! Shared, provider-independent Forge interface.
+pub mod activity;
 mod agent;
 pub mod animation;
 pub mod bake;
+mod bake_obj;
 pub mod character;
 pub mod edit;
+pub mod external;
 pub use agent::*;
 pub mod recipe_edit;
 pub use recipe_edit::create_recipe;
@@ -41,9 +44,41 @@ pub fn read_limited(path: &Path) -> Result<Vec<u8>> {
     Ok(bytes)
 }
 
+/// Keep the caller's storage without moving a large encoded BIN into a new
+/// allocation. Slices have to be copied only if the owner is not transferred.
+#[derive(Debug)]
+pub enum SourceBytes {
+    Owned(Vec<u8>),
+    Shared(Arc<[u8]>),
+}
+impl From<Vec<u8>> for SourceBytes {
+    fn from(bytes: Vec<u8>) -> Self {
+        Self::Owned(bytes)
+    }
+}
+impl From<Arc<[u8]>> for SourceBytes {
+    fn from(bytes: Arc<[u8]>) -> Self {
+        Self::Shared(bytes)
+    }
+}
+impl From<&[u8]> for SourceBytes {
+    fn from(bytes: &[u8]) -> Self {
+        Self::Owned(bytes.to_vec())
+    }
+}
+impl std::ops::Deref for SourceBytes {
+    type Target = [u8];
+    fn deref(&self) -> &[u8] {
+        match self {
+            Self::Owned(bytes) => bytes,
+            Self::Shared(bytes) => bytes,
+        }
+    }
+}
 #[derive(Debug)]
 pub struct SourceAsset {
-    bytes: Arc<[u8]>,
+    bytes: SourceBytes,
+    inspection: std::sync::OnceLock<Value>,
     hash: String,
     json: Value,
     opaque_chunks: bool,
@@ -51,7 +86,7 @@ pub struct SourceAsset {
 }
 
 impl SourceAsset {
-    pub fn parse(bytes: impl Into<Arc<[u8]>>) -> Result<Self> {
+    pub fn parse(bytes: impl Into<SourceBytes>) -> Result<Self> {
         let bytes = bytes.into();
         let (json, raw) = ronin_gltf::borrowed(&bytes)?;
         let opaque_chunks = raw.extra_chunks;
@@ -84,6 +119,7 @@ impl SourceAsset {
             ronin_gltf::validate(&json, raw.bin)?;
         }
         Ok(Self {
+            inspection: std::sync::OnceLock::new(),
             hash: hash(&bytes),
             bytes,
             json,
@@ -93,6 +129,9 @@ impl SourceAsset {
     }
 
     pub fn open(path: &Path) -> Result<Self> {
+        if path.extension().is_some_and(|x|x.eq_ignore_ascii_case("gltf")){
+            return Self::parse(external::pack(path)?);
+        }
         Self::parse(read_limited(path)?)
     }
     pub fn bytes(&self) -> &[u8] {
@@ -105,7 +144,24 @@ impl SourceAsset {
         &self.hash
     }
 
+    /// The document is immutable. Each new revision has a separate cache.
+    pub fn inspection(&self) -> Result<&Value> {
+        if let Some(info) = self.inspection.get() {
+            return Ok(info);
+        }
+        let fresh = self.report()?;
+        Ok(self.inspection.get_or_init(|| fresh))
+    }
+
     pub fn inspect(&self) -> Result<Value> {
+        match self.inspection.get() {
+            Some(report) => Ok(report.clone()),
+            None => self.report(),
+        }
+    }
+
+    fn report(&self) -> Result<Value> {
+        activity::add(|v| v.inspection_builds += 1);
         if self.opaque_extension {
             return Ok(
                 json!({"nodes":[],"source_hash":self.hash,"source_bytes":self.bytes.len(),
@@ -143,6 +199,9 @@ pub fn capabilities() -> Value {
         "capabilities",
         "inspect",
         "import",
+        #[cfg(any(target_vendor="apple",target_os="linux"))]
+        "import.gltf-local",
+        "export.obj-static",
         "export.exact",
         "export.strict",
         "verify",

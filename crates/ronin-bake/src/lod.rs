@@ -6,6 +6,11 @@ use ronin_asset::{Bounds, Mesh, Primitive};
 use serde_json::{Value, json};
 use std::collections::{BTreeMap, BTreeSet};
 
+thread_local! {static CALLS:std::cell::Cell<u64>=const{std::cell::Cell::new(0)};}
+pub fn calls_on_thread() -> u64 {
+    CALLS.get()
+}
+
 const MAX_TRIS: usize = 4096;
 const MAX_PASSES: usize = 8;
 const MAX_DEGREE: usize = 24;
@@ -507,6 +512,7 @@ pub fn simplify(
             && (0.0..=1.).contains(&max_silhouette),
         "E_LOD_LIMIT: invalid profile"
     );
+    CALLS.set(CALLS.get() + 1);
     let mut pins = marked(mesh, locked)?;
     let before = mesh.bounds()?;
     let n = mesh

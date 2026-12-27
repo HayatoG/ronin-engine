@@ -63,6 +63,7 @@ impl Project {
         materialize(&self.source, &self.scales()?)
     }
     fn prepare(&self, action: Action<'_>) -> Result<(ForgeDocument, Value)> {
+        let start = crate::activity::Activity::snapshot();
         let mut doc = self.document.clone();
         let previous = doc.revision.clone();
         match action {
@@ -104,15 +105,17 @@ impl Project {
             .map(|i| format!("/nodes/{i}/scale"))
             .collect();
         let staged = materialize(&self.source, &after)?;
+        crate::activity::add(|v| v.materialized_bytes += staged.len() as u64);
         if !after.is_empty() {
             crate::strict(&self.source, &staged, &after)?;
         }
         doc.advance_revision()?;
         doc.validate_source(self.source.hash(), self.source.json())?;
+        let mut metrics = serde_json::to_value(start.since())?;
+        metrics["output_bytes"] = json!(staged.len());
         let result = json!({"revision_before":previous,"revision":doc.revision,"changed":changed,
             "preserved":["BIN","JSON outside changed paths"],"losses":[],"artifacts":[],"diagnostics":[],
-            "unverified":["between samples","Khronos"],"metrics":{"output_bytes":staged.len(),
-                "image_decodes":0,"mesh_rebuilds":0},"hash":crate::hash(&staged),"scales":after});
+            "unverified":["between samples","Khronos"],"metrics":metrics,"hash":crate::hash(&staged),"scales":after});
         Ok((doc, result))
     }
 }

@@ -1,0 +1,4 @@
+{"input_bytes":77036,"iterations":100,"nodes":517,"owned_buffer_reused":false,"p50_ns":10919167,"p95_ns":43214666,"warmup":3}
+{"input_bytes":77036,"iterations":100,"nodes":517,"owned_buffer_reused":true,"p50_ns":57167,"p95_ns":106958,"warmup":3}
+{"input_bytes":77036,"iterations":100,"nodes":517,"owned_buffer_reused":true,"p50_ns":57667,"p95_ns":73666,"warmup":3}
+{"input_bytes":77036,"iterations":100,"nodes":517,"owned_buffer_reused":false,"p50_ns":8064083,"p95_ns":26220625,"warmup":3}

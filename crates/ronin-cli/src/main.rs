@@ -31,6 +31,8 @@ enum Action {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Export a rigid, static scene as OBJ with explicit losses.
+    ExportObj{input:std::path::PathBuf,#[arg(long)]out:std::path::PathBuf},
     EditRegion {
         input: std::path::PathBuf,
         #[arg(long)]
@@ -191,6 +193,7 @@ fn execute(command: Action) -> Result<Value> {
             };
             ronin_forge::bake::publish(&input, &options, &out)
         }
+        Action::ExportObj{input,out}=>ronin_forge::bake::obj(&input,&out),
         Action::EditRegion { input, edit, out } => {
             ronin_forge::edit_region(&input, ronin_forge::json_input(&edit)?, &out)
         }
