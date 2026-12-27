@@ -249,6 +249,7 @@ impl Replay {
                 cross || self.header["project_revision"] == next.project.revision,
                 "E_REPLAY_INCOMPATIBLE: scene change at tick {tick}"
             );
+            next.sim.set_paused(game.sim.paused());
             next.step(input)?;
             *game = next;
         } else {
@@ -299,3 +300,6 @@ impl Replay {
         Ok(prefix)
     }
 }
+
+#[cfg(test)]
+mod tests;
