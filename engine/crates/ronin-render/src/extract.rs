@@ -16,7 +16,7 @@ use std::{
 
 #[derive(Default)]
 pub struct Extractor {
-    geometry_builds:u64,
+    geometry_builds: u64,
     ids: BTreeMap<u32, String>,
     assets: BTreeMap<String, Cached>,
     pool: BTreeMap<String, Arc<Geometry>>,
@@ -160,7 +160,9 @@ fn sunlight(game: &Game) -> Result<Vec3> {
 
 impl Extractor {
     /// Actual conversions of source primitives to render buffers, including posed data.
-    pub fn geometry_builds(&self)->u64{self.geometry_builds}
+    pub fn geometry_builds(&self) -> u64 {
+        self.geometry_builds
+    }
     pub fn extract(&mut self, game: &Game, camera: Camera) -> Result<Frame> {
         ensure!(
             camera.view_proj.is_finite() && camera.eye.is_finite() && camera.target.is_finite(),
@@ -243,7 +245,7 @@ impl Extractor {
                             node,
                             primitive,
                         };
-                        self.geometry_builds+=1;
+                        self.geometry_builds += 1;
                         let data = geometry::build(p, uv, Some(pose))?;
                         if outside(mvp, geometry::bounds(&data)) {
                             frame.culled += 1;
@@ -253,7 +255,7 @@ impl Extractor {
                     } else if let Some(geometry) = cache.rigid.get(&(mesh, primitive)) {
                         geometry.clone()
                     } else {
-                        self.geometry_builds+=1;
+                        self.geometry_builds += 1;
                         let geometry = intern(&mut self.pool, geometry::build(p, uv, None)?);
                         cache.rigid.insert((mesh, primitive), geometry.clone());
                         geometry

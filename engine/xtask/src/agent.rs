@@ -6,7 +6,7 @@ use process::{Mcp, Rpc};
 use serde_json::{Value, json};
 use std::{env, path::Path, sync::Barrier, thread, time::Duration};
 
-const TOOLS: [&str; 14] = [
+const TOOLS: [&str; 15] = [
     "ronin_capabilities",
     "ronin_help",
     "ronin_project",
@@ -21,6 +21,7 @@ const TOOLS: [&str; 14] = [
     "ronin_observe",
     "ronin_capture",
     "ronin_test",
+    "ronin_profile",
 ];
 
 trait Client {
@@ -165,6 +166,28 @@ fn journey(client: &mut impl Client, root: &Path) -> Result<Value> {
         client,
         "ronin_test",
         args("denied", json!({"scenario":"locked_gate","seed":48291})),
+    )?;
+    let profile = request(
+        client,
+        "ronin_profile",
+        args("measure", json!({"scenario":"locked_gate","repetitions":2})),
+    )?;
+    ensure!(
+        profile["revision"] == project["revision"]
+            && profile["result"]["ticks_per_second"]
+                .as_f64()
+                .is_some_and(|rate| rate > 0.)
+            && !profile["result"]["metrics"]["gpu_ms"].is_object(),
+        "E_PROFILE: headless session"
+    );
+    reject(
+        client,
+        "ronin_profile",
+        args(
+            "measure-invalid",
+            json!({"scenario":"locked_gate","repetitions":21}),
+        ),
+        Some("E_LIMIT"),
     )?;
     let gate_row = request(client, "ronin_query", query("before"))?;
     ensure!(

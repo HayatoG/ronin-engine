@@ -122,6 +122,14 @@ impl Profiler {
 }
 
 impl Renderer {
+    /// Control measurement with normal submission pacing and no query buffers.
+    pub fn profile_cpu_only(&mut self) {
+        self.profiler = Some(Profiler {
+            queries: None,
+            pending: None,
+        });
+    }
+
     /// Idempotent. Without hardware counters profile CPU work and resource
     /// usage only, leaving GPU time explicitly absent.
     pub fn enable_profiling(&mut self) -> Result<()> {

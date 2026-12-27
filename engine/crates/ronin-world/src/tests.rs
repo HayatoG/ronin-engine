@@ -213,29 +213,38 @@ fn rejects_overflow_and_excessive_depth_before_publishing() {
 }
 
 #[test]
-fn digest_cache_tracks_only_committed_mutations()->anyhow::Result<()>{
-    let mut world=World::default();
-    let verify=|world:&World|->anyhow::Result<String>{
-        let h=world.digest_with("frozen")?;
-        assert_eq!(h,ronin_core::digest(&(world.authoritative(),"frozen"))?);
+fn digest_cache_tracks_only_committed_mutations() -> anyhow::Result<()> {
+    let mut world = World::default();
+    let verify = |world: &World| -> anyhow::Result<String> {
+        let h = world.digest_with("frozen")?;
+        assert_eq!(h, ronin_core::digest(&(world.authoritative(), "frozen"))?);
         Ok(h)
     };
-    let first=verify(&world)?;
-    world.queue(Command::Spawn(serde_json::from_value(serde_json::json!({"id":"watched"}))?));
-    assert_eq!(verify(&world)?,first);
+    let first = verify(&world)?;
+    world.queue(spawn("watched", None));
+    assert_eq!(verify(&world)?, first);
     world.flush()?;
-    let spawned=verify(&world)?;
-    assert_ne!(spawned,first);
-    world.queue(Command::SetTransform("watched".into(),Transform{translation:[5.,0.,0.],..Default::default()}));
-    let fork=world.fork()?;
+    let spawned = verify(&world)?;
+    assert_ne!(spawned, first);
+    world.queue(Command::SetTransform(
+        "watched".into(),
+        Transform {
+            translation: [5., 0., 0.],
+            ..Default::default()
+        },
+    ));
+    let fork = world.fork()?;
     world.flush()?;
-    let moved=verify(&world)?;
-    assert_ne!(spawned,moved);
-    assert_eq!(verify(&fork)?,spawned);
-    world.queue(Command::SetTransform("missing".into(),Transform::default()));
+    let moved = verify(&world)?;
+    assert_ne!(spawned, moved);
+    assert_eq!(verify(&fork)?, spawned);
+    world.queue(Command::SetTransform(
+        "missing".into(),
+        Transform::default(),
+    ));
     assert!(world.flush().is_err());
-    assert_eq!(verify(&world)?,moved);
+    assert_eq!(verify(&world)?, moved);
     world.flush()?;
-    assert_eq!(verify(&world)?,moved);
+    assert_eq!(verify(&world)?, moved);
     Ok(())
 }

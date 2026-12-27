@@ -25,30 +25,34 @@ pub fn digest<T: Serialize + ?Sized>(value: &T) -> anyhow::Result<String> {
 pub struct PairPrefix(blake3::Hasher);
 
 impl PairPrefix {
-    pub fn new<T:Serialize + ?Sized>(first:&T)->anyhow::Result<Self>{
-        let mut first=first.serialize(Canonical(1))?;
+    pub fn new<T: Serialize + ?Sized>(first: &T) -> anyhow::Result<Self> {
+        let mut first = first.serialize(Canonical(1))?;
         first.sort_all_objects();
-        let mut h=blake3::Hasher::new();
+        let mut h = blake3::Hasher::new();
         h.update(b"[");
-        serde_json::to_writer(&mut h,&first)?;
+        serde_json::to_writer(&mut h, &first)?;
         h.update(b",");
         Ok(Self(h))
     }
 
-    pub fn with_str(&self,second:&str)->anyhow::Result<String>{
-        let mut h=self.0.clone();
-        serde_json::to_writer(&mut h,second)?;
+    pub fn with_str(&self, second: &str) -> anyhow::Result<String> {
+        let mut h = self.0.clone();
+        serde_json::to_writer(&mut h, second)?;
         h.update(b"]");
         Ok(h.finalize().to_hex().to_string())
     }
 }
 
 #[test]
-fn cached_tuple_prefix_keeps_canonical_bytes()->anyhow::Result<()>{
-    for data in [serde_json::json!({"b":-0.0,"a":[1.0,2.25,"á"]}),serde_json::json!(vec![1.5;1024]),Value::Null]{
-        let prefix=PairPrefix::new(&data)?;
-        for payload in ["abc","",r#"目 "x" [a/b]"#]{
-            assert_eq!(prefix.with_str(payload)?,digest(&(&data,payload))?);
+fn cached_tuple_prefix_keeps_canonical_bytes() -> anyhow::Result<()> {
+    for data in [
+        serde_json::json!({"b":-0.0,"a":[1.0,2.25,"á"]}),
+        serde_json::json!(vec![1.5; 1024]),
+        Value::Null,
+    ] {
+        let prefix = PairPrefix::new(&data)?;
+        for payload in ["abc", "", r#"目 "x" [a/b]"#] {
+            assert_eq!(prefix.with_str(payload)?, digest(&(&data, payload))?);
         }
     }
     assert!(PairPrefix::new(&[f32::NAN]).is_err());

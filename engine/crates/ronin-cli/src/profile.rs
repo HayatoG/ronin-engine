@@ -29,6 +29,9 @@ pub struct Profile {
     quick: bool,
     #[arg(long)]
     no_shadows: bool,
+    /// Desktop control run with native pacing and no GPU timestamp readback
+    #[arg(long)]
+    no_readback: bool,
     /// Previous report from an identical workload and device
     #[arg(long)]
     compare: Option<PathBuf>,
@@ -145,6 +148,7 @@ impl Run {
             .iter()
             .filter_map(|k| values[*k].as_f64())
             .sum::<f64>();
+        values["sampled_work_ms"] = json!(accounted);
         values["event_loop_ms"] = json!((frame_ms - accounted).max(0.));
         if self
             .memory_check
@@ -205,6 +209,14 @@ impl Run {
 }
 impl Profile {
     pub fn run(self, root: &Path) -> Result<Value> {
+        ensure!(
+            !self.no_readback || self.mode == "desktop",
+            "E_USAGE: --no-readback requires desktop"
+        );
+        ensure!(
+            self.mode != "headless" || !self.no_shadows,
+            "E_USAGE: no shadows in headless mode"
+        );
         ensure!(
             self.out.as_ref().is_none_or(|p| !p.exists()),
             "E_CONFLICT: output already exists"
@@ -275,9 +287,13 @@ impl Profile {
                 Some(u64::MAX),
                 |_| cell.borrow_mut().scene.step(),
                 |w, h, a| cell.borrow_mut().frame(w, h, a),
-                Some(&mut observer),
+                Some((!self.no_readback, &mut observer)),
             )?;
-            result["presentation"] = json!("native winit FIFO sRGB, synchronous profile readback");
+            result["presentation"] = json!(if self.no_readback {
+                "native winit FIFO sRGB, no readback"
+            } else {
+                "native winit FIFO sRGB, synchronous profile readback"
+            });
             result
         } else {
             run.offscreen()?
@@ -305,6 +321,12 @@ impl Profile {
         report["last_digest"] = json!(run.scene.bench.last_digest);
         report["config"] = json!({"backend":native["backend"],"adapter":native["adapter"],"presentation":native["presentation"],"resolution":[run.width,run.height],"quality":"reference","shadows":run.scene.shadows,"warmup_s":warm,"window_s":seconds,"windows":n});
         report["presentation"] = native;
+        report["gpu_samples"] = json!(report["metrics"]["gpu_ms"]["samples"].as_u64().unwrap_or(0));
+        if report["gpu_method"] == "wgpu_timestamp_query"
+            && report["gpu_samples"] != report["frames"]
+        {
+            report["unverified"] = json!(["one or more GPU durations were unavailable"]);
+        }
         report["target_ms"] = json!(1000. / 60.);
         report["within_budget"] = json!(
             report["metrics"]["frame_ms"]["p95"]

@@ -3,8 +3,8 @@
 pub mod author;
 pub mod catalog;
 pub mod hub;
-pub mod jobs;
 pub mod isolation;
+pub mod jobs;
 pub mod observe;
 pub mod preview;
 pub mod profile;

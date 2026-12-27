@@ -169,9 +169,9 @@ impl Bench {
         Ok(row)
     }
     pub fn metadata(&self, mode: &str) -> Result<Value> {
-        let hash = blake3::hash(&fs::read(std::env::current_exe()?)?)
-            .to_hex()
-            .to_string();
+        let mut hasher = blake3::Hasher::new();
+        std::io::copy(&mut fs::File::open(std::env::current_exe()?)?, &mut hasher)?;
+        let hash = hasher.finalize().to_hex().to_string();
         let host = machine();
         let assets = self
             .original
@@ -306,9 +306,14 @@ pub fn finish(data: &mut Value) -> Result<()> {
     Ok(())
 }
 pub fn headless(root: &Path, name: &str, repetitions: usize) -> Result<Value> {
-    headless_with(root,name,repetitions,||Ok(()))
+    headless_with(root, name, repetitions, || Ok(()))
 }
-pub fn headless_with(root:&Path,name:&str,repetitions:usize,check:impl Fn()->Result<()>)->Result<Value>{
+pub fn headless_with(
+    root: &Path,
+    name: &str,
+    repetitions: usize,
+    check: impl Fn() -> Result<()>,
+) -> Result<Value> {
     ensure!(
         (1..=100).contains(&repetitions),
         "E_LIMIT: 1..100 repetitions"
@@ -317,7 +322,8 @@ pub fn headless_with(root:&Path,name:&str,repetitions:usize,check:impl Fn()->Res
     let mut report = bench.metadata("headless")?;
     let n = bench.inputs.len();
     for _ in 0..n {
-        check()?; bench.step()?;
+        check()?;
+        bench.step()?;
     }
     let mut timings = Samples::default();
     let mut cycles = Samples::default();
@@ -326,7 +332,8 @@ pub fn headless_with(root:&Path,name:&str,repetitions:usize,check:impl Fn()->Res
     for _ in 0..repetitions {
         let start = Instant::now();
         for _ in 0..n {
-            check()?; timings.push(&bench.step()?);
+            check()?;
+            timings.push(&bench.step()?);
         }
         let cycle = ms(start);
         elapsed += cycle;

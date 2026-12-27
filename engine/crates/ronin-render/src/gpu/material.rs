@@ -218,7 +218,7 @@ impl Materials {
                 existing
             } else {
                 let image = Arc::new(upload(device, queue, bytes, srgb, mips)?);
-                stats.texture_decodes+=u64::from(!bytes.is_empty());
+                stats.texture_decodes += u64::from(!bytes.is_empty());
                 stats.upload(image.bytes as u64);
                 self.images.insert(key, Arc::downgrade(&image));
                 stats.texture_allocations += 1;

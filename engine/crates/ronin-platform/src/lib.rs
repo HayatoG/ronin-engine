@@ -55,7 +55,7 @@ pub fn present(
     max_frames: Option<u64>,
     mut step: impl FnMut(DesktopInput) -> Result<bool>,
     mut extract: impl FnMut(u32, u32, f32) -> Result<Frame>,
-    observer: Option<&mut Observer<'_>>,
+    observer: Option<(bool, &mut Observer<'_>)>,
 ) -> Result<Value> {
     let initial = Size::new(width, height);
     validate_size(initial, 8192)?;
@@ -119,7 +119,7 @@ struct Stats {
 }
 
 struct Player<'a, 'b> {
-    observer: Option<&'a mut Observer<'b>>,
+    observer: Option<(bool, &'a mut Observer<'b>)>,
     title: &'a str,
     initial: Size,
     max_frames: Option<u64>,
@@ -179,8 +179,12 @@ impl Player<'_, '_> {
             }
         } else {
             let mut display = Display::new(&window, size)?;
-            if self.observer.is_some() {
-                display.renderer.enable_profiling()?;
+            if let Some((readback, _)) = &self.observer {
+                if *readback {
+                    display.renderer.enable_profiling()?;
+                } else {
+                    display.renderer.profile_cpu_only();
+                }
             }
             let info = display.renderer.adapter.get_info();
             self.stats.backend = format!("{:?}", info.backend);
@@ -223,9 +227,13 @@ impl Player<'_, '_> {
         let display = self.display.as_mut().context("E_RENDER_SURFACE")?;
         match display.present(&window, &frame)? {
             Presentation::Presented => {
-                if let Some(observer) = self.observer.as_mut() {
+                if let Some((readback, observer)) = self.observer.as_mut() {
                     let work = now.elapsed().as_secs_f64() * 1000.;
                     let mut data = display.renderer.profile_frame()?;
+                    if !*readback {
+                        data["gpu_method"] = json!("disabled");
+                        data["gpu_scope"] = Value::Null;
+                    }
                     data["acquire_ms"] = json!(display.acquire_ms);
                     data["present_ms"] = json!(display.present_ms);
                     data["cpu_ms"] =

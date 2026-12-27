@@ -28,7 +28,7 @@ struct Counters {
     buffer_allocations: u64,
     buffer_reuses: u64,
     texture_allocations: u64,
-    texture_decodes:u64,
+    texture_decodes: u64,
     texture_reuses: u64,
     instances: u64,
     triangles: u64,
