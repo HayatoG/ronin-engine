@@ -1,4 +1,5 @@
 //! Project-local developer commands. Never linked into the player.
+mod agent;
 mod authoring;
 use anyhow::{Result, bail, ensure};
 use serde_json::{Value, json};
@@ -19,6 +20,7 @@ mod swaps;
 
 fn execute(command: &str) -> Result<Value> {
     match command {
+        "test-agent" => agent::verify(),
         "test-authoring" => authoring::verify(),
         "test-script" => scripts::verify(),
         "test-desktop" => desktop::verify(),

@@ -1,6 +1,8 @@
 //! Transport-independent CPU operations. A single reply maps to CLI exit
 //! status and to the structured result of the session protocol.
 pub mod author;
+pub mod catalog;
+pub mod hub;
 pub mod isolation;
 pub mod project;
 pub mod scripts;
@@ -16,7 +18,7 @@ pub const SEED: u64 = 48291;
 
 pub fn capabilities() -> Value {
     json!({"name":"ronin","version":env!("CARGO_PKG_VERSION"),"profiles":["sim","capture","desktop"],
-        "commands":["capabilities","new","check","inspect","simulate","test","capture","play","compile","sandbox","forge","plan","apply","undo","redo"],"templates":["empty","third-person","courtyard"],"tick_hz":60,"max_ticks":MAX_TICKS,
+        "commands":["capabilities","new","check","inspect","simulate","test","capture","play","compile","sandbox","forge","plan","apply","undo","redo","mcp","rpc","schema","completions","codex-config"],"templates":["empty","third-person","courtyard"],"tick_hz":60,"max_ticks":MAX_TICKS,
         "components":ronin_world::registry().as_object().unwrap().keys().collect::<Vec<_>>(),"max_input_bytes":MAX_INPUT_BYTES,"input_ticks":"one_based","headless":true})
 }
 
@@ -134,14 +136,20 @@ pub fn reply(result: Result<Value>) -> (u8, Value) {
             response["code"] = json!(code);
             response["diagnostics"] = json!([{"code":code,"message":message}]);
             match code {
-                "E_USAGE" | "E_INPUT" | "E_SCHEMA" => 2,
-                "E_NO_RENDER_ADAPTER"
+                "E_USAGE" | "E_INPUT" | "E_SCHEMA" | "E_BATCH" | "E_CONTRACT" => 2,
+                "E_CAPABILITY"
+                | "E_NO_RENDER_ADAPTER"
                 | "E_VERSION"
                 | "E_PROFILE"
                 | "E_INTEGRITY"
                 | "E_INCOMPATIBLE" => 3,
-                "E_CONFLICT" | "E_STALE_PLAN" | "E_REVISION" => 5,
-                "E_LIMIT" | "E_IO" => 6,
+                "E_CONFLICT"
+                | "E_STALE_PLAN"
+                | "E_REVISION"
+                | "E_REVISION_CONFLICT"
+                | "E_STALE_SESSION"
+                | "E_IDEMPOTENCY" => 5,
+                "E_CANCELLED" | "E_LIMIT" | "E_IO" | "E_TIMEOUT" => 6,
                 "E_INTERNAL" => 7,
                 _ => 4,
             }

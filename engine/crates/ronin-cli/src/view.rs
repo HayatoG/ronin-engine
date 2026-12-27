@@ -95,30 +95,87 @@ impl Capture {
         for tick in 0..self.tick {
             game.step(inputs.get(tick as usize).unwrap_or(&neutral))?;
         }
-        let (w, h) = (self.view.width, self.view.height);
-        let camera = Camera::game(&game, &self.view.camera, w, h)?;
-        let mut frame = Extractor::default().extract(&game, camera)?;
-        frame.shadows = !self.view.no_shadows;
-        let screen = if game.state.flags.victory {
-            ronin_ui::Screen::Victory
-        } else {
-            ronin_ui::Screen::Playing
-        };
-        let model = ronin_ui::Model::game(&game, screen);
-        if !self.no_ui {
-            ronin_player::Interface::default().paint(model.clone(), w, h, &mut frame)?;
-        }
-        let mut renderer = Renderer::offscreen()?;
-        renderer.draw(&frame, w, h)?;
-        let mut capture = renderer.capture(&frame)?.finish(&renderer.device)?;
-        if !self.no_ui {
-            capture.metadata["hud"] = model.tree(w, h);
-        }
-        capture.metadata["scene"] = json!(game.scene);
-        capture.metadata["revision"] = json!(game.scene_revision);
-        capture.metadata["digest"] = json!(game.sim.digest());
-        let mut report = capture.save(&self.out)?;
-        report["revision"] = json!(game.scene_revision);
-        Ok(report)
+        save(
+            &game,
+            &self.view.camera,
+            self.view.width,
+            self.view.height,
+            !self.view.no_shadows,
+            !self.no_ui,
+            &self.out,
+        )
     }
+}
+pub fn live(game: &Game, root: &Path, a: &Value) -> Result<Value> {
+    let w = a["width"].as_u64().unwrap_or(960);
+    let h = a["height"].as_u64().unwrap_or(540);
+    ensure!(
+        (32..=4096).contains(&w) && (32..=4096).contains(&h),
+        "E_LIMIT: image"
+    );
+    let mut dir = root.to_owned();
+    for key in [".ronin", "runs"] {
+        dir.push(key);
+        if let Err(e) = std::fs::create_dir(&dir)
+            && e.kind() != std::io::ErrorKind::AlreadyExists
+        {
+            return Err(e.into());
+        }
+        ensure!(
+            std::fs::symlink_metadata(&dir)?.is_dir(),
+            "E_PATH: capture folder"
+        );
+    }
+    let dest = dir.join(a["request_id"].as_str().unwrap());
+    ensure!(!dest.try_exists()?, "E_CONFLICT: choose a fresh capture ID");
+    let temp = tempfile::tempdir_in(&dir)?;
+    let mut report = save(
+        game,
+        a["camera"].as_str().unwrap_or("player"),
+        w as u32,
+        h as u32,
+        true,
+        true,
+        &temp.path().join("frame.png"),
+    )?;
+    for item in report["artifacts"].as_array_mut().unwrap() {
+        let local = dest.join(Path::new(item.as_str().unwrap()).file_name().unwrap());
+        *item = json!(local.strip_prefix(root)?);
+    }
+    std::fs::rename(temp.path(), dest)?;
+    Ok(report)
+}
+fn save(
+    game: &Game,
+    name: &str,
+    w: u32,
+    h: u32,
+    shadows: bool,
+    ui: bool,
+    out: &Path,
+) -> Result<Value> {
+    let camera = Camera::game(game, name, w, h)?;
+    let mut frame = Extractor::default().extract(game, camera)?;
+    frame.shadows = shadows;
+    let screen = if game.state.flags.victory {
+        ronin_ui::Screen::Victory
+    } else {
+        ronin_ui::Screen::Playing
+    };
+    let model = ronin_ui::Model::game(game, screen);
+    if ui {
+        ronin_player::Interface::default().paint(model.clone(), w, h, &mut frame)?;
+    }
+    let mut renderer = Renderer::offscreen()?;
+    renderer.draw(&frame, w, h)?;
+    let mut capture = renderer.capture(&frame)?.finish(&renderer.device)?;
+    if ui {
+        capture.metadata["hud"] = model.tree(w, h);
+    }
+    capture.metadata["scene"] = json!(game.scene);
+    capture.metadata["revision"] = json!(game.scene_revision);
+    capture.metadata["digest"] = json!(game.sim.digest());
+    let mut report = capture.save(out)?;
+    report["revision"] = json!(game.scene_revision);
+    Ok(report)
 }

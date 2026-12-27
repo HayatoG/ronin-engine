@@ -1,3 +1,5 @@
+mod ipc;
+mod mcp;
 mod view;
 use anyhow::{Context, Result};
 use clap::{Parser, Subcommand};
@@ -23,6 +25,35 @@ struct Cli {
 enum Action {
     /// List available operations, profiles and limits
     Capabilities,
+    /// Describe a tool or document (e.g. batch, input, ronin_session)
+    Schema { name: String },
+    /// Generate shell completions on stdout
+    Completions { shell: clap_complete::Shell },
+    /// Print a project-local TOML example without changing global configuration
+    CodexConfig {
+        #[arg(long)]
+        executable: Option<PathBuf>,
+    },
+    /// Run the stdio MCP server for this project
+    Mcp {
+        #[arg(long, required = true)]
+        stdio: bool,
+        #[arg(long)]
+        read_only: bool,
+    },
+    /// Send a tool call to the persistent local server. ping and shutdown manage it.
+    Rpc {
+        tool: String,
+        #[arg(long)]
+        args: Option<PathBuf>,
+        #[arg(long)]
+        read_only: bool,
+    },
+    #[command(hide = true)]
+    Daemon {
+        #[arg(long)]
+        read_only: bool,
+    },
     /// Validate a batch in a private directory and show its diff
     Plan(BatchPath),
     /// Apply a batch with an expected revision
@@ -149,7 +180,23 @@ fn run(root: &std::path::Path, action: Action) -> Result<Value> {
             Ok(ronin_testkit::Run::execute(game, &plan)?.report)
         }
         Action::Compile => agent::scripts::refresh(root, true),
-        Action::Capabilities => Ok(agent::capabilities()),
+        Action::Capabilities => Ok(agent::catalog::capabilities(false)),
+        Action::Schema { name } => agent::catalog::schema(&name),
+        Action::CodexConfig { executable } => {
+            let path = executable
+                .unwrap_or(std::env::current_exe()?)
+                .canonicalize()?;
+            let base = root.canonicalize()?;
+            let command = serde_json::to_string(&path)?;
+            let dir = serde_json::to_string(&base)?;
+            Ok(
+                serde_json::json!({"toml":format!("[mcp_servers.ronin]\ncommand = {command}\nargs = [\"mcp\", \"--stdio\", \"--root\", {dir}]\ncwd = {dir}\n")}),
+            )
+        }
+        Action::Daemon { .. }
+        | Action::Completions { .. }
+        | Action::Mcp { .. }
+        | Action::Rpc { .. } => unreachable!(),
         Action::Inspect {
             entity,
             scene,
@@ -173,20 +220,65 @@ fn run(root: &std::path::Path, action: Action) -> Result<Value> {
         } => agent::simulate(seed.unwrap_or(SEED), ticks.unwrap_or(60), input.as_deref()),
     }
 }
-fn main() -> ExitCode {
-    let (compact, result) = match Cli::try_parse() {
-        Ok(args) => (args.json, run(&args.root, args.action)),
-        Err(error) if !error.use_stderr() => {
-            print!("{error}");
-            return ExitCode::SUCCESS;
-        }
-        Err(error) => (true, Err(anyhow::anyhow!("E_USAGE: {error}"))),
-    };
-    let (status, body) = agent::reply(result);
+fn hub(root: &std::path::Path, read_only: bool) -> Result<agent::hub::Hub> {
+    agent::hub::Hub::new(root, read_only, view::live)
+}
+fn server(result: Result<()>) -> ExitCode {
+    if let Err(error) = result {
+        eprintln!("{error:#}");
+        return ExitCode::FAILURE;
+    }
+    ExitCode::SUCCESS
+}
+fn output(compact: bool, (status, body): (u8, Value)) -> ExitCode {
     if compact {
         println!("{body}");
     } else {
         println!("{body:#}");
     }
     status.into()
+}
+fn main() -> ExitCode {
+    let (compact, result) = match Cli::try_parse() {
+        Ok(args) => match args.action {
+            Action::Mcp { read_only, .. } => return server(mcp::serve(&args.root, read_only)),
+            Action::Daemon { read_only } => return server(ipc::serve(&args.root, read_only)),
+            Action::Completions { shell } => {
+                use clap::CommandFactory;
+                clap_complete::generate(
+                    shell,
+                    &mut Cli::command(),
+                    "ronin",
+                    &mut std::io::stdout(),
+                );
+                return ExitCode::SUCCESS;
+            }
+            Action::Rpc {
+                tool,
+                args: input,
+                read_only,
+            } => {
+                let response = input
+                    .as_deref()
+                    .map(author::read)
+                    .transpose()
+                    .and_then(|body| {
+                        ipc::client(
+                            &args.root,
+                            read_only,
+                            &tool,
+                            body.unwrap_or_else(|| serde_json::json!({})),
+                        )
+                    });
+                return output(args.json, response.unwrap_or_else(|e| agent::reply(Err(e))));
+            }
+            action => (args.json, run(&args.root, action)),
+        },
+        Err(error) if !error.use_stderr() => {
+            print!("{error}");
+            return ExitCode::SUCCESS;
+        }
+        Err(error) => (true, Err(anyhow::anyhow!("E_USAGE: {error}"))),
+    };
+    output(compact, agent::reply(result))
 }

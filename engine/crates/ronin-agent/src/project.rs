@@ -41,6 +41,9 @@ fn safe_id(id: &str) -> bool {
 pub fn check(root: &Path) -> Result<Value> {
     let lock = ronin_authoring::journal::Journal::open(root)?;
     crate::scripts::refresh(root, false)?;
+    checked(root, &lock)
+}
+pub fn checked(root: &Path, lock: &ronin_authoring::journal::Journal) -> Result<Value> {
     let p = ronin_project::load(root)?;
     for (id, spec) in &p.manifest {
         let native = ronin_forge_bridge::prepare_input(&root.join(&spec.source), &spec.profile)?;
@@ -80,6 +83,10 @@ pub fn check(root: &Path) -> Result<Value> {
     ensure!(scenes.contains_key(&p.scene), "E_REFERENCE: entry scene");
     migrated.sort();
     migrated.dedup();
+    ensure!(
+        p.language != "typescript" || p.program.is_some(),
+        "E_SCRIPT: compile first"
+    );
     let revision = lock.revision(&p.revision);
     Ok(
         json!({"revision":revision,"project_id":p.id,"scene":p.scene,"seed":p.seed,"scenes":scenes,"assets":p.assets.len(),"tick_hz":p.tick_hz,"migrated":migrated}),

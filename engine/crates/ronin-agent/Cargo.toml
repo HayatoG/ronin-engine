@@ -9,6 +9,7 @@ publish.workspace=true
 workspace=true
 
 [dependencies]
+schemars.workspace=true
 ronin-authoring.workspace=true
 tempfile.workspace=true
 ronin-sdk.workspace=true
