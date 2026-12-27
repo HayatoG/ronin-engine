@@ -28,6 +28,9 @@ ronin-forge = { path = "../crates/ronin-forge" }
 ronin-fixtures = { path = "../crates/ronin-fixtures" }
 ronin-forge-bridge = { path = "crates/ronin-forge-bridge" }
 
+ronin-core = { path = "crates/ronin-core" }
+ronin-assets = { path = "crates/ronin-assets" }
+
 [profile.dev]
 debug = 1
 

@@ -396,6 +396,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "ronin-assets"
+version = "1.0.0-rc.1"
+dependencies = [
+ "anyhow",
+ "blake3",
+ "glam",
+ "ronin-asset",
+ "ronin-asset-io",
+ "ronin-core",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "ronin-bake"
 version = "1.0.0"
 dependencies = [
@@ -406,6 +420,15 @@ dependencies = [
  "schemars",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "ronin-core"
+version = "1.0.0-rc.1"
+dependencies = [
+ "anyhow",
+ "schemars",
+ "serde",
 ]
 
 [[package]]
@@ -461,6 +484,7 @@ dependencies = [
  "glam",
  "ronin-asset",
  "ronin-asset-io",
+ "ronin-assets",
  "ronin-fixtures",
  "ronin-forge",
  "serde_json",
@@ -695,6 +719,7 @@ version = "1.0.0-rc.1"
 dependencies = [
  "anyhow",
  "blake3",
+ "ronin-assets",
  "ronin-forge-bridge",
  "serde_json",
 ]
