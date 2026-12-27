@@ -3,6 +3,7 @@ use anyhow::{Result, bail, ensure};
 use serde_json::{Value, json};
 use std::{env, path::Path};
 
+mod cargo;
 mod contract;
 mod headless;
 mod inventory;

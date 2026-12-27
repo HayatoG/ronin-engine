@@ -985,6 +985,7 @@ dependencies = [
  "anyhow",
  "ronin-core",
  "ronin-sim",
+ "ronin-world",
  "serde",
  "serde_json",
 ]

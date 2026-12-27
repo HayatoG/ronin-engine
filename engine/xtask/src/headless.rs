@@ -9,6 +9,8 @@ pub fn verify() -> Result<Value> {
     for name in names.lines().filter_map(|l|l.split_whitespace().next()){
         ensure!(!matches!(name,"winit"|"wgpu"|"ronin-render"|"ronin-platform"|"ronin-audio"|"kira"|"cpal"|"ronin-forge"|"ronin-forge-bridge"|"ronin-cli"|"rmcp"|"bevy"|"tokio"),"E_PROFILE: {name} in CPU graph");
     }
+    crate::cargo::integration("ronin-cli","process")?;
+    crate::cargo::integration("xtask","world")?;
     let start=Instant::now();
     let runs=ronin_sim::verify_determinism()?;
     Ok(json!({"ok":true,"schema_version":1,"profile":"sim","verification_us":start.elapsed().as_micros(),"determinism":runs}))

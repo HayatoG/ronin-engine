@@ -13,7 +13,12 @@ pub const SEED: u64 = 48291;
 pub fn capabilities() -> Value {
     json!({"name":"ronin","version":env!("CARGO_PKG_VERSION"),"profiles":["sim"],
         "commands":["capabilities","inspect","simulate"],"tick_hz":60,"max_ticks":MAX_TICKS,
-        "max_input_bytes":MAX_INPUT_BYTES,"input_ticks":"one_based","headless":true})
+        "components":ronin_world::registry().as_object().unwrap().keys().collect::<Vec<_>>(),"max_input_bytes":MAX_INPUT_BYTES,"input_ticks":"one_based","headless":true})
+}
+
+pub fn component(name:&str)->Result<Value>{
+    let spec=ronin_world::registry().get(name).context("E_COMPONENT: unknown component")?;
+    Ok(json!({"name":name,"definition":spec}))
 }
 
 pub fn read_frames(input: Option<&Path>, ticks: u64) -> Result<BTreeMap<u64, InputFrame>> {
