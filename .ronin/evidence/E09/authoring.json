@@ -1,0 +1,179 @@
+{
+  "active": {
+    "clear_width_m": 0.8999999761581421,
+    "clips": {
+      "gate_frame": [
+        "open",
+        62
+      ],
+      "reward_chest": [
+        "open",
+        248
+      ]
+    },
+    "contacts": [
+      "ground/surface"
+    ],
+    "crossing": true,
+    "custom_flags": {},
+    "digest": "f1cd3ec18ccaea9732e0be544d7fa60d10dbd3f2bfe5a0aa3f9a55416841c33c",
+    "event_data": {},
+    "events": [],
+    "flags": {
+      "chest_open": true,
+      "crossed": true,
+      "gate_open": true,
+      "key_taken": true,
+      "victory": true
+    },
+    "gate_ticks": 60,
+    "grounded": true,
+    "inventory": {
+      "key": 0,
+      "seal": 0
+    },
+    "items": {},
+    "lid_ticks": 60,
+    "locomotion": {
+      "cursor": 0,
+      "fade": 0
+    },
+    "objective": null,
+    "pitch": 0.0,
+    "position": [
+      2.9998772144317627,
+      0.0,
+      -4.94849967956543
+    ],
+    "revision": "8a5621eacd85a3766779eb18d67ca4faaf395f6ca78fb8a18a286eb549712fac",
+    "scene": "narrow_gate",
+    "script_state": {},
+    "target": null,
+    "tick": 360,
+    "vertical_velocity": 0.0,
+    "walking": false,
+    "yaw": 0.0
+  },
+  "after": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.8999999761581421,
+    "first_gate_contact": null,
+    "margin_per_side_m": 0.02,
+    "passage_blocked": false,
+    "required_width_m": 0.74
+  },
+  "applied": {
+    "active_tick": 130,
+    "changed": [
+      {
+        "after": "97db5f9d165686b1933aa3985de608fa786c549f6f8d144a1ed45e7603e02fa0",
+        "before": "b2e25b322c562bef7aa7835cf259a0ea7edbaa3fc62cf855b6ab982e107193ea",
+        "path": "assets/manifest.json"
+      },
+      {
+        "after": "75231009a8e904febcfb34b03409e958a8f98b2e34487cdd4ab5c070c8f00bbe",
+        "before": "3a5536af0188af15e30b6af235a5c7506fab25460259fad0119d373be26bedf0",
+        "path": "assets/runtime/narrow/model.glb"
+      },
+      {
+        "after": "42afa463cbf5ac0fd0a6de5f5adc6a8d5016aff49da756f1f32375fa2afa2199",
+        "before": "f401c69f7f7a48d9a03b29f50b18ccdac657c189187426355713d29f1f3ff85e",
+        "path": "assets/runtime/narrow/model.ronin.json"
+      },
+      {
+        "after": "eebde8aa9d724212d3cd83a0e328cb89cfdee45ea3682a58fa91ab645c444992",
+        "before": "bf7e0e0e362e3f289fcc89d079add5b092aeedb9acb4e84a9da13849257a839c",
+        "path": "assets/source/narrow.forge.json"
+      }
+    ],
+    "effects": [
+      {
+        "asset_id": "narrow",
+        "asset_revision": "rev_7ddf5733e0cbd10d30a0038b47529afab2bb591650a9ea03d2dd7992458c0055",
+        "collider_count": 25,
+        "glb": "assets/runtime/narrow/model.glb",
+        "glb_hash": "75231009a8e904febcfb34b03409e958a8f98b2e34487cdd4ab5c070c8f00bbe",
+        "manifest": "assets/runtime/narrow/model.ronin.json",
+        "manifest_hash": "42afa463cbf5ac0fd0a6de5f5adc6a8d5016aff49da756f1f32375fa2afa2199",
+        "nodes": 25,
+        "profile": "game-static",
+        "runtime_revision": "rev_7ddf5733e0cbd10d30a0038b47529afab2bb591650a9ea03d2dd7992458c0055",
+        "source": "assets/source/narrow.forge.json",
+        "source_hash": "eebde8aa9d724212d3cd83a0e328cb89cfdee45ea3682a58fa91ab645c444992"
+      },
+      {
+        "asset_id": "narrow",
+        "op": "asset.rebuild_and_bind",
+        "scope": "all_instances"
+      }
+    ],
+    "mode": "apply",
+    "ok": true,
+    "project_id": "courtyard",
+    "proposed_revision": "d5e1c3b2e765f866fc08a99e9909fc9b7f400f6b58c1b7b03213f3c6210792a5",
+    "request_id": "door-fix-01",
+    "revision": "d5e1c3b2e765f866fc08a99e9909fc9b7f400f6b58c1b7b03213f3c6210792a5",
+    "revision_before": "a5e97f7991f27d034271de43c99cd4cc90c634ecb84d641ac695eb0c372cd368",
+    "validation": {
+      "assets": [
+        {
+          "asset_id": "narrow",
+          "colliders": 25,
+          "parts": 25,
+          "previous": "rev_6beff39573daaf155e43d9565737c8e4b12215e98017287218fa9109a5e11e46",
+          "revision": "rev_7ddf5733e0cbd10d30a0038b47529afab2bb591650a9ea03d2dd7992458c0055"
+        }
+      ],
+      "scenes": {
+        "courtyard": {
+          "clear_width_m": 0.8999999761581421,
+          "entities": 11,
+          "revision": "8467869a9dfe44e391cddefe7e01299ce3d653fe8290c5a9a301166f17b2d4fd"
+        },
+        "locked_gate": {
+          "clear_width_m": 0.8999999761581421,
+          "entities": 10,
+          "revision": "974cbcbcd290a6d7746a660262c747c2810b7a419610c2fa0c21d5bf743f9b98"
+        },
+        "narrow_gate": {
+          "clear_width_m": 0.8999999761581421,
+          "entities": 11,
+          "revision": "8a5621eacd85a3766779eb18d67ca4faaf395f6ca78fb8a18a286eb549712fac"
+        }
+      }
+    }
+  },
+  "before": {
+    "capsule_radius_m": 0.35,
+    "clear_width_m": 0.6499999761581421,
+    "first_gate_contact": {
+      "part": "gate_frame/pillar_left",
+      "position": [
+        -0.00005742875509895384,
+        5.960464477539063e-8,
+        0.45693302154541016
+      ],
+      "tick": 137
+    },
+    "margin_per_side_m": 0.02,
+    "passage_blocked": true,
+    "required_width_m": 0.74
+  },
+  "local": {
+    "assets": [
+      "marker",
+      "east_marker"
+    ],
+    "changed": "e2a3f9833350f52b5caea297308eaaf19bab8a872cb9f2bbfea64c26c13f6d10",
+    "colliders": 2,
+    "created": "546a2dc6737ce57c3e8353fb1353b744d5a8bf7074329e1eab21fb72b8e4d7cf",
+    "east": 0.6599998474121094,
+    "west": 0.32000017166137695
+  },
+  "ok": true,
+  "redo": "6c8beebb417702e2f63f728b5a4e2cb3c7363c1b6277b2d257539afe5afda2d0",
+  "rollback": "operations[1]: E_ENTITY: missing missing",
+  "source": "eebde8aa9d724212d3cd83a0e328cb89cfdee45ea3682a58fa91ab645c444992",
+  "undo": "3e2ffa8eebb5079bb7d93fad9d7a4418cc011d6ff245ef9354aa31e0d7c2df8c",
+  "upload_rejected": true
+}

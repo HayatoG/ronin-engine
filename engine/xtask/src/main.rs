@@ -19,7 +19,7 @@ mod swaps;
 
 fn execute(command: &str) -> Result<Value> {
     match command {
-        "test-authoring"=>authoring::verify(),
+        "test-authoring" => authoring::verify(),
         "test-script" => scripts::verify(),
         "test-desktop" => desktop::verify(),
         "test-animation" => animation::verify(),

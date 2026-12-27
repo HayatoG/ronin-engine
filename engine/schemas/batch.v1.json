@@ -1,0 +1,1799 @@
+{
+  "$defs": {
+    "AlphaMode": {
+      "oneOf": [
+        {
+          "enum": [
+            "opaque",
+            "mask",
+            "blend"
+          ],
+          "type": "string"
+        },
+        {
+          "const": "auto",
+          "description": "Preserve the initial Forge behavior, blending translucent factors.",
+          "type": "string"
+        }
+      ]
+    },
+    "Array": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "kind": {
+              "const": "linear",
+              "type": "string"
+            },
+            "step": {
+              "items": {
+                "$ref": "#/$defs/Scalar"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "required": [
+            "kind",
+            "count",
+            "step"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Positive right-handed Y rotation around a point in the parent frame.",
+          "properties": {
+            "center": {
+              "items": {
+                "$ref": "#/$defs/Scalar"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "count": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "kind": {
+              "const": "radial",
+              "type": "string"
+            },
+            "step_rad": {
+              "format": "float",
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind",
+            "count",
+            "center",
+            "step_rad"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Bind": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "asset_id": {
+              "type": "string"
+            },
+            "op": {
+              "const": "asset.rebuild_and_bind",
+              "type": "string"
+            },
+            "scope": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "asset_id",
+            "scope"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Channel": {
+      "additionalProperties": false,
+      "properties": {
+        "interpolation": {
+          "$ref": "#/$defs/Curve",
+          "default": "LINEAR"
+        },
+        "target": {
+          "type": "string"
+        },
+        "times": {
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "type": "array"
+        },
+        "values": {
+          "$ref": "#/$defs/Keys"
+        }
+      },
+      "required": [
+        "target",
+        "times",
+        "values"
+      ],
+      "type": "object"
+    },
+    "Curve": {
+      "enum": [
+        "STEP",
+        "LINEAR",
+        "CUBICSPLINE"
+      ],
+      "type": "string"
+    },
+    "Entity": {
+      "additionalProperties": false,
+      "properties": {
+        "children": {
+          "items": {
+            "$ref": "#/$defs/Entity"
+          },
+          "type": "array"
+        },
+        "components": {
+          "additionalProperties": true,
+          "default": {},
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "prefab": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "Field": {
+      "enum": [
+        "size",
+        "pivot",
+        "offset"
+      ],
+      "type": "string"
+    },
+    "Filter": {
+      "enum": [
+        "nearest",
+        "linear"
+      ],
+      "type": "string"
+    },
+    "Image": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "description": "Encoded source data shared across slots, materials and instances.",
+          "items": {
+            "format": "uint8",
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "mime_type": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "mime_type",
+        "bytes"
+      ],
+      "type": "object"
+    },
+    "Keys": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "translation": {
+              "items": {
+                "items": {
+                  "format": "float",
+                  "type": "number"
+                },
+                "maxItems": 3,
+                "minItems": 3,
+                "type": "array"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "translation"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "rotation": {
+              "items": {
+                "items": {
+                  "format": "float",
+                  "type": "number"
+                },
+                "maxItems": 4,
+                "minItems": 4,
+                "type": "array"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "rotation"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "scale": {
+              "items": {
+                "items": {
+                  "format": "float",
+                  "type": "number"
+                },
+                "maxItems": 3,
+                "minItems": 3,
+                "type": "array"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "scale"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "weights": {
+              "items": {
+                "items": {
+                  "format": "float",
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "weights"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Modifier": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "exclusive": {
+              "default": false,
+              "type": "boolean"
+            },
+            "expected": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "mode": {
+              "type": "string"
+            },
+            "op": {
+              "const": "project_uv",
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "mode",
+            "expected"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "distance": {
+              "format": "float",
+              "type": "number"
+            },
+            "expected": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "op": {
+              "const": "extrude_faces",
+              "type": "string"
+            },
+            "selection": {
+              "$ref": "#/$defs/Selection"
+            }
+          },
+          "required": [
+            "op",
+            "selection",
+            "expected",
+            "distance"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "distance": {
+              "format": "float",
+              "type": "number"
+            },
+            "expected": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "op": {
+              "const": "inset",
+              "type": "string"
+            },
+            "selection": {
+              "$ref": "#/$defs/Selection"
+            }
+          },
+          "required": [
+            "op",
+            "selection",
+            "expected",
+            "distance"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "distance": {
+              "format": "float",
+              "type": "number"
+            },
+            "edges": {
+              "items": {
+                "items": {
+                  "format": "uint",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "expected": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "op": {
+              "const": "bevel_edges",
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "edges",
+            "expected",
+            "distance"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "expected": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "normal": {
+              "items": {
+                "format": "float",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "offset": {
+              "format": "float",
+              "type": "number"
+            },
+            "op": {
+              "const": "cut",
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "normal",
+            "offset",
+            "expected"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "expected": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "material": {
+              "type": "string"
+            },
+            "op": {
+              "const": "assign_material",
+              "type": "string"
+            },
+            "selection": {
+              "$ref": "#/$defs/Selection"
+            }
+          },
+          "required": [
+            "op",
+            "selection",
+            "expected",
+            "material"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Native": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RecipeOperation"
+        },
+        {
+          "$ref": "#/$defs/Operation3"
+        },
+        {
+          "$ref": "#/$defs/Region"
+        }
+      ]
+    },
+    "Node": {
+      "additionalProperties": false,
+      "properties": {
+        "array": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "instance": {
+          "description": "Reuse another part's local geometry and material, with an independent transform.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "material": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mirror": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "offset": {
+          "items": {
+            "$ref": "#/$defs/Scalar"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "parent": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pivot": {
+          "items": {
+            "$ref": "#/$defs/Scalar"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "profile": {
+          "items": {
+            "items": {
+              "format": "float",
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "rotation": {
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "segments": {
+          "format": "uint",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "size": {
+          "items": {
+            "$ref": "#/$defs/Scalar"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Operation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Operation2"
+        },
+        {
+          "$ref": "#/$defs/Operation4"
+        },
+        {
+          "$ref": "#/$defs/Bind"
+        }
+      ]
+    },
+    "Operation2": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "asset_id": {
+              "type": "string"
+            },
+            "expected_asset_revision": {
+              "type": "string"
+            },
+            "op": {
+              "const": "forge.set_parameter",
+              "type": "string"
+            },
+            "parameter": {
+              "type": "string"
+            },
+            "value": {
+              "format": "float",
+              "type": "number"
+            }
+          },
+          "required": [
+            "op",
+            "asset_id",
+            "expected_asset_revision",
+            "parameter",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "asset_id": {
+              "type": "string"
+            },
+            "expected_asset_revision": {
+              "type": "string"
+            },
+            "op": {
+              "const": "forge.apply",
+              "type": "string"
+            },
+            "operations": {
+              "items": {
+                "$ref": "#/$defs/Native"
+              },
+              "maxItems": 256,
+              "minItems": 1,
+              "type": "array"
+            }
+          },
+          "required": [
+            "op",
+            "asset_id",
+            "expected_asset_revision",
+            "operations"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "asset_id": {
+              "type": "string"
+            },
+            "op": {
+              "const": "forge.create",
+              "type": "string"
+            },
+            "recipe": {
+              "$ref": "#/$defs/Recipe"
+            }
+          },
+          "required": [
+            "op",
+            "asset_id",
+            "recipe"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "asset_id": {
+              "type": "string"
+            },
+            "expected_asset_revision": {
+              "type": "string"
+            },
+            "new_id": {
+              "type": "string"
+            },
+            "op": {
+              "const": "asset.fork",
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "asset_id",
+            "expected_asset_revision",
+            "new_id"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Operation3": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "Component-wise, dimensionless scaling about the existing local origin.",
+          "properties": {
+            "factor": {
+              "description": "Three positive finite factors, in X, Y, Z order.",
+              "items": {
+                "exclusiveMinimum": 0,
+                "maximum": 3.4028234663852886e+38,
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "op": {
+              "const": "node.scale_local",
+              "type": "string"
+            },
+            "pivot": {
+              "$ref": "#/$defs/Pivot"
+            },
+            "scope": {
+              "$ref": "#/$defs/Scope"
+            },
+            "target": {
+              "description": "Stable node ID or a unique name in this revision.",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "target",
+            "factor",
+            "pivot",
+            "scope"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Operation4": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "scene.create",
+              "type": "string"
+            },
+            "scene": {
+              "$ref": "#/$defs/Scene"
+            }
+          },
+          "required": [
+            "op",
+            "scene"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "entity": {
+              "$ref": "#/$defs/Entity"
+            },
+            "op": {
+              "const": "entity.create",
+              "type": "string"
+            },
+            "scene": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "scene",
+            "entity"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "entity_id": {
+              "type": "string"
+            },
+            "op": {
+              "const": "entity.delete",
+              "type": "string"
+            },
+            "scene": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "scene",
+            "entity_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Duplicate a top-level instance, remapping references into its subtree.",
+          "properties": {
+            "entity_id": {
+              "type": "string"
+            },
+            "new_id": {
+              "type": "string"
+            },
+            "op": {
+              "const": "entity.duplicate",
+              "type": "string"
+            },
+            "scene": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "scene",
+            "entity_id",
+            "new_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Retain local TRS. Use an explicit null parent to detach the entity.",
+          "properties": {
+            "entity_id": {
+              "type": "string"
+            },
+            "op": {
+              "const": "entity.reparent",
+              "type": "string"
+            },
+            "parent": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "scene": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "scene",
+            "entity_id",
+            "parent"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "JSON Merge Patch on local fields. Null removes a local field override.",
+          "properties": {
+            "component": {
+              "type": "string"
+            },
+            "entity_id": {
+              "type": "string"
+            },
+            "op": {
+              "const": "component.set",
+              "type": "string"
+            },
+            "scene": {
+              "type": "string"
+            },
+            "value": true
+          },
+          "required": [
+            "op",
+            "scene",
+            "entity_id",
+            "component",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Drop the component from this layer, exposing any inherited value.",
+          "properties": {
+            "component": {
+              "type": "string"
+            },
+            "entity_id": {
+              "type": "string"
+            },
+            "op": {
+              "const": "component.remove",
+              "type": "string"
+            },
+            "scene": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "scene",
+            "entity_id",
+            "component"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "prefab.create",
+              "type": "string"
+            },
+            "prefab": {
+              "$ref": "#/$defs/Prefab"
+            }
+          },
+          "required": [
+            "op",
+            "prefab"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "component": {
+              "type": "string"
+            },
+            "op": {
+              "const": "prefab.set",
+              "type": "string"
+            },
+            "prefab_id": {
+              "type": "string"
+            },
+            "value": true
+          },
+          "required": [
+            "op",
+            "prefab_id",
+            "component",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "asset_id": {
+              "type": "string"
+            },
+            "entity_id": {
+              "type": "string"
+            },
+            "op": {
+              "const": "asset.bind",
+              "type": "string"
+            },
+            "scene": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "scene",
+            "entity_id",
+            "asset_id"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Pivot": {
+      "enum": [
+        "local_origin"
+      ],
+      "type": "string"
+    },
+    "Prefab": {
+      "additionalProperties": false,
+      "properties": {
+        "children": {
+          "items": {
+            "$ref": "#/$defs/Entity"
+          },
+          "type": "array"
+        },
+        "components": {
+          "additionalProperties": true,
+          "default": {},
+          "type": "object"
+        },
+        "extends": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prefab_id": {
+          "type": "string"
+        },
+        "schema_version": {
+          "format": "uint32",
+          "maximum": 1,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "schema_version",
+        "prefab_id"
+      ],
+      "type": "object"
+    },
+    "Recipe": {
+      "additionalProperties": false,
+      "properties": {
+        "clips": {
+          "additionalProperties": {
+            "items": {
+              "$ref": "#/$defs/Channel"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "generation": {
+          "description": "Omit zero so existing version-one imports retain their content revision.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "materials": {
+          "additionalProperties": {
+            "items": {
+              "format": "float",
+              "type": "number"
+            },
+            "maxItems": 4,
+            "minItems": 4,
+            "type": "array"
+          },
+          "default": {},
+          "type": "object"
+        },
+        "modifiers": {
+          "additionalProperties": {
+            "items": {
+              "$ref": "#/$defs/Modifier"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "nodes": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Node"
+          },
+          "type": "object"
+        },
+        "parameters": {
+          "additionalProperties": {
+            "format": "float",
+            "type": "number"
+          },
+          "default": {},
+          "type": "object"
+        },
+        "schema_version": {
+          "format": "uint32",
+          "maximum": 1,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "seed": {
+          "default": 0,
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "surfaces": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Surface"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema_version",
+        "nodes"
+      ],
+      "type": "object"
+    },
+    "RecipeOperation": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "channels": {
+              "items": {
+                "$ref": "#/$defs/Channel"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": "string"
+            },
+            "op": {
+              "const": "recipe.set_clip",
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "id",
+            "channels"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "recipe.set_parameter",
+              "type": "string"
+            },
+            "parameter": {
+              "type": "string"
+            },
+            "value": {
+              "format": "float",
+              "type": "number"
+            }
+          },
+          "required": [
+            "op",
+            "parameter",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "modifier": {
+              "$ref": "#/$defs/Modifier"
+            },
+            "op": {
+              "const": "recipe.append_modifier",
+              "type": "string"
+            },
+            "target": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "target",
+            "modifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "color": {
+              "items": {
+                "format": "float",
+                "type": "number"
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "type": "array"
+            },
+            "material": {
+              "type": "string"
+            },
+            "op": {
+              "const": "recipe.set_material",
+              "type": "string"
+            },
+            "surface": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Surface"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "material",
+            "color"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Region": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "accessor": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "expected_hash": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "op": {
+              "const": "character.edit_region",
+              "type": "string"
+            },
+            "positions": {
+              "items": {
+                "$ref": "#/$defs/VertexEdit"
+              },
+              "type": "array"
+            },
+            "recompute_normals": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "op",
+            "accessor",
+            "positions"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Sampler": {
+      "additionalProperties": false,
+      "properties": {
+        "mag_filter": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Filter"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "min_filter": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Filter"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "mip_filter": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Filter"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "wrap_s": {
+          "$ref": "#/$defs/Wrap",
+          "default": "repeat"
+        },
+        "wrap_t": {
+          "$ref": "#/$defs/Wrap",
+          "default": "repeat"
+        }
+      },
+      "type": "object"
+    },
+    "Scalar": {
+      "anyOf": [
+        {
+          "format": "float",
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "add": {
+              "default": 0.0,
+              "format": "float",
+              "type": "number"
+            },
+            "factor": {
+              "default": 1.0,
+              "format": "float",
+              "type": "number"
+            },
+            "parameter": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "parameter"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "add": {
+              "default": 0.0,
+              "format": "float",
+              "type": "number"
+            },
+            "axis": {
+              "format": "uint",
+              "maximum": 2,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "factor": {
+              "default": 1.0,
+              "format": "float",
+              "type": "number"
+            },
+            "field": {
+              "$ref": "#/$defs/Field"
+            },
+            "part": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "part",
+            "field",
+            "axis"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Scene": {
+      "additionalProperties": false,
+      "properties": {
+        "entities": {
+          "items": {
+            "$ref": "#/$defs/Entity"
+          },
+          "type": "array"
+        },
+        "scene_id": {
+          "type": "string"
+        },
+        "schema_version": {
+          "format": "uint32",
+          "maximum": 1,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "schema_version",
+        "scene_id",
+        "entities"
+      ],
+      "type": "object"
+    },
+    "Scope": {
+      "enum": [
+        "instance"
+      ],
+      "type": "string"
+    },
+    "Selection": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "by": {
+              "const": "faces",
+              "type": "string"
+            },
+            "indices": {
+              "items": {
+                "format": "uint",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "by",
+            "indices"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "by": {
+              "const": "edge",
+              "type": "string"
+            },
+            "vertices": {
+              "items": {
+                "format": "uint",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            }
+          },
+          "required": [
+            "by",
+            "vertices"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "by": {
+              "const": "material",
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "by",
+            "name"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "by": {
+              "const": "component",
+              "type": "string"
+            },
+            "face": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "by",
+            "face"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "by": {
+              "const": "region",
+              "type": "string"
+            },
+            "max": {
+              "items": {
+                "format": "float",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "min": {
+              "items": {
+                "format": "float",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "required": [
+            "by",
+            "min",
+            "max"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "axis": {
+              "items": {
+                "format": "float",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "by": {
+              "const": "normal",
+              "type": "string"
+            },
+            "cos_min": {
+              "format": "float",
+              "type": "number"
+            }
+          },
+          "required": [
+            "by",
+            "axis",
+            "cos_min"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "by": {
+              "const": "all",
+              "type": "string"
+            }
+          },
+          "required": [
+            "by"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Surface": {
+      "additionalProperties": false,
+      "properties": {
+        "alpha_cutoff": {
+          "default": 0.5,
+          "format": "float",
+          "minimum": 0,
+          "type": "number"
+        },
+        "alpha_mode": {
+          "$ref": "#/$defs/AlphaMode",
+          "default": "auto"
+        },
+        "base_color_texture": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextureSlot"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "double_sided": {
+          "default": false,
+          "type": "boolean"
+        },
+        "emissive": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "items": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "emissive_texture": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextureSlot"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "metallic_roughness_texture": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextureSlot"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Roughness in green, metalness in blue."
+        },
+        "normal_scale": {
+          "default": 1.0,
+          "format": "float",
+          "type": "number"
+        },
+        "normal_texture": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextureSlot"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "occlusion_strength": {
+          "default": 1.0,
+          "format": "float",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "occlusion_texture": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextureSlot"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Occlusion uses the red channel."
+        }
+      },
+      "type": "object"
+    },
+    "TextureSlot": {
+      "additionalProperties": false,
+      "properties": {
+        "image": {
+          "$ref": "#/$defs/Image"
+        },
+        "sampler": {
+          "$ref": "#/$defs/Sampler",
+          "default": {
+            "mag_filter": null,
+            "min_filter": null,
+            "mip_filter": null,
+            "wrap_s": "repeat",
+            "wrap_t": "repeat"
+          }
+        },
+        "tex_coord": {
+          "default": 0,
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "image"
+      ],
+      "type": "object"
+    },
+    "VertexEdit": {
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "description": "Absolute bind-space position in metres. Morph deltas stay local.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "vertex": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "vertex",
+        "position"
+      ],
+      "type": "object"
+    },
+    "Wrap": {
+      "enum": [
+        "repeat",
+        "mirrored_repeat",
+        "clamp_to_edge"
+      ],
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "expected_revision": {
+      "type": "string"
+    },
+    "operations": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Operation"
+      },
+      "type": "array"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "request_id": {
+      "type": "string"
+    },
+    "schema_version": {
+      "format": "uint32",
+      "maximum": 1,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "session_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "project_id",
+    "request_id",
+    "expected_revision"
+  ],
+  "title": "Batch",
+  "type": "object"
+}

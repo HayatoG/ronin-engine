@@ -8,11 +8,11 @@ pub fn create(root: &Path, template: &str) -> Result<Value> {
     check(root)
 }
 pub fn inspect(root: &Path, scene: Option<&str>, entity: Option<&str>) -> Result<Value> {
-    let lock=ronin_authoring::journal::Journal::open(root)?;
+    let lock = ronin_authoring::journal::Journal::open(root)?;
     let project = ronin_project::load(root)?;
-    let mut view=describe(root, &project, scene.unwrap_or(&project.scene), entity)?;
-    view["scene_revision"]=view["revision"].clone();
-    view["revision"]=json!(lock.revision(&project.revision));
+    let mut view = describe(root, &project, scene.unwrap_or(&project.scene), entity)?;
+    view["scene_revision"] = view["revision"].clone();
+    view["revision"] = json!(lock.revision(&project.revision));
     Ok(view)
 }
 fn describe(root: &Path, p: &Project, scene: &str, entity: Option<&str>) -> Result<Value> {
@@ -39,7 +39,7 @@ fn safe_id(id: &str) -> bool {
             .all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
 }
 pub fn check(root: &Path) -> Result<Value> {
-    let lock=ronin_authoring::journal::Journal::open(root)?;
+    let lock = ronin_authoring::journal::Journal::open(root)?;
     crate::scripts::refresh(root, false)?;
     let p = ronin_project::load(root)?;
     for (id, spec) in &p.manifest {

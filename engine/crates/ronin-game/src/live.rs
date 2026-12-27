@@ -163,54 +163,85 @@ impl Game {
 /// removals (e.g. collected objects) and the controller's displacement from
 /// the authored spawn. The caller publishes after its durable transaction.
 impl Game {
-    pub fn edited(&self,old_root:&std::path::Path,root:&std::path::Path,project:Project)->Result<Self>{
+    pub fn edited(
+        &self,
+        old_root: &std::path::Path,
+        root: &std::path::Path,
+        project: Project,
+    ) -> Result<Self> {
         use ronin_world::Command;
-        ensure!(project.id==self.project.id && project.script_source_hash==self.project.script_source_hash,
-            "E_STALE_PLAN: project or gameplay code changed");
-        let previous=ronin_scene::load(old_root,&self.scene)?;
-        let mut next=Game::from_project(root,project,&self.scene,self.seed)?;
-        let mut world=next.world().fork()?;
-        let mut progress=self.state.clone();
+        ensure!(
+            project.id == self.project.id
+                && project.script_source_hash == self.project.script_source_hash,
+            "E_STALE_PLAN: project or gameplay code changed"
+        );
+        let previous = ronin_scene::load(old_root, &self.scene)?;
+        let mut next = Game::from_project(root, project, &self.scene, self.seed)?;
+        let mut world = next.world().fork()?;
+        let mut progress = self.state.clone();
         progress.events.clear();
         progress.event_data.clear();
-        let player=EntityId::from("player");
-        ensure!(self.tick()==0||world.contains(&player)==self.world().contains(&player),
-            "E_ENTITY_IN_USE: changed the active player");
-        for id in previous.world.query("Transform")?{
-            if !world.contains(&id) || !self.world().contains(&id){continue;}
-            let before=previous.world.entity(&id)?;
-            let active=self.world().entity(&id)?;
-            let fresh=next.world().entity(&id)?;
-            if id==player && self.tick()>0 && before.transform==fresh.transform{
-                world.queue(Command::SetTransform(id.clone(),active.transform));
+        let player = EntityId::from("player");
+        ensure!(
+            self.tick() == 0 || world.contains(&player) == self.world().contains(&player),
+            "E_ENTITY_IN_USE: changed the active player"
+        );
+        for id in previous.world.query("Transform")? {
+            if !world.contains(&id) || !self.world().contains(&id) {
+                continue;
             }
-            for key in ["Renderable","Interaction"]{
-                if before.components.contains_key(key)&&!active.components.contains_key(key)&&fresh.components.contains_key(key){
-                    world.queue(Command::RemoveComponent(id.clone(),key.into()));
+            let before = previous.world.entity(&id)?;
+            let active = self.world().entity(&id)?;
+            let fresh = next.world().entity(&id)?;
+            if id == player && self.tick() > 0 && before.transform == fresh.transform {
+                world.queue(Command::SetTransform(id.clone(), active.transform));
+            }
+            for key in ["Renderable", "Interaction"] {
+                if before.components.contains_key(key)
+                    && !active.components.contains_key(key)
+                    && fresh.components.contains_key(key)
+                {
+                    world.queue(Command::RemoveComponent(id.clone(), key.into()));
                 }
             }
         }
         world.flush()?;
-        if world.contains(&player){progress.position=world.transform(&player)?.translation;}
-        for (entity,parts) in &self.level.anchors{
-            for part in parts{
-                next.bind_part(entity.clone(),part.clone()).with_context(||format!("E_PART_IN_USE: {entity}/{part}"))?;
+        if world.contains(&player) {
+            progress.position = world.transform(&player)?.translation;
+        }
+        for (entity, parts) in &self.level.anchors {
+            for part in parts {
+                next.bind_part(entity.clone(), part.clone())
+                    .with_context(|| format!("E_PART_IN_USE: {entity}/{part}"))?;
             }
         }
-        for (entity,(name,_)) in &progress.clips{
-            let render=world.component(&entity.as_str().into(),"Renderable")?;
-            let asset=render["asset"].as_str().and_then(|id|next.project.assets.get(id)).context("E_CLIP_IN_USE: missing instance")?;
-            ensure!(asset.bundle.clips.iter().any(|v|&v.id==name),"E_CLIP_IN_USE: {entity}/{name}");
+        for (entity, (name, _)) in &progress.clips {
+            let render = world.component(&entity.as_str().into(), "Renderable")?;
+            let asset = render["asset"]
+                .as_str()
+                .and_then(|id| next.project.assets.get(id))
+                .context("E_CLIP_IN_USE: missing instance")?;
+            ensure!(
+                asset.bundle.clips.iter().any(|v| &v.id == name),
+                "E_CLIP_IN_USE: {entity}/{name}"
+            );
         }
-        if progress.target.as_ref().is_some_and(|v|!world.contains(&v.as_str().into())){
-            progress.target=None;
+        if progress
+            .target
+            .as_ref()
+            .is_some_and(|v| !world.contains(&v.as_str().into()))
+        {
+            progress.target = None;
         }
-        let mut level=Level::new(&world,&next.project.assets)?;
-        level.anchors=next.level.anchors;
+        let mut level = Level::new(&world, &next.project.assets)?;
+        level.anchors = next.level.anchors;
         level.restore_pose(&progress)?;
-        next.level=level;
-        next.state=progress;
-        next.sim=self.sim.reconcile(world,serde_json::json!({"revision":next.scene_revision,"game":next.state}))?;
+        next.level = level;
+        next.state = progress;
+        next.sim = self.sim.reconcile(
+            world,
+            serde_json::json!({"revision":next.scene_revision,"game":next.state}),
+        )?;
         Ok(next)
     }
 }

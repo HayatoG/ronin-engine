@@ -98,7 +98,11 @@ pub fn binary(name: &str) -> PathBuf {
 
 fn prepare(root: &Path, folder: &Path) -> Result<PathBuf> {
     crate::cargo::run(&["build", "--locked", "--offline", "-p", "ronin-player"])?;
-    fs::create_dir_all(folder)?;
+    let parent = folder.parent().context("E_PATH")?;
+    fs::create_dir_all(parent)?;
+    let staging = tempfile::tempdir_in(parent)?;
+    let output = folder;
+    let folder = staging.path();
     fs::copy("notices/Ubuntu-Font.txt", folder.join("Ubuntu-Font.txt"))?;
     fs::write(
         folder.join("LEIA-ME.txt"),
@@ -113,6 +117,9 @@ fn prepare(root: &Path, folder: &Path) -> Result<PathBuf> {
         "input",
         "assets/runtime",
     ] {
+        if matches!(path, "scripts" | "src") && !root.join(path).is_dir() {
+            continue;
+        }
         copy_dir(&root.join(path), &dest.join(path))?;
     }
     for path in ["ronin.toml", "assets/manifest.json"] {
@@ -121,7 +128,15 @@ fn prepare(root: &Path, folder: &Path) -> Result<PathBuf> {
     let bin = binary("ronin-player");
     let local = folder.join(bin.file_name().context("E_EXE")?);
     fs::copy(bin, &local)?;
-    Ok(local)
+    if output.try_exists()? {
+        let backup = tempfile::Builder::new()
+            .prefix("desktop-prev-")
+            .tempdir_in("target")?
+            .keep();
+        fs::rename(output, backup.join("Santuario"))?;
+    }
+    fs::rename(folder, output)?;
+    Ok(output.join(local.file_name().context("E_EXE")?))
 }
 
 fn window(bin: &Path, inputs: &Path, save: &Path, name: &str, args: &[&str]) -> Result<Value> {

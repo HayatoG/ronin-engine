@@ -1,0 +1,1669 @@
+{
+  "development": "dist/dev/Santuario/ronin-player",
+  "hud": {
+    "backend": "Metal",
+    "cases": [
+      {
+        "color": "328194d2cc45fd7a46b045f8b2350621e23bf72076e6f6b2404e346008f60ad9",
+        "layout": {
+          "actions": [
+            "start",
+            "load",
+            "quit"
+          ],
+          "children": [
+            {
+              "action": null,
+              "focused": false,
+              "id": "title",
+              "index": null,
+              "label": "Santuário do Ronin",
+              "rect": [
+                856.0,
+                209.0,
+                348.0,
+                112.0
+              ],
+              "role": "heading"
+            },
+            {
+              "action": "start",
+              "focused": true,
+              "id": "start",
+              "index": 0,
+              "label": "Iniciar jornada",
+              "rect": [
+                864.0,
+                376.0,
+                332.0,
+                51.0
+              ],
+              "role": "button"
+            },
+            {
+              "action": "load",
+              "focused": false,
+              "id": "load",
+              "index": 1,
+              "label": "Carregar partida",
+              "rect": [
+                864.0,
+                433.0,
+                332.0,
+                51.0
+              ],
+              "role": "button"
+            },
+            {
+              "action": "quit",
+              "focused": false,
+              "id": "quit",
+              "index": 2,
+              "label": "Sair",
+              "rect": [
+                864.0,
+                490.0,
+                332.0,
+                51.0
+              ],
+              "role": "button"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "navigation",
+              "index": null,
+              "label": "Setas para navegar · Enter para confirmar",
+              "rect": [
+                857.0,
+                624.0,
+                346.0,
+                32.0
+              ],
+              "role": "hint"
+            }
+          ],
+          "focus": 0,
+          "height": 720,
+          "id": "hud",
+          "origin": "top_left",
+          "rect_format": "xywh",
+          "role": "screen",
+          "scale": 1.0,
+          "schema_version": 1,
+          "screen": "start",
+          "units": "pixels",
+          "width": 1280
+        }
+      },
+      {
+        "color": "116b4ebcfed932922a23e456f4db3566e914684990a0a77ddf69eaec4e119674",
+        "layout": {
+          "actions": [],
+          "children": [
+            {
+              "action": null,
+              "focused": false,
+              "id": "objective",
+              "index": null,
+              "label": "Encontre a chave",
+              "rect": [
+                28.0,
+                27.0,
+                356.0,
+                78.0
+              ],
+              "role": "objective"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "inventory",
+              "index": null,
+              "label": "Sem itens",
+              "rect": [
+                1070.0,
+                27.0,
+                182.0,
+                58.0
+              ],
+              "role": "inventory"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "prompt",
+              "index": null,
+              "label": "Pegar a chave",
+              "rect": [
+                489.0,
+                604.0,
+                302.0,
+                57.0
+              ],
+              "role": "prompt"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "move",
+              "index": null,
+              "label": "WASD   Mover",
+              "rect": [
+                32.0,
+                669.0,
+                160.0,
+                29.0
+              ],
+              "role": "hint"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "pause",
+              "index": null,
+              "label": "Esc   Pausar",
+              "rect": [
+                1116.0,
+                669.0,
+                132.0,
+                29.0
+              ],
+              "role": "hint"
+            }
+          ],
+          "focus": null,
+          "height": 720,
+          "id": "hud",
+          "origin": "top_left",
+          "rect_format": "xywh",
+          "role": "screen",
+          "scale": 1.0,
+          "schema_version": 1,
+          "screen": "playing",
+          "units": "pixels",
+          "width": 1280
+        }
+      },
+      {
+        "color": "b320b770fc1b42bd5d5fb81a10d08b579863a28b498df9fd264133b10eff2dee",
+        "layout": {
+          "actions": [
+            "resume",
+            "save",
+            "load",
+            "restart",
+            "quit"
+          ],
+          "children": [
+            {
+              "action": null,
+              "focused": false,
+              "id": "title",
+              "index": null,
+              "label": "Pausa",
+              "rect": [
+                860.0,
+                162.0,
+                340.0,
+                62.0
+              ],
+              "role": "heading"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "objective",
+              "index": null,
+              "label": "Encontre a chave",
+              "rect": [
+                864.0,
+                232.0,
+                332.0,
+                35.0
+              ],
+              "role": "objective"
+            },
+            {
+              "action": "resume",
+              "focused": true,
+              "id": "resume",
+              "index": 0,
+              "label": "Continuar",
+              "rect": [
+                864.0,
+                284.0,
+                332.0,
+                51.0
+              ],
+              "role": "button"
+            },
+            {
+              "action": "save",
+              "focused": false,
+              "id": "save",
+              "index": 1,
+              "label": "Salvar partida",
+              "rect": [
+                864.0,
+                341.0,
+                332.0,
+                51.0
+              ],
+              "role": "button"
+            },
+            {
+              "action": "load",
+              "focused": false,
+              "id": "load",
+              "index": 2,
+              "label": "Carregar partida",
+              "rect": [
+                864.0,
+                398.0,
+                332.0,
+                51.0
+              ],
+              "role": "button"
+            },
+            {
+              "action": "restart",
+              "focused": false,
+              "id": "restart",
+              "index": 3,
+              "label": "Recomeçar",
+              "rect": [
+                864.0,
+                455.0,
+                332.0,
+                51.0
+              ],
+              "role": "button"
+            },
+            {
+              "action": "quit",
+              "focused": false,
+              "id": "quit",
+              "index": 4,
+              "label": "Sair",
+              "rect": [
+                864.0,
+                512.0,
+                332.0,
+                51.0
+              ],
+              "role": "button"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "navigation",
+              "index": null,
+              "label": "Setas para navegar · Enter para confirmar",
+              "rect": [
+                857.0,
+                624.0,
+                346.0,
+                32.0
+              ],
+              "role": "hint"
+            }
+          ],
+          "focus": 0,
+          "height": 720,
+          "id": "hud",
+          "origin": "top_left",
+          "rect_format": "xywh",
+          "role": "screen",
+          "scale": 1.0,
+          "schema_version": 1,
+          "screen": "paused",
+          "units": "pixels",
+          "width": 1280
+        }
+      },
+      {
+        "color": "62e812d0c6f30e716e482f34c6573dc444b5edb641ed48c33fab9cbbd89ea1f7",
+        "layout": {
+          "actions": [
+            "restart",
+            "quit"
+          ],
+          "children": [
+            {
+              "action": null,
+              "focused": false,
+              "id": "title",
+              "index": null,
+              "label": "Vitória",
+              "rect": [
+                856.0,
+                230.0,
+                348.0,
+                81.0
+              ],
+              "role": "heading"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "objective",
+              "index": null,
+              "label": "O selo repousa no altar",
+              "rect": [
+                855.0,
+                331.0,
+                350.0,
+                45.0
+              ],
+              "role": "objective"
+            },
+            {
+              "action": "restart",
+              "focused": true,
+              "id": "restart",
+              "index": 0,
+              "label": "Recomeçar",
+              "rect": [
+                864.0,
+                419.0,
+                332.0,
+                51.0
+              ],
+              "role": "button"
+            },
+            {
+              "action": "quit",
+              "focused": false,
+              "id": "quit",
+              "index": 1,
+              "label": "Sair",
+              "rect": [
+                864.0,
+                476.0,
+                332.0,
+                51.0
+              ],
+              "role": "button"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "navigation",
+              "index": null,
+              "label": "Setas para navegar · Enter para confirmar",
+              "rect": [
+                857.0,
+                624.0,
+                346.0,
+                32.0
+              ],
+              "role": "hint"
+            }
+          ],
+          "focus": 0,
+          "height": 720,
+          "id": "hud",
+          "origin": "top_left",
+          "rect_format": "xywh",
+          "role": "screen",
+          "scale": 1.0,
+          "schema_version": 1,
+          "screen": "victory",
+          "units": "pixels",
+          "width": 1280
+        }
+      },
+      {
+        "color": "63eea6e808cf2369d3bb113845e685676278f3191a03d0e468446d5b9e0613b6",
+        "layout": {
+          "actions": [
+            "start",
+            "load",
+            "quit"
+          ],
+          "children": [
+            {
+              "action": null,
+              "focused": false,
+              "id": "title",
+              "index": null,
+              "label": "Santuário do Ronin",
+              "rect": [
+                1284.0,
+                313.5,
+                522.0,
+                168.0
+              ],
+              "role": "heading"
+            },
+            {
+              "action": "start",
+              "focused": true,
+              "id": "start",
+              "index": 0,
+              "label": "Iniciar jornada",
+              "rect": [
+                1296.0,
+                564.0,
+                498.0,
+                76.5
+              ],
+              "role": "button"
+            },
+            {
+              "action": "load",
+              "focused": false,
+              "id": "load",
+              "index": 1,
+              "label": "Carregar partida",
+              "rect": [
+                1296.0,
+                649.5,
+                498.0,
+                76.5
+              ],
+              "role": "button"
+            },
+            {
+              "action": "quit",
+              "focused": false,
+              "id": "quit",
+              "index": 2,
+              "label": "Sair",
+              "rect": [
+                1296.0,
+                735.0,
+                498.0,
+                76.5
+              ],
+              "role": "button"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "navigation",
+              "index": null,
+              "label": "Setas para navegar · Enter para confirmar",
+              "rect": [
+                1285.5,
+                936.0,
+                519.0,
+                48.0
+              ],
+              "role": "hint"
+            }
+          ],
+          "focus": 0,
+          "height": 1080,
+          "id": "hud",
+          "origin": "top_left",
+          "rect_format": "xywh",
+          "role": "screen",
+          "scale": 1.5,
+          "schema_version": 1,
+          "screen": "start",
+          "units": "pixels",
+          "width": 1920
+        }
+      },
+      {
+        "color": "b7a9968fd5d4bfa726b472788694f3fc67ed37c68a111e242f6cee9800a47cf7",
+        "layout": {
+          "actions": [],
+          "children": [
+            {
+              "action": null,
+              "focused": false,
+              "id": "objective",
+              "index": null,
+              "label": "Encontre a chave",
+              "rect": [
+                42.0,
+                40.5,
+                534.0,
+                117.0
+              ],
+              "role": "objective"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "inventory",
+              "index": null,
+              "label": "Sem itens",
+              "rect": [
+                1605.0,
+                40.5,
+                273.0,
+                87.0
+              ],
+              "role": "inventory"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "prompt",
+              "index": null,
+              "label": "Pegar a chave",
+              "rect": [
+                733.5,
+                906.0,
+                453.0,
+                85.5
+              ],
+              "role": "prompt"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "move",
+              "index": null,
+              "label": "WASD   Mover",
+              "rect": [
+                48.0,
+                1003.5,
+                240.0,
+                43.5
+              ],
+              "role": "hint"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "pause",
+              "index": null,
+              "label": "Esc   Pausar",
+              "rect": [
+                1674.0,
+                1003.5,
+                198.0,
+                43.5
+              ],
+              "role": "hint"
+            }
+          ],
+          "focus": null,
+          "height": 1080,
+          "id": "hud",
+          "origin": "top_left",
+          "rect_format": "xywh",
+          "role": "screen",
+          "scale": 1.5,
+          "schema_version": 1,
+          "screen": "playing",
+          "units": "pixels",
+          "width": 1920
+        }
+      },
+      {
+        "color": "cee4d808f00235614520a29db147bf592d6bd26a9d3733f56d41a3093eb2e9a3",
+        "layout": {
+          "actions": [
+            "resume",
+            "save",
+            "load",
+            "restart",
+            "quit"
+          ],
+          "children": [
+            {
+              "action": null,
+              "focused": false,
+              "id": "title",
+              "index": null,
+              "label": "Pausa",
+              "rect": [
+                1290.0,
+                243.0,
+                510.0,
+                93.0
+              ],
+              "role": "heading"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "objective",
+              "index": null,
+              "label": "Encontre a chave",
+              "rect": [
+                1296.0,
+                348.0,
+                498.0,
+                52.5
+              ],
+              "role": "objective"
+            },
+            {
+              "action": "resume",
+              "focused": true,
+              "id": "resume",
+              "index": 0,
+              "label": "Continuar",
+              "rect": [
+                1296.0,
+                426.0,
+                498.0,
+                76.5
+              ],
+              "role": "button"
+            },
+            {
+              "action": "save",
+              "focused": false,
+              "id": "save",
+              "index": 1,
+              "label": "Salvar partida",
+              "rect": [
+                1296.0,
+                511.5,
+                498.0,
+                76.5
+              ],
+              "role": "button"
+            },
+            {
+              "action": "load",
+              "focused": false,
+              "id": "load",
+              "index": 2,
+              "label": "Carregar partida",
+              "rect": [
+                1296.0,
+                597.0,
+                498.0,
+                76.5
+              ],
+              "role": "button"
+            },
+            {
+              "action": "restart",
+              "focused": false,
+              "id": "restart",
+              "index": 3,
+              "label": "Recomeçar",
+              "rect": [
+                1296.0,
+                682.5,
+                498.0,
+                76.5
+              ],
+              "role": "button"
+            },
+            {
+              "action": "quit",
+              "focused": false,
+              "id": "quit",
+              "index": 4,
+              "label": "Sair",
+              "rect": [
+                1296.0,
+                768.0,
+                498.0,
+                76.5
+              ],
+              "role": "button"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "navigation",
+              "index": null,
+              "label": "Setas para navegar · Enter para confirmar",
+              "rect": [
+                1285.5,
+                936.0,
+                519.0,
+                48.0
+              ],
+              "role": "hint"
+            }
+          ],
+          "focus": 0,
+          "height": 1080,
+          "id": "hud",
+          "origin": "top_left",
+          "rect_format": "xywh",
+          "role": "screen",
+          "scale": 1.5,
+          "schema_version": 1,
+          "screen": "paused",
+          "units": "pixels",
+          "width": 1920
+        }
+      },
+      {
+        "color": "34e3ddad753d28ea51ec74221a975b02d48f7c497585a99928832f473afbfb51",
+        "layout": {
+          "actions": [
+            "restart",
+            "quit"
+          ],
+          "children": [
+            {
+              "action": null,
+              "focused": false,
+              "id": "title",
+              "index": null,
+              "label": "Vitória",
+              "rect": [
+                1284.0,
+                345.0,
+                522.0,
+                121.5
+              ],
+              "role": "heading"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "objective",
+              "index": null,
+              "label": "O selo repousa no altar",
+              "rect": [
+                1282.5,
+                496.5,
+                525.0,
+                67.5
+              ],
+              "role": "objective"
+            },
+            {
+              "action": "restart",
+              "focused": true,
+              "id": "restart",
+              "index": 0,
+              "label": "Recomeçar",
+              "rect": [
+                1296.0,
+                628.5,
+                498.0,
+                76.5
+              ],
+              "role": "button"
+            },
+            {
+              "action": "quit",
+              "focused": false,
+              "id": "quit",
+              "index": 1,
+              "label": "Sair",
+              "rect": [
+                1296.0,
+                714.0,
+                498.0,
+                76.5
+              ],
+              "role": "button"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "navigation",
+              "index": null,
+              "label": "Setas para navegar · Enter para confirmar",
+              "rect": [
+                1285.5,
+                936.0,
+                519.0,
+                48.0
+              ],
+              "role": "hint"
+            }
+          ],
+          "focus": 0,
+          "height": 1080,
+          "id": "hud",
+          "origin": "top_left",
+          "rect_format": "xywh",
+          "role": "screen",
+          "scale": 1.5,
+          "schema_version": 1,
+          "screen": "victory",
+          "units": "pixels",
+          "width": 1920
+        }
+      },
+      {
+        "color": "5a1fd6ba8d80a659f56af5387bff0d9633f057ad6d15dc647b8ae5ba50de00ac",
+        "layout": {
+          "actions": [
+            "start",
+            "load",
+            "quit"
+          ],
+          "children": [
+            {
+              "action": null,
+              "focused": false,
+              "id": "title",
+              "index": null,
+              "label": "Santuário do Ronin",
+              "rect": [
+                621.9851684570312,
+                240.82962036132812,
+                329.9555358886719,
+                106.19258880615234
+              ],
+              "role": "heading"
+            },
+            {
+              "action": "start",
+              "focused": true,
+              "id": "start",
+              "index": 0,
+              "label": "Iniciar jornada",
+              "rect": [
+                629.5703735351562,
+                399.17034912109375,
+                314.7851867675781,
+                48.35555648803711
+              ],
+              "role": "button"
+            },
+            {
+              "action": "load",
+              "focused": false,
+              "id": "load",
+              "index": 1,
+              "label": "Carregar partida",
+              "rect": [
+                629.5703735351562,
+                453.2148132324219,
+                314.7851867675781,
+                48.35555648803711
+              ],
+              "role": "button"
+            },
+            {
+              "action": "quit",
+              "focused": false,
+              "id": "quit",
+              "index": 2,
+              "label": "Sair",
+              "rect": [
+                629.5703735351562,
+                507.2592468261719,
+                314.7851867675781,
+                48.35555648803711
+              ],
+              "role": "button"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "navigation",
+              "index": null,
+              "label": "Setas para navegar · Enter para confirmar",
+              "rect": [
+                622.933349609375,
+                634.3110961914062,
+                328.05926513671875,
+                30.340740203857422
+              ],
+              "role": "hint"
+            }
+          ],
+          "focus": 0,
+          "height": 768,
+          "id": "hud",
+          "origin": "top_left",
+          "rect_format": "xywh",
+          "role": "screen",
+          "scale": 0.9481481313705444,
+          "schema_version": 1,
+          "screen": "start",
+          "units": "pixels",
+          "width": 1024
+        }
+      },
+      {
+        "color": "9ebf47c9f00204bf3402d6eb107090435e486261e005a817c28fe02bb5f79db1",
+        "layout": {
+          "actions": [],
+          "children": [
+            {
+              "action": null,
+              "focused": false,
+              "id": "objective",
+              "index": null,
+              "label": "Encontre a chave",
+              "rect": [
+                26.548147201538086,
+                25.600000381469727,
+                337.5407409667969,
+                73.95555114746094
+              ],
+              "role": "objective"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "inventory",
+              "index": null,
+              "label": "Sem itens",
+              "rect": [
+                824.8888549804688,
+                25.600000381469727,
+                172.56295776367188,
+                54.992591857910156
+              ],
+              "role": "inventory"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "prompt",
+              "index": null,
+              "label": "Pegar a chave",
+              "rect": [
+                368.8296203613281,
+                658.0148315429688,
+                286.3407287597656,
+                54.0444450378418
+              ],
+              "role": "prompt"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "move",
+              "index": null,
+              "label": "WASD   Mover",
+              "rect": [
+                30.340740203857422,
+                719.6444091796875,
+                151.70370483398438,
+                27.496295928955078
+              ],
+              "role": "hint"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "pause",
+              "index": null,
+              "label": "Esc   Pausar",
+              "rect": [
+                868.503662109375,
+                719.6444091796875,
+                125.15555572509766,
+                27.496295928955078
+              ],
+              "role": "hint"
+            }
+          ],
+          "focus": null,
+          "height": 768,
+          "id": "hud",
+          "origin": "top_left",
+          "rect_format": "xywh",
+          "role": "screen",
+          "scale": 0.9481481313705444,
+          "schema_version": 1,
+          "screen": "playing",
+          "units": "pixels",
+          "width": 1024
+        }
+      },
+      {
+        "color": "94a0f2cd69d3d12de177dbbd3c3859a1c98c7402fd97bedaea3a2a0b669fb4fd",
+        "layout": {
+          "actions": [
+            "resume",
+            "save",
+            "load",
+            "restart",
+            "quit"
+          ],
+          "children": [
+            {
+              "action": null,
+              "focused": false,
+              "id": "title",
+              "index": null,
+              "label": "Pausa",
+              "rect": [
+                625.7777709960938,
+                196.26666259765625,
+                322.370361328125,
+                58.78518295288086
+              ],
+              "role": "heading"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "objective",
+              "index": null,
+              "label": "Encontre a chave",
+              "rect": [
+                629.5703735351562,
+                262.63702392578125,
+                314.7851867675781,
+                33.185184478759766
+              ],
+              "role": "objective"
+            },
+            {
+              "action": "resume",
+              "focused": true,
+              "id": "resume",
+              "index": 0,
+              "label": "Continuar",
+              "rect": [
+                629.5703735351562,
+                311.94073486328125,
+                314.7851867675781,
+                48.35555648803711
+              ],
+              "role": "button"
+            },
+            {
+              "action": "save",
+              "focused": false,
+              "id": "save",
+              "index": 1,
+              "label": "Salvar partida",
+              "rect": [
+                629.5703735351562,
+                365.98516845703125,
+                314.7851867675781,
+                48.35555648803711
+              ],
+              "role": "button"
+            },
+            {
+              "action": "load",
+              "focused": false,
+              "id": "load",
+              "index": 2,
+              "label": "Carregar partida",
+              "rect": [
+                629.5703735351562,
+                420.0296325683594,
+                314.7851867675781,
+                48.35555648803711
+              ],
+              "role": "button"
+            },
+            {
+              "action": "restart",
+              "focused": false,
+              "id": "restart",
+              "index": 3,
+              "label": "Recomeçar",
+              "rect": [
+                629.5703735351562,
+                474.0740661621094,
+                314.7851867675781,
+                48.35555648803711
+              ],
+              "role": "button"
+            },
+            {
+              "action": "quit",
+              "focused": false,
+              "id": "quit",
+              "index": 4,
+              "label": "Sair",
+              "rect": [
+                629.5703735351562,
+                528.1185302734375,
+                314.7851867675781,
+                48.35555648803711
+              ],
+              "role": "button"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "navigation",
+              "index": null,
+              "label": "Setas para navegar · Enter para confirmar",
+              "rect": [
+                622.933349609375,
+                634.3110961914062,
+                328.05926513671875,
+                30.340740203857422
+              ],
+              "role": "hint"
+            }
+          ],
+          "focus": 0,
+          "height": 768,
+          "id": "hud",
+          "origin": "top_left",
+          "rect_format": "xywh",
+          "role": "screen",
+          "scale": 0.9481481313705444,
+          "schema_version": 1,
+          "screen": "paused",
+          "units": "pixels",
+          "width": 1024
+        }
+      },
+      {
+        "color": "4e259fcdbc4103184ff8b49508895e851b21ed980003d311f88dc33a7e9cbf44",
+        "layout": {
+          "actions": [
+            "restart",
+            "quit"
+          ],
+          "children": [
+            {
+              "action": null,
+              "focused": false,
+              "id": "title",
+              "index": null,
+              "label": "Vitória",
+              "rect": [
+                621.9851684570312,
+                260.74072265625,
+                329.9555358886719,
+                76.79999542236328
+              ],
+              "role": "heading"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "objective",
+              "index": null,
+              "label": "O selo repousa no altar",
+              "rect": [
+                621.0370483398438,
+                356.5036926269531,
+                331.8518371582031,
+                42.666664123535156
+              ],
+              "role": "objective"
+            },
+            {
+              "action": "restart",
+              "focused": true,
+              "id": "restart",
+              "index": 0,
+              "label": "Recomeçar",
+              "rect": [
+                629.5703735351562,
+                439.94073486328125,
+                314.7851867675781,
+                48.35555648803711
+              ],
+              "role": "button"
+            },
+            {
+              "action": "quit",
+              "focused": false,
+              "id": "quit",
+              "index": 1,
+              "label": "Sair",
+              "rect": [
+                629.5703735351562,
+                493.98516845703125,
+                314.7851867675781,
+                48.35555648803711
+              ],
+              "role": "button"
+            },
+            {
+              "action": null,
+              "focused": false,
+              "id": "navigation",
+              "index": null,
+              "label": "Setas para navegar · Enter para confirmar",
+              "rect": [
+                622.933349609375,
+                634.3110961914062,
+                328.05926513671875,
+                30.340740203857422
+              ],
+              "role": "hint"
+            }
+          ],
+          "focus": 0,
+          "height": 768,
+          "id": "hud",
+          "origin": "top_left",
+          "rect_format": "xywh",
+          "role": "screen",
+          "scale": 0.9481481313705444,
+          "schema_version": 1,
+          "screen": "victory",
+          "units": "pixels",
+          "width": 1024
+        }
+      }
+    ]
+  },
+  "ok": true,
+  "resumed": {
+    "adapter": "Apple M4",
+    "audio": {
+      "active_voices": 0,
+      "backend": "silent",
+      "channels": null,
+      "dropped": 0,
+      "duplicates": 0,
+      "effects": 12,
+      "fallback": null,
+      "ignored": 0,
+      "last_tick": 360,
+      "output_frames": 0,
+      "peak": 0.0,
+      "resets": 0,
+      "sample_rate": null,
+      "silent": true,
+      "spatial": 12,
+      "ui": 0,
+      "volumes": {
+        "effects": 0.800000011920929,
+        "ui": 0.6499999761581421
+      },
+      "xruns": 0
+    },
+    "backend": "Metal",
+    "frames": 120,
+    "game": {
+      "clear_width_m": 0.8999999761581421,
+      "clips": {
+        "gate_frame": [
+          "open",
+          62
+        ],
+        "reward_chest": [
+          "open",
+          248
+        ]
+      },
+      "contacts": [
+        "ground/surface"
+      ],
+      "crossing": true,
+      "custom_flags": {},
+      "digest": "fc6421c9baab8c6ee93f1e8207c5dc4e83c814691dfdefa32737eb0ab790f4ce",
+      "event_data": {},
+      "events": [],
+      "flags": {
+        "chest_open": true,
+        "crossed": true,
+        "gate_open": true,
+        "key_taken": true,
+        "victory": true
+      },
+      "gate_ticks": 60,
+      "grounded": true,
+      "inventory": {
+        "key": 0,
+        "seal": 0
+      },
+      "items": {},
+      "lid_ticks": 60,
+      "locomotion": {
+        "cursor": 0,
+        "fade": 0
+      },
+      "objective": null,
+      "pitch": 0.0,
+      "position": [
+        2.9998772144317627,
+        0.0,
+        -4.94849967956543
+      ],
+      "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+      "scene": "courtyard",
+      "script_state": {},
+      "target": null,
+      "tick": 360,
+      "vertical_velocity": 0.0,
+      "walking": false,
+      "yaw": 0.0
+    },
+    "gamepad": false,
+    "height": 540,
+    "hud": {
+      "actions": [
+        "restart",
+        "quit"
+      ],
+      "children": [
+        {
+          "action": null,
+          "focused": false,
+          "id": "title",
+          "index": null,
+          "label": "Vitória",
+          "rect": [
+            642.0,
+            172.5,
+            261.0,
+            60.75
+          ],
+          "role": "heading"
+        },
+        {
+          "action": null,
+          "focused": false,
+          "id": "objective",
+          "index": null,
+          "label": "O selo repousa no altar",
+          "rect": [
+            641.25,
+            248.25,
+            262.5,
+            33.75
+          ],
+          "role": "objective"
+        },
+        {
+          "action": "restart",
+          "focused": true,
+          "id": "restart",
+          "index": 0,
+          "label": "Recomeçar",
+          "rect": [
+            648.0,
+            314.25,
+            249.0,
+            38.25
+          ],
+          "role": "button"
+        },
+        {
+          "action": "quit",
+          "focused": false,
+          "id": "quit",
+          "index": 1,
+          "label": "Sair",
+          "rect": [
+            648.0,
+            357.0,
+            249.0,
+            38.25
+          ],
+          "role": "button"
+        },
+        {
+          "action": null,
+          "focused": false,
+          "id": "navigation",
+          "index": null,
+          "label": "Setas para navegar · Enter para confirmar",
+          "rect": [
+            642.75,
+            468.0,
+            259.5,
+            24.0
+          ],
+          "role": "hint"
+        }
+      ],
+      "focus": 0,
+      "height": 540,
+      "id": "hud",
+      "origin": "top_left",
+      "rect_format": "xywh",
+      "role": "screen",
+      "scale": 0.75,
+      "schema_version": 1,
+      "screen": "victory",
+      "units": "pixels",
+      "width": 960
+    },
+    "lag_ticks": 0,
+    "load": {
+      "migrated_from": null,
+      "ok": true,
+      "recovered": false,
+      "schema_version": 1,
+      "tick": 130
+    },
+    "max_lag_ticks": 0,
+    "ok": true,
+    "recoveries": 0,
+    "renderer": {
+      "allocations": 594,
+      "backend": "Metal",
+      "buffer_allocations": 584,
+      "buffer_reuses": 52026,
+      "device": "Apple M4",
+      "device_lost": false,
+      "device_type": "IntegratedGpu",
+      "draw_calls": 278,
+      "driver": "",
+      "driver_info": "",
+      "estimated_bytes": 28965136,
+      "frames": 120,
+      "instances": 241,
+      "recoveries": 0,
+      "reuses": 139786,
+      "shadow_resolution": 2048,
+      "texture_allocations": 10,
+      "texture_reuses": 87760,
+      "triangles": 11638
+    },
+    "resize": 0,
+    "retries": 1,
+    "save": null,
+    "tick_hz": 60,
+    "ticks": 230,
+    "width": 960
+  },
+  "version": "1.0.0-rc.1",
+  "window": {
+    "adapter": "Apple M4",
+    "audio": {
+      "active_voices": 1,
+      "backend": "cpal",
+      "channels": 2,
+      "dropped": 0,
+      "duplicates": 0,
+      "effects": 17,
+      "fallback": null,
+      "ignored": 0,
+      "last_tick": 360,
+      "output_frames": 297984,
+      "peak": 0.2617778182029724,
+      "resets": 0,
+      "sample_rate": 48000,
+      "silent": false,
+      "spatial": 17,
+      "ui": 0,
+      "volumes": {
+        "effects": 0.800000011920929,
+        "ui": 0.6499999761581421
+      },
+      "xruns": 0
+    },
+    "backend": "Metal",
+    "frames": 185,
+    "game": {
+      "clear_width_m": 0.8999999761581421,
+      "clips": {
+        "gate_frame": [
+          "open",
+          62
+        ],
+        "reward_chest": [
+          "open",
+          248
+        ]
+      },
+      "contacts": [
+        "ground/surface"
+      ],
+      "crossing": true,
+      "custom_flags": {},
+      "digest": "fc6421c9baab8c6ee93f1e8207c5dc4e83c814691dfdefa32737eb0ab790f4ce",
+      "event_data": {},
+      "events": [],
+      "flags": {
+        "chest_open": true,
+        "crossed": true,
+        "gate_open": true,
+        "key_taken": true,
+        "victory": true
+      },
+      "gate_ticks": 60,
+      "grounded": true,
+      "inventory": {
+        "key": 0,
+        "seal": 0
+      },
+      "items": {},
+      "lid_ticks": 60,
+      "locomotion": {
+        "cursor": 0,
+        "fade": 0
+      },
+      "objective": null,
+      "pitch": 0.0,
+      "position": [
+        2.9998772144317627,
+        0.0,
+        -4.94849967956543
+      ],
+      "revision": "a6b1cfcf45a1bd06060a41fa8aa3682f4067c955d1b33545584b0a6f370dfd14",
+      "scene": "courtyard",
+      "script_state": {},
+      "target": null,
+      "tick": 360,
+      "vertical_velocity": 0.0,
+      "walking": false,
+      "yaw": 0.0
+    },
+    "gamepad": false,
+    "height": 540,
+    "hud": {
+      "actions": [
+        "restart",
+        "quit"
+      ],
+      "children": [
+        {
+          "action": null,
+          "focused": false,
+          "id": "title",
+          "index": null,
+          "label": "Vitória",
+          "rect": [
+            642.0,
+            172.5,
+            261.0,
+            60.75
+          ],
+          "role": "heading"
+        },
+        {
+          "action": null,
+          "focused": false,
+          "id": "objective",
+          "index": null,
+          "label": "O selo repousa no altar",
+          "rect": [
+            641.25,
+            248.25,
+            262.5,
+            33.75
+          ],
+          "role": "objective"
+        },
+        {
+          "action": "restart",
+          "focused": true,
+          "id": "restart",
+          "index": 0,
+          "label": "Recomeçar",
+          "rect": [
+            648.0,
+            314.25,
+            249.0,
+            38.25
+          ],
+          "role": "button"
+        },
+        {
+          "action": "quit",
+          "focused": false,
+          "id": "quit",
+          "index": 1,
+          "label": "Sair",
+          "rect": [
+            648.0,
+            357.0,
+            249.0,
+            38.25
+          ],
+          "role": "button"
+        },
+        {
+          "action": null,
+          "focused": false,
+          "id": "navigation",
+          "index": null,
+          "label": "Setas para navegar · Enter para confirmar",
+          "rect": [
+            642.75,
+            468.0,
+            259.5,
+            24.0
+          ],
+          "role": "hint"
+        }
+      ],
+      "focus": 0,
+      "height": 540,
+      "id": "hud",
+      "origin": "top_left",
+      "rect_format": "xywh",
+      "role": "screen",
+      "scale": 0.75,
+      "schema_version": 1,
+      "screen": "victory",
+      "units": "pixels",
+      "width": 960
+    },
+    "lag_ticks": 0,
+    "load": null,
+    "max_lag_ticks": 0,
+    "ok": true,
+    "recoveries": 0,
+    "renderer": {
+      "allocations": 736,
+      "backend": "Metal",
+      "buffer_allocations": 726,
+      "buffer_reuses": 85257,
+      "device": "Apple M4",
+      "device_lost": false,
+      "device_type": "IntegratedGpu",
+      "draw_calls": 278,
+      "driver": "",
+      "driver_info": "",
+      "estimated_bytes": 28987600,
+      "frames": 185,
+      "instances": 241,
+      "recoveries": 0,
+      "reuses": 228688,
+      "shadow_resolution": 2048,
+      "texture_allocations": 10,
+      "texture_reuses": 143431,
+      "triangles": 11638
+    },
+    "resize": 0,
+    "retries": 1,
+    "save": {
+      "backup": false,
+      "blake3": "c0057ec6365d05da377a41627959327133b37ff016b03ec8a7502ed4d879e1de",
+      "bytes": 5646,
+      "ok": true,
+      "scene": "courtyard",
+      "schema_version": 1,
+      "tick": 130
+    },
+    "tick_hz": 60,
+    "ticks": 361,
+    "width": 960
+  }
+}
