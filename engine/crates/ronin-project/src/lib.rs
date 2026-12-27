@@ -1,5 +1,6 @@
 //! Load one self-contained project into a candidate, without executing game
 //! code or publishing any partially prepared assets to the active world.
+pub mod distribution;
 mod format;
 
 use anyhow::{Context, Result, bail, ensure};
@@ -169,6 +170,10 @@ fn document_hashes(
                 check_path(&relative)?;
                 let kind = item.file_type()?;
                 ensure!(!kind.is_symlink(), "E_PATH: symbolic link in {relative}");
+                if kind.is_file() && name == ".DS_Store" {
+                    // Finder metadata is not part of the saved game's identity.
+                    continue;
+                }
                 if kind.is_dir() {
                     stack.push((relative, depth + 1));
                 } else if name.ends_with(suffix) && !hashes.contains_key(&relative) {
@@ -245,6 +250,13 @@ impl AssetSpec {
             self.id
         );
         let glb = read_local(root, &self.glb, ASSET_LIMIT)?;
+        if self.glb == self.source {
+            ensure!(
+                self.source_hash == hash(&glb),
+                "E_INTEGRITY: baked source hash mismatch for {}",
+                self.id
+            );
+        }
         let asset = RuntimeSource {
             glb: &glb,
             manifest: &manifest,
@@ -302,13 +314,26 @@ fn open_project(root: &Path, verify_sources: bool) -> Result<Project> {
     let extension = match gameplay.language.as_str() {
         "rust" => ".rs",
         "typescript" => ".ts",
+        "javascript" if !verify_sources => {
+            ensure!(
+                gameplay.entry == distribution::SCRIPT,
+                "E_ENTRY: expected {}",
+                distribution::SCRIPT
+            );
+            ".js"
+        }
         other => bail!("E_LANGUAGE: unsupported language {other}"),
     };
     ensure!(
         gameplay.entry.ends_with(extension),
         "E_ENTRY: expected {extension}"
     );
-    let rule = read_local(root, &gameplay.entry, DOCUMENT_LIMIT)?;
+    let packaged = gameplay.language == "javascript";
+    let rule = read_local(
+        root,
+        &gameplay.entry,
+        if packaged { 512 << 10 } else { DOCUMENT_LIMIT },
+    )?;
     ensure!(
         !std::str::from_utf8(&rule)
             .context("E_ENTRY: invalid UTF-8")?
@@ -333,6 +358,11 @@ fn open_project(root: &Path, verify_sources: bool) -> Result<Project> {
     for spec in inventory.assets {
         spec.validate()?;
         ensure!(
+            !packaged || spec.source == spec.glb,
+            "E_INTEGRITY: runtime asset must use the baked GLB for {}",
+            spec.id
+        );
+        ensure!(
             !manifest.contains_key(&spec.id),
             "E_DUPLICATE_ID: {}",
             spec.id
@@ -349,14 +379,29 @@ fn open_project(root: &Path, verify_sources: bool) -> Result<Project> {
         assets.insert(id.clone(), prepared);
         seals.insert(id.clone(), seal);
     }
-    let script_source_hash = ronin_core::digest(&(
-        &config.gameplay.entry,
-        documents
-            .iter()
-            .filter(|(p, _)| p.starts_with("src/") && p.ends_with(".ts"))
-            .collect::<Vec<_>>(),
-    ))?;
-    let program = if gameplay.language == "typescript" && root.join(BUNDLE).try_exists()? {
+    let script_source_hash = if packaged {
+        hash(&rule)
+    } else {
+        ronin_core::digest(&(
+            &config.gameplay.entry,
+            documents
+                .iter()
+                .filter(|(p, _)| p.starts_with("src/") && p.ends_with(".ts"))
+                .collect::<Vec<_>>(),
+        ))?
+    };
+    let program = if packaged {
+        // The IIFE embeds the SDK and gameplay code together. Their runtime
+        // identity is the sealed script, independent of absent source files.
+        let candidate = Program::new(
+            script_source_hash.clone(),
+            script_source_hash.clone(),
+            String::from_utf8(rule)?,
+            String::new(),
+        );
+        candidate.verify()?;
+        Some(std::sync::Arc::new(candidate))
+    } else if gameplay.language == "typescript" && root.join(BUNDLE).try_exists()? {
         let candidate: Program = serde_json::from_slice(&read_local(root, BUNDLE, 4 << 20)?)?;
         candidate.verify()?;
         if candidate.source_hash == script_source_hash {
