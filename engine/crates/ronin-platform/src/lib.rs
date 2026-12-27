@@ -25,7 +25,11 @@ use winit::{
 
 type Size = PhysicalSize<u32>;
 
+#[derive(Default)]
 pub struct DesktopInput {
+    /// One-shot F8 and period key presses, never part of the logical frame.
+    pub mark: bool,
+    pub step_once: bool,
     pub frame: InputFrame,
     pub click: Option<[f32; 2]>,
     pub window: [u32; 2],
@@ -181,11 +185,14 @@ impl Player<'_> {
         self.stats.max_lag = self.stats.max_lag.max(delta.lag_ticks);
         let mut close = false;
         for _ in 0..delta.ticks {
+            let (mark, step_once) = self.controls.debug_taps();
             let mut frame = self.controls.sample();
             if self.focused {
                 self.pad.sample(&mut frame);
             }
             let sample = DesktopInput {
+                mark,
+                step_once,
                 frame,
                 click: self.controls.click.take(),
                 window: [size.width, size.height],

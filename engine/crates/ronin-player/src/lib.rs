@@ -1,6 +1,8 @@
 //! Runtime desktop loop shared by installed games and ronin play.
+mod recording;
 use anyhow::{Context, Result, ensure};
 use clap::Args;
+use recording::Recording;
 use ronin_core::InputFrame;
 use ronin_game::{Game, save};
 use ronin_platform::DesktopInput;
@@ -15,7 +17,19 @@ use std::{
 
 #[derive(Args, Clone, Debug)]
 pub struct Options {
-    /// Close after a bounded number of presented frames.
+    /// Read one logical InputFrame per tick from a JSON array.
+    #[arg(long, value_name = "PATH")]
+    pub inputs: Option<PathBuf>,
+    /// Run without a window, renderer, input devices or audio.
+    #[arg(long)]
+    pub headless: bool,
+    /// Record from tick zero. F8 marks the current tick in interactive play.
+    #[arg(long, value_name = "PATH")]
+    pub record: Option<PathBuf>,
+    /// Add a marker after this simulation tick has completed.
+    #[arg(long, value_name = "TICK")]
+    pub mark_at: Option<u64>,
+    /// Limit presented frames. In headless mode limit simulation ticks.
     #[arg(long)]
     pub frames: Option<u64>,
     /// Start directly in the game.
@@ -111,6 +125,7 @@ struct Runtime {
     path: PathBuf,
     saved: Value,
     loaded: Value,
+    recording: Recording,
 }
 
 impl Runtime {
@@ -127,6 +142,7 @@ impl Runtime {
             .save
             .clone()
             .map_or_else(|| user_save(&s.game.project.id), Ok)?;
+        let recording = Recording::start(&s, Some(&path))?;
         let mut loaded = Value::Null;
         if opt.load {
             (s.game, loaded) = save::read_with_report(&s.root, &path)?;
@@ -153,6 +169,7 @@ impl Runtime {
             path,
             saved: Value::Null,
             loaded,
+            recording,
         })
     }
 
@@ -191,6 +208,12 @@ impl Runtime {
         Ok(())
     }
     fn command(&mut self, action: &str) -> Result<bool> {
+        if self.recording.active() && matches!(action, "restart" | "load") {
+            // A load or restart would splice a different origin into the
+            // stream. Keep the session and its accumulated input untouched.
+            self.status = Some(("Encerre a gravação primeiro".into(), 150));
+            return Ok(true);
+        }
         self.audio.ui(action);
         match action {
             "quit" => return Ok(false),
@@ -242,6 +265,10 @@ impl Runtime {
         self.previous = sample.frame;
         let automated = !self.session.inputs.is_empty();
         if !automated {
+            if sample.mark && self.recording.active() && self.screen != Screen::Start {
+                self.recording.mark()?;
+                self.status = Some((format!("Tick {} marcado", self.session.game.tick()), 120));
+            }
             if pressed.contains("pause") {
                 return match self.screen {
                     Screen::Playing => self.command("pause"),
@@ -254,7 +281,8 @@ impl Runtime {
                     return self.command(key);
                 }
             }
-            if self.screen != Screen::Playing {
+            let step_once = self.screen == Screen::Paused && sample.step_once;
+            if self.screen != Screen::Playing && !step_once {
                 let model = self.model();
                 let actions = model.actions();
                 if actions.is_empty() {
@@ -288,8 +316,19 @@ impl Runtime {
         if automated && index >= self.session.inputs.len() {
             return Ok(false);
         }
-        let input = self.session.inputs.get(index).unwrap_or(&self.previous);
-        game.step(input)?;
+        // A held menu key (notably Escape during a paused single step)
+        // must not become a gameplay action. Preserve previous for UI edges.
+        let mut manual;
+        let input = if let Some(input) = self.session.inputs.get(index) {
+            input
+        } else {
+            manual = self.previous.clone();
+            manual
+                .held
+                .retain(|key| !matches!(key.as_str(), "pause" | "save" | "load" | "restart"));
+            &manual
+        };
+        self.recording.step(input, game)?;
         self.chase.tick(game);
         self.audio.tick(
             game.tick(),
@@ -320,26 +359,42 @@ impl Runtime {
     }
 }
 
-pub fn play(session: Session) -> Result<Value> {
+pub fn play(mut session: Session) -> Result<Value> {
+    if let Some(path) = &session.options.inputs {
+        ensure!(
+            session.inputs.is_empty(),
+            "E_USAGE: choose --inputs or a scenario"
+        );
+        session.inputs = load_inputs(path)?;
+    }
+    if session.options.headless {
+        return recording::headless(session);
+    }
     let (width, height, limit) = (session.width, session.height, session.options.frames);
     let runtime = Runtime::new(session)?;
     let title = runtime.model().title;
     let rt = RefCell::new(runtime);
-    let mut report = ronin_platform::play(
+    let report = ronin_platform::play(
         &title,
         width,
         height,
         limit,
         |input| rt.borrow_mut().step(input),
         |w, h, a| rt.borrow_mut().frame(w, h, a),
-    )?;
-    let rt = rt.into_inner();
+    );
+    let mut rt = rt.into_inner();
+    // Preserve the completed prefix even on a display or victory-check failure.
+    let record = rt.recording.finish()?;
+    let mut report = report?;
     let game = &rt.session.game;
     ensure!(
         !rt.session.options.expect_victory || game.state.flags.victory,
         "E_VICTORY: reached tick {}",
         game.tick()
     );
+    if let Some(record) = record {
+        report["record"] = record;
+    }
     report["game"] = game.snapshot();
     report["audio"] = rt.audio.metrics();
     report["hud"] = rt.model().tree(
@@ -358,7 +413,7 @@ pub fn load_inputs(path: &Path) -> Result<Vec<InputFrame>> {
     );
     let frames: Vec<InputFrame> = serde_json::from_slice(&std::fs::read(path)?)?;
     ensure!(
-        !frames.is_empty() && frames.len() <= 360000,
+        !frames.is_empty() && frames.len() as u64 <= ronin_replay::MAX_TICKS,
         "E_LIMIT: input count"
     );
     for f in &frames {

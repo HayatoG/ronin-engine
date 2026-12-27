@@ -46,6 +46,15 @@ impl Controls {
         self.cursor = position;
     }
 
+    /// Physical debugger edges are sampled separately from simulation input.
+    /// Consume them before sample() clears the pending menu presses.
+    pub fn debug_taps(&mut self) -> (bool, bool) {
+        (
+            self.menu_taps.remove(&KeyCode::F8),
+            self.menu_taps.remove(&KeyCode::Period),
+        )
+    }
+
     pub fn sample(&mut self) -> InputFrame {
         use KeyCode::*;
         let axis = |a, b| u8::from(self.keys.contains(&a) || self.keys.contains(&b)) as f32;
@@ -85,6 +94,22 @@ impl Controls {
 mod tests {
     use super::*;
     use KeyCode::*;
+
+    #[test]
+    fn debug_taps_are_single_edges_outside_the_action_map() {
+        let mut controls = Controls::default();
+        controls.key(F8, true);
+        controls.key(F8, false);
+        controls.key(Period, true);
+        assert_eq!(controls.debug_taps(), (true, true));
+        assert_eq!(controls.sample(), InputFrame::default());
+        controls.key(Period, true);
+        assert_eq!(controls.debug_taps(), (false, false));
+        controls.key(Period, false);
+        controls.key(Period, true);
+        assert_eq!(controls.debug_taps(), (false, true));
+        assert_eq!(controls.sample(), InputFrame::default());
+    }
 
     #[test]
     fn opposing_keys_cancel_without_releasing_an_alias() {
