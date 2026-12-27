@@ -21,7 +21,16 @@ impl Project {
     }
 
     pub fn inspect(&self) -> Result<Value> {
-        let mut result = self.source.inspect()?;
+        let map=self.scales()?;
+        let mut result = if map.is_empty() { self.source.inspect()? } else {
+            let (doc,_)=ronin_gltf::parse(&self.edited_bytes()?)?;
+            ronin_gltf::inspection::inspect(&doc,self.source.hash())?
+        };
+        for (i,node) in result["nodes"].as_array_mut().unwrap().iter_mut().enumerate(){
+            let original=&self.source.json()["nodes"][i];
+            node["scale"]=if let Some(scale)=map.get(&i){json!(scale)}
+                else {original.get("scale").cloned().unwrap_or_else(||json!([1.0,1.0,1.0]))};
+        }
         result["revision"] = json!(self.document.revision);
         result["generation"] = json!(self.document.generation);
         Ok(result)

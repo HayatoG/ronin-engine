@@ -1,11 +1,13 @@
 mod continuity;
 mod fixtures;
 mod schemas;
+mod example;
 
 fn main() -> anyhow::Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
         Some("check-schemas") => schemas::generate(false),
+        Some("write-examples") => example::example(),
         Some("write-schemas") => schemas::generate(true),
         Some("fixtures") => fixtures::fixtures(std::path::Path::new(
             args.get(1)
