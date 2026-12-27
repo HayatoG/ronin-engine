@@ -1,0 +1,259 @@
+//! Load one self-contained project into a candidate, without executing game
+//! code or publishing any partially prepared assets to the active world.
+mod format;
+
+use anyhow::{Context, Result, bail, ensure};
+use format::{AssetManifest, ProjectFile};
+pub use format::{AssetSpec, schemas};
+use ronin_assets::{AssetSource, PreparedAsset, runtime::RuntimeSource};
+use serde::Deserialize;
+use std::{collections::BTreeMap, fs, io::Read, path::Path};
+
+const DOCUMENT_LIMIT: u64 = 16 << 20;
+const ASSET_LIMIT: u64 = 256 << 20;
+pub const SDK_MAJOR: u32 = 1;
+
+#[derive(Debug, Clone)]
+pub struct Project {
+    pub id: String,
+    /// Logical ID of the initial scene.
+    pub scene: String,
+    /// Project-relative path, including the .scene.json suffix.
+    pub entry_scene: String,
+    pub seed: u64,
+    pub tick_hz: u32,
+    pub language: String,
+    pub sdk_major: u32,
+    pub entry: String,
+    pub manifest: BTreeMap<String, AssetSpec>,
+    pub assets: BTreeMap<String, PreparedAsset>,
+    /// Covers config, rule, entry scene, inventory and sealed runtime pairs.
+    /// Extended scene dependencies are resolved by the scene loader.
+    pub revision: String,
+}
+
+fn check_id(id: &str) -> Result<()> {
+    ensure!(
+        !id.is_empty()
+            && id
+                .bytes()
+                .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'-')),
+        "E_ID: invalid logical ID {id:?}"
+    );
+    Ok(())
+}
+
+fn check_path(path: &str) -> Result<()> {
+    // Apply the same portable path syntax on Unix and Windows. An absolute
+    // path, URI, drive, UNC path, parent or ambiguous component is invalid.
+    ensure!(
+        !path.contains([':', '\\'])
+            && !path.chars().any(char::is_control)
+            && path
+                .split('/')
+                .all(|c| !c.is_empty() && !c.ends_with(['.', ' '])),
+        "E_PATH: invalid project-relative path {path:?}"
+    );
+    Ok(())
+}
+
+/// Resolve a project file on a local, stable checkout. Reject links in any
+/// descendant component. Limit both declared length and actual bytes read.
+pub fn read_local(root: &Path, relative: &str, limit: u64) -> Result<Vec<u8>> {
+    check_path(relative)?;
+    let mut path = root.to_owned();
+    for component in relative.split('/') {
+        path.push(component);
+        let meta = fs::symlink_metadata(&path)
+            .with_context(|| format!("E_PATH: cannot inspect {relative}"))?;
+        ensure!(!meta.is_symlink(), "E_PATH: symbolic link in {relative}");
+    }
+    let meta = path.metadata()?;
+    ensure!(meta.is_file(), "E_PATH: expected regular file {relative}");
+    ensure!(meta.len() <= limit, "E_LIMIT: {relative}");
+    let mut bytes = Vec::new();
+    fs::File::open(&path)?
+        .take(limit.saturating_add(1))
+        .read_to_end(&mut bytes)?;
+    ensure!(bytes.len() as u64 <= limit, "E_LIMIT: {relative}");
+    Ok(bytes)
+}
+
+fn hash(data: &[u8]) -> String {
+    blake3::hash(data).to_hex().to_string()
+}
+
+impl AssetSpec {
+    fn validate(&self) -> Result<()> {
+        check_id(&self.id)?;
+        check_path(&self.source)?;
+        check_path(&self.glb)?;
+        check_path(&self.manifest)?;
+        ensure!(
+            self.source.ends_with(".forge.json") || self.source.ends_with(".glb"),
+            "E_FORMAT: unsupported asset source {}",
+            self.source
+        );
+        ensure!(
+            self.glb.ends_with(".glb") && self.manifest.ends_with(".json"),
+            "E_FORMAT: invalid GLB/manifest paths for {}",
+            self.id
+        );
+        ensure!(
+            matches!(self.profile.as_str(), "game-static" | "game-character"),
+            "E_PROFILE: unsupported profile {}",
+            self.profile
+        );
+        ensure!(!self.license.trim().is_empty(), "E_LICENSE: {}", self.id);
+        ensure!(
+            self.source_hash.len() == 64
+                && self
+                    .source_hash
+                    .bytes()
+                    .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b)),
+            "E_INTEGRITY: malformed source_hash for {}",
+            self.id
+        );
+        Ok(())
+    }
+
+    /// Verify the authoring file, which can be omitted from a distribution.
+    pub fn verify_source(&self, root: &Path) -> Result<()> {
+        let bytes = read_local(root, &self.source, ASSET_LIMIT)?;
+        ensure!(
+            self.source_hash == hash(&bytes),
+            "E_INTEGRITY: source hash mismatch for {} ({})",
+            self.id,
+            self.source
+        );
+        Ok(())
+    }
+
+    fn prepare(&self, root: &Path) -> Result<(PreparedAsset, String)> {
+        // The runtime reader verifies the sidecar's own seal, its GLB hash,
+        // IDs, profile compatibility and revision before returning a bundle.
+        #[derive(Deserialize)]
+        struct Sidecar<'a> {
+            profile: &'a str,
+            integrity: &'a str,
+        }
+        let manifest = read_local(root, &self.manifest, ASSET_LIMIT)?;
+        let sidecar: Sidecar<'_> = serde_json::from_slice(&manifest)
+            .with_context(|| format!("E_MANIFEST: {}", self.manifest))?;
+        ensure!(
+            sidecar.profile == self.profile,
+            "E_PROFILE: manifest mismatch for {}",
+            self.id
+        );
+        let glb = read_local(root, &self.glb, ASSET_LIMIT)?;
+        let asset = RuntimeSource {
+            glb: &glb,
+            manifest: &manifest,
+        }
+        .prepare(self.id.clone().into())
+        .map_err(|e| anyhow::anyhow!("{e:#} (asset {})", self.id))?;
+        Ok((asset, sidecar.integrity.to_owned()))
+    }
+}
+
+/// Development load. Verify every editable source before using baked assets.
+pub fn load(root: &Path) -> Result<Project> {
+    open_project(root, true)
+}
+
+/// Player load. The editable assets can be absent. The rule, initial scene and
+/// every runtime pair remain mandatory and use the same validation as load().
+pub fn load_runtime(root: &Path) -> Result<Project> {
+    open_project(root, false)
+}
+
+fn open_project(root: &Path, verify_sources: bool) -> Result<Project> {
+    let bytes = read_local(root, "ronin.toml", 1 << 20)?;
+    let config: ProjectFile =
+        toml::from_str(std::str::from_utf8(&bytes)?).context("E_PROJECT: invalid ronin.toml")?;
+    let header = &config.project;
+    let gameplay = &config.gameplay;
+    ensure!(
+        header.schema_version == 1,
+        "E_VERSION: project {}",
+        header.schema_version
+    );
+    ensure!(
+        gameplay.sdk_major == SDK_MAJOR,
+        "E_SDK: project requires SDK {}, installed {SDK_MAJOR}",
+        gameplay.sdk_major
+    );
+    ensure!(config.simulation.tick_hz == 60, "E_TICK_HZ: expected 60 Hz");
+    check_id(&header.id)?;
+    let scene = header
+        .entry_scene
+        .rsplit('/')
+        .next()
+        .and_then(|s| s.strip_suffix(".scene.json"))
+        .context("E_SCENE: expected .scene.json")?;
+    check_id(scene)?;
+    let extension = match gameplay.language.as_str() {
+        "rust" => ".rs",
+        "typescript" => ".ts",
+        other => bail!("E_LANGUAGE: unsupported language {other}"),
+    };
+    ensure!(
+        gameplay.entry.ends_with(extension),
+        "E_ENTRY: expected {extension}"
+    );
+    let rule = read_local(root, &gameplay.entry, DOCUMENT_LIMIT)?;
+    ensure!(
+        !std::str::from_utf8(&rule)
+            .context("E_ENTRY: invalid UTF-8")?
+            .trim()
+            .is_empty(),
+        "E_ENTRY: empty rule"
+    );
+    let scene_hash = hash(&read_local(root, &header.entry_scene, DOCUMENT_LIMIT)?);
+    ensure!(
+        config.assets.manifest.ends_with(".json"),
+        "E_FORMAT: asset manifest"
+    );
+    let inventory: AssetManifest =
+        serde_json::from_slice(&read_local(root, &config.assets.manifest, DOCUMENT_LIMIT)?)
+            .context("E_MANIFEST: invalid project asset inventory")?;
+    ensure!(
+        inventory.schema_version == 1,
+        "E_VERSION: assets {}",
+        inventory.schema_version
+    );
+    let mut manifest = BTreeMap::new();
+    for spec in inventory.assets {
+        spec.validate()?;
+        ensure!(
+            !manifest.contains_key(&spec.id),
+            "E_DUPLICATE_ID: {}",
+            spec.id
+        );
+        manifest.insert(spec.id.clone(), spec);
+    }
+    let mut assets = BTreeMap::new();
+    let mut seals = BTreeMap::new();
+    for (id, spec) in &manifest {
+        if verify_sources {
+            spec.verify_source(root)?;
+        }
+        let (prepared, seal) = spec.prepare(root)?;
+        assets.insert(id.clone(), prepared);
+        seals.insert(id.clone(), seal);
+    }
+    let revision = ronin_core::digest(&(&config, hash(&rule), scene_hash, &manifest, seals))?;
+    Ok(Project {
+        id: header.id.clone(),
+        scene: scene.to_owned(),
+        entry_scene: header.entry_scene.clone(),
+        seed: config.simulation.seed,
+        tick_hz: config.simulation.tick_hz,
+        language: gameplay.language.clone(),
+        sdk_major: gameplay.sdk_major,
+        entry: gameplay.entry.clone(),
+        assets,
+        manifest,
+        revision,
+    })
+}

@@ -1,0 +1,87 @@
+use schemars::{JsonSchema, schema_for};
+use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
+use std::collections::BTreeMap;
+
+/// JSON Schema for the decoded TOML object and the project asset inventory.
+/// Filesystem, cross-reference and integrity checks run in the loader.
+pub fn schemas() -> BTreeMap<String, Value> {
+    BTreeMap::from([
+        ("project.v1".into(), json!(schema_for!(ProjectFile))),
+        ("assets.v1".into(), json!(schema_for!(AssetManifest))),
+    ])
+}
+
+#[derive(Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct ProjectFile {
+    pub project: Header,
+    pub simulation: Simulation,
+    pub gameplay: Gameplay,
+    pub assets: Assets,
+}
+
+#[derive(Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct Header {
+    #[schemars(range(min = 1, max = 1))]
+    pub schema_version: u32,
+    #[schemars(regex(pattern = "^[a-zA-Z0-9_-]+$"))]
+    pub id: String,
+    #[schemars(regex(pattern = r"\.scene\.json$"))]
+    pub entry_scene: String,
+}
+
+#[derive(Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct Simulation {
+    #[schemars(range(min = 60, max = 60))]
+    pub tick_hz: u32,
+    pub seed: u64,
+}
+
+#[derive(Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct Gameplay {
+    #[schemars(regex(pattern = "^(rust|typescript)$"))]
+    pub language: String,
+    #[schemars(regex(pattern = r"\.(rs|ts)$"))]
+    pub entry: String,
+    #[schemars(range(min = 1, max = 1))]
+    pub sdk_major: u32,
+}
+
+#[derive(Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct Assets {
+    #[schemars(regex(pattern = r"\.json$"))]
+    pub manifest: String,
+}
+
+#[derive(Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct AssetManifest {
+    #[schemars(range(min = 1, max = 1))]
+    pub schema_version: u32,
+    pub assets: Vec<AssetSpec>,
+}
+
+/// Paths use slash separators and are relative to the game root.
+#[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct AssetSpec {
+    #[schemars(regex(pattern = "^[a-zA-Z0-9_-]+$"))]
+    pub id: String,
+    #[schemars(regex(pattern = r"\.(forge\.json|glb)$"))]
+    pub source: String,
+    #[schemars(regex(pattern = "^[a-f0-9]{64}$"))]
+    pub source_hash: String,
+    #[schemars(regex(pattern = "^(game-static|game-character)$"))]
+    pub profile: String,
+    #[schemars(length(min = 1))]
+    pub license: String,
+    #[schemars(regex(pattern = r"\.glb$"))]
+    pub glb: String,
+    #[schemars(regex(pattern = r"\.json$"))]
+    pub manifest: String,
+}
