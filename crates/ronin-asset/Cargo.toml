@@ -12,3 +12,7 @@ workspace = true
 serde.workspace = true
 anyhow.workspace = true
 glam.workspace = true
+schemars = { workspace = true, optional = true }
+
+[features]
+schema = ["dep:schemars"]

@@ -2,8 +2,12 @@
 //! round-trip opaque source metadata, skins or animations.
 use crate::{MAX_BYTES, borrowed, validate};
 use anyhow::{Context, Result, ensure};
-use ronin_asset::{AssetBundle, Primitive};
+use ronin_asset::{
+    AssetBundle, Primitive,
+    pbr::{AlphaMode, Filter, Sampler, Wrap},
+};
 use serde_json::{Value, json};
+use std::collections::BTreeMap;
 
 #[derive(Default)]
 struct Output {
@@ -65,6 +69,9 @@ impl Output {
         if !p.uvs.is_empty() {
             attrs["TEXCOORD_0"] = json!(self.attribute(&p.uvs)?);
         }
+        for (i, uv) in p.extra_uvs.iter().enumerate() {
+            attrs[format!("TEXCOORD_{}", i + 1)] = json!(self.attribute(uv)?);
+        }
         if !p.tangents.is_empty() {
             attrs["TANGENT"] = json!(self.attribute(&p.tangents)?);
         }
@@ -87,7 +94,9 @@ impl Output {
         if !self.bin.is_empty() {
             doc["buffers"] = json!([{"byteLength":self.bin.len()}]);
             doc["bufferViews"] = Value::Array(self.views);
-            doc["accessors"] = Value::Array(self.accessors);
+            if !self.accessors.is_empty() {
+                doc["accessors"] = Value::Array(self.accessors);
+            }
         }
         let mut json = serde_json::to_vec(&doc)?;
         json.resize(json.len().next_multiple_of(4), b' ');
@@ -109,7 +118,7 @@ impl Output {
         out.extend(b"JSON");
         out.extend(json);
         if !self.bin.is_empty() {
-            // Every emitted component is four bytes, so BIN is already aligned.
+            // Geometry and encoded images are aligned independently.
             out.extend((self.bin.len() as u32).to_le_bytes());
             out.extend(b"BIN\0");
             out.extend(self.bin);
@@ -159,12 +168,116 @@ pub fn encode(bundle: &AssetBundle) -> Result<Vec<u8>> {
         }
         doc["meshes"] = Value::Array(meshes);
     }
-    if !bundle.materials.is_empty() {
-        doc["materials"]=Value::Array(bundle.materials.iter().map(|m|{
-            let mut material=json!({"name":m.id,"pbrMetallicRoughness":{"baseColorFactor":m.base_color,"metallicFactor":m.metallic,"roughnessFactor":m.roughness}});
-            if m.base_color[3]<1. {material["alphaMode"]=json!("BLEND");}
-            material
-        }).collect());
-    }
+    materials(bundle, &mut out, &mut doc)?;
     out.finish(doc)
+}
+
+fn sampler(s: Sampler) -> Value {
+    let wrap = |mode| match mode {
+        Wrap::Repeat => 10497,
+        Wrap::ClampToEdge => 33071,
+        Wrap::MirroredRepeat => 33648,
+    };
+    let mut entry = json!({"wrapS":wrap(s.wrap_s),"wrapT":wrap(s.wrap_t)});
+    let filter = |f| if f == Filter::Nearest { 0 } else { 1 };
+    if let Some(f) = s.mag_filter {
+        entry["magFilter"] = json!(9728 + filter(f));
+    }
+    if let Some(f) = s.min_filter {
+        let base = s.mip_filter.map_or(9728, |mip| 9984 + 2 * filter(mip));
+        entry["minFilter"] = json!(base + filter(f));
+    }
+    entry
+}
+
+fn materials(bundle: &AssetBundle, out: &mut Output, doc: &mut Value) -> Result<()> {
+    let mut materials = Vec::new();
+    let mut images = Vec::new();
+    let mut samplers = Vec::new();
+    let mut textures = Vec::new();
+    let mut image_refs = BTreeMap::new();
+    let mut sampler_refs = BTreeMap::new();
+    let mut texture_refs = BTreeMap::new();
+    for m in &bundle.materials {
+        let s = &m.surface;
+        let mut material = json!({"name":m.id,"pbrMetallicRoughness":{
+            "baseColorFactor":m.base_color,"metallicFactor":m.metallic,"roughnessFactor":m.roughness}});
+        match s.alpha_mode {
+            AlphaMode::Auto if m.base_color[3] < 1. => material["alphaMode"] = json!("BLEND"),
+            AlphaMode::Blend => material["alphaMode"] = json!("BLEND"),
+            AlphaMode::Mask => {
+                material["alphaMode"] = json!("MASK");
+                material["alphaCutoff"] = json!(s.alpha_cutoff);
+            }
+            AlphaMode::Opaque | AlphaMode::Auto => {}
+        }
+        if s.emissive != [0.; 3] {
+            material["emissiveFactor"] = json!(s.emissive);
+        }
+        if s.double_sided {
+            material["doubleSided"] = json!(true);
+        }
+        for (key, slot) in [
+            ("baseColorTexture", &s.base_color_texture),
+            ("metallicRoughnessTexture", &s.metallic_roughness_texture),
+            ("normalTexture", &s.normal_texture),
+            ("occlusionTexture", &s.occlusion_texture),
+            ("emissiveTexture", &s.emissive_texture),
+        ] {
+            let Some(slot) = slot else { continue };
+            let image = &slot.image;
+            ensure!(
+                matches!(image.mime_type.as_str(), "image/png" | "image/jpeg"),
+                "E_IMAGE_UNSUPPORTED: expected PNG or JPEG"
+            );
+            let image_key = (&image.mime_type, image.bytes.as_ref());
+            let source = match image_refs.get(&image_key) {
+                Some(&id) => id,
+                None => {
+                    let offset = out.bin.len();
+                    let len = image.bytes.len();
+                    ensure!(len <= MAX_BYTES - offset, "E_LIMIT: embedded texture");
+                    let id = images.len();
+                    let view = out.views.len();
+                    out.bin.extend_from_slice(&image.bytes);
+                    out.bin.resize(out.bin.len().next_multiple_of(4), 0);
+                    out.views
+                        .push(json!({"buffer":0,"byteOffset":offset,"byteLength":len}));
+                    images.push(json!({"bufferView":view,"mimeType":image.mime_type}));
+                    image_refs.insert(image_key, id);
+                    id
+                }
+            };
+            let sampler_id = *sampler_refs.entry(slot.sampler).or_insert_with(|| {
+                samplers.push(sampler(slot.sampler));
+                samplers.len() - 1
+            });
+            let texture_id = *texture_refs.entry((source, sampler_id)).or_insert_with(|| {
+                textures.push(json!({"source":source,"sampler":sampler_id}));
+                textures.len() - 1
+            });
+            let mut info = json!({"index":texture_id,"texCoord":slot.tex_coord});
+            if key == "normalTexture" {
+                info["scale"] = json!(s.normal_scale);
+            }
+            if key == "occlusionTexture" {
+                info["strength"] = json!(s.occlusion_strength);
+            }
+            if matches!(key, "baseColorTexture" | "metallicRoughnessTexture") {
+                material["pbrMetallicRoughness"][key] = info;
+            } else {
+                material[key] = info;
+            }
+        }
+        materials.push(material);
+    }
+    if !materials.is_empty() {
+        doc["materials"] = Value::Array(materials);
+    }
+    if !images.is_empty() {
+        doc["images"] = Value::Array(images);
+        doc["samplers"] = Value::Array(samplers);
+        doc["textures"] = Value::Array(textures);
+    }
+    Ok(())
 }
