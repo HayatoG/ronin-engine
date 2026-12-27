@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "revision": 12,
+  "phase": "forge",
+  "milestone": "M11",
+  "status": "in_progress",
+  "forge_root": ".",
+  "engine_root": "engine",
+  "last_verified": {
+    "milestone": "M10",
+    "input_hash": "3fd478efb78349781ee1bb266fea74f12334f10cd607e2fff62a605eb2fe5c17",
+    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask verify-assets",
+    "evidence": ".ronin/evidence/M10/run-8D7DUn/summary.json",
+    "digest": "0c1a980d55142add49b375691599a06883cb46e663a4b5a26cfc3df6f3c1a3e5"
+  },
+  "handoff": null,
+  "next_action": "Testar glTF local, robustez, migrações e benchmarks de assets",
+  "blocked_checks": [
+    "Unity sem editor instalado"
+  ]
+}

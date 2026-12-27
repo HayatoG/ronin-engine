@@ -67,3 +67,9 @@ T11 e sessão MCP por stdio passaram. Nove chamadas de ferramenta reproduziram o
 O avaliador independente e o contrato nativo passaram nas provas de pose e no T12. A tampa atinge 100° sem deriva do pivô, a mão move o acessório na variante do herói e o lote inválido não substitui o clipe. [Fechado](../.ronin/evidence/M09/chest-0.png), [metade](../.ronin/evidence/M09/chest-0.5.png) e [aberto](../.ronin/evidence/M09/chest-1.png). A edição de referência preserva 60 posições em quatro poses. A projeção baricêntrica continua experimental após erro de 0,27951 m no caso sintético junto à articulação. [Perfil e restrições](character.md).
 
 [Comandos e relatório](../.ronin/evidence/M09/run-VZveEp/summary.json). Próxima ação — Preparar perfis de bake, LOD e colisores.
+
+## M10 · Resultado comprovado
+
+[Bake](bake.md) entrega GLB, manifesto verificado, relatório e bundle portátil. A cena do baú usa 29 instâncias e 15 malhas. [Resultados e checksums](../examples/game/checksums.json). T13 reduziu o cubo de 24 para 12 triângulos e reteve 14 com aresta protegida. O painel reduzido foi relido com apenas uma malha visível. Nos quatro modelos de referência prevaleceu a proteção da base. T14 mediu 2,30 m de vão vertical, permitiu 0,90 m e bloqueou 0,65 m com requisito de 0,74 m. As estimativas, as limitações de simplificação e a colisão em repouso estão documentadas. O leitor de distribuição tem perfil restrito a GLB autocontido de cena única com TRS e recursos nomeados.
+
+[Comandos e relatório](../.ronin/evidence/M10/run-8D7DUn/summary.json). Próxima ação — Testar glTF local, robustez, migrações e benchmarks de assets.
