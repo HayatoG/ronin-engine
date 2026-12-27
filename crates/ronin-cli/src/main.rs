@@ -21,6 +21,13 @@ struct Cli {
 enum Action {
     /// Report supported operations on this host.
     Capabilities,
+    Select {
+        input: std::path::PathBuf,
+        #[arg(long)]
+        part: String,
+        #[arg(long)]
+        selection: std::path::PathBuf,
+    },
     Build {
         input: std::path::PathBuf,
         #[arg(long)]
@@ -106,6 +113,15 @@ fn execute(command: Action) -> Result<Value> {
             batch,
         } => ronin_forge::verify(&before, &after, &ronin_forge::read_batch(&batch)?),
         Action::Build { input, out } => ronin_forge::model::build(&input, &out),
+        Action::Select {
+            input,
+            part,
+            selection,
+        } => {
+            let source = ronin_forge::model::recipe(&input)?;
+            let query = serde_json::from_slice(&ronin_forge::read_limited(&selection)?)?;
+            ronin_forge::model::select(&source, &part, &query)
+        }
         Action::Capabilities => Ok(ronin_forge::capabilities()),
         Action::Inspect {
             input,

@@ -1,6 +1,7 @@
 //! Shared, provider-independent Forge interface.
 pub mod edit;
 pub mod model;
+pub mod modifiers;
 mod preservation;
 mod verify;
 pub use verify::{strict, verify};
@@ -130,6 +131,12 @@ pub fn capabilities() -> Value {
         "export.strict",
         "verify",
         "build",
+        "select",
+        "extrude_faces",
+        "inset",
+        "bevel_edges",
+        "cut",
+        "assign_material",
         "plan",
         "apply",
         "undo",

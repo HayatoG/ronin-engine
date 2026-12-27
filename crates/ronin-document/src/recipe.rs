@@ -21,6 +21,8 @@ pub struct Recipe {
     #[serde(default)]
     pub materials: BTreeMap<String, [f32; 4]>,
     pub nodes: BTreeMap<String, Node>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub modifiers: BTreeMap<String, Vec<Modifier>>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
@@ -583,4 +585,46 @@ mod tests {
         assert!(parse(json!({"a":{"kind":"box","script":"no"}})).is_err());
         Ok(())
     }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[serde(tag = "by", rename_all = "snake_case", deny_unknown_fields)]
+pub enum Selection {
+    Faces { indices: Vec<usize> },
+    Edge { vertices: [usize; 2] },
+    Material { name: String },
+    Component { face: usize },
+    Region { min: [f32; 3], max: [f32; 3] },
+    Normal { axis: [f32; 3], cos_min: f32 },
+    All,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[serde(tag = "op", rename_all = "snake_case", deny_unknown_fields)]
+pub enum Modifier {
+    ExtrudeFaces {
+        selection: Selection,
+        expected: usize,
+        distance: f32,
+    },
+    Inset {
+        selection: Selection,
+        expected: usize,
+        distance: f32,
+    },
+    BevelEdges {
+        edges: Vec<[usize; 2]>,
+        expected: usize,
+        distance: f32,
+    },
+    Cut {
+        normal: [f32; 3],
+        offset: f32,
+        expected: usize,
+    },
+    AssignMaterial {
+        selection: Selection,
+        expected: usize,
+        material: String,
+    },
 }

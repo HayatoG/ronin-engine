@@ -3,6 +3,7 @@
 use crate::{hash, read_limited, storage};
 use anyhow::{Context, Result, ensure};
 use ronin_asset::{AssetBundle, Material, Mesh, Node, Primitive};
+use ronin_document::recipe::{Modifier, Selection};
 pub use ronin_document::recipe::{Part, Recipe};
 use ronin_geometry::{self as geometry, Mesh as Editable};
 use serde_json::{Value, json};
@@ -32,9 +33,11 @@ pub struct Builder {
     pub misses: usize,
 }
 
-fn key(p: &Part, seed: u64) -> Result<String> {
+fn key(p: &Part, seed: u64, steps: &[Modifier]) -> Result<String> {
     Ok(hash(&serde_json::to_vec(&(
-        "geometry-1",
+        "geometry-2",
+        steps,
+        &p.material,
         "m",
         seed,
         "default",
@@ -76,6 +79,9 @@ fn generate(p: &Part) -> Result<Editable> {
             }
         }
     }
+    for f in &mut mesh.faces {
+        f.material = p.material.clone();
+    }
     mesh.validate(p.kind != "plane")?;
     Ok(mesh)
 }
@@ -114,13 +120,13 @@ fn store_cache(path: &Path, key: &str, mesh: &Editable) -> Result<()> {
     Ok(())
 }
 
-fn pack(mesh: &Editable, material: usize) -> Result<Primitive> {
+fn pack(mesh: &Editable, material: usize, name: &str) -> Result<Primitive> {
     let mut packed = Primitive {
         material: Some(material),
         ..Default::default()
     };
     let mut unique = BTreeMap::new();
-    for f in &mesh.faces {
+    for f in mesh.faces.iter().filter(|f| f.material == name) {
         for tri in geometry::triangulate(f, mesh)? {
             for local in tri {
                 let c = &f.corners[local];
@@ -152,7 +158,7 @@ impl Builder {
             ..Default::default()
         }
     }
-    fn resource(&mut self, p: &Part, key: &str) -> Result<Arc<Editable>> {
+    fn resource(&mut self, p: &Part, key: &str, steps: &[Modifier]) -> Result<Arc<Editable>> {
         if let Some(found) = self.memory.get(key) {
             self.hits += 1;
             return Ok(found.clone());
@@ -166,7 +172,7 @@ impl Builder {
             m
         } else {
             self.misses += 1;
-            let m = generate(p)?;
+            let (m, _) = crate::modifiers::apply(generate(p)?, steps)?;
             if let Some(dir) = &self.disk {
                 let _ = store_cache(dir, key, &m);
             }
@@ -200,6 +206,12 @@ impl Builder {
             .map(|(i, p)| (p.id.as_str(), i))
             .collect();
         ensure!(index.len() == parts.len(), "E_CONTRACT: duplicate part id");
+        ensure!(
+            recipe.modifiers.keys().all(|k| index
+                .get(k.as_str())
+                .is_some_and(|&i| parts[i].kind != "group")),
+            "E_SELECTION: unknown modifier target"
+        );
         let mut bundle = AssetBundle {
             version: 1,
             revision: recipe.revision()?,
@@ -245,37 +257,75 @@ impl Builder {
                     "E_CONTRACT: inconsistent material {}",
                     part.material
                 );
-                let id = key(part, recipe.seed)?;
-                let mesh = self.resource(part, &id)?;
+                let steps = recipe
+                    .modifiers
+                    .get(&part.id)
+                    .map_or(&[][..], Vec::as_slice);
+                let id = key(part, recipe.seed, steps)?;
+                let mesh = self.resource(part, &id, steps)?;
                 let resource = (id.clone(), mat);
                 let slot = if let Some(&i) = resources.get(&resource) {
                     i
                 } else {
-                    let packed = if let Some(saved) = self.packed.get(&id) {
-                        let mut cached = saved.clone();
-                        cached.material = Some(mat);
-                        self.packed_reused += 1;
-                        cached
-                    } else {
-                        let packed = pack(&mesh, mat)?;
-                        let bytes = packed.positions.len() * 48 + packed.indices.len() * 4;
-                        if bytes + self.size <= QUOTA {
-                            self.packed.insert(id.clone(), packed.clone());
-                            self.size += bytes;
-                        }
-                        self.packed_rebuilt += 1;
-                        packed
-                    };
+                    let mut primitives = vec![];
+                    for name in mesh
+                        .faces
+                        .iter()
+                        .map(|f| &f.material)
+                        .collect::<std::collections::BTreeSet<_>>()
+                    {
+                        let mat = if name == &part.material {
+                            mat
+                        } else {
+                            let color = *recipe
+                                .materials
+                                .get(name)
+                                .context("E_MATERIAL: unknown face material")?;
+                            *materials.entry(name.clone()).or_insert_with(|| {
+                                let index = bundle.materials.len();
+                                bundle.materials.push(Material {
+                                    id: name.clone(),
+                                    base_color: color,
+                                    metallic: 0.,
+                                    roughness: 0.72,
+                                });
+                                index
+                            })
+                        };
+                        let group = format!("{id}/{name}");
+                        let packed = if let Some(saved) = self.packed.get(&group) {
+                            let mut cached = saved.clone();
+                            cached.material = Some(mat);
+                            self.packed_reused += 1;
+                            cached
+                        } else {
+                            let packed = pack(&mesh, mat, name)?;
+                            let bytes = packed.positions.len() * 48 + packed.indices.len() * 4;
+                            if bytes + self.size <= QUOTA {
+                                self.packed.insert(group, packed.clone());
+                                self.size += bytes;
+                            }
+                            self.packed_rebuilt += 1;
+                            packed
+                        };
+                        primitives.push(packed);
+                    }
                     let i = bundle.meshes.len();
                     bundle.meshes.push(Mesh {
                         id: format!("mesh_{id}_{mat}"),
-                        primitives: vec![packed],
+                        primitives,
                     });
                     resources.insert(resource, i);
                     i
                 };
                 triangles = triangles
-                    .checked_add(bundle.meshes[slot].primitives[0].indices.len() / 3)
+                    .checked_add(
+                        bundle.meshes[slot]
+                            .primitives
+                            .iter()
+                            .map(|p| p.indices.len() / 3)
+                            .sum(),
+                    )
                     .context("E_LIMIT: triangle overflow")?;
                 ensure!(triangles <= TRIS, "E_LIMIT: triangle budget exceeded");
                 node.mesh = Some(slot);
@@ -328,4 +378,18 @@ pub fn build(input: &Path, out: &Path) -> Result<Value> {
         "parts":bundle.nodes.len(),"meshes":bundle.meshes.len(),
         "metrics":{"geometry_hits":builder.hits,"geometry_misses":builder.misses,"bytes":asset.bytes().len()}}),
     )
+}
+
+pub fn select(recipe: &Recipe, part: &str, selection: &Selection) -> Result<Value> {
+    let parts = recipe.evaluate()?;
+    let p = parts
+        .iter()
+        .find(|p| p.id == part)
+        .context("E_SELECTION: unknown part")?;
+    let steps = recipe.modifiers.get(part).map_or(&[][..], Vec::as_slice);
+    let (mesh, map) = crate::modifiers::apply(generate(p)?, steps)?;
+    let mut result = crate::modifiers::measure(&mesh, selection)?;
+    result["revision"] = json!(recipe.revision()?);
+    result["face_map"] = json!(map.iter().take(64).collect::<Vec<_>>());
+    Ok(result)
 }
