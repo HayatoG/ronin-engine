@@ -19,7 +19,7 @@ use serde_json::{Value, json};
 use std::path::Path;
 
 pub struct Game {
-    vm:Option<ronin_script::Vm>,
+    vm: Option<ronin_script::Vm>,
     pub project: Project,
     pub scene: String,
     pub sim: Simulation,
@@ -45,7 +45,7 @@ impl Game {
         }
         let sim = Simulation::from_world(seed, s.world)?;
         Ok(Self {
-            vm:script::load(&project)?,
+            vm: script::load(&project)?,
             project,
             scene: name.into(),
             level,
@@ -69,95 +69,143 @@ impl Game {
         next.event_data.clear();
         let mut delta = Vec3::ZERO;
         let revision = &self.scene_revision;
-        let vm=&mut self.vm;
-        let project=&self.project;
-        let seed=self.seed;
-        let response=self.sim.step_with(input,|phase,c|{
-            let playable=c.world.contains(&player);
-            match phase{
-                Phase::PrePhysics if playable=>{
-                    next.yaw=(next.yaw+input.look[0]*0.003).rem_euclid(std::f32::consts::TAU);
-                    next.pitch=(next.pitch+input.look[1]*0.003).clamp(-0.95,0.95);
-                    let axes=Vec2::from_array(input.movement).clamp_length_max(1.);
-                    delta=Quat::from_rotation_y(-next.yaw)*Vec3::new(axes.x,0.,-axes.y)*3.*DT_SECONDS;
-                    if next.flags.gate_open{next.gate_ticks=(next.gate_ticks+1).min(60);}
-                    if next.flags.chest_open{next.lid_ticks=(next.lid_ticks+1).min(60);}
-                },
-                Phase::Physics if playable=>{
-                    let mut t=c.world.transform(&player)?;
-                    let motion=level.move_player(t.translation,delta.to_array(),next.gate_phase(),next.lid_phase())?;
-                    ensure!(motion.feet.iter().all(|f|f.is_finite()),"E_PHYSICS: non-finite character");
-                    next.position=motion.feet;
-                    next.grounded=motion.grounded;
-                    next.vertical_velocity=motion.vertical_velocity;
-                    next.contacts=motion.contacts.clone();
+        let vm = &mut self.vm;
+        let project = &self.project;
+        let seed = self.seed;
+        let simulate = |phase: Phase, c: &mut ronin_sim::TickContext<'_>| -> Result<()> {
+            let playable = c.world.contains(&player);
+            match phase {
+                Phase::PrePhysics if playable => {
+                    next.yaw = (next.yaw + input.look[0] * 0.003).rem_euclid(std::f32::consts::TAU);
+                    next.pitch = (next.pitch + input.look[1] * 0.003).clamp(-0.95, 0.95);
+                    let axes = Vec2::from_array(input.movement).clamp_length_max(1.);
+                    delta = Quat::from_rotation_y(-next.yaw)
+                        * Vec3::new(axes.x, 0., -axes.y)
+                        * 3.
+                        * DT_SECONDS;
+                    if next.flags.gate_open {
+                        next.gate_ticks = (next.gate_ticks + 1).min(60);
+                    }
+                    if next.flags.chest_open {
+                        next.lid_ticks = (next.lid_ticks + 1).min(60);
+                    }
+                }
+                Phase::Physics if playable => {
+                    let mut t = c.world.transform(&player)?;
+                    let motion = level.move_player(
+                        t.translation,
+                        delta.to_array(),
+                        next.gate_phase(),
+                        next.lid_phase(),
+                    )?;
+                    ensure!(
+                        motion.feet.iter().all(|f| f.is_finite()),
+                        "E_PHYSICS: non-finite character"
+                    );
+                    next.position = motion.feet;
+                    next.grounded = motion.grounded;
+                    next.vertical_velocity = motion.vertical_velocity;
+                    next.contacts = motion.contacts.clone();
                     next.contacts.sort();
                     next.contacts.dedup();
-                    next.walking=Vec2::new(next.position[0]-t.translation[0],next.position[2]-t.translation[2]).length()>1e-5;
-                    if next.walking{
-                        let facing=(motion.feet[0]-t.translation[0]).atan2(motion.feet[2]-t.translation[2]);
-                        t.rotation_xyzw=Quat::from_rotation_y(facing).to_array();
+                    next.walking = Vec2::new(
+                        next.position[0] - t.translation[0],
+                        next.position[2] - t.translation[2],
+                    )
+                    .length()
+                        > 1e-5;
+                    if next.walking {
+                        let facing = (motion.feet[0] - t.translation[0])
+                            .atan2(motion.feet[2] - t.translation[2]);
+                        t.rotation_xyzw = Quat::from_rotation_y(facing).to_array();
                     }
-                    t.translation=next.position;
-                    c.queue(Command::SetTransform(player.clone(),t))?;
-                    *c.physics()=json!({"position":next.position,"grounded":next.grounded,"contacts":next.contacts,"gate_ticks":next.gate_ticks,"lid_ticks":next.lid_ticks});
-                },
-                Phase::PostPhysics if playable=>{
-                    if !next.flags.crossed && next.flags.gate_open && c.world.contains(&"gate_frame".into()){
-                        let local=c.world.global(&"gate_frame".into())?.inverse();
-                        let gate=local.transform_point3(next.position.into());
-                        let prev=local.transform_point3(c.world.transform(&player)?.translation.into());
-                        if gate.z>=0.0 {next.crossing=false;}
-                        if prev.z>=0.0 && gate.z<0.0 && gate.x.abs()<level.width()*0.5 {next.crossing=true;}
-                        if next.crossing && gate.z < -0.5{
-                            next.flags.crossed=true;
+                    t.translation = next.position;
+                    c.queue(Command::SetTransform(player.clone(), t))?;
+                    *c.physics() = json!({"position":next.position,"grounded":next.grounded,"contacts":next.contacts,"gate_ticks":next.gate_ticks,"lid_ticks":next.lid_ticks});
+                }
+                Phase::PostPhysics if playable => {
+                    if !next.flags.crossed
+                        && next.flags.gate_open
+                        && c.world.contains(&"gate_frame".into())
+                    {
+                        let local = c.world.global(&"gate_frame".into())?.inverse();
+                        let gate = local.transform_point3(next.position.into());
+                        let prev =
+                            local.transform_point3(c.world.transform(&player)?.translation.into());
+                        if gate.z >= 0.0 {
+                            next.crossing = false;
+                        }
+                        if prev.z >= 0.0 && gate.z < 0.0 && gate.x.abs() < level.width() * 0.5 {
+                            next.crossing = true;
+                        }
+                        if next.crossing && gate.z < -0.5 {
+                            next.flags.crossed = true;
                             next.event("gate_crossed");
                         }
                     }
-                    next.target=next.find_target(c.world,level)?;
-                    if let Some(engine)=vm.as_mut(){
-                        script::run(engine,&mut next,c,seed,project)?;
-                    }else if c.edges.pressed.contains("interact"){
-                        let had_key=next.flags.key_taken;
+                    next.target = next.find_target(c.world, level)?;
+                    if let Some(engine) = vm.as_mut() {
+                        script::run(engine, &mut next, c, seed, project)?;
+                    } else if c.edges.pressed.contains("interact") {
+                        let had_key = next.flags.key_taken;
                         next.interact();
-                        if next.flags.key_taken&&!had_key&&c.world.contains(&"key".into()){
-                            c.queue(Command::RemoveComponent("key".into(),"Renderable".into()))?;
-                            c.queue(Command::RemoveComponent("key".into(),"Interaction".into()))?;
+                        if next.flags.key_taken && !had_key && c.world.contains(&"key".into()) {
+                            c.queue(Command::RemoveComponent("key".into(), "Renderable".into()))?;
+                            c.queue(Command::RemoveComponent("key".into(), "Interaction".into()))?;
                         }
                     }
-                    for name in &next.events{
-                        c.emit(0,player.clone(),name,next.event_data.get(name).cloned().unwrap_or_else(||json!({"target":next.target})))?;
-                        let target=if name=="gate_crossed"{Some("gate_frame")}else{next.target.as_deref()};
-                        let position=target.and_then(|id|c.world.global(&id.into()).ok())
-                            .map(|m|m.w_axis.truncate().to_array()).unwrap_or(next.position);
-                        c.present(0,player.clone(),name,json!({"target":target,"position":position}))?;
+                    for name in &next.events {
+                        c.emit(
+                            0,
+                            player.clone(),
+                            name,
+                            next.event_data
+                                .get(name)
+                                .cloned()
+                                .unwrap_or_else(|| json!({"target":next.target})),
+                        )?;
+                        let target = if name == "gate_crossed" {
+                            Some("gate_frame")
+                        } else {
+                            next.target.as_deref()
+                        };
+                        let position = target
+                            .and_then(|id| c.world.global(&id.into()).ok())
+                            .map(|m| m.w_axis.truncate().to_array())
+                            .unwrap_or(next.position);
+                        c.present(
+                            0,
+                            player.clone(),
+                            name,
+                            json!({"target":target,"position":position}),
+                        )?;
                     }
-                },
-                Phase::PostPhysics if !playable=>{
-                    if let Some(engine)=vm.as_mut(){
-                        script::run(engine,&mut next,c,seed,project)?;
+                }
+                Phase::PostPhysics if !playable => {
+                    if let Some(engine) = vm.as_mut() {
+                        script::run(engine, &mut next, c, seed, project)?;
                     }
-                },
-                Phase::Animation if playable=>{
-                    if let Some(marker)=next.locomotion.advance(next.walking && next.grounded) {
-                        c.present(1, player.clone(), marker,json!({"position":next.position}))?;
+                }
+                Phase::Animation if playable => {
+                    if let Some(marker) = next.locomotion.advance(next.walking && next.grounded) {
+                        c.present(1, player.clone(), marker, json!({"position":next.position}))?;
                     }
-                },
-                Phase::Commit=>{
-                    *c.scripts()=json!({"revision":revision,"game":next});
-                },
-                _=>{}
+                }
+                Phase::Commit => {
+                    *c.scripts() = json!({"revision":revision,"game":next});
+                }
+                _ => {}
             }
             Ok(())
-        });
-        if let Err(error)=response{
+        };
+        if let Err(error) = self.sim.step_with(input, simulate) {
             // The ECS, RNG, script state and queues remain at the committed tick.
             // Recover Rapier and discard any VM-local mutations from the failed call.
-            let mut restored=Level::new(self.sim.world(),&project.assets)?;
+            let mut restored = Level::new(self.sim.world(), &project.assets)?;
             restored.anchors.clone_from(&level.anchors);
             restored.restore_pose(&self.state)?;
-            self.level=restored;
-            self.vm=script::load(project)?;
+            self.level = restored;
+            self.vm = script::load(project)?;
             return Err(error);
         }
         self.state = next;

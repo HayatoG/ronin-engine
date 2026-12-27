@@ -183,7 +183,8 @@ impl Save {
             let mut saved = self.progress.clone();
             committed.events.clear();
             saved.events.clear();
-            committed.event_data.clear(); saved.event_data.clear();
+            committed.event_data.clear();
+            saved.event_data.clear();
             ensure!(committed == saved, "E_SAVE: inconsistent gameplay state");
         }
         scene.world = world;
@@ -192,7 +193,7 @@ impl Save {
         level.restore_pose(&self.progress)?;
         let sim = Simulation::from_logical(self.seed, scene.world, self.simulation)?;
         let mut game = Game {
-            vm:super::script::load(&project)?,
+            vm: super::script::load(&project)?,
             project,
             scene: self.scene,
             scene_revision: self.scene_revision,

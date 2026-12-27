@@ -104,12 +104,18 @@ fn outside(mvp: Mat4, bounds: Bounds) -> bool {
 use ronin_animation::Pose;
 
 fn sample(game: &Game, id: &EntityId, asset: &PreparedAsset) -> Result<Option<Pose>> {
-    if let Some((clip,start))=game.state.clips.get(&id.0) && !matches!(id.0.as_str(),"reward_chest"|"gate_frame"){
-        let bundle=&asset.bundle;
-        let index=bundle.clips.iter().position(|v|v.id==*clip).context("E_CLIP")?;
-        let t=game.tick().saturating_sub(*start) as f32 / game.project.tick_hz as f32;
-        let phase=(t/bundle.clips[index].duration().max(0.0001)).min(1.);
-        return Ok(Some(Pose::sample(bundle,index,phase)?));
+    if let Some((clip, start)) = game.state.clips.get(&id.0)
+        && !matches!(id.0.as_str(), "reward_chest" | "gate_frame")
+    {
+        let bundle = &asset.bundle;
+        let index = bundle
+            .clips
+            .iter()
+            .position(|v| v.id == *clip)
+            .context("E_CLIP")?;
+        let t = game.tick().saturating_sub(*start) as f32 / game.project.tick_hz as f32;
+        let phase = (t / bundle.clips[index].duration().max(0.0001)).min(1.);
+        return Ok(Some(Pose::sample(bundle, index, phase)?));
     }
     let Some(anim) = game.world().entity(id)?.components.get("Animator") else {
         return Ok(None);

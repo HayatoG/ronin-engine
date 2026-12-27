@@ -68,9 +68,13 @@ pub fn create(root: &Path, template: &str) -> Result<()> {
         let config = include_str!("../templates/ronin.toml")
             .replace("@id@", &id)
             .replace("@scene@", entry);
-        let config=if template=="courtyard"{
-            config.replace("src/main.rs","src/main.ts").replace(r#""rust""#,r#""typescript""#)
-        }else{config};
+        let config = if template == "courtyard" {
+            config
+                .replace("src/main.rs", "src/main.ts")
+                .replace(r#""rust""#, r#""typescript""#)
+        } else {
+            config
+        };
         fs::write(dir.join("ronin.toml"), config)?;
         fs::write(dir.join(".gitignore"), "/.ronin/\n/dist/\n/target/\n")?;
         let (rules, actions) = if template == "empty" {
@@ -84,12 +88,18 @@ pub fn create(root: &Path, template: &str) -> Result<()> {
                 include_str!("../templates/actions.json"),
             )
         };
-        if template=="courtyard"{
+        if template == "courtyard" {
             fs::create_dir_all(dir.join("scripts"))?;
-            fs::write(dir.join("src/main.ts"),ronin_sdk::COURTYARD)?;
-            fs::write(dir.join("scripts/game.json"),include_bytes!("../../../examples/courtyard/scripts/game.json"))?;
-        }else{
-            fs::write(dir.join("Cargo.toml"),include_str!("../templates/Cargo.toml.in"))?;
+            fs::write(dir.join("src/main.ts"), ronin_sdk::COURTYARD)?;
+            fs::write(
+                dir.join("scripts/game.json"),
+                include_bytes!("../../../examples/courtyard/scripts/game.json"),
+            )?;
+        } else {
+            fs::write(
+                dir.join("Cargo.toml"),
+                include_str!("../templates/Cargo.toml.in"),
+            )?;
             fs::write(dir.join("src/main.rs"), rules)?;
         }
         fs::write(dir.join("input/actions.json"), actions)?;

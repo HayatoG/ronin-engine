@@ -1,5 +1,6 @@
 //! Transport-independent CPU operations. A single reply maps to CLI exit
 //! status and to the structured result of the session protocol.
+pub mod isolation;
 pub mod project;
 pub mod scripts;
 use anyhow::{Context, Result, ensure};

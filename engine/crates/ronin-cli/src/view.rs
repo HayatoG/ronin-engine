@@ -29,7 +29,7 @@ impl View {
             (32..=8192).contains(&self.width) && (32..=8192).contains(&self.height),
             "E_LIMIT: dimensions 32 to 8192"
         );
-        ronin_agent::scripts::refresh(root,false)?;
+        ronin_agent::scripts::refresh(root, false)?;
         let project = ronin_project::load(root)?;
         let spec = self
             .scenario

@@ -35,7 +35,7 @@ fn safe_id(id: &str) -> bool {
             .all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
 }
 pub fn check(root: &Path) -> Result<Value> {
-    crate::scripts::refresh(root,false)?;
+    crate::scripts::refresh(root, false)?;
     let p = ronin_project::load(root)?;
     for (id, spec) in &p.manifest {
         let native = ronin_forge_bridge::prepare_input(&root.join(&spec.source), &spec.profile)?;

@@ -139,7 +139,7 @@ impl Game {
             "E_STALE_PLAN: live state changed"
         );
         let mut next = Game {
-            vm:super::script::load(&plan.project)?,
+            vm: super::script::load(&plan.project)?,
             project: plan.project,
             scene: self.scene.clone(),
             level: plan.level,

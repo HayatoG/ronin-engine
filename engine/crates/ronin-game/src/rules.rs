@@ -25,17 +25,17 @@ pub struct Inventory {
 pub struct Progress {
     pub flags: Flags,
     #[serde(default)]
-    pub items:std::collections::BTreeMap<String,u32>,
+    pub items: std::collections::BTreeMap<String, u32>,
     #[serde(default)]
-    pub custom_flags:std::collections::BTreeMap<String,bool>,
+    pub custom_flags: std::collections::BTreeMap<String, bool>,
     #[serde(default)]
-    pub script_state:std::collections::BTreeMap<String,serde_json::Value>,
+    pub script_state: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(default)]
-    pub objective:Option<String>,
+    pub objective: Option<String>,
     #[serde(default)]
-    pub clips:std::collections::BTreeMap<String,(String,u64)>,
+    pub clips: std::collections::BTreeMap<String, (String, u64)>,
     #[serde(default)]
-    pub event_data:std::collections::BTreeMap<String,serde_json::Value>,
+    pub event_data: std::collections::BTreeMap<String, serde_json::Value>,
     pub inventory: Inventory,
     pub position: [f32; 3],
     pub gate_ticks: u32,

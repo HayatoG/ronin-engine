@@ -105,7 +105,14 @@ fn prepare(root: &Path, folder: &Path) -> Result<PathBuf> {
         include_str!("../../docs/desktop.md"),
     )?;
     let dest = folder.join("Content");
-    for path in ["scenes", "prefabs", "scripts", "src", "input", "assets/runtime"] {
+    for path in [
+        "scenes",
+        "prefabs",
+        "scripts",
+        "src",
+        "input",
+        "assets/runtime",
+    ] {
         copy_dir(&root.join(path), &dest.join(path))?;
     }
     for path in ["ronin.toml", "assets/manifest.json"] {

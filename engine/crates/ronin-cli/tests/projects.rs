@@ -32,30 +32,30 @@ fn clean_templates_and_stable_scene_ids() {
         } else {
             assert!(map["result"]["entities"]["player"].is_object());
         }
-        if template=="courtyard"{
+        if template == "courtyard" {
             assert!(root.join("src/main.ts").is_file());
             assert!(root.join("scripts/game.json").is_file());
             assert!(!root.join("src/main.rs").exists());
-            let result=run(&root,&["test","--scenario","complete_run"],true);
-            assert_eq!(result["result"]["ok"],true);
-        }else{
-        let program = root.join("src/main.rs");
-        let test = folder
-            .path()
-            .join(format!("rust-test{}", std::env::consts::EXE_SUFFIX));
-        // Compile only the freshly generated, trusted local template.
-        assert!(
-            Command::new("rustc")
-                .arg("--edition=2024")
-                .arg("--test")
-                .arg(program)
-                .arg("-o")
-                .arg(&test)
-                .status()
-                .unwrap()
-                .success()
-        );
-        assert!(Command::new(test).output().unwrap().status.success());
+            let result = run(&root, &["test", "--scenario", "complete_run"], true);
+            assert_eq!(result["result"]["ok"], true);
+        } else {
+            let program = root.join("src/main.rs");
+            let test = folder
+                .path()
+                .join(format!("rust-test{}", std::env::consts::EXE_SUFFIX));
+            // Compile only the freshly generated, trusted local template.
+            assert!(
+                Command::new("rustc")
+                    .arg("--edition=2024")
+                    .arg("--test")
+                    .arg(program)
+                    .arg("-o")
+                    .arg(&test)
+                    .status()
+                    .unwrap()
+                    .success()
+            );
+            assert!(Command::new(test).output().unwrap().status.success());
         }
         if template == "courtyard" {
             let q = [

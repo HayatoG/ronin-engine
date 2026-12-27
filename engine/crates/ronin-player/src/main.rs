@@ -51,16 +51,25 @@ fn run(cli: Launch) -> Result<Value> {
         .unwrap_or_default();
     if cli.headless {
         let mut game = game;
-        let project_id=game.project.id.clone();
-        let path=||cli.options.save.clone().map_or_else(||ronin_player::user_save(&project_id),Ok);
+        let project_id = game.project.id.clone();
+        let path = || {
+            cli.options
+                .save
+                .clone()
+                .map_or_else(|| ronin_player::user_save(&project_id), Ok)
+        };
         if cli.options.load {
             game = ronin_game::save::read(&root, &path()?)?;
         }
         for frame in inputs.iter().skip(game.tick() as usize) {
             game.step(frame)?;
             if cli.options.save_at == Some(game.tick()) {
-                let file=path()?;
-                if let Some(folder)=file.parent() && !folder.as_os_str().is_empty(){std::fs::create_dir_all(folder)?;}
+                let file = path()?;
+                if let Some(folder) = file.parent()
+                    && !folder.as_os_str().is_empty()
+                {
+                    std::fs::create_dir_all(folder)?;
+                }
                 ronin_game::save::write(&game, &file)?;
             }
         }

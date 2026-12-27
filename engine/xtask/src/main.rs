@@ -18,7 +18,7 @@ mod swaps;
 
 fn execute(command: &str) -> Result<Value> {
     match command {
-        "test-script"=>scripts::verify(),
+        "test-script" => scripts::verify(),
         "test-desktop" => desktop::verify(),
         "test-animation" => animation::verify(),
         "verify-schemas" => schemas::run(false),

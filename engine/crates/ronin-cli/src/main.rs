@@ -1,5 +1,5 @@
 mod view;
-use anyhow::Result;
+use anyhow::{Result,Context};
 use clap::{Parser, Subcommand};
 use ronin_agent::{self as agent, SEED};
 use serde_json::Value;
@@ -22,6 +22,10 @@ enum Action {
     Capabilities,
     /// Type-check and compile a new script revision
     Compile,
+    /// Run a precompiled scenario in a restricted local process
+    Sandbox{#[arg(long)]scenario:String},
+    #[command(hide=true)]
+    SandboxChild{#[arg(long)]scenario:String},
     /// Generate a project inside a fresh directory
     New {
         path: PathBuf,
@@ -76,7 +80,15 @@ fn run(root: &std::path::Path, action: Action) -> Result<Value> {
         Action::Play(p) => p.run(root),
         Action::Capture(c) => c.run(root),
         Action::Check => agent::project::check(root),
-        Action::Compile=>agent::scripts::refresh(root,true),
+        Action::Sandbox{scenario}=>agent::isolation::run(root,&scenario),
+        Action::SandboxChild{scenario}=>{
+            agent::isolation::check_child(root)?;
+            let plan=ronin_testkit::load(root,&scenario).context("E_SCENARIO: isolated inputs")?;
+            let project=ronin_project::load_runtime(root).context("E_PROJECT: isolated runtime")?;
+            let game=ronin_game::Game::from_project(root,project,&plan.fixture,plan.seed).context("E_GAME: isolated scene")?;
+            Ok(ronin_testkit::Run::execute(game,&plan)?.report)
+        },
+        Action::Compile => agent::scripts::refresh(root, true),
         Action::Capabilities => Ok(agent::capabilities()),
         Action::Inspect {
             entity,

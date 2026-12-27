@@ -121,7 +121,12 @@ pub(super) struct Resolver {
 impl Resolver {
     pub fn new(root: &Path) -> Result<Self> {
         Ok(Self {
-            root: root.canonicalize()?,
+            // The isolated worker already runs in the exact, read-only
+            // root. Resolving "." via realpath would open its parents.
+            // Descendants still pass ID and no-symlink checks in read().
+            root:if root==Path::new("."){root.to_owned()}else{
+                root.canonicalize().context("E_PATH: resolving scene root")?
+            },
             migrated: vec![],
             prefabs: BTreeMap::new(),
             active: vec![],
