@@ -100,6 +100,13 @@ impl Bounds {
     }
 }
 
+pub(crate) fn has_extensions(doc: &Value) -> bool {
+    ["extensionsUsed", "extensionsRequired"].iter().any(|key| {
+        doc.get(key)
+            .is_some_and(|v| v.as_array().is_none_or(|items| !items.is_empty()))
+    }) || extensions(doc)
+}
+
 fn extensions(value: &Value) -> bool {
     match value {
         Value::Object(obj) => obj.iter().any(|(key, v)| match key.as_str() {
@@ -257,9 +264,7 @@ fn catalog(doc: &Value, hash: &str, key: &str, kind: &str) -> Vec<Value> {
 pub fn inspect(doc: &Value, hash: &str) -> Result<Value> {
     let source_nodes = list(&doc["nodes"]);
     ensure!(source_nodes.len() <= 100_000, "E_LIMIT: node count");
-    let opaque = !list(&doc["extensionsUsed"]).is_empty()
-        || !list(&doc["extensionsRequired"]).is_empty()
-        || extensions(doc);
+    let opaque = has_extensions(doc);
     let mut rev = Reverse::build(doc)?;
     let mut meshes = catalog(doc, hash, "meshes", "mesh");
     let mut data = Vec::new();
