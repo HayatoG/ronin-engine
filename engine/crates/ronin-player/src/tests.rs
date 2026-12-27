@@ -150,7 +150,12 @@ impl Sandbox {
         let now = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)?
             .as_nanos();
-        let path = std::env::temp_dir().join(format!("ronin record {}-{now}", std::process::id()));
+        // Parallel tests can observe the same wall-clock tick and process ID.
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static SEQUENCE: AtomicU64 = AtomicU64::new(0);
+        let id = SEQUENCE.fetch_add(1, Ordering::Relaxed);
+        let path =
+            std::env::temp_dir().join(format!("ronin record {}-{now}-{id}", std::process::id()));
         std::fs::create_dir(&path)?;
         Ok(Self(path))
     }

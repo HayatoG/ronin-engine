@@ -1,0 +1,52 @@
+{
+  "arch": "aarch64",
+  "blocked_checks": [],
+  "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask test-qa",
+  "commands": [
+    [
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    [
+      "check",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--locked",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--no-default-features",
+      "--locked"
+    ],
+    [
+      "xtask",
+      "test-qa"
+    ]
+  ],
+  "error": "cargo test --workspace --locked failed",
+  "input_hash": "2c1fef4e8a3c81b8d7593ce4ff23a20121cc45ea5649b63d53a32597b19da83f",
+  "lockfile_hash": "93c0058bf6ad1fcb79058be7aa3b19993e48852e46001d9f1b6a4ec2b47fa550",
+  "log": ".ronin/evidence/E14/run-pK7Xny/commands.log",
+  "log_hash": "5d8c44d8e474f723c57ae125cbbfc9d5639084da3f52c9b55223219f639f8873",
+  "milestone": "E14",
+  "ok": false,
+  "os": "macos",
+  "schema_version": 1,
+  "source": "c1b5c66bc3fa865996c55dc8b7e3fa6be12ce665"
+}
