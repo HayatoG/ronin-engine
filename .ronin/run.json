@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "revision": 30,
+  "revision": 31,
   "phase": "engine",
-  "milestone": "E13",
+  "milestone": "E14",
   "status": "in_progress",
   "forge_root": ".",
   "engine_root": "engine",
   "last_verified": {
-    "milestone": "E12",
-    "input_hash": "977f9628dfa300850a8ce104e6435e2df41c731a2ef3629dcbaf44e72aca92fc",
-    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask test-replay",
-    "evidence": ".ronin/evidence/E12/run-XBOOiz/summary.json",
-    "digest": "8da5986e693265fd95c1fb699ce0bae336206ae69088d029efddc80aab024e34"
+    "milestone": "E13",
+    "input_hash": "4d8dffb5b27670d16478d24314618ddeaa3e3823f5a6bdb8548d36292541e1c4",
+    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask test-spatial",
+    "evidence": ".ronin/evidence/E13/run-jPqVHx/summary.json",
+    "digest": "edcea17396a7a7a5c7e24bd3b96a4e46438de5a6506132772d3de3b6ea696aea"
   },
   "handoff": {
     "milestone": "F1-F6",
@@ -20,7 +20,7 @@
     "evidence": ".ronin/evidence/forge-handoff.json",
     "digest": "8e65d2015e759eaa10b7d34a56e4e1879cd9ae549b29afaebd73e1b1ad1081d3"
   },
-  "next_action": "Medir visibilidade, oclusão e observação espacial com e sem GPU",
+  "next_action": "Executar QA em lote e ciclo protegido de correção A/B/C",
   "blocked_checks": [
     "Execução nativa em Linux e Windows não verificada"
   ]

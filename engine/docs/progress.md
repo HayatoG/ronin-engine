@@ -79,3 +79,9 @@ O agente criou [A Vigília das Lanternas](../examples/lanterns/game-spec.md) for
 A primeira divergência no tick 182 após recarregar o contato do tick 175 foi corrigida com ordem estável de criação de colisores. A tentativa por nome de peça perdeu o contato com a folha fechada. Agora todos os testes passaram. Verificamos 755 e 847 ticks após a retomada com troca de cena, contatos, timers e animação. A ramificação e a redução localizaram o primeiro campo divergente no tick 184. A imagem do replay coincidiu com a de cenário. Busca desde a origem, sem checkpoint acelerado geral. [Provas](../../.ronin/evidence/E12/replay.json), [ADR](adr/0006-replay.md) e [reprodução](replay.md).
 
 [Comandos e relatório](../../.ronin/evidence/E12/run-XBOOiz/summary.json). Próxima ação — Medir visibilidade, oclusão e observação espacial com e sem GPU.
+
+## E13 · Resultado comprovado
+
+O Santuário mostrou 6.470 pixels do baú. Ao deslocar a parede, 27 de 27 raios atingiram wall_left e o mapa de IDs ficou com zero pixels do baú. Restaurar a parede recuperou todos os pixels, com erro máximo de canal zero. Fora de câmera e além de 100 m deram diagnósticos distintos. Os dez comandos do [guia](observation.md) passaram em diretório novo. CLI e MCP mediram a região e o cursor. Calibração disponível em Metal Apple M4. [Dados de oclusão](../../.ronin/evidence/E13/observe.json), [folha](../../.ronin/evidence/E13/sheet.png) e [calibração](../../.ronin/evidence/E13/calibration.log).
+
+[Comandos e relatório](../../.ronin/evidence/E13/run-jPqVHx/summary.json). Próxima ação — Executar QA em lote e ciclo protegido de correção A/B/C.

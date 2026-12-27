@@ -1,0 +1,52 @@
+{
+  "arch": "aarch64",
+  "blocked_checks": [],
+  "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask test-spatial",
+  "commands": [
+    [
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    [
+      "check",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--locked",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--no-default-features",
+      "--locked"
+    ],
+    [
+      "xtask",
+      "test-spatial"
+    ]
+  ],
+  "error": null,
+  "input_hash": "4d8dffb5b27670d16478d24314618ddeaa3e3823f5a6bdb8548d36292541e1c4",
+  "lockfile_hash": "527ec23c58709edd7a32cb26e95d1b5ab92964271b1e276f1391ef609ec7c36e",
+  "log": ".ronin/evidence/E13/run-jPqVHx/commands.log",
+  "log_hash": "41c8cc0fe8b8db5a0bf174da49af7f64e5d926923deff883db94d1be9c28f754",
+  "milestone": "E13",
+  "ok": true,
+  "os": "macos",
+  "schema_version": 1,
+  "source": "0fbf85a0e6943d0a10341687a4e2b131e8a3a2f4"
+}
