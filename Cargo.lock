@@ -481,6 +481,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "ronin-asset"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "glam",
+ "serde",
+]
+
+[[package]]
 name = "ronin-cli"
 version = "0.1.0"
 dependencies = [
@@ -522,14 +531,25 @@ dependencies = [
  "anyhow",
  "blake3",
  "gltf",
+ "ronin-asset",
  "ronin-document",
  "ronin-fixtures",
+ "ronin-geometry",
  "ronin-gltf",
  "ronin-verify",
  "schemars",
  "serde",
  "serde_json",
  "tempfile",
+]
+
+[[package]]
+name = "ronin-geometry"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "glam",
+ "serde",
 ]
 
 [[package]]
@@ -540,6 +560,7 @@ dependencies = [
  "glam",
  "gltf-json",
  "image",
+ "ronin-asset",
  "serde",
  "serde_json",
 ]
