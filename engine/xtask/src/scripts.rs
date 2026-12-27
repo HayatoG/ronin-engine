@@ -209,28 +209,36 @@ pub fn verify() -> Result<Value> {
     )
 }
 
-fn parameter_edit(root:&Path)->Result<Value>{
-    let temporary=tempfile::tempdir()?;
-    let dir=temporary.path().join("Pátio teste");
-    crate::desktop::copy_dir(root,&dir)?;
-    let entry=dir.join("src/main.ts");
-    let source=fs::read_to_string(&entry)?;
-    let bundle=dir.join(ronin_project::BUNDLE);
-    let previous=fs::read(&bundle)?;
-    fs::write(&entry,format!("{source}\nconst invalid:number='bad'"))?;
-    let failure=ronin_agent::scripts::refresh(&dir,true).unwrap_err();
-    ensure!(failure.to_string().contains("E_TYPESCRIPT") && fs::read(&bundle)?==previous,
-        "E_JS_ROLLBACK: {failure:#}");
-    fs::write(&entry,source.replace("gate_denied","door_requires_key"))?;
-    let candidate=ronin_agent::scripts::refresh(&dir,false)?;
-    ensure!(candidate["compiled"]==true && previous!=fs::read(bundle)?,"E_STALE_BUNDLE");
-    let locked=ronin_testkit::load(&dir,"locked_gate")?;
-    let mut game=Game::open(&dir,&locked.fixture,locked.seed)?;
-    let mut changed=false;
-    for input in locked.frames()?{
+fn parameter_edit(root: &Path) -> Result<Value> {
+    let temporary = tempfile::tempdir()?;
+    let dir = temporary.path().join("Pátio teste");
+    crate::desktop::copy_dir(root, &dir)?;
+    let entry = dir.join("src/main.ts");
+    let source = fs::read_to_string(&entry)?;
+    let bundle = dir.join(ronin_project::BUNDLE);
+    let previous = fs::read(&bundle)?;
+    fs::write(&entry, format!("{source}\nconst invalid:number='bad'"))?;
+    let failure = ronin_agent::scripts::refresh(&dir, true).unwrap_err();
+    ensure!(
+        failure.to_string().contains("E_TYPESCRIPT") && fs::read(&bundle)? == previous,
+        "E_JS_ROLLBACK: {failure:#}"
+    );
+    fs::write(&entry, source.replace("gate_denied", "door_requires_key"))?;
+    let candidate = ronin_agent::scripts::refresh(&dir, false)?;
+    ensure!(
+        candidate["compiled"] == true && previous != fs::read(bundle)?,
+        "E_STALE_BUNDLE"
+    );
+    let locked = ronin_testkit::load(&dir, "locked_gate")?;
+    let mut game = Game::open(&dir, &locked.fixture, locked.seed)?;
+    let mut changed = false;
+    for input in locked.frames()? {
         game.step(&input)?;
-        changed|=game.state.events.iter().any(|e|e=="door_requires_key");
+        changed |= game.state.events.iter().any(|e| e == "door_requires_key");
     }
-    ensure!(changed&&!game.state.flags.gate_open,"E_PARAMETER: stale script");
+    ensure!(
+        changed && !game.state.flags.gate_open,
+        "E_PARAMETER: stale script"
+    );
     Ok(json!({"revision":candidate,"typescript_rollback":true,"event_changed":changed}))
 }

@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "schemas": {
+    "assets.v1.json": "8177d67d28acab9aed2fe36827ea98d72c1649a82126be119a75f0a3192ffe5c",
+    "input.v1.json": "665c7e5690f4f048cd83e5b5708730bfeacb2d48879378e34e861b58035fcd48",
+    "prefab.v1.json": "2884fc8522c7db619ed0b053a8ac0e324046bece45a807a9425e3e418ebdbc4c",
+    "project.v1.json": "e12dd33a37cdbb81e8e9e6b098076635149f6b662141ff875a126b11177a5fc2",
+    "scenario.v1.json": "4587d9daefc4ddfb16cc1cc7e1dc256c63a7bdb74b56b6591a631791249ffdb6",
+    "scene.v1.json": "840483654128cb072098c40e8179892e0c98aa6cb5b220b9404914e72fffb788",
+    "sdk.v1.json": "48a74401b33e53b41f6fbea9b2fef295dd08cbcbe27a78c924393e58879b5590",
+    "sdk/README.md": "a20b9c4bbb424262d386f5436bf24e1c9c19733d58adfeaef4b76cf18711c373",
+    "sdk/example.ts": "00eab9da9d063345e6b26c8996ca60811df36a81ffea7334bc8464d86799e30a",
+    "sdk/index.ts": "f8fd9634ca0de5c9b2e7111932f2e496ae0cceb44fcb48c2972aeaae2a268320",
+    "sdk/sdk.d.ts": "c957fbeaf84f11dc1ee1cdaa7616abb3e8c56717f2b53007572a60bd1f54cc70"
+  }
+}

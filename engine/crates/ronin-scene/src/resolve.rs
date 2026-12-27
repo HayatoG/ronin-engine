@@ -124,8 +124,11 @@ impl Resolver {
             // The isolated worker already runs in the exact, read-only
             // root. Resolving "." via realpath would open its parents.
             // Descendants still pass ID and no-symlink checks in read().
-            root:if root==Path::new("."){root.to_owned()}else{
-                root.canonicalize().context("E_PATH: resolving scene root")?
+            root: if root == Path::new(".") {
+                root.to_owned()
+            } else {
+                root.canonicalize()
+                    .context("E_PATH: resolving scene root")?
             },
             migrated: vec![],
             prefabs: BTreeMap::new(),
