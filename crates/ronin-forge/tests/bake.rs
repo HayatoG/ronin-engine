@@ -107,43 +107,62 @@ fn game_character_is_lossless_and_profile_limits_are_enforced() -> Result<()> {
 }
 
 #[test]
-fn reduced_geometry_round_trips_without_a_second_visible_mesh()->Result<()>{
-    use ronin_asset::{AssetBundle,Mesh,Primitive,Node};
-    let source=AssetBundle{revision:"rev_panel".into(), nodes:vec![Node{id:"panel".into(),mesh:Some(0),..Default::default()}],meshes:vec![Mesh{id:"panel".into(),primitives:vec![Primitive{
-        positions:vec![[0.,0.,0.],[2.,0.,0.],[2.,2.,0.],[0.,2.,0.],[1.,1.,0.]],
-        indices:vec![0,1,4,1,2,4,2,3,4,3,0,4],..Default::default()
-    }]}],..Default::default()};
-    let mut profile=BakeProfile::named("game-static")?;
-    profile.ratios=vec![1.,0.5];
-    profile.collider="sphere".into();
-    let (bundle,_)=ronin_forge::bake::prepare(source,&profile)?;
-    let glb=ronin_gltf::encode(&bundle)?;
-    let sidecar=ronin_asset_io::encode_manifest(&bundle,&profile.name,&glb)?;
-    let loaded=ronin_asset_io::load(&glb,&sidecar)?;
-    assert_eq!(loaded,bundle);
-    assert_eq!(loaded.meshes.len(),1);
-    assert_eq!(loaded.level_mesh(0,0)?.triangles(),4);
-    assert_eq!(loaded.level_mesh(0,1)?.triangles(),2);
+fn reduced_geometry_round_trips_without_a_second_visible_mesh() -> Result<()> {
+    use ronin_asset::{AssetBundle, Mesh, Node, Primitive};
+    let source = AssetBundle {
+        revision: "rev_panel".into(),
+        nodes: vec![Node {
+            id: "panel".into(),
+            mesh: Some(0),
+            ..Default::default()
+        }],
+        meshes: vec![Mesh {
+            id: "panel".into(),
+            primitives: vec![Primitive {
+                positions: vec![
+                    [0., 0., 0.],
+                    [2., 0., 0.],
+                    [2., 2., 0.],
+                    [0., 2., 0.],
+                    [1., 1., 0.],
+                ],
+                indices: vec![0, 1, 4, 1, 2, 4, 2, 3, 4, 3, 0, 4],
+                ..Default::default()
+            }],
+        }],
+        ..Default::default()
+    };
+    let mut profile = BakeProfile::named("game-static")?;
+    profile.ratios = vec![1., 0.5];
+    profile.collider = "sphere".into();
+    let (bundle, _) = ronin_forge::bake::prepare(source, &profile)?;
+    let glb = ronin_gltf::encode(&bundle)?;
+    let sidecar = ronin_asset_io::encode_manifest(&bundle, &profile.name, &glb)?;
+    let loaded = ronin_asset_io::load(&glb, &sidecar)?;
+    assert_eq!(loaded, bundle);
+    assert_eq!(loaded.meshes.len(), 1);
+    assert_eq!(loaded.level_mesh(0, 0)?.triangles(), 4);
+    assert_eq!(loaded.level_mesh(0, 1)?.triangles(), 2);
     Ok(())
 }
 
 #[test]
-fn bind_a_character_from_the_editable_revision()->Result<()>{
-    let dir=tempfile::tempdir()?;
-    let src=dir.path().join("hero.glb");
-    let doc=dir.path().join("hero.forge.json");
-    fs::write(&src,&ronin_fixtures::generate()?["hero.glb"])?;
-    let original=ronin_forge::import(&src,&doc)?;
-    let edit=serde_json::from_slice(include_bytes!("../../../examples/helmet/scale.json"))?;
-    let applied=ronin_forge::agent_edit(&doc,edit,true)?;
-    assert_ne!(applied["revision"],original["revision"]);
-    let p=BakeProfile::named("game-character")?;
-    let b=bake(&doc,&p)?;
-    assert_eq!(b.revision,applied["revision"]);
-    assert_ne!(b.nodes[3].scale,b.nodes[4].scale);
-    assert_eq!(b.nodes[3].mesh,b.nodes[4].mesh);
-    assert_eq!(b.clips.len(),1);
-    let restored=ronin_asset_io::decode(&fs::read(src)?)?;
-    assert_eq!(b.meshes,restored.meshes);
+fn bind_a_character_from_the_editable_revision() -> Result<()> {
+    let dir = tempfile::tempdir()?;
+    let src = dir.path().join("hero.glb");
+    let doc = dir.path().join("hero.forge.json");
+    fs::write(&src, &ronin_fixtures::generate()?["hero.glb"])?;
+    let original = ronin_forge::import(&src, &doc)?;
+    let edit = serde_json::from_slice(include_bytes!("../../../examples/helmet/scale.json"))?;
+    let applied = ronin_forge::agent_edit(&doc, edit, true)?;
+    assert_ne!(applied["revision"], original["revision"]);
+    let p = BakeProfile::named("game-character")?;
+    let b = bake(&doc, &p)?;
+    assert_eq!(b.revision, applied["revision"]);
+    assert_ne!(b.nodes[3].scale, b.nodes[4].scale);
+    assert_eq!(b.nodes[3].mesh, b.nodes[4].mesh);
+    assert_eq!(b.clips.len(), 1);
+    let restored = ronin_asset_io::decode(&fs::read(src)?)?;
+    assert_eq!(b.meshes, restored.meshes);
     Ok(())
 }

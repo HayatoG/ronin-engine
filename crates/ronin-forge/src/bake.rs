@@ -35,16 +35,26 @@ pub fn prepare(bundle: AssetBundle, profile: &BakeProfile) -> Result<(AssetBundl
 
 // Compare effective settings. glTF has no automatic alpha mode and only
 // carries an alpha cutoff for masks.
-fn canonical(m:&ronin_asset::Material)->ronin_asset::Material{
+fn canonical(m: &ronin_asset::Material) -> ronin_asset::Material {
     use ronin_asset::pbr::AlphaMode;
-    let mut out=m.clone();
-    let s=&mut out.surface;
-    if s.alpha_mode==AlphaMode::Auto{
-        s.alpha_mode=if m.base_color[3]<1.{AlphaMode::Blend}else{AlphaMode::Opaque};
+    let mut out = m.clone();
+    let s = &mut out.surface;
+    if s.alpha_mode == AlphaMode::Auto {
+        s.alpha_mode = if m.base_color[3] < 1. {
+            AlphaMode::Blend
+        } else {
+            AlphaMode::Opaque
+        };
     }
-    if s.alpha_mode!=AlphaMode::Mask{s.alpha_cutoff=0.5;}
-    if s.normal_texture.is_none(){s.normal_scale=1.;}
-    if s.occlusion_texture.is_none(){s.occlusion_strength=1.;}
+    if s.alpha_mode != AlphaMode::Mask {
+        s.alpha_cutoff = 0.5;
+    }
+    if s.normal_texture.is_none() {
+        s.normal_scale = 1.;
+    }
+    if s.occlusion_texture.is_none() {
+        s.occlusion_strength = 1.;
+    }
     out
 }
 
@@ -67,7 +77,14 @@ pub fn publish(input: &Path, profile: &BakeProfile, out: &Path) -> Result<Value>
         loaded.node_bounds()? == bundle.node_bounds()?,
         "E_PRESERVATION: bind pose"
     );
-    ensure!(loaded.materials.iter().map(canonical).eq(bundle.materials.iter().map(canonical)),"E_PRESERVATION: material or texture mismatch");
+    ensure!(
+        loaded
+            .materials
+            .iter()
+            .map(canonical)
+            .eq(bundle.materials.iter().map(canonical)),
+        "E_PRESERVATION: material or texture mismatch"
+    );
     let dir = storage::StageDir::new(out)?;
     report["hash"] = json!(crate::hash(&bytes));
     report["metrics"]["glb_bytes"] = json!(bytes.len());

@@ -177,23 +177,27 @@ fn symlinks_are_denied_in_inputs_outputs_cache_and_preview_files() -> Result<()>
 }
 
 #[test]
-fn bake_is_published_only_as_a_complete_directory()->Result<()>{
-    let tmp=tempdir()?;
-    let chest=include_bytes!("../../../examples/chest/chest.forge.json");
-    fs::write(tmp.path().join("chest.forge.json"),chest)?;
-    let mut req=init(VERSIONS[0]);
-    for (id,out) in [(1,"game"),(2,"game"),(3,"../outside")]{
-        req.push(call(id,"forge_bake",json!({"input":"chest.forge.json","profile":"game-static","out":out})));
+fn bake_is_published_only_as_a_complete_directory() -> Result<()> {
+    let tmp = tempdir()?;
+    let chest = include_bytes!("../../../examples/chest/chest.forge.json");
+    fs::write(tmp.path().join("chest.forge.json"), chest)?;
+    let mut req = init(VERSIONS[0]);
+    for (id, out) in [(1, "game"), (2, "game"), (3, "../outside")] {
+        req.push(call(
+            id,
+            "forge_bake",
+            json!({"input":"chest.forge.json","profile":"game-static","out":out}),
+        ));
     }
-    let r=run(tmp.path(),req)?;
-    let result=&r[&1]["structuredContent"];
-    assert_eq!(result["ok"],true,"{result}");
-    assert_eq!(result["metrics"]["clips"],1);
-    assert_eq!(r[&2]["isError"],true);
-    assert_eq!(r[&3]["structuredContent"]["code"],"E_PERMISSION");
-    for name in ["model.glb","model.ronin.json","report.json"]{
+    let r = run(tmp.path(), req)?;
+    let result = &r[&1]["structuredContent"];
+    assert_eq!(result["ok"], true, "{result}");
+    assert_eq!(result["metrics"]["clips"], 1);
+    assert_eq!(r[&2]["isError"], true);
+    assert_eq!(r[&3]["structuredContent"]["code"], "E_PERMISSION");
+    for name in ["model.glb", "model.ronin.json", "report.json"] {
         assert!(tmp.path().join("game").join(name).is_file())
     }
-    assert_eq!(fs::read(tmp.path().join("chest.forge.json"))?,chest);
+    assert_eq!(fs::read(tmp.path().join("chest.forge.json"))?, chest);
     Ok(())
 }
