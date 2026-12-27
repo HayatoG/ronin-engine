@@ -1,4 +1,6 @@
 //! GLB container checks. The caller retains the original bytes for exact copies.
+pub mod inspection;
+
 use anyhow::{Context, Result, ensure};
 use serde::de::{DeserializeSeed, Deserializer, Error, MapAccess, SeqAccess, Visitor};
 use serde_json::{Map, Value};
