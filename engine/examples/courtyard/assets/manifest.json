@@ -43,7 +43,7 @@
       "manifest": "assets/runtime/key/model.ronin.json",
       "profile": "game-static",
       "source": "assets/source/key.forge.json",
-      "source_hash": "a1cfd8dd46ed6fe196261b5a4325a90c44ee8af0e626de70651ac36e4bb85c9f"
+      "source_hash": "1812e693dffcf2400155c88ec917afcf30bc7b4650d718cd6a8476c843f20452"
     },
     {
       "glb": "assets/runtime/altar/model.glb",
@@ -52,7 +52,7 @@
       "manifest": "assets/runtime/altar/model.ronin.json",
       "profile": "game-static",
       "source": "assets/source/altar.forge.json",
-      "source_hash": "3d92acc514cd48670bbb975dc5a84a3b919169711f1899a12a0bbe30f03b9afb"
+      "source_hash": "09646d287ac77774ba3cf392a83301e6d2027f84f54eceb4e502cdd8713e543f"
     },
     {
       "glb": "assets/runtime/floor/model.glb",
@@ -61,7 +61,7 @@
       "manifest": "assets/runtime/floor/model.ronin.json",
       "profile": "game-static",
       "source": "assets/source/floor.forge.json",
-      "source_hash": "fb0a162d1adfbb821d5a8a4ec9142d8cf5de7db4ba44eb7799f698253842e81e"
+      "source_hash": "1923752b57b5ebf4fa80e375998881b0c76f75c3e2ce67e70e7d0c84c3518a97"
     },
     {
       "glb": "assets/runtime/wall/model.glb",
@@ -70,7 +70,16 @@
       "manifest": "assets/runtime/wall/model.ronin.json",
       "profile": "game-static",
       "source": "assets/source/wall.forge.json",
-      "source_hash": "d0416d759327655844c6232bd68b2044c86786cb921168d184889baa7b2c1fd4"
+      "source_hash": "165977512a0efed885fd67f8e8248759756d540e517f8dc7e6a566468d61795b"
+    },
+    {
+      "glb": "assets/runtime/garden/model.glb",
+      "id": "garden",
+      "license": "LicenseRef-Ronin-Local",
+      "manifest": "assets/runtime/garden/model.ronin.json",
+      "profile": "game-static",
+      "source": "assets/source/garden.forge.json",
+      "source_hash": "c465af3ff417ab963e4f2f11f49f9e724b27410c15169e42b1884696267ddcae"
     }
   ],
   "schema_version": 1

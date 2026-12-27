@@ -67,6 +67,21 @@
     },
     {
       "components": {
+        "Renderable": {
+          "asset": "garden"
+        },
+        "Transform": {
+          "translation": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "id": "garden"
+    },
+    {
+      "components": {
         "Collider": {
           "source": "asset"
         },
