@@ -95,7 +95,7 @@ fn relocated_courtyard_has_valid_sources_and_sealed_runtime_pairs() -> Result<()
             manifest: &fs::read(relocated.join(item["manifest"].as_str().unwrap()))?,
         }
         .prepare(id.into())?;
-        let original = if matches!(id,"hero"|"ronin") {
+        let original = if matches!(id, "hero" | "ronin") {
             HeroSource::open(&source)?.prepare(id.into())?
         } else {
             RecipeSource::open(&source)?.prepare(id.into())?
@@ -107,14 +107,16 @@ fn relocated_courtyard_has_valid_sources_and_sealed_runtime_pairs() -> Result<()
     assert_eq!(
         ids,
         BTreeSet::from([
-            "hero","ronin",
+            "hero",
+            "ronin",
             "gate_frame",
             "narrow",
             "chest_oak",
             "key",
             "altar",
             "wall",
-            "floor", "garden"
+            "floor",
+            "garden"
         ])
     );
     Ok(())

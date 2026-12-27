@@ -88,7 +88,7 @@
       "manifest": "assets/runtime/ronin/model.ronin.json",
       "profile": "game-character",
       "source": "assets/source/ronin.glb",
-      "source_hash": "65ed3ad4f9b9da8ea96471abf70c928a8c3ac3e9316a39005302c5cc1a13ffae"
+      "source_hash": "7c4248ef04c045f85b42c9bcf56adc718320f38569bd377d77be9abc90add1ae"
     }
   ],
   "schema_version": 1

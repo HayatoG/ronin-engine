@@ -3,7 +3,7 @@
     "Body mesh: base retained for all LODs and rest-space collision only"
   ],
   "estimate": true,
-  "hash": "65ed3ad4f9b9da8ea96471abf70c928a8c3ac3e9316a39005302c5cc1a13ffae",
+  "hash": "7c4248ef04c045f85b42c9bcf56adc718320f38569bd377d77be9abc90add1ae",
   "levels": [
     {
       "level": 0,
@@ -138,7 +138,7 @@
       "level": 0,
       "mesh": "Chest mesh",
       "metrics": {
-        "actual_triangles": 864,
+        "actual_triangles": 856,
         "stop_reason": "base"
       },
       "requested_ratio": 1.0
@@ -151,11 +151,11 @@
           "max": [
             0.2626292407512665,
             0.31850001215934753,
-            0.17195835709571838
+            0.1720000058412552
           ],
           "min": [
             -0.2626292407512665,
-            -0.16548988223075867,
+            -0.13825500011444092,
             -0.16100001335144043
           ]
         },
@@ -163,17 +163,17 @@
           "max": [
             0.2626292407512665,
             0.31850001215934753,
-            0.17195835709571838
+            0.1720000058412552
           ],
           "min": [
             -0.2626292407512665,
-            -0.16548988223075867,
+            -0.13825500011444092,
             -0.16100001335144043
           ]
         },
         "aabb_delta_m": 0.0,
         "actual_ratio": 1.0,
-        "actual_triangles": 864,
+        "actual_triangles": 856,
         "estimate": false,
         "forward_error_m": 0.0,
         "forward_samples": 0,
@@ -195,10 +195,10 @@
         "reverse_samples": 0,
         "samples": 0,
         "silhouette_error": 0.0,
-        "source_triangles": 864,
+        "source_triangles": 856,
         "stop_reason": "protected_topology",
         "target_ratio": 0.5,
-        "target_triangles": 432,
+        "target_triangles": 428,
         "views": 0
       },
       "requested_ratio": 0.5
@@ -211,11 +211,11 @@
           "max": [
             0.2626292407512665,
             0.31850001215934753,
-            0.17195835709571838
+            0.1720000058412552
           ],
           "min": [
             -0.2626292407512665,
-            -0.16548988223075867,
+            -0.13825500011444092,
             -0.16100001335144043
           ]
         },
@@ -223,17 +223,17 @@
           "max": [
             0.2626292407512665,
             0.31850001215934753,
-            0.17195835709571838
+            0.1720000058412552
           ],
           "min": [
             -0.2626292407512665,
-            -0.16548988223075867,
+            -0.13825500011444092,
             -0.16100001335144043
           ]
         },
         "aabb_delta_m": 0.0,
         "actual_ratio": 1.0,
-        "actual_triangles": 864,
+        "actual_triangles": 856,
         "estimate": false,
         "forward_error_m": 0.0,
         "forward_samples": 0,
@@ -255,10 +255,10 @@
         "reverse_samples": 0,
         "samples": 0,
         "silhouette_error": 0.0,
-        "source_triangles": 864,
+        "source_triangles": 856,
         "stop_reason": "protected_topology",
         "target_ratio": 0.25,
-        "target_triangles": 216,
+        "target_triangles": 214,
         "views": 0
       },
       "requested_ratio": 0.25
@@ -654,7 +654,7 @@
       "level": 0,
       "mesh": "Katana mesh",
       "metrics": {
-        "actual_triangles": 704,
+        "actual_triangles": 960,
         "stop_reason": "base"
       },
       "requested_ratio": 1.0
@@ -689,7 +689,7 @@
         },
         "aabb_delta_m": 0.0,
         "actual_ratio": 1.0,
-        "actual_triangles": 704,
+        "actual_triangles": 960,
         "estimate": false,
         "forward_error_m": 0.0,
         "forward_samples": 0,
@@ -711,10 +711,10 @@
         "reverse_samples": 0,
         "samples": 0,
         "silhouette_error": 0.0,
-        "source_triangles": 704,
+        "source_triangles": 960,
         "stop_reason": "protected_topology",
         "target_ratio": 0.5,
-        "target_triangles": 352,
+        "target_triangles": 480,
         "views": 0
       },
       "requested_ratio": 0.5
@@ -749,7 +749,7 @@
         },
         "aabb_delta_m": 0.0,
         "actual_ratio": 1.0,
-        "actual_triangles": 704,
+        "actual_triangles": 960,
         "estimate": false,
         "forward_error_m": 0.0,
         "forward_samples": 0,
@@ -771,10 +771,10 @@
         "reverse_samples": 0,
         "samples": 0,
         "silhouette_error": 0.0,
-        "source_triangles": 704,
+        "source_triangles": 960,
         "stop_reason": "protected_topology",
         "target_ratio": 0.25,
-        "target_triangles": 176,
+        "target_triangles": 240,
         "views": 0
       },
       "requested_ratio": 0.25
@@ -1041,135 +1041,6 @@
       "level": 0,
       "mesh": "LeftThigh mesh",
       "metrics": {
-        "actual_triangles": 224,
-        "stop_reason": "base"
-      },
-      "requested_ratio": 1.0
-    },
-    {
-      "level": 1,
-      "mesh": "LeftThigh mesh",
-      "metrics": {
-        "aabb_after": {
-          "max": [
-            0.12700000405311584,
-            0.02500000037252903,
-            0.12999659776687622
-          ],
-          "min": [
-            -0.12700000405311584,
-            -0.453499972820282,
-            -0.12999659776687622
-          ]
-        },
-        "aabb_before": {
-          "max": [
-            0.12700000405311584,
-            0.02500000037252903,
-            0.12999659776687622
-          ],
-          "min": [
-            -0.12700000405311584,
-            -0.453499972820282,
-            -0.12999659776687622
-          ]
-        },
-        "aabb_delta_m": 0.0,
-        "actual_ratio": 1.0,
-        "actual_triangles": 224,
-        "estimate": false,
-        "forward_error_m": 0.0,
-        "forward_samples": 0,
-        "limits": {
-          "degree": 24,
-          "max_error_m": 0.0020000000949949026,
-          "max_silhouette": 0.029999999329447746,
-          "passes": 8,
-          "pixel_tests": 4000000,
-          "triangles": 4096,
-          "vertices": 12288
-        },
-        "locked_edges": 0,
-        "max_error_m": 0.0,
-        "method": "identical",
-        "rejected_candidate": null,
-        "resolution": 0,
-        "reverse_error_m": 0.0,
-        "reverse_samples": 0,
-        "samples": 0,
-        "silhouette_error": 0.0,
-        "source_triangles": 224,
-        "stop_reason": "protected_topology",
-        "target_ratio": 0.5,
-        "target_triangles": 112,
-        "views": 0
-      },
-      "requested_ratio": 0.5
-    },
-    {
-      "level": 2,
-      "mesh": "LeftThigh mesh",
-      "metrics": {
-        "aabb_after": {
-          "max": [
-            0.12700000405311584,
-            0.02500000037252903,
-            0.12999659776687622
-          ],
-          "min": [
-            -0.12700000405311584,
-            -0.453499972820282,
-            -0.12999659776687622
-          ]
-        },
-        "aabb_before": {
-          "max": [
-            0.12700000405311584,
-            0.02500000037252903,
-            0.12999659776687622
-          ],
-          "min": [
-            -0.12700000405311584,
-            -0.453499972820282,
-            -0.12999659776687622
-          ]
-        },
-        "aabb_delta_m": 0.0,
-        "actual_ratio": 1.0,
-        "actual_triangles": 224,
-        "estimate": false,
-        "forward_error_m": 0.0,
-        "forward_samples": 0,
-        "limits": {
-          "degree": 24,
-          "max_error_m": 0.0020000000949949026,
-          "max_silhouette": 0.029999999329447746,
-          "passes": 8,
-          "pixel_tests": 4000000,
-          "triangles": 4096,
-          "vertices": 12288
-        },
-        "locked_edges": 0,
-        "max_error_m": 0.0,
-        "method": "identical",
-        "rejected_candidate": null,
-        "resolution": 0,
-        "reverse_error_m": 0.0,
-        "reverse_samples": 0,
-        "samples": 0,
-        "silhouette_error": 0.0,
-        "source_triangles": 224,
-        "stop_reason": "protected_topology",
-        "target_ratio": 0.25,
-        "target_triangles": 56,
-        "views": 0
-      },
-      "requested_ratio": 0.25
-    },
-    {
-      "level": 0,
-      "mesh": "LeftShin mesh",
-      "metrics": {
         "actual_triangles": 256,
         "stop_reason": "base"
       },
@@ -1177,30 +1048,30 @@
     },
     {
       "level": 1,
-      "mesh": "LeftShin mesh",
+      "mesh": "LeftThigh mesh",
       "metrics": {
         "aabb_after": {
           "max": [
-            0.07899169623851776,
-            0.020999999716877937,
-            0.08314915746450424
+            0.12700000405311584,
+            0.02500000037252903,
+            0.13499723374843597
           ],
           "min": [
-            -0.07899171113967896,
-            -0.4059999883174896,
-            -0.08314917236566544
+            -0.12700000405311584,
+            -0.453499972820282,
+            -0.13499723374843597
           ]
         },
         "aabb_before": {
           "max": [
-            0.07899169623851776,
-            0.020999999716877937,
-            0.08314915746450424
+            0.12700000405311584,
+            0.02500000037252903,
+            0.13499723374843597
           ],
           "min": [
-            -0.07899171113967896,
-            -0.4059999883174896,
-            -0.08314917236566544
+            -0.12700000405311584,
+            -0.453499972820282,
+            -0.13499723374843597
           ]
         },
         "aabb_delta_m": 0.0,
@@ -1237,30 +1108,30 @@
     },
     {
       "level": 2,
-      "mesh": "LeftShin mesh",
+      "mesh": "LeftThigh mesh",
       "metrics": {
         "aabb_after": {
           "max": [
-            0.07899169623851776,
-            0.020999999716877937,
-            0.08314915746450424
+            0.12700000405311584,
+            0.02500000037252903,
+            0.13499723374843597
           ],
           "min": [
-            -0.07899171113967896,
-            -0.4059999883174896,
-            -0.08314917236566544
+            -0.12700000405311584,
+            -0.453499972820282,
+            -0.13499723374843597
           ]
         },
         "aabb_before": {
           "max": [
-            0.07899169623851776,
-            0.020999999716877937,
-            0.08314915746450424
+            0.12700000405311584,
+            0.02500000037252903,
+            0.13499723374843597
           ],
           "min": [
-            -0.07899171113967896,
-            -0.4059999883174896,
-            -0.08314917236566544
+            -0.12700000405311584,
+            -0.453499972820282,
+            -0.13499723374843597
           ]
         },
         "aabb_delta_m": 0.0,
@@ -1291,6 +1162,135 @@
         "stop_reason": "protected_topology",
         "target_ratio": 0.25,
         "target_triangles": 64,
+        "views": 0
+      },
+      "requested_ratio": 0.25
+    },
+    {
+      "level": 0,
+      "mesh": "LeftShin mesh",
+      "metrics": {
+        "actual_triangles": 640,
+        "stop_reason": "base"
+      },
+      "requested_ratio": 1.0
+    },
+    {
+      "level": 1,
+      "mesh": "LeftShin mesh",
+      "metrics": {
+        "aabb_after": {
+          "max": [
+            0.07899169623851776,
+            0.020999999716877937,
+            0.08442259579896927
+          ],
+          "min": [
+            -0.07899171113967896,
+            -0.4059999883174896,
+            -0.0853775292634964
+          ]
+        },
+        "aabb_before": {
+          "max": [
+            0.07899169623851776,
+            0.020999999716877937,
+            0.08442259579896927
+          ],
+          "min": [
+            -0.07899171113967896,
+            -0.4059999883174896,
+            -0.0853775292634964
+          ]
+        },
+        "aabb_delta_m": 0.0,
+        "actual_ratio": 1.0,
+        "actual_triangles": 640,
+        "estimate": false,
+        "forward_error_m": 0.0,
+        "forward_samples": 0,
+        "limits": {
+          "degree": 24,
+          "max_error_m": 0.0020000000949949026,
+          "max_silhouette": 0.029999999329447746,
+          "passes": 8,
+          "pixel_tests": 4000000,
+          "triangles": 4096,
+          "vertices": 12288
+        },
+        "locked_edges": 0,
+        "max_error_m": 0.0,
+        "method": "identical",
+        "rejected_candidate": null,
+        "resolution": 0,
+        "reverse_error_m": 0.0,
+        "reverse_samples": 0,
+        "samples": 0,
+        "silhouette_error": 0.0,
+        "source_triangles": 640,
+        "stop_reason": "protected_topology",
+        "target_ratio": 0.5,
+        "target_triangles": 320,
+        "views": 0
+      },
+      "requested_ratio": 0.5
+    },
+    {
+      "level": 2,
+      "mesh": "LeftShin mesh",
+      "metrics": {
+        "aabb_after": {
+          "max": [
+            0.07899169623851776,
+            0.020999999716877937,
+            0.08442259579896927
+          ],
+          "min": [
+            -0.07899171113967896,
+            -0.4059999883174896,
+            -0.0853775292634964
+          ]
+        },
+        "aabb_before": {
+          "max": [
+            0.07899169623851776,
+            0.020999999716877937,
+            0.08442259579896927
+          ],
+          "min": [
+            -0.07899171113967896,
+            -0.4059999883174896,
+            -0.0853775292634964
+          ]
+        },
+        "aabb_delta_m": 0.0,
+        "actual_ratio": 1.0,
+        "actual_triangles": 640,
+        "estimate": false,
+        "forward_error_m": 0.0,
+        "forward_samples": 0,
+        "limits": {
+          "degree": 24,
+          "max_error_m": 0.0020000000949949026,
+          "max_silhouette": 0.029999999329447746,
+          "passes": 8,
+          "pixel_tests": 4000000,
+          "triangles": 4096,
+          "vertices": 12288
+        },
+        "locked_edges": 0,
+        "max_error_m": 0.0,
+        "method": "identical",
+        "rejected_candidate": null,
+        "resolution": 0,
+        "reverse_error_m": 0.0,
+        "reverse_samples": 0,
+        "samples": 0,
+        "silhouette_error": 0.0,
+        "source_triangles": 640,
+        "stop_reason": "protected_topology",
+        "target_ratio": 0.25,
+        "target_triangles": 160,
         "views": 0
       },
       "requested_ratio": 0.25
@@ -1428,7 +1428,7 @@
       "level": 0,
       "mesh": "RightArm mesh",
       "metrics": {
-        "actual_triangles": 272,
+        "actual_triangles": 280,
         "stop_reason": "base"
       },
       "requested_ratio": 1.0
@@ -1446,7 +1446,7 @@
           "min": [
             -0.14899998903274536,
             -0.3114999830722809,
-            -0.12491150200366974
+            -0.10735757648944855
           ]
         },
         "aabb_before": {
@@ -1458,12 +1458,12 @@
           "min": [
             -0.14899998903274536,
             -0.3114999830722809,
-            -0.12491150200366974
+            -0.10735757648944855
           ]
         },
         "aabb_delta_m": 0.0,
         "actual_ratio": 1.0,
-        "actual_triangles": 272,
+        "actual_triangles": 280,
         "estimate": false,
         "forward_error_m": 0.0,
         "forward_samples": 0,
@@ -1485,10 +1485,10 @@
         "reverse_samples": 0,
         "samples": 0,
         "silhouette_error": 0.0,
-        "source_triangles": 272,
+        "source_triangles": 280,
         "stop_reason": "protected_topology",
         "target_ratio": 0.5,
-        "target_triangles": 136,
+        "target_triangles": 140,
         "views": 0
       },
       "requested_ratio": 0.5
@@ -1506,7 +1506,7 @@
           "min": [
             -0.14899998903274536,
             -0.3114999830722809,
-            -0.12491150200366974
+            -0.10735757648944855
           ]
         },
         "aabb_before": {
@@ -1518,12 +1518,12 @@
           "min": [
             -0.14899998903274536,
             -0.3114999830722809,
-            -0.12491150200366974
+            -0.10735757648944855
           ]
         },
         "aabb_delta_m": 0.0,
         "actual_ratio": 1.0,
-        "actual_triangles": 272,
+        "actual_triangles": 280,
         "estimate": false,
         "forward_error_m": 0.0,
         "forward_samples": 0,
@@ -1545,10 +1545,10 @@
         "reverse_samples": 0,
         "samples": 0,
         "silhouette_error": 0.0,
-        "source_triangles": 272,
+        "source_triangles": 280,
         "stop_reason": "protected_topology",
         "target_ratio": 0.25,
-        "target_triangles": 68,
+        "target_triangles": 70,
         "views": 0
       },
       "requested_ratio": 0.25
@@ -1686,135 +1686,6 @@
       "level": 0,
       "mesh": "RightThigh mesh",
       "metrics": {
-        "actual_triangles": 224,
-        "stop_reason": "base"
-      },
-      "requested_ratio": 1.0
-    },
-    {
-      "level": 1,
-      "mesh": "RightThigh mesh",
-      "metrics": {
-        "aabb_after": {
-          "max": [
-            0.12700000405311584,
-            0.02500000037252903,
-            0.12999659776687622
-          ],
-          "min": [
-            -0.12700000405311584,
-            -0.453499972820282,
-            -0.12999659776687622
-          ]
-        },
-        "aabb_before": {
-          "max": [
-            0.12700000405311584,
-            0.02500000037252903,
-            0.12999659776687622
-          ],
-          "min": [
-            -0.12700000405311584,
-            -0.453499972820282,
-            -0.12999659776687622
-          ]
-        },
-        "aabb_delta_m": 0.0,
-        "actual_ratio": 1.0,
-        "actual_triangles": 224,
-        "estimate": false,
-        "forward_error_m": 0.0,
-        "forward_samples": 0,
-        "limits": {
-          "degree": 24,
-          "max_error_m": 0.0020000000949949026,
-          "max_silhouette": 0.029999999329447746,
-          "passes": 8,
-          "pixel_tests": 4000000,
-          "triangles": 4096,
-          "vertices": 12288
-        },
-        "locked_edges": 0,
-        "max_error_m": 0.0,
-        "method": "identical",
-        "rejected_candidate": null,
-        "resolution": 0,
-        "reverse_error_m": 0.0,
-        "reverse_samples": 0,
-        "samples": 0,
-        "silhouette_error": 0.0,
-        "source_triangles": 224,
-        "stop_reason": "protected_topology",
-        "target_ratio": 0.5,
-        "target_triangles": 112,
-        "views": 0
-      },
-      "requested_ratio": 0.5
-    },
-    {
-      "level": 2,
-      "mesh": "RightThigh mesh",
-      "metrics": {
-        "aabb_after": {
-          "max": [
-            0.12700000405311584,
-            0.02500000037252903,
-            0.12999659776687622
-          ],
-          "min": [
-            -0.12700000405311584,
-            -0.453499972820282,
-            -0.12999659776687622
-          ]
-        },
-        "aabb_before": {
-          "max": [
-            0.12700000405311584,
-            0.02500000037252903,
-            0.12999659776687622
-          ],
-          "min": [
-            -0.12700000405311584,
-            -0.453499972820282,
-            -0.12999659776687622
-          ]
-        },
-        "aabb_delta_m": 0.0,
-        "actual_ratio": 1.0,
-        "actual_triangles": 224,
-        "estimate": false,
-        "forward_error_m": 0.0,
-        "forward_samples": 0,
-        "limits": {
-          "degree": 24,
-          "max_error_m": 0.0020000000949949026,
-          "max_silhouette": 0.029999999329447746,
-          "passes": 8,
-          "pixel_tests": 4000000,
-          "triangles": 4096,
-          "vertices": 12288
-        },
-        "locked_edges": 0,
-        "max_error_m": 0.0,
-        "method": "identical",
-        "rejected_candidate": null,
-        "resolution": 0,
-        "reverse_error_m": 0.0,
-        "reverse_samples": 0,
-        "samples": 0,
-        "silhouette_error": 0.0,
-        "source_triangles": 224,
-        "stop_reason": "protected_topology",
-        "target_ratio": 0.25,
-        "target_triangles": 56,
-        "views": 0
-      },
-      "requested_ratio": 0.25
-    },
-    {
-      "level": 0,
-      "mesh": "RightShin mesh",
-      "metrics": {
         "actual_triangles": 256,
         "stop_reason": "base"
       },
@@ -1822,30 +1693,30 @@
     },
     {
       "level": 1,
-      "mesh": "RightShin mesh",
+      "mesh": "RightThigh mesh",
       "metrics": {
         "aabb_after": {
           "max": [
-            0.07899169623851776,
-            0.020999999716877937,
-            0.08314915746450424
+            0.12700000405311584,
+            0.02500000037252903,
+            0.13499723374843597
           ],
           "min": [
-            -0.07899171113967896,
-            -0.4059999883174896,
-            -0.08314917236566544
+            -0.12700000405311584,
+            -0.453499972820282,
+            -0.13499723374843597
           ]
         },
         "aabb_before": {
           "max": [
-            0.07899169623851776,
-            0.020999999716877937,
-            0.08314915746450424
+            0.12700000405311584,
+            0.02500000037252903,
+            0.13499723374843597
           ],
           "min": [
-            -0.07899171113967896,
-            -0.4059999883174896,
-            -0.08314917236566544
+            -0.12700000405311584,
+            -0.453499972820282,
+            -0.13499723374843597
           ]
         },
         "aabb_delta_m": 0.0,
@@ -1882,30 +1753,30 @@
     },
     {
       "level": 2,
-      "mesh": "RightShin mesh",
+      "mesh": "RightThigh mesh",
       "metrics": {
         "aabb_after": {
           "max": [
-            0.07899169623851776,
-            0.020999999716877937,
-            0.08314915746450424
+            0.12700000405311584,
+            0.02500000037252903,
+            0.13499723374843597
           ],
           "min": [
-            -0.07899171113967896,
-            -0.4059999883174896,
-            -0.08314917236566544
+            -0.12700000405311584,
+            -0.453499972820282,
+            -0.13499723374843597
           ]
         },
         "aabb_before": {
           "max": [
-            0.07899169623851776,
-            0.020999999716877937,
-            0.08314915746450424
+            0.12700000405311584,
+            0.02500000037252903,
+            0.13499723374843597
           ],
           "min": [
-            -0.07899171113967896,
-            -0.4059999883174896,
-            -0.08314917236566544
+            -0.12700000405311584,
+            -0.453499972820282,
+            -0.13499723374843597
           ]
         },
         "aabb_delta_m": 0.0,
@@ -1936,6 +1807,135 @@
         "stop_reason": "protected_topology",
         "target_ratio": 0.25,
         "target_triangles": 64,
+        "views": 0
+      },
+      "requested_ratio": 0.25
+    },
+    {
+      "level": 0,
+      "mesh": "RightShin mesh",
+      "metrics": {
+        "actual_triangles": 640,
+        "stop_reason": "base"
+      },
+      "requested_ratio": 1.0
+    },
+    {
+      "level": 1,
+      "mesh": "RightShin mesh",
+      "metrics": {
+        "aabb_after": {
+          "max": [
+            0.07899169623851776,
+            0.020999999716877937,
+            0.08442259579896927
+          ],
+          "min": [
+            -0.07899171113967896,
+            -0.4059999883174896,
+            -0.0853775292634964
+          ]
+        },
+        "aabb_before": {
+          "max": [
+            0.07899169623851776,
+            0.020999999716877937,
+            0.08442259579896927
+          ],
+          "min": [
+            -0.07899171113967896,
+            -0.4059999883174896,
+            -0.0853775292634964
+          ]
+        },
+        "aabb_delta_m": 0.0,
+        "actual_ratio": 1.0,
+        "actual_triangles": 640,
+        "estimate": false,
+        "forward_error_m": 0.0,
+        "forward_samples": 0,
+        "limits": {
+          "degree": 24,
+          "max_error_m": 0.0020000000949949026,
+          "max_silhouette": 0.029999999329447746,
+          "passes": 8,
+          "pixel_tests": 4000000,
+          "triangles": 4096,
+          "vertices": 12288
+        },
+        "locked_edges": 0,
+        "max_error_m": 0.0,
+        "method": "identical",
+        "rejected_candidate": null,
+        "resolution": 0,
+        "reverse_error_m": 0.0,
+        "reverse_samples": 0,
+        "samples": 0,
+        "silhouette_error": 0.0,
+        "source_triangles": 640,
+        "stop_reason": "protected_topology",
+        "target_ratio": 0.5,
+        "target_triangles": 320,
+        "views": 0
+      },
+      "requested_ratio": 0.5
+    },
+    {
+      "level": 2,
+      "mesh": "RightShin mesh",
+      "metrics": {
+        "aabb_after": {
+          "max": [
+            0.07899169623851776,
+            0.020999999716877937,
+            0.08442259579896927
+          ],
+          "min": [
+            -0.07899171113967896,
+            -0.4059999883174896,
+            -0.0853775292634964
+          ]
+        },
+        "aabb_before": {
+          "max": [
+            0.07899169623851776,
+            0.020999999716877937,
+            0.08442259579896927
+          ],
+          "min": [
+            -0.07899171113967896,
+            -0.4059999883174896,
+            -0.0853775292634964
+          ]
+        },
+        "aabb_delta_m": 0.0,
+        "actual_ratio": 1.0,
+        "actual_triangles": 640,
+        "estimate": false,
+        "forward_error_m": 0.0,
+        "forward_samples": 0,
+        "limits": {
+          "degree": 24,
+          "max_error_m": 0.0020000000949949026,
+          "max_silhouette": 0.029999999329447746,
+          "passes": 8,
+          "pixel_tests": 4000000,
+          "triangles": 4096,
+          "vertices": 12288
+        },
+        "locked_edges": 0,
+        "max_error_m": 0.0,
+        "method": "identical",
+        "rejected_candidate": null,
+        "resolution": 0,
+        "reverse_error_m": 0.0,
+        "reverse_samples": 0,
+        "samples": 0,
+        "silhouette_error": 0.0,
+        "source_triangles": 640,
+        "stop_reason": "protected_topology",
+        "target_ratio": 0.25,
+        "target_triangles": 160,
         "views": 0
       },
       "requested_ratio": 0.25
@@ -2101,11 +2101,11 @@
     "clips": 2,
     "colliders": 17,
     "corridor": null,
-    "glb_bytes": 716016,
+    "glb_bytes": 807420,
     "instances": 17,
-    "manifest_bytes": 5941,
+    "manifest_bytes": 5947,
     "meshes": 17,
-    "triangles": 7326
+    "triangles": 8414
   },
   "profile": {
     "collider": "box",
@@ -2126,7 +2126,7 @@
     "supports_morphs": true,
     "supports_skins": true
   },
-  "revision": "rev_821f9084dc7205e4aee820c202ff8d653d62a05ac8a7f58ab79a12d5e8d69363",
+  "revision": "rev_ae225c6a8bad3f0ae9baa8bfe2a7684178d8a997587c8ab6c9b9d370f347a768",
   "schema_version": 1,
   "space": "right-handed, +Y up, metres, local TRS"
 }

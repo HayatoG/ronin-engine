@@ -144,14 +144,21 @@ fn isolated_material_edit_retains_geometry_and_previous_frame() -> Result<()> {
 #[test]
 fn skin_and_morph_use_the_asset_pose_without_losing_texture_mapping() -> Result<()> {
     let mut game = courtyard()?;
-    let mut world=game.world().fork()?;
-    for (name,component) in [
-        ("Renderable",serde_json::json!({"asset":"hero"})),
-        ("Animator",serde_json::json!({"clip":"turn","autoplay":false}))
-    ]{
-        world.queue(ronin_world::Command::SetComponent("player".into(),name.into(),component));
+    let mut world = game.world().fork()?;
+    for (name, component) in [
+        ("Renderable", serde_json::json!({"asset":"hero"})),
+        (
+            "Animator",
+            serde_json::json!({"clip":"turn","autoplay":false}),
+        ),
+    ] {
+        world.queue(ronin_world::Command::SetComponent(
+            "player".into(),
+            name.into(),
+            component,
+        ));
     }
-    game.sim=ronin_game::Simulation::from_world(game.seed,world)?;
+    game.sim = ronin_game::Simulation::from_world(game.seed, world)?;
     let bundle = &game.project.assets["hero"].bundle;
     let node = bundle.nodes.iter().position(|n| n.id == "Body").unwrap();
     let primitive = &bundle.meshes[bundle.nodes[node].mesh.unwrap()].primitives[0];

@@ -74,7 +74,7 @@ pub(super) fn courtyard(root: &Path) -> Result<()> {
         };
         let mut entities = third_person(if locked { 1 } else { 4 });
         entities[0]["components"]["Renderable"] = json!({"asset":"ronin"});
-        entities[0]["components"]["Transform"]["rotation_xyzw"]=json!([0,1,0,0]);
+        entities[0]["components"]["Transform"]["rotation_xyzw"] = json!([0, 1, 0, 0]);
         entities[0]["components"]["Animator"] = json!({"clip":"idle","autoplay":false});
         if !locked {
             entities.push(json!({"id":"key","components":{

@@ -4,19 +4,19 @@ use serde_json::{Value, json};
 use std::{env, path::Path};
 
 mod animation;
-mod live_swap;
 mod cargo;
 mod contract;
 mod headless;
 mod inventory;
 mod journey;
+mod live_swap;
 mod render;
 mod schemas;
 mod swaps;
 
 fn execute(command: &str) -> Result<Value> {
     match command {
-        "test-animation"=>animation::verify(),
+        "test-animation" => animation::verify(),
         "verify-schemas" => schemas::run(false),
         "schemas" => schemas::run(true),
         "test-render" => render::verify(),
