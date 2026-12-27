@@ -5,7 +5,8 @@ use std::{fs, path::Path};
 pub fn generate(write: bool) -> Result<()> {
     let temp = tempfile::tempdir()?;
     let expected = Path::new("schemas");
-    let schemas = [("report.v1.json",schemars::schema_for!(ronin_forge::Report)),
+    let schemas = [
+        ("report.v1.json", schemars::schema_for!(ronin_forge::Report)),
         (
             "recipe-edit.v1.json",
             schemars::schema_for!(ronin_forge::recipe_edit::RecipeBatch),

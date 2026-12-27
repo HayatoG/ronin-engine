@@ -232,13 +232,19 @@ fn main() -> ExitCode {
     };
     response["schema_version"] = json!(1);
     response["metrics"]["elapsed_us"] = json!(start.elapsed().as_micros());
-    let response=match ronin_forge::envelope(response) {
-      Ok(v)=>v,
-      Err(e)=>{println!("{}",failure("E_INTERNAL",&e.to_string()));return ExitCode::from(7)}
+    let response = match ronin_forge::envelope(response) {
+        Ok(v) => v,
+        Err(e) => {
+            println!("{}", failure("E_INTERNAL", &e.to_string()));
+            return ExitCode::from(7);
+        }
     };
-    let encoded=response.to_string();
-    if encoded.len()>65536{
-        let short=failure("E_LIMIT","Response exceeds 64 KiB. Narrow the selection or use pagination.");
+    let encoded = response.to_string();
+    if encoded.len() > 65536 {
+        let short = failure(
+            "E_LIMIT",
+            "Response exceeds 64 KiB. Narrow the selection or use pagination.",
+        );
         println!("{short}");
         return ExitCode::from(6);
     }

@@ -148,9 +148,9 @@ pub fn preview(
     let src = SourceAsset::open(input)?;
     let tris = triangles(&src, time)?;
     let frame = bounds(&tris)?;
-    let destination=out;
-    let stage=storage::StageDir::new(destination)?;
-    let out=stage.path();
+    let destination = out;
+    let stage = storage::StageDir::new(destination)?;
+    let out = stage.path();
     let mut sheet = RgbaImage::new(size * 2, size * 2);
     let mut artifacts = vec![];
     let mut unverified = vec!["normal maps and occlusion".to_owned()];
