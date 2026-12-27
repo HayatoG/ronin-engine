@@ -19,3 +19,9 @@ Dois baús compartilham a nova revisão de 1,60 m, mantendo posições e fases. 
 ECS sem GPU e agendamento a 60 Hz. As dez trajetórias de 3.600 ticks coincidiram. O desvio no tick 184 aponta para a translação X do jogador. Vinte processos com entrada neutra repetiram o mesmo digest de seu cenário. [Prova](../../.ronin/evidence/E02/headless.json), [medição](../../.ronin/evidence/E02/metrics.json) e [decisões](adr/0002-headless.md).
 
 [Comandos e relatório](../../.ronin/evidence/E02/run-msQymh/summary.json). Próxima ação — Criar o projeto declarativo, validar prefabs e montar as três variantes do pátio.
+
+## E03 · Resultado comprovado
+
+Três templates gerados em diretórios novos, comandos new, check e inspect validados em processos independentes. O pátio tem oito assets e três cenas. Migração em cópia, herança, recarga, duplicação, reparentamento e undo verificados. [Mapa](../../.ronin/evidence/E03/map.json) e [schemas](../../.ronin/evidence/E03/schemas.json).
+
+[Comandos e relatório](../../.ronin/evidence/E03/run-FTbVaF/summary.json). Próxima ação — Integrar Rapier, executar as três jornadas com inputs congelados e verificar os vãos.

@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "revision": 20,
+  "revision": 21,
   "phase": "engine",
-  "milestone": "E03",
+  "milestone": "E04",
   "status": "in_progress",
   "forge_root": ".",
   "engine_root": "engine",
   "last_verified": {
-    "milestone": "E02",
-    "input_hash": "23c0bb53aa42e3dc0f241d525a836481ead8e053db0f22915f3dbd18d4b87c38",
-    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask test-headless",
-    "evidence": ".ronin/evidence/E02/run-msQymh/summary.json",
-    "digest": "b1b895f2265358389ee4b4cdf826ba93854eac9167849bfa55628b7756a904b9"
+    "milestone": "E03",
+    "input_hash": "44fd4152184df17056e24d2cfe8f4dd9346b6ea35e5882d0bf23f4abd83efda8",
+    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask verify-schemas",
+    "evidence": ".ronin/evidence/E03/run-FTbVaF/summary.json",
+    "digest": "57a27ba87c8fcba39e8a29d4ccd65c55bfb655a0355217dcc5457cedd40ac38c"
   },
   "handoff": {
     "milestone": "F1-F6",
@@ -20,7 +20,7 @@
     "evidence": ".ronin/evidence/forge-handoff.json",
     "digest": "8e65d2015e759eaa10b7d34a56e4e1879cd9ae549b29afaebd73e1b1ad1081d3"
   },
-  "next_action": "Criar o projeto declarativo, validar prefabs e montar as três variantes do pátio",
+  "next_action": "Integrar Rapier, executar as três jornadas com inputs congelados e verificar os vãos",
   "blocked_checks": [
     "Execução nativa em Linux e Windows não verificada"
   ]
