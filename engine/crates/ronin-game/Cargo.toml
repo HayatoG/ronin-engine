@@ -25,3 +25,6 @@ blake3.workspace = true
 anyhow.workspace = true
 schemars.workspace = true
 
+
+[dev-dependencies]
+tempfile.workspace=true

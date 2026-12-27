@@ -9,6 +9,8 @@ publish.workspace=true
 workspace=true
 
 [dependencies]
+ronin-player.workspace=true
+ronin-ui.workspace=true
 ronin-animation.workspace=true
 ronin-asset.workspace=true
 ronin-render.workspace=true
