@@ -1,0 +1,293 @@
+{
+  "arch": "aarch64",
+  "blocked_checks": [
+    "Execução nativa em Linux e Windows não verificada"
+  ],
+  "checkpoints": [
+    {
+      "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked",
+      "digest": "3308211c8a33037584c37efaeb39c6e387cbbab37751c88fcb4372e871bf25f5",
+      "evidence": ".ronin/evidence/M00/run-9LvyjM/summary.json",
+      "input_hash": "6d9ad9cd0677d81efffec2afce03474b6112ba880790e41fb61dcb01cadd0cde",
+      "milestone": "M00"
+    },
+    {
+      "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask verify-assets",
+      "digest": "bb8fb093a446dcd2a1147ef9f07df919e6e3441a22d1f0a71a2efbf353b9293b",
+      "evidence": ".ronin/evidence/M01/run-4KlpYk/summary.json",
+      "input_hash": "bf09765585717d3ac9c47e92b435d4b8d7319f4e808a43e894b5ca5e737048d4",
+      "milestone": "M01"
+    },
+    {
+      "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask check-schemas",
+      "digest": "1ab2aba4172639d095219568db070598ab2d527fc886e3175fd54d400e46b0fe",
+      "evidence": ".ronin/evidence/M02/run-J2RYAC/summary.json",
+      "input_hash": "1ff794c2702b3c93c689973a5495e3ed17994a3d69c1b84e5dfa9396cbc4d05e",
+      "milestone": "M02"
+    },
+    {
+      "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask check-schemas",
+      "digest": "9a4cc64c9c023e874af9fafbcee3df77a2d349b7a1bc6ba35548bb94bc043941",
+      "evidence": ".ronin/evidence/M03/run-uu6dRK/summary.json",
+      "input_hash": "f72d619399088ae2c52096e2a4814f0e5afddfd5fc674488803fb387e5bbc4b6",
+      "milestone": "M03"
+    },
+    {
+      "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask demo helmet --out target/demo/helmet",
+      "digest": "003494d2c4fe29eca3d159395db7c6aca2ee76576609d0d0800471e79cca4975",
+      "evidence": ".ronin/evidence/M04/run-r4UyU0/summary.json",
+      "input_hash": "2294a56519fa1b1517527ca4b5d895a20942e7a6833cb262346c699dfc033c45",
+      "milestone": "M04"
+    },
+    {
+      "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask verify-assets",
+      "digest": "7ec13d6c6038173120e47ca683e1574a79d0000aca48d9a2a111dd7424e1f3bb",
+      "evidence": ".ronin/evidence/M05/run-tmNfzl/summary.json",
+      "input_hash": "c921a13df2d68d8b9a6dc2e7c4ae7eeae99faf55cda689c53dfd543da80669f4",
+      "milestone": "M05"
+    },
+    {
+      "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo test -p ronin-geometry --locked --features experimental-booleans",
+      "digest": "0ead4514edf8482f05ddcc405fe1ade64e3ca6df8d60c0670daf7f4fb1ff84d4",
+      "evidence": ".ronin/evidence/M06/run-JsbzH7/summary.json",
+      "input_hash": "955ce132f3152baf126a35f32516cab9fe548b1cbb8df5d45a228e4b8c3dc1b9",
+      "milestone": "M06"
+    },
+    {
+      "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo test --locked -p ronin-preview-gpu --features gpu -- --nocapture",
+      "digest": "0f93d45cc4d42c4ce0fa5b30093497f26ad6c5757d28beed62a8eea957fe7f3b",
+      "evidence": ".ronin/evidence/M07/run-mv3BHf/summary.json",
+      "input_hash": "16b7eed7990ede7e7c67ffb6f14f35213bd1a1fa1ccb95bc0edb21d364e6581f",
+      "milestone": "M07"
+    },
+    {
+      "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask demo chest --out target/demo/chest",
+      "digest": "480e5103392904c9077a327ecf5f459e03ddf1ca3fdd4618f78560465e718431",
+      "evidence": ".ronin/evidence/M08/run-xNZ12H/summary.json",
+      "input_hash": "325f1ff27d23de665b1661db6b688c4d1e6019c9fc87b2c4e529b723c8f216e2",
+      "milestone": "M08"
+    },
+    {
+      "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask verify-assets",
+      "digest": "d96b1bb929c7660fe985e485414437aac9009b41b3cb8a0d59719995e7eed4a3",
+      "evidence": ".ronin/evidence/M09/run-VZveEp/summary.json",
+      "input_hash": "f1133fc4736e3ec89af778b3a3bf0031993c0a4e69beaeacfc785929ee28c8bb",
+      "milestone": "M09"
+    },
+    {
+      "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask verify-assets",
+      "digest": "0c1a980d55142add49b375691599a06883cb46e663a4b5a26cfc3df6f3c1a3e5",
+      "evidence": ".ronin/evidence/M10/run-8D7DUn/summary.json",
+      "input_hash": "3fd478efb78349781ee1bb266fea74f12334f10cd607e2fff62a605eb2fe5c17",
+      "milestone": "M10"
+    },
+    {
+      "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask verify-assets",
+      "digest": "99dc1105a3daecab581c80f92de4f8c129c7b473186c2893e3cb16581996bdb7",
+      "evidence": ".ronin/evidence/M11/run-qJyen4/summary.json",
+      "input_hash": "531279d6af600658a18e978b61a839f54d4f0e670fedb1565fbd93280229bf9b",
+      "milestone": "M11"
+    },
+    {
+      "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask verify-consumer",
+      "digest": "691bc378b253172e11b266a87b19a583b85b67989178905b91bee0922a338e2d",
+      "evidence": ".ronin/evidence/M12/run-0M8BkQ/summary.json",
+      "input_hash": "591bc7ac0f574bb9c2e17491a2eaf96c209f4d066932438d091cf56d227c7200",
+      "milestone": "M12"
+    },
+    {
+      "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask package-smoke",
+      "digest": "81cc6386a5af4321483918e52a258e484469c17d081cdbe92f30aa26e35c95a9",
+      "evidence": ".ronin/evidence/M13/run-HhTn9t/summary.json",
+      "input_hash": "6f179a6208b21bb03ea44cdd05f866675f0ac85e176fe95e99b7ae1ba84fbf5e",
+      "milestone": "M13"
+    }
+  ],
+  "checks": {
+    "F1": {
+      "archive": "dist/ronin-forge-1.0.0-macos-aarch64.tar.gz",
+      "blake3": "50e59ee43b34e24f8d45f2c60630e0514d44e4a818a34efa4075c6b0f562d943",
+      "clean_build": true,
+      "milestones": 14,
+      "package_version": "1.0.0",
+      "promotion": ".ronin/evidence/M13/package.json"
+    },
+    "F2": {
+      "asset_version": 1,
+      "coordinates": "right handed, Y up, metres, TRS, xyzw",
+      "facade": "crates/ronin-forge/src/bake.rs",
+      "native": "crates/ronin-asset",
+      "reader": "crates/ronin-asset-io",
+      "schema": {
+        "blake3": "8fd989d1a51d83a24094a3940c613b8d19fe8af89f1c544db23e4e81faf6435b",
+        "file": "schemas/manifest.v1.json"
+      }
+    },
+    "F3": {
+      "check": "cargo xtask verify-consumer",
+      "comparison": ".ronin/evidence/M13/consumer/parity.json",
+      "lock_blake3": "fe0d7a9b5b7cb997d63ab55a47d2abea3238f822531067c22388a526132ea18e",
+      "workspace": "integrations/consumer-rust"
+    },
+    "F4": {
+      "corpus": {
+        "blake3": "adcc28bd8eeccde8d0502911dc13133a7135063ae9dcf267f377b20989dc1d10",
+        "file": "examples/game/checksums.json"
+      },
+      "fixtures": {
+        "blake3": "a1228314c7b92e1a5ef7dcc9a24305c50dccffff9d0cc543ccc6280c483ea76d",
+        "file": "fixtures/manifest.json"
+      },
+      "profiles": [
+        "game-static",
+        "game-character"
+      ]
+    },
+    "F5": {
+      "checks": [
+        "bad_updates_do_not_mutate_snapshot_instances_or_last_change",
+        "t16_mismatched_manifest_and_out_of_range_table_are_atomic",
+        "invalid_track_does_not_replace_open_clip",
+        "references_resolve_and_corruption_is_fatal"
+      ]
+    },
+    "F6": {
+      "handoff": {
+        "blake3": "4829b12f9ec1618486fdfbc7199b06e27db12b8674bb5f1f121deff132ffbe56",
+        "file": "docs/engine-handoff.md"
+      },
+      "matrix": {
+        "blake3": "7f09223ec142868c7c323afc38cc6a9ec4ca529ed64c23f654f8a0fd43ed4e8d",
+        "file": "docs/format-matrix.md"
+      },
+      "release": {
+        "blake3": "72ba1f78955e1338c4a8aeaac4b00b50acb38d8f35f08fb3b00f29a87157fd73",
+        "file": "docs/release.md"
+      }
+    }
+  },
+  "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo build --locked --workspace && cargo xtask fixtures && cargo xtask check-schemas && cargo xtask demo helmet && cargo xtask demo chest && cargo xtask verify-assets && cargo xtask verify-consumer && cargo xtask package-smoke && cargo test --locked --manifest-path integrations/consumer-rust/Cargo.toml --no-default-features --features runtime && cargo test --locked --manifest-path integrations/consumer-rust/Cargo.toml --no-default-features --features authoring && cargo tree --locked --manifest-path integrations/consumer-rust/Cargo.toml --no-default-features --features runtime -e normal",
+  "commands": [
+    [
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    [
+      "check",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--locked",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--no-default-features",
+      "--locked"
+    ],
+    [
+      "build",
+      "--locked",
+      "--workspace"
+    ],
+    [
+      "xtask",
+      "fixtures"
+    ],
+    [
+      "xtask",
+      "check-schemas"
+    ],
+    [
+      "xtask",
+      "demo",
+      "helmet"
+    ],
+    [
+      "xtask",
+      "demo",
+      "chest"
+    ],
+    [
+      "xtask",
+      "verify-assets"
+    ],
+    [
+      "xtask",
+      "verify-consumer"
+    ],
+    [
+      "xtask",
+      "package-smoke"
+    ],
+    [
+      "test",
+      "--locked",
+      "--manifest-path",
+      "integrations/consumer-rust/Cargo.toml",
+      "--no-default-features",
+      "--features",
+      "runtime"
+    ],
+    [
+      "test",
+      "--locked",
+      "--manifest-path",
+      "integrations/consumer-rust/Cargo.toml",
+      "--no-default-features",
+      "--features",
+      "authoring"
+    ],
+    [
+      "tree",
+      "--locked",
+      "--manifest-path",
+      "integrations/consumer-rust/Cargo.toml",
+      "--no-default-features",
+      "--features",
+      "runtime",
+      "-e",
+      "normal"
+    ]
+  ],
+  "contract": {
+    "angle_rad": 0.0001,
+    "details": "docs/engine-handoff.md",
+    "incompatibilities": "docs/engine-handoff.md",
+    "position_m": 0.00001,
+    "profiles": [
+      "runtime",
+      "authoring"
+    ]
+  },
+  "error": null,
+  "input_hash": "6f179a6208b21bb03ea44cdd05f866675f0ac85e176fe95e99b7ae1ba84fbf5e",
+  "lockfile_hash": "f8ff45f397494ba3d57a03fd9a0f331f9ee05296b74fee42bc85889f3a3175e5",
+  "log": ".ronin/evidence/F1-F6/run-0vDQXQ/commands.log",
+  "log_hash": "a30748c54b729739ef71d0014babf64674afa1c187a9aa273eb7b9a1f588a663",
+  "milestone": "F1-F6",
+  "ok": true,
+  "os": "macos",
+  "schema_version": 1,
+  "source": "7e8f58ca0a40de6aef995b253942dc43f41283d7",
+  "unity": {
+    "log_blake3": "b44cccae285d5718e3abec027d062007d7ad3c4bace8fbaacf32b48bc184b1ef",
+    "passed": 6,
+    "summary": ".ronin/evidence/M12/unity/summary.json",
+    "version": "m_EditorVersion: 6000.7.1f1\nm_EditorVersionWithRevision: 6000.7.1f1 (d6f3d73be958)"
+  }
+}
