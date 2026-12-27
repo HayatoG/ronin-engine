@@ -10,6 +10,7 @@ fn scene() -> AssetBundle {
         tangents: vec![[1., 0., 0., 1.]; 3],
         uvs: vec![[0., 0.], [1., 0.], [0.5, 1.]],
         indices: vec![0, 1, 2],
+        extra_uvs: vec![],
         material: Some(0),
     };
     AssetBundle {
@@ -102,5 +103,73 @@ fn optional_streams_can_be_absent_and_invalid_data_fails() -> Result<()> {
         mutate(&mut bad);
         assert!(encode(&bad).is_err());
     }
+    Ok(())
+}
+
+#[test]
+fn embedded_surface_is_lossless_and_validates_uv_bindings() -> Result<()> {
+    use image::{ExtendedColorType, ImageEncoder, codecs::png::PngEncoder};
+    use ronin_asset::pbr::{AlphaMode, Filter, Image, Sampler, Surface, TextureSlot, Wrap};
+    let mut png = Vec::new();
+    PngEncoder::new(&mut png).write_image(&[128, 128, 255, 255], 1, 1, ExtendedColorType::Rgba8)?;
+    let slot = TextureSlot {
+        image: Image {
+            mime_type: "image/png".into(),
+            bytes: png.clone().into(),
+        },
+        sampler: Sampler {
+            wrap_s: Wrap::MirroredRepeat,
+            wrap_t: Wrap::ClampToEdge,
+            mag_filter: Some(Filter::Linear),
+            min_filter: Some(Filter::Nearest),
+            mip_filter: Some(Filter::Linear),
+        },
+        tex_coord: 1,
+    };
+    let mut b = scene();
+    b.materials[0].surface = Surface {
+        emissive: [0.25, 0., 0.5],
+        alpha_mode: AlphaMode::Mask,
+        alpha_cutoff: 0.25,
+        double_sided: true,
+        normal_scale: 0.5,
+        occlusion_strength: 0.75,
+        base_color_texture: Some(slot.clone()),
+        normal_texture: Some(slot.clone()),
+        emissive_texture: Some(slot.clone()),
+        metallic_roughness_texture: Some(slot.clone()),
+        occlusion_texture: Some(slot),
+    };
+    assert!(encode(&b).is_err());
+    b.meshes[0].primitives[0]
+        .extra_uvs
+        .push(vec![[1., 0.], [0., 0.], [0.5, 0.5]]);
+    let glb = encode(&b)?;
+    let (doc, raw) = borrowed(&glb)?;
+    let typed: gltf_json::Root = serde_json::from_slice(raw.json)?;
+    assert_eq!(typed.images.len(), 1);
+    assert_eq!(typed.textures.len(), 1);
+    assert_eq!(typed.samplers.len(), 1);
+    assert_eq!(
+        doc["samplers"][0],
+        json!({"wrapS":33648,"wrapT":33071,"magFilter":9729,"minFilter":9986})
+    );
+    let m = &doc["materials"][0];
+    assert_eq!(m["alphaMode"], "MASK");
+    assert_eq!(m["alphaCutoff"], 0.25);
+    assert_eq!(m["normalTexture"]["scale"], 0.5);
+    assert_eq!(m["occlusionTexture"]["strength"], 0.75);
+    assert_eq!(m["pbrMetallicRoughness"]["baseColorTexture"]["texCoord"], 1);
+    let uv1 = doc["meshes"][0]["primitives"][0]["attributes"]["TEXCOORD_1"]
+        .as_u64()
+        .unwrap() as usize;
+    assert_eq!(
+        accessor(&doc, raw.bin, uv1)?.rows().next().unwrap()[..4],
+        1f32.to_le_bytes()
+    );
+    let view = &doc["bufferViews"][doc["images"][0]["bufferView"].as_u64().unwrap() as usize];
+    let start = view["byteOffset"].as_u64().unwrap() as usize;
+    let len = view["byteLength"].as_u64().unwrap() as usize;
+    assert_eq!(raw.bin[start..start + len], png);
     Ok(())
 }

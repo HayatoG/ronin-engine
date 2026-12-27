@@ -1,5 +1,7 @@
 //! Portable, unposed scene data. Metres, right-handed, +Y up, column vectors,
 //! local T * R * S, rotations in xyzw order. No editor or file format API.
+pub mod pbr;
+
 use anyhow::{Context, Result, ensure};
 use glam::{DMat4, DQuat, DVec3};
 use serde::{Deserialize, Serialize};
@@ -62,6 +64,9 @@ pub struct Primitive {
     pub positions: Vec<[f32; 3]>,
     pub normals: Vec<[f32; 3]>,
     pub uvs: Vec<[f32; 2]>,
+    /// Additional contiguous texture coordinate sets starting at TEXCOORD_1.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub extra_uvs: Vec<Vec<[f32; 2]>>,
     pub tangents: Vec<[f32; 4]>,
     pub indices: Vec<u32>,
     pub material: Option<usize>,
@@ -73,6 +78,8 @@ pub struct Material {
     pub base_color: [f32; 4],
     pub metallic: f32,
     pub roughness: f32,
+    #[serde(default, skip_serializing_if = "pbr::Surface::is_default")]
+    pub surface: pbr::Surface,
 }
 
 impl Default for Material {
@@ -82,6 +89,7 @@ impl Default for Material {
             base_color: [1.; 4],
             metallic: 0.,
             roughness: 1.,
+            surface: Default::default(),
         }
     }
 }
@@ -122,6 +130,14 @@ impl Bounds {
 }
 
 impl Primitive {
+    pub fn uv_set(&self, set: u32) -> Option<&[[f32; 2]]> {
+        if set == 0 {
+            (!self.uvs.is_empty()).then_some(self.uvs.as_slice())
+        } else {
+            self.extra_uvs.get((set - 1) as usize).map(Vec::as_slice)
+        }
+    }
+
     pub fn bounds(&self) -> Result<Bounds> {
         let first = *self.positions.first().context("E_MESH: no positions")?;
         let mut bounds = Bounds {
@@ -163,7 +179,13 @@ impl Primitive {
             "E_MESH: invalid normal"
         );
         ensure!(
-            self.uvs.iter().flatten().all(|v| v.is_finite()),
+            (self.extra_uvs.is_empty() || !self.uvs.is_empty())
+                && self.extra_uvs.iter().all(|set| set.len() == n)
+                && std::iter::once(&self.uvs)
+                    .chain(&self.extra_uvs)
+                    .flatten()
+                    .flatten()
+                    .all(|v| v.is_finite()),
             "E_MESH: invalid UV"
         );
         ensure!(
@@ -220,6 +242,7 @@ impl AssetBundle {
         unique(self.meshes.iter().map(|m| &m.id))?;
         unique(self.materials.iter().map(|m| &m.id))?;
         for m in &self.materials {
+            m.surface.validate()?;
             ensure!(
                 m.base_color
                     .iter()
@@ -233,6 +256,15 @@ impl AssetBundle {
             remaining = remaining
                 .checked_sub(p.validate(self.materials.len())?)
                 .context("E_LIMIT: triangles")?;
+            if let Some(material) = p.material {
+                for slot in self.materials[material].surface.slots() {
+                    ensure!(
+                        p.uv_set(slot.tex_coord).is_some(),
+                        "E_REFERENCE: material needs TEXCOORD_{}",
+                        slot.tex_coord
+                    );
+                }
+            }
         }
         let meshes = self
             .meshes
