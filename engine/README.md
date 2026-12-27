@@ -8,7 +8,7 @@ Abra o Terminal na pasta `engine/` e escolha um comando. Quem recebeu um arquivo
 
 | Jogo | Comando | Objetivo |
 |---|---|---|
-| [Santuário do Ronin](examples/courtyard/game-spec.md) | `./dist/Santuario/ronin-player` | Abra o portão, encontre o selo no baú e leve-o ao altar. |
+| [Santuário do Ronin](examples/courtyard/game-spec.md) | `./dist/Santuario/ronin-player` | Pegue a chave, abra o portão, encontre o selo no baú e leve-o ao altar. |
 | [A Vigília das Lanternas](examples/lanterns/game-spec.md) | `./dist/Lanternas/ronin-player` | Percorra o jardim ao entardecer e recolha as três lanternas. |
 
 Pressione **Enter** para começar. Mova-se com **WASD**, oriente a câmera com o mouse e interaja com **E**. **Esc** abre o menu, **R** reinicia. Se o dispositivo de áudio estiver indisponível, acrescente `--silent`. Cada pasta inclui um `LEIA-ME.txt` com a localização do save e instruções de remoção.

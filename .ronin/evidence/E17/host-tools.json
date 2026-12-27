@@ -48,8 +48,8 @@
   },
   "os": "macos",
   "ronin": {
-    "blake3": "33299ec03f6605ddcc46c340931b1e385c18e051be5b1b1f92d2b2b493bc744d",
-    "bytes": 25637664
+    "blake3": "bd3cc830fd4ed77889aba3e37157ddc3016ebe91ed79df78e2929560ee06ffb4",
+    "bytes": 26463280
   },
   "ronin-player": {
     "blake3": "f7fbd0592a02da86f7969b995ef2cb192f631e4496b925eb750ee2c2726f4004",

@@ -1,20 +1,20 @@
 {
   "archives": {
     "Lanternas": {
-      "blake3": "42bd5946aa66558eb2879f2281334f5da69902a0e4065a22fe935e018978ed8d",
-      "bytes": 6481013,
+      "blake3": "ba11d9b584c01bfb3589c054cab5575c39c4cde39f4591cdae7a8feffc3d1428",
+      "bytes": 6481004,
       "file": "Lanternas-1.0.0-rc.1-macos-aarch64.tar.gz",
       "verified_after_extraction": true
     },
     "RoninSDK": {
-      "blake3": "39bbb435b4cda31d61dfb13882a888c7f24797d47fb0fe3c26b039eb6cfe65c2",
-      "bytes": 25070828,
+      "blake3": "fa39a300cd4359e771953269c4c64cdc0da76898aea82d1f9a9d0997b390479c",
+      "bytes": 25235150,
       "file": "RoninSDK-1.0.0-rc.1-macos-aarch64.tar.gz",
       "verified_after_extraction": true
     },
     "Santuario": {
-      "blake3": "d26c3c5becce24269277d50adf01a683c944b9e4cd8f964aa683ed7d98160ca8",
-      "bytes": 6392142,
+      "blake3": "b2a4cfde8f78ce97be78046c1c2481037e2f6f0c0e28258524c10287b99a5177",
+      "bytes": 6392175,
       "file": "Santuario-1.0.0-rc.1-macos-aarch64.tar.gz",
       "verified_after_extraction": true
     }
@@ -134,8 +134,8 @@
     },
     "os": "macos",
     "ronin": {
-      "blake3": "33299ec03f6605ddcc46c340931b1e385c18e051be5b1b1f92d2b2b493bc744d",
-      "bytes": 25637664
+      "blake3": "bd3cc830fd4ed77889aba3e37157ddc3016ebe91ed79df78e2929560ee06ffb4",
+      "bytes": 26463280
     },
     "ronin-player": {
       "blake3": "f7fbd0592a02da86f7969b995ef2cb192f631e4496b925eb750ee2c2726f4004",
@@ -149,7 +149,7 @@
   "schema_version": 1,
   "sdk": {
     "files": 212,
-    "manifest_blake3": "666ea58f435791e3de5846ded73496172521dd61cbc6f98e8675cf93449256ce",
+    "manifest_blake3": "cc3053912f75a196193fd3a3a75d256f51da284860ce1bd282f7fb56e3798bba",
     "ok": true,
     "target": "aarch64-apple-darwin",
     "version": "1.0.0-rc.1"

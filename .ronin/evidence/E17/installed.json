@@ -8,6 +8,7 @@
     "Lanternas": {
       "verified": true,
       "strict_authoring_replay": true,
+      "authoring": "sdk example",
       "desktop_equals_headless": true,
       "backend": "Metal",
       "frames": 356,
@@ -18,9 +19,10 @@
     "Santuario": {
       "verified": true,
       "strict_authoring_replay": true,
+      "authoring": "example copy shrine",
       "desktop_equals_headless": true,
       "backend": "Metal",
-      "frames": 362,
+      "frames": 361,
       "tick": 360,
       "digest": "34424e3925607036e115c87e0655e624ae47b9ecbd021669ca7c2b1a06d33c76",
       "victory": true
