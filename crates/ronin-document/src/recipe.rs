@@ -14,6 +14,9 @@ const MAX_PROFILE_POINTS: usize = 1_000_000;
 pub struct Recipe {
     #[schemars(range(min = 1, max = 1))]
     pub schema_version: u32,
+    /// Omit zero so existing version-one imports retain their content revision.
+    #[serde(default, skip_serializing_if = "is_initial_generation")]
+    pub generation: u64,
     #[serde(default)]
     pub parameters: BTreeMap<String, f32>,
     #[serde(default)]
@@ -100,6 +103,10 @@ pub enum Scalar {
         add: f32,
     },
 }
+fn is_initial_generation(generation: &u64) -> bool {
+    *generation == 0
+}
+
 fn one() -> f32 {
     1.
 }
