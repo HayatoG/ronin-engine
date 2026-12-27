@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "revision": 1,
+  "phase": "forge",
+  "milestone": "M00",
+  "status": "in_progress",
+  "forge_root": ".",
+  "engine_root": "engine",
+  "last_verified": null,
+  "handoff": null,
+  "next_action": "Validar a continuidade, a leitura GLB e a CLI mínima",
+  "blocked_checks": []
+}
