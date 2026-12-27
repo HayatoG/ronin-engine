@@ -27,8 +27,8 @@ pub struct Project {
     pub entry: String,
     pub manifest: BTreeMap<String, AssetSpec>,
     pub assets: BTreeMap<String, PreparedAsset>,
-    /// Covers config, rule, entry scene, inventory and sealed runtime pairs.
-    /// Extended scene dependencies are resolved by the scene loader.
+    /// Covers configuration, code, scene and prefab documents, input maps,
+    /// inventory and sealed runtime pairs at load time.
     pub revision: String,
 }
 
@@ -81,6 +81,62 @@ pub fn read_local(root: &Path, relative: &str, limit: u64) -> Result<Vec<u8>> {
 
 fn hash(data: &[u8]) -> String {
     blake3::hash(data).to_hex().to_string()
+}
+
+/// Capture a stable set of project-local paths and content hashes once per
+/// load, including alternate scenes and any files included by source modules.
+/// Asset sources and transient output folders stay outside this traversal.
+fn document_hashes(
+    root: &Path,
+    config: &ProjectFile,
+    rule: &[u8],
+) -> Result<BTreeMap<String, String>> {
+    let entry = &config.project.entry_scene;
+    let scene = read_local(root, entry, DOCUMENT_LIMIT)?;
+    let mut hashes = BTreeMap::from([
+        (config.gameplay.entry.clone(), hash(rule)),
+        (entry.clone(), hash(&scene)),
+    ]);
+    let mut remaining = (64u64 << 20) - rule.len() as u64 - scene.len() as u64;
+    let mut visited = 0;
+    for (base, suffix) in [
+        ("scenes", ".scene.json"),
+        ("prefabs", ".prefab.json"),
+        ("src", ""),
+        ("input", ""),
+    ] {
+        let mut stack = vec![(base.to_owned(), 1)];
+        while let Some((dir, depth)) = stack.pop() {
+            ensure!(depth <= 16, "E_LIMIT: project directory depth {dir}");
+            let path = root.join(&dir);
+            match fs::symlink_metadata(&path) {
+                Err(e) if depth == 1 && e.kind() == std::io::ErrorKind::NotFound => continue,
+                Err(e) => return Err(e.into()),
+                Ok(meta) => ensure!(meta.is_dir(), "E_PATH: expected local directory {dir}"),
+            }
+            for item in fs::read_dir(path)? {
+                visited += 1;
+                ensure!(visited <= 4096, "E_LIMIT: project directory entries");
+                let item = item?;
+                let name = item
+                    .file_name()
+                    .into_string()
+                    .map_err(|_| anyhow::anyhow!("E_PATH: non-UTF-8 filename in {dir}"))?;
+                let relative = format!("{dir}/{name}");
+                check_path(&relative)?;
+                let kind = item.file_type()?;
+                ensure!(!kind.is_symlink(), "E_PATH: symbolic link in {relative}");
+                if kind.is_dir() {
+                    stack.push((relative, depth + 1));
+                } else if name.ends_with(suffix) && !hashes.contains_key(&relative) {
+                    let bytes = read_local(root, &relative, DOCUMENT_LIMIT.min(remaining))?;
+                    remaining -= bytes.len() as u64;
+                    hashes.insert(relative, hash(&bytes));
+                }
+            }
+        }
+    }
+    Ok(hashes)
 }
 
 impl AssetSpec {
@@ -209,7 +265,7 @@ fn open_project(root: &Path, verify_sources: bool) -> Result<Project> {
             .is_empty(),
         "E_ENTRY: empty rule"
     );
-    let scene_hash = hash(&read_local(root, &header.entry_scene, DOCUMENT_LIMIT)?);
+    let documents = document_hashes(root, &config, &rule)?;
     ensure!(
         config.assets.manifest.ends_with(".json"),
         "E_FORMAT: asset manifest"
@@ -242,7 +298,7 @@ fn open_project(root: &Path, verify_sources: bool) -> Result<Project> {
         assets.insert(id.clone(), prepared);
         seals.insert(id.clone(), seal);
     }
-    let revision = ronin_core::digest(&(&config, hash(&rule), scene_hash, &manifest, seals))?;
+    let revision = ronin_core::digest(&(&config, documents, &manifest, seals))?;
     Ok(Project {
         id: header.id.clone(),
         scene: scene.to_owned(),
