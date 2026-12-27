@@ -46,7 +46,7 @@ fn fast_capsule_and_dynamic_ccd_cannot_tunnel_through_thin_wall() -> Result<()> 
 
 #[test]
 fn margin_rejects_narrow_door_and_allows_wide_door() -> Result<()> {
-    for gap in [0.65, 0.72, 0.90] {
+    for gap in [0.65, 0.72, 0.73, 0.75, 0.90] {
         let mut p = floor()?;
         for (side, id) in [(-1., "left"), (1., "right")] {
             p.add_box(

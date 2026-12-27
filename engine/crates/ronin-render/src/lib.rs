@@ -1,4 +1,11 @@
 //! An extracted frame owns every CPU resource required for its presentation.
+pub mod capture;
+pub mod camera;
+pub mod gpu;
+pub mod extract;
+pub use extract::Extractor;
+pub use gpu::Renderer;
+pub use capture::{Capture,Pending};
 use glam::{Mat4, Vec3};
 use std::{collections::BTreeMap, sync::Arc};
 
@@ -45,4 +52,11 @@ pub struct Frame {
     pub light_color: Vec3,
     pub shadows: bool,
     pub culled: usize,
+}
+
+impl Renderer {
+    pub fn offscreen()->anyhow::Result<Self>{
+        anyhow::ensure!(!wgpu::Instance::enabled_backend_features().is_empty(),"E_NO_RENDER_ADAPTER: no backend");
+        Self::new(&wgpu::Instance::default(),None)
+    }
 }

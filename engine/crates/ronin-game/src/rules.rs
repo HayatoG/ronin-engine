@@ -56,6 +56,8 @@ impl Progress {
         for id in world.query("Interaction")? {
             if matches!(id.0.as_str(),"gate_frame" if self.flags.gate_open)
                 || matches!(id.0.as_str(),"key" if self.flags.key_taken)
+                || matches!(id.0.as_str(),"reward_chest" if self.flags.chest_open)
+                || matches!(id.0.as_str(),"altar" if self.flags.victory)
             {
                 continue;
             }

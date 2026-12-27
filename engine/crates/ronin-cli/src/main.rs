@@ -1,3 +1,4 @@
+mod view;
 use anyhow::Result;
 use clap::{Parser, Subcommand};
 use ronin_agent::{self as agent, SEED};
@@ -39,6 +40,10 @@ enum Action {
         #[arg(long,default_value_t=SEED)]
         seed: u64,
     },
+    /// Play a scene on the desktop
+    Play(view::Play),
+    /// Capture color, depth, object IDs and camera metadata offscreen
+    Capture(view::Capture),
     /// Evaluate an input-only scenario from tests/
     Test {
         #[arg(long)]
@@ -66,6 +71,8 @@ enum Action {
 fn run(root: &std::path::Path, action: Action) -> Result<Value> {
     match action {
         Action::New { path, template } => agent::project::create(&root.join(path), &template),
+        Action::Play(p)=>p.run(root),
+        Action::Capture(c)=>c.run(root),
         Action::Check => agent::project::check(root),
         Action::Capabilities => Ok(agent::capabilities()),
         Action::Inspect {

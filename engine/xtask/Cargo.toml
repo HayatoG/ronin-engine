@@ -9,6 +9,7 @@ publish.workspace=true
 workspace=true
 
 [dependencies]
+ronin-asset.workspace=true
 ronin-render.workspace=true
 glam.workspace=true
 image.workspace=true

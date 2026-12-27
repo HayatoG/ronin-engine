@@ -9,6 +9,7 @@ publish.workspace=true
 workspace=true
 
 [dependencies]
+ronin-project.workspace=true
 ronin-game.workspace=true
 ronin-core.workspace=true
 ronin-testkit.workspace=true

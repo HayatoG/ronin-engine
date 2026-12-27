@@ -12,8 +12,8 @@ pub const MAX_INPUT_BYTES: u64 = 16 << 20;
 pub const SEED: u64 = 48291;
 
 pub fn capabilities() -> Value {
-    json!({"name":"ronin","version":env!("CARGO_PKG_VERSION"),"profiles":["sim"],
-        "commands":["capabilities","new","check","inspect","simulate","test"],"templates":["empty","third-person","courtyard"],"tick_hz":60,"max_ticks":MAX_TICKS,
+    json!({"name":"ronin","version":env!("CARGO_PKG_VERSION"),"profiles":["sim","capture","desktop"],
+        "commands":["capabilities","new","check","inspect","simulate","test","capture","play"],"templates":["empty","third-person","courtyard"],"tick_hz":60,"max_ticks":MAX_TICKS,
         "components":ronin_world::registry().as_object().unwrap().keys().collect::<Vec<_>>(),"max_input_bytes":MAX_INPUT_BYTES,"input_ticks":"one_based","headless":true})
 }
 
@@ -95,6 +95,9 @@ pub fn reply(result: Result<Value>) -> (u8, Value) {
                 .or(value.get("digest"))
                 .cloned()
                 .unwrap_or_default();
+            for field in ["metrics","artifacts","unverified","changed","diagnostics"]{
+                if let Some(details)=value.get(field){response[field]=details.clone();}
+            }
             let pass = value["ok"] != false;
             if !pass {
                 response["code"] = value["code"].clone();
@@ -121,7 +124,7 @@ pub fn reply(result: Result<Value>) -> (u8, Value) {
             response["diagnostics"] = json!([{"code":code,"message":message}]);
             match code {
                 "E_USAGE" | "E_INPUT" | "E_SCHEMA" => 2,
-                "E_VERSION" | "E_PROFILE" | "E_INTEGRITY" | "E_INCOMPATIBLE" => 3,
+                "E_NO_RENDER_ADAPTER" | "E_VERSION" | "E_PROFILE" | "E_INTEGRITY" | "E_INCOMPATIBLE" => 3,
                 "E_CONFLICT" | "E_STALE_PLAN" | "E_REVISION" => 5,
                 "E_LIMIT" | "E_IO" => 6,
                 "E_INTERNAL" => 7,
