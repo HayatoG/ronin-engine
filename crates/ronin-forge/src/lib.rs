@@ -1,5 +1,6 @@
 //! Shared, provider-independent Forge interface.
 pub mod edit;
+pub mod model;
 mod preservation;
 mod verify;
 pub use verify::{strict, verify};
@@ -128,6 +129,7 @@ pub fn capabilities() -> Value {
         "export.exact",
         "export.strict",
         "verify",
+        "build",
         "plan",
         "apply",
         "undo",

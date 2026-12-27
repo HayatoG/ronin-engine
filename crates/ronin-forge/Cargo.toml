@@ -9,6 +9,8 @@ publish.workspace=true
 workspace=true
 
 [dependencies]
+ronin-geometry={path="../ronin-geometry"}
+ronin-asset={path="../ronin-asset"}
 gltf.workspace=true
 ronin-verify={path="../ronin-verify"}
 schemars.workspace=true

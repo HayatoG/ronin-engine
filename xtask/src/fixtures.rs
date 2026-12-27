@@ -52,6 +52,14 @@ pub fn verify(extra: &[String]) -> Result<()> {
             format!("{sign}{}", file.display())
         })
         .collect();
+    for (group, name) in [("chest", "chest"), ("door", "door"), ("door", "narrow")] {
+        let target = dir.path().join(format!("{name}.glb"));
+        ronin_forge::model::build(
+            Path::new(&format!("examples/{group}/{name}.forge.json")),
+            &target,
+        )?;
+        files.push(target.to_string_lossy().into_owned());
+    }
     files.extend_from_slice(extra);
     let status = Command::new("node")
         .arg("tools/validator/validate.cjs")

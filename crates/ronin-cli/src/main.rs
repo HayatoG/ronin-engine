@@ -21,6 +21,11 @@ struct Cli {
 enum Action {
     /// Report supported operations on this host.
     Capabilities,
+    Build {
+        input: std::path::PathBuf,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     Verify {
         before: std::path::PathBuf,
         after: std::path::PathBuf,
@@ -100,6 +105,7 @@ fn execute(command: Action) -> Result<Value> {
             after,
             batch,
         } => ronin_forge::verify(&before, &after, &ronin_forge::read_batch(&batch)?),
+        Action::Build { input, out } => ronin_forge::model::build(&input, &out),
         Action::Capabilities => Ok(ronin_forge::capabilities()),
         Action::Inspect {
             input,
