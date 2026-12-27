@@ -246,3 +246,40 @@ fn invalid_input_or_future_transform_does_not_change_digest() -> Result<()> {
     assert_eq!(sim.snapshot(), before);
     Ok(())
 }
+
+#[test]
+fn host_elapsed_time_does_not_enter_simulation_state() -> Result<()> {
+    let mut plain = Simulation::new(721)?;
+    let mut profiled = plain.fork()?;
+    let input = InputFrame {
+        movement: [0.25, 0.5],
+        ..Default::default()
+    };
+    plain.step(&input)?;
+    let t = profiled.step_profiled(&input, |phase, ctx| {
+        if phase == Phase::Physics {
+            std::thread::sleep(Duration::from_millis(1));
+        }
+        reference::run(phase, ctx)
+    })?;
+    assert!(!t.physics.is_zero());
+    assert_eq!(
+        t.total,
+        t.scheduler
+            + t.controller
+            + t.physics
+            + t.post_physics
+            + t.animation
+            + t.commit
+            + t.ecs
+            + t.digest
+            + t.publish
+    );
+    assert_eq!(plain.digest(), profiled.digest());
+    assert_eq!(plain.snapshot(), profiled.snapshot());
+    assert_eq!(
+        serde_json::to_value(plain.logical_state())?,
+        serde_json::to_value(profiled.logical_state())?
+    );
+    Ok(())
+}

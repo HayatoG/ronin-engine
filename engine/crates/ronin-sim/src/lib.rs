@@ -10,7 +10,11 @@ use ronin_core::{
 use ronin_world::{Command, Spawn, Transform, World};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
-use std::{collections::BTreeMap, sync::Arc, time::Duration};
+use std::{
+    collections::BTreeMap,
+    sync::Arc,
+    time::{Duration, Instant},
+};
 
 pub const HZ: u32 = 60;
 pub const DT_SECONDS: f32 = 1.0 / HZ as f32;
@@ -284,6 +288,23 @@ impl LogicalState {
     }
 }
 
+/// Wall time for a committed simulation step. These observations never enter
+/// State, Counters, the ECS, a digest or a serializable snapshot. The phase
+/// timings are exclusive except that post_physics includes any script bridge.
+#[derive(Debug, Default, Clone, Copy)]
+pub struct StepTimings {
+    pub total: Duration,
+    pub scheduler: Duration,
+    pub controller: Duration,
+    pub physics: Duration,
+    pub post_physics: Duration,
+    pub animation: Duration,
+    pub commit: Duration,
+    pub ecs: Duration,
+    pub digest: Duration,
+    pub publish: Duration,
+}
+
 pub struct Simulation {
     clock: FixedClock,
     world: World,
@@ -475,8 +496,19 @@ impl Simulation {
     pub fn step_with(
         &mut self,
         input: &InputFrame,
-        mut hook: impl FnMut(Phase, &mut TickContext<'_>) -> Result<()>,
+        hook: impl FnMut(Phase, &mut TickContext<'_>) -> Result<()>,
     ) -> Result<()> {
+        self.step_profiled(input, hook).map(drop)
+    }
+
+    /// Run the same fixed step, returning host-side timings on success.
+    pub fn step_profiled(
+        &mut self,
+        input: &InputFrame,
+        mut hook: impl FnMut(Phase, &mut TickContext<'_>) -> Result<()>,
+    ) -> Result<StepTimings> {
+        let start = Instant::now();
+        let mut timing = StepTimings::default();
         input.validate()?;
         let mut clock = self.clock;
         clock.step(1)?;
@@ -549,7 +581,16 @@ impl Simulation {
                 context.events.append(&mut timers);
             }
             context.events.sort_by(|a, b| a.order().cmp(&b.order()));
+            let phase_start = Instant::now();
             hook(phase, &mut context)?;
+            match phase {
+                Phase::Begin | Phase::Input => {}
+                Phase::PrePhysics => timing.controller = phase_start.elapsed(),
+                Phase::Physics => timing.physics = phase_start.elapsed(),
+                Phase::PostPhysics => timing.post_physics = phase_start.elapsed(),
+                Phase::Animation => timing.animation = phase_start.elapsed(),
+                Phase::Commit => timing.commit = phase_start.elapsed(),
+            }
         }
         counts.physics_steps += 1;
         let TickContext {
@@ -560,13 +601,17 @@ impl Simulation {
         outgoing.sort_by(|a, b| a.order().cmp(&b.order()));
         state.previous_input = input.clone();
         counts.commands += commands.len() as u64;
+        let hashing = Instant::now();
         let payload = payload_digest(tick, &state)?;
+        let applying = Instant::now();
         let world = staged.as_mut().unwrap_or(&mut self.world);
         for command in commands {
             world.queue(command);
         }
         world.flush()?;
+        let sealing = Instant::now();
         let current = state_digest(world, &payload)?;
+        let publishing = Instant::now();
         if let Some(next) = staged {
             self.world = next;
         }
@@ -575,7 +620,21 @@ impl Simulation {
         self.state = state;
         self.counters = counts;
         self.published_events = outgoing;
-        Ok(())
+        let end = Instant::now();
+        timing.total = end.duration_since(start);
+        timing.ecs = sealing.duration_since(applying);
+        timing.digest = applying.duration_since(hashing) + publishing.duration_since(sealing);
+        timing.publish = end.duration_since(publishing);
+        // Includes validation, queue processing, Begin/Input, edge detection
+        // and sorting between hooks. Subtract the separately measured hooks.
+        timing.scheduler = hashing.duration_since(start).saturating_sub(
+            timing.controller
+                + timing.physics
+                + timing.post_physics
+                + timing.animation
+                + timing.commit,
+        );
+        Ok(timing)
     }
 
     pub fn advance(&mut self, elapsed: Duration, input: &InputFrame) -> Result<FrameAdvance> {

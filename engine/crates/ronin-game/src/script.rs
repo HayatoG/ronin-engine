@@ -271,6 +271,7 @@ impl Game {
         level.anchors.clone_from(&self.level.anchors);
         level.restore_pose(&state)?;
         let mut candidate = Game {
+            timings: Default::default(),
             vm: Some(vm),
             scene_revision: ronin_core::digest(&(&self.scene_revision, &to))?,
             project,
