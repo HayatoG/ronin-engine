@@ -1,0 +1,103 @@
+{
+  "elapsed_us": 1672015,
+  "full_inspection_json_bytes": 28765,
+  "glb_bytes": 61156,
+  "mcp_requests": 11,
+  "notifications": 1,
+  "peak_rss_sampled_bytes": 20185088,
+  "received_bytes": 40339,
+  "rss_method": "server ps rss after each response, lower bound on peak",
+  "sent_bytes": 5857,
+  "summary_json_bytes": 989,
+  "tools_calls": 9,
+  "trace": [
+    {
+      "elapsed_us": 307995,
+      "id": 1,
+      "method": "initialize",
+      "received_bytes": 348,
+      "sent_bytes": 166,
+      "tool": null
+    },
+    {
+      "elapsed_us": 1423,
+      "id": 2,
+      "method": "tools/list",
+      "received_bytes": 4804,
+      "sent_bytes": 59,
+      "tool": null
+    },
+    {
+      "elapsed_us": 37175,
+      "id": 3,
+      "method": "tools/call",
+      "received_bytes": 2017,
+      "sent_bytes": 3772,
+      "tool": "forge_create"
+    },
+    {
+      "elapsed_us": 12189,
+      "id": 4,
+      "method": "tools/call",
+      "received_bytes": 24195,
+      "sent_bytes": 122,
+      "tool": "forge_inspect"
+    },
+    {
+      "elapsed_us": 14285,
+      "id": 5,
+      "method": "tools/call",
+      "received_bytes": 1513,
+      "sent_bytes": 347,
+      "tool": "forge_plan"
+    },
+    {
+      "elapsed_us": 34374,
+      "id": 6,
+      "method": "tools/call",
+      "received_bytes": 1549,
+      "sent_bytes": 348,
+      "tool": "forge_apply"
+    },
+    {
+      "elapsed_us": 1811,
+      "id": 7,
+      "method": "tools/call",
+      "received_bytes": 730,
+      "sent_bytes": 348,
+      "tool": "forge_apply"
+    },
+    {
+      "elapsed_us": 290,
+      "id": 8,
+      "method": "tools/call",
+      "received_bytes": 694,
+      "sent_bytes": 177,
+      "tool": "forge_export"
+    },
+    {
+      "elapsed_us": 134782,
+      "id": 9,
+      "method": "tools/call",
+      "received_bytes": 1027,
+      "sent_bytes": 159,
+      "tool": "forge_export"
+    },
+    {
+      "elapsed_us": 1081122,
+      "id": 10,
+      "method": "tools/call",
+      "received_bytes": 1272,
+      "sent_bytes": 178,
+      "tool": "forge_preview"
+    },
+    {
+      "elapsed_us": 3610,
+      "id": 11,
+      "method": "tools/call",
+      "received_bytes": 2190,
+      "sent_bytes": 126,
+      "tool": "forge_inspect"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "artifacts": [
+    "chest.forge.json"
+  ],
+  "changed": [
+    "lid",
+    "lid_band_left",
+    "lid_band_right",
+    "top_panel",
+    "top_strap_left",
+    "top_strap_right"
+  ],
+  "changed_count": 6,
+  "changed_truncated": false,
+  "diagnostics": [],
+  "losses": [],
+  "metrics": {
+    "elapsed_us": 34127,
+    "geometry_hits": 27,
+    "geometry_misses": 2,
+    "packed_rebuilt": 2,
+    "packed_reused": 13
+  },
+  "ok": true,
+  "preserved": [
+    "part IDs",
+    "parent links"
+  ],
+  "proposed_revision": "rev_f2267adbb0e3bb67f4df3291894ed869c0e16547382898765590ec42362b7fce",
+  "published": true,
+  "revision": "rev_f2267adbb0e3bb67f4df3291894ed869c0e16547382898765590ec42362b7fce",
+  "revision_before": "rev_0d9ce22a23b2f3e9576813fa4d04ebf22ba1fc4f7a28bd23d309874c315416ae",
+  "schema_version": 1,
+  "unverified": [
+    "Khronos"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "arch": "aarch64",
+  "blocked_checks": [],
+  "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask demo chest --out target/demo/chest",
+  "commands": [
+    [
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    [
+      "check",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--locked",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--no-default-features",
+      "--locked"
+    ],
+    [
+      "xtask",
+      "demo",
+      "chest",
+      "--out",
+      "target/demo/chest"
+    ]
+  ],
+  "error": null,
+  "input_hash": "325f1ff27d23de665b1661db6b688c4d1e6019c9fc87b2c4e529b723c8f216e2",
+  "lockfile_hash": "c1c0f62a420b2d261bc73712bc172cf88462ed897911e0d0f421c4cb33baa54d",
+  "log": ".ronin/evidence/M08/run-xNZ12H/commands.log",
+  "log_hash": "64a62e50fa12274606300d9adbc21b08e4631aea78e56a1a4f0363044dda0792",
+  "milestone": "M08",
+  "ok": true,
+  "os": "macos",
+  "schema_version": 1,
+  "source": "14ac649068fc82339a951d2441d02672bd5853ab"
+}

@@ -55,3 +55,9 @@ T08, mapas topológicos, edição de instância, costuras e erros sem publicaç�
 T10 e matrizes CPU e Metal no Apple M4 passaram, incluindo oclusão, material, mapas e poses. Conferidas a [folha do baú](../.ronin/evidence/M07/cpu/sheet.png), [ampliação](../.ronin/evidence/M07/helmet-detail.png) e [captura Metal](../.ronin/evidence/M07/metal/iso.png). Limites de texturas e transparência em docs/preview.md.
 
 [Comandos e relatório](../.ronin/evidence/M07/run-mv3BHf/summary.json). Próxima ação — Executar o fluxo do baú por MCP e CLI.
+
+## M08 · Resultado comprovado
+
+T11 e sessão MCP por stdio passaram. Nove chamadas de ferramenta reproduziram o lote e a revisão da CLI, com GLB idêntico. [Métricas](../.ronin/evidence/M08/metrics.json), [diff](../.ronin/evidence/M08/diff.json) e [imagens](../.ronin/evidence/M08/sheet.png). O pico de RSS é amostrado. Publicação em diretório único, cancelamento cooperativo e recusa de links testados. Ver docs/agents.md.
+
+[Comandos e relatório](../.ronin/evidence/M08/run-xNZ12H/summary.json). Próxima ação — Validar clips interpolados, rigging, morphs e abertura do baú.

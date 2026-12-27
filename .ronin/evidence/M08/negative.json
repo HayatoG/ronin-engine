@@ -1,0 +1,40 @@
+{
+  "path": {
+    "artifacts": [],
+    "changed": [],
+    "code": "E_PERMISSION",
+    "diagnostics": [
+      {
+        "code": "E_PERMISSION",
+        "message": "E_PERMISSION: path outside the authorized root"
+      }
+    ],
+    "losses": [],
+    "metrics": {},
+    "ok": false,
+    "preserved": [],
+    "revision": null,
+    "revision_before": null,
+    "schema_version": 1,
+    "unverified": []
+  },
+  "revision": {
+    "artifacts": [],
+    "changed": [],
+    "code": "E_REVISION_CONFLICT",
+    "diagnostics": [
+      {
+        "code": "E_REVISION_CONFLICT",
+        "message": "E_REVISION_CONFLICT: refresh inspection and replan"
+      }
+    ],
+    "losses": [],
+    "metrics": {},
+    "ok": false,
+    "preserved": [],
+    "revision": null,
+    "revision_before": null,
+    "schema_version": 1,
+    "unverified": []
+  }
+}
