@@ -48,21 +48,21 @@ fn door_variants_are_reproducible_across_process_caches() -> Result<()> {
 }
 
 #[test]
-fn transform_only_edits_reuse_packed_vertices_and_reject_cycles()->Result<()>{
-    let mut r:ronin_forge::model::Recipe=serde_json::from_value(serde_json::json!({
+fn transform_only_edits_reuse_packed_vertices_and_reject_cycles() -> Result<()> {
+    let mut r: ronin_forge::model::Recipe = serde_json::from_value(serde_json::json!({
         "schema_version":1,"parameters":{"x":1.0},"materials":{"oak":[0.4,0.2,0.1,1.0]},
         "nodes":{"piece":{"kind":"box","size":[1,1,1],"pivot":["x",0,0],"material":"oak"},
         "copy":{"instance":"piece","pivot":[2,0,0]}}
     }))?;
-    let mut builder=Builder::default();
-    let a=builder.build(&r)?;
-    assert_eq!(a.meshes.len(),1);
-    r.parameters.insert("x".into(),4.);
-    let b=builder.build(&r)?;
-    assert_ne!(a.nodes,b.nodes);
-    assert_eq!(a.meshes,b.meshes);
-    assert_eq!(builder.packed_rebuilt,0);
-    r.nodes.get_mut("piece").unwrap().parent=Some("copy".into());
+    let mut builder = Builder::default();
+    let a = builder.build(&r)?;
+    assert_eq!(a.meshes.len(), 1);
+    r.parameters.insert("x".into(), 4.);
+    let b = builder.build(&r)?;
+    assert_ne!(a.nodes, b.nodes);
+    assert_eq!(a.meshes, b.meshes);
+    assert_eq!(builder.packed_rebuilt, 0);
+    r.nodes.get_mut("piece").unwrap().parent = Some("copy".into());
     assert!(builder.build(&r).is_err());
     Ok(())
 }

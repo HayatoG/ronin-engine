@@ -1,6 +1,6 @@
 //! A portable imported project. The manifest is the publication point.
 use crate::{SourceAsset, read_limited, storage};
-use anyhow::{Context,Result, ensure};
+use anyhow::{Context, Result, ensure};
 pub use ronin_document::ForgeDocument;
 use serde_json::{Value, json};
 use std::path::Path;
@@ -52,10 +52,14 @@ impl Project {
 
 pub fn inspect(path: &Path) -> Result<Value> {
     if path.extension().is_some_and(|s| s == "json") {
-        let doc=ronin_gltf::parse_json(&read_limited(path)?)?;
+        let doc = ronin_gltf::parse_json(&read_limited(path)?)?;
         if doc.get("nodes").is_some() && doc.get("source_hash").is_none() {
-            crate::model::inspect_recipe(&serde_json::from_value(doc).context("E_CONTRACT: recipe")?)
-        } else {Project::open(path)?.inspect()}
+            crate::model::inspect_recipe(
+                &serde_json::from_value(doc).context("E_CONTRACT: recipe")?,
+            )
+        } else {
+            Project::open(path)?.inspect()
+        }
     } else {
         SourceAsset::open(path)?.inspect()
     }

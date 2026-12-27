@@ -287,17 +287,29 @@ impl Builder {
     }
 }
 
-pub fn inspect_recipe(recipe:&Recipe)->Result<Value>{
-    let bundle=Builder::default().build(recipe)?;
-    let bounds=bundle.node_bounds()?;
-    let nodes:Vec<_>=bundle.nodes.iter().enumerate().map(|(index,n)|{
-        json!({"index":index,"id":n.id,"name":n.id,"parent":n.parent,
+pub fn inspect_recipe(recipe: &Recipe) -> Result<Value> {
+    let bundle = Builder::default().build(recipe)?;
+    let bounds = bundle.node_bounds()?;
+    let nodes: Vec<_> = bundle
+        .nodes
+        .iter()
+        .enumerate()
+        .map(|(index, n)| {
+            json!({"index":index,"id":n.id,"name":n.id,"parent":n.parent,
         "mesh":n.mesh,"pivot":n.translation,"rotation":n.rotation,
         "eligible":n.mesh.is_some(),"aabb_global":bounds[index],"space":"world","pose":"rest"})
-    }).collect();
-    let triangles:usize=bundle.meshes.iter().flat_map(|m|&m.primitives).map(|p|p.indices.len()/3).sum();
-    Ok(json!({"revision":bundle.revision,"nodes":nodes,"parameters":recipe.parameters,
-        "materials":bundle.materials,"triangles":triangles}))
+        })
+        .collect();
+    let triangles: usize = bundle
+        .meshes
+        .iter()
+        .flat_map(|m| &m.primitives)
+        .map(|p| p.indices.len() / 3)
+        .sum();
+    Ok(
+        json!({"revision":bundle.revision,"nodes":nodes,"parameters":recipe.parameters,
+        "materials":bundle.materials,"triangles":triangles}),
+    )
 }
 
 pub fn build(input: &Path, out: &Path) -> Result<Value> {

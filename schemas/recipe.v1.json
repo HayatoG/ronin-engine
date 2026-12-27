@@ -1,0 +1,308 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Recipe",
+  "type": "object",
+  "properties": {
+    "materials": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "format": "float"
+        },
+        "maxItems": 4,
+        "minItems": 4
+      },
+      "default": {}
+    },
+    "nodes": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/Node"
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "format": "float"
+      },
+      "default": {}
+    },
+    "schema_version": {
+      "type": "integer",
+      "format": "uint32",
+      "maximum": 1,
+      "minimum": 1
+    },
+    "seed": {
+      "type": "integer",
+      "format": "uint64",
+      "default": 0,
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "nodes"
+  ],
+  "$defs": {
+    "Array": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "format": "uint",
+              "minimum": 0
+            },
+            "kind": {
+              "type": "string",
+              "const": "linear"
+            },
+            "step": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Scalar"
+              },
+              "maxItems": 3,
+              "minItems": 3
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "count",
+            "step"
+          ]
+        },
+        {
+          "description": "Positive right-handed Y rotation around a point in the parent frame.",
+          "type": "object",
+          "properties": {
+            "center": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Scalar"
+              },
+              "maxItems": 3,
+              "minItems": 3
+            },
+            "count": {
+              "type": "integer",
+              "format": "uint",
+              "minimum": 0
+            },
+            "kind": {
+              "type": "string",
+              "const": "radial"
+            },
+            "step_rad": {
+              "type": "number",
+              "format": "float"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "count",
+            "center",
+            "step_rad"
+          ]
+        }
+      ]
+    },
+    "Field": {
+      "type": "string",
+      "enum": [
+        "size",
+        "pivot",
+        "offset"
+      ]
+    },
+    "Node": {
+      "type": "object",
+      "properties": {
+        "array": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "instance": {
+          "description": "Reuse another part's local geometry and material, with an independent transform.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "material": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mirror": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "offset": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/Scalar"
+          },
+          "maxItems": 3,
+          "minItems": 3
+        },
+        "parent": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pivot": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/Scalar"
+          },
+          "maxItems": 3,
+          "minItems": 3
+        },
+        "profile": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "float"
+            },
+            "maxItems": 2,
+            "minItems": 2
+          }
+        },
+        "rotation": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number",
+            "format": "float"
+          },
+          "maxItems": 4,
+          "minItems": 4
+        },
+        "segments": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint",
+          "minimum": 0
+        },
+        "size": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/Scalar"
+          },
+          "maxItems": 3,
+          "minItems": 3
+        }
+      },
+      "additionalProperties": false
+    },
+    "Scalar": {
+      "anyOf": [
+        {
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "add": {
+              "type": "number",
+              "format": "float",
+              "default": 0.0
+            },
+            "factor": {
+              "type": "number",
+              "format": "float",
+              "default": 1.0
+            },
+            "parameter": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "parameter"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "add": {
+              "type": "number",
+              "format": "float",
+              "default": 0.0
+            },
+            "axis": {
+              "type": "integer",
+              "format": "uint",
+              "maximum": 2,
+              "minimum": 0
+            },
+            "factor": {
+              "type": "number",
+              "format": "float",
+              "default": 1.0
+            },
+            "field": {
+              "$ref": "#/$defs/Field"
+            },
+            "part": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "part",
+            "field",
+            "axis"
+          ]
+        }
+      ]
+    }
+  }
+}
