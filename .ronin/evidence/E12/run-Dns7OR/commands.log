@@ -1,0 +1,256 @@
+$ cargo fmt --all -- --check
+
+
+exit status: 0 548.155125ms
+
+$ cargo check --workspace --locked
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.17s
+
+exit status: 0 201.336792ms
+
+$ cargo clippy --workspace --all-targets --locked -- -D warnings
+
+    Checking ronin-core v1.0.0-rc.1 (./engine/crates/ronin-core)
+    Checking ronin-physics v1.0.0-rc.1 (./engine/crates/ronin-physics)
+    Checking ronin-animation v1.0.0-rc.1 (./engine/crates/ronin-animation)
+   Compiling ronin-replay v1.0.0-rc.1 (./engine/crates/ronin-replay)
+    Checking ronin-sdk v1.0.0-rc.1 (./engine/crates/ronin-sdk)
+    Checking ronin-compiler v1.0.0-rc.1 (./engine/crates/ronin-compiler)
+    Checking ronin-assets v1.0.0-rc.1 (./engine/crates/ronin-assets)
+    Checking ronin-world v1.0.0-rc.1 (./engine/crates/ronin-world)
+    Checking ronin-script v1.0.0-rc.1 (./engine/crates/ronin-script)
+    Checking ronin-project v1.0.0-rc.1 (./engine/crates/ronin-project)
+    Checking ronin-forge-bridge v1.0.0-rc.1 (./engine/crates/ronin-forge-bridge)
+    Checking ronin-sim v1.0.0-rc.1 (./engine/crates/ronin-sim)
+    Checking ronin-scene v1.0.0-rc.1 (./engine/crates/ronin-scene)
+    Checking ronin-game v1.0.0-rc.1 (./engine/crates/ronin-game)
+    Checking ronin-audio v1.0.0-rc.1 (./engine/crates/ronin-audio)
+    Checking ronin-templates v1.0.0-rc.1 (./engine/crates/ronin-templates)
+    Checking ronin-render v1.0.0-rc.1 (./engine/crates/ronin-render)
+    Checking ronin-testkit v1.0.0-rc.1 (./engine/crates/ronin-testkit)
+    Checking ronin-ui v1.0.0-rc.1 (./engine/crates/ronin-ui)
+    Checking ronin-authoring v1.0.0-rc.1 (./engine/crates/ronin-authoring)
+    Checking ronin-platform v1.0.0-rc.1 (./engine/crates/ronin-platform)
+    Checking ronin-agent v1.0.0-rc.1 (./engine/crates/ronin-agent)
+    Checking ronin-player v1.0.0-rc.1 (./engine/crates/ronin-player)
+    Checking xtask v1.0.0-rc.1 (./engine/xtask)
+    Checking ronin-cli v1.0.0-rc.1 (./engine/crates/ronin-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 14.97s
+
+exit status: 0 15.084028667s
+
+$ cargo test --workspace --locked
+
+running 4 tests
+test isolation::macos::tests::operating_system_denies_sibling_read_and_project_writes ... ignored, requires the macOS sandbox
+test isolation::macos::tests::restricted_child_has_a_wall_deadline_and_bounded_stdout ... ignored, requires the macOS sandbox
+test isolation::macos::tests::stage_excludes_unrelated_files_and_rejects_links_and_escape ... ok
+test hub::tests::quota_cancel_and_read_only ... ok
+
+test result: ok. 2 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+
+running 1 test
+test transition_is_reversible_and_markers_do_not_repeat ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 10 tests
+test runtime::tests::collider_bounds_follow_rotated_nonuniform_scale ... ok
+test runtime::tests::unindexed_mesh_without_bake_data_and_distinct_reduced_geometry ... ok
+test registry::tests::publication_updates_all_users_and_retains_the_previous_frame ... ok
+test registry::tests::invalid_ids_and_malformed_maps_never_publish ... ok
+test registry::tests::shared_content_releases_only_after_final_consumer_and_frame ... ok
+test registry::tests::stale_revision_binding_and_clock_reject_before_mutation ... ok
+test runtime::tests::hero_is_independent_of_input_lifetime_and_keeps_its_pose_and_texture ... ok
+test runtime::tests::semantic_errors_are_diagnosed_after_byte_checks ... ok
+test runtime::tests::bad_pair_and_profile_leave_prepared_asset_usable ... ok
+test runtime::tests::reference_packages_retain_shared_draws_and_colliders ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 1 test
+test mixed_collision_cache_cannot_publish ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 6 tests
+test tests::local_muted_output_probe ... ignored, opens the local CPAL output with both buses muted
+test tests::listener_yaw_and_distance_change_the_stereo_image ... ok
+test tests::silent_path_counts_once_across_pause_and_replayed_batches ... ok
+test output::tests::bounded_polyphony_and_device_loss_produce_valid_pcm ... ok
+test output::tests::independent_buses_reset_queued_and_active_sounds ... ok
+test tests::every_effect_has_a_distinct_finite_attack_and_release ... ok
+
+test result: ok. 5 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 13 tests
+test journal::tests::writer_process ... ok
+test scene::tests::empty_patch_attaches_a_component_with_defaults ... ok
+test journal::tests::links_and_malformed_history_paths_are_refused ... ok
+test scene::tests::strict_wire_contract ... ok
+test scene::tests::staged_symlinks_and_hardlinks_are_not_followed ... ok
+test scene::tests::patches_do_not_flatten_an_instance_or_modify_its_peers ... ok
+test scene::tests::nested_create_duplicate_reparent_and_delete ... ok
+test scene::tests::invalid_documents_leave_the_staged_revision_unchanged ... ok
+test journal::tests::failure_mid_publish_reverts_created_replaced_and_deleted_documents ... ok
+test journal::tests::recovery_after_head_publish_keeps_commit_and_receipt ... ok
+test journal::tests::changed_source_or_edited_inverse_is_never_overwritten ... ok
+test journal::tests::process_lock_and_abrupt_exit_recover_on_next_open ... ok
+test journal::tests::private_preview_persistent_receipt_and_history_branches ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.04s
+
+
+running 9 tests
+test ipc::unix::tests::permissions_short_paths_ownership_and_dead_socket_recovery ... ok
+test mcp::tests::wire_preserves_catalog_and_success_and_error_envelopes ... ok
+test mcp::tests::cancelling_a_blocking_call_does_not_block_json_rpc ... ok
+test ipc::unix::tests::a_lost_response_never_reissues_a_write ... ok
+test ipc::unix::tests::inactive_server_releases_its_socket_and_owner_lock ... ok
+test ipc::unix::tests::client_disconnect_cancels_the_current_call ... ok
+test mcp::tests::line_limit_rejects_before_dispatch_and_transport_resynchronizes ... ok
+test ipc::unix::tests::clients_share_one_hub_and_close_the_listener_before_shutdown_reply ... ok
+test ipc::unix::tests::malformed_and_oversize_frames_do_not_kill_the_daemon ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+
+running 3 tests
+test documented_discovery_and_local_config ... ok
+test cpu_contract ... ok
+test input_reaches_tick_across_processes ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.24s
+
+
+running 1 test
+test clean_templates_and_stable_scene_ids ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.70s
+
+
+running 5 tests
+test tests::real_iife_source_map_declaration_and_strict_diagnostics ... ignored, run npm ci --ignore-scripts in engine/tools/ts, then cargo test -p ronin-compiler -- --ignored
+test tests::reject_import_escape_and_suppression_before_type_checking ... ignored, run npm ci --ignore-scripts in engine/tools/ts, then cargo test -p ronin-compiler -- --ignored
+test tests::private_snapshot_is_local_bounded_and_independent ... ok
+test tests::never_copy_linked_files_or_directories ... ok
+test tests::invalid_paths_and_ambient_modules_are_rejected_before_invoking_node ... ok
+
+test result: ok. 3 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 9 tests
+test clock::tests::recovers_without_dropping_steps_or_accumulating_roundoff ... ok
+test input::tests::axes_and_names_are_validated ... ok
+test clock::tests::invalid_settings_and_overflows_never_change_the_clock ... ok
+test clock::tests::pause_does_not_consume_lag_and_manual_steps_survive_restore ... ok
+test rng::tests::stream_order_and_checkpoint_restore_are_independent ... ok
+test input::tests::press_hold_and_release_are_ordered_and_replayable ... ok
+test digest::tests::stream_state_and_tick_input_affect_the_digest ... ok
+test digest::tests::invalid_numbers_are_never_coerced_to_null ... ok
+test digest::tests::sorted_objects_normalized_numbers_and_preserved_array_order ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 13 tests
+test source::tests::character_uses_original_bytes_and_shares_preparation ... ok
+test source::tests::rejected_candidates_keep_last_valid_revision_and_binding ... ok
+test source::tests::staged_recipe_preserves_disk_and_previous_shared_resources ... ok
+test avatar::tests::in_place_cycles_keep_feet_planted_and_hat_bound ... ok
+test tests::verifies_all_m12_pairs_and_all_three_samples ... ok
+test editor::tests::duplicates_corruption_and_path_escapes_fail_before_writing ... ok
+test editor::tests::symbolic_links_in_source_and_new_destinations_are_rejected ... ok
+test editor::tests::mixed_glb_edits_preserve_skinned_animation_and_selected_identity ... ok
+test editor::tests::producer_metadata_cannot_mask_a_new_glb_source_revision ... ok
+test editor::tests::new_fork_changes_material_and_piece_only_in_new_asset ... ok
+test editor::tests::width_changes_real_colliders_and_stale_revisions_are_refused ... ok
+test props::all_models_publish ... ok
+test avatar::tests::original_source_bakes_to_the_installed_character ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.16s
+
+
+running 2 tests
+test swapped_manifest_is_rejected ... ok
+test same_hinges_and_motion ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+
+running 3 tests
+test auto_alpha_matches_only_the_corresponding_explicit_mode ... ok
+test unchanged_revision_does_not_hide_loss_of_base_color_or_surface_data ... ok
+test courtyard_sources_match_all_runtime_fields ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
+
+
+running 11 tests
+test level::tests::box_preserves_mirrored_offset_and_rejects_shear ... ok
+test level::tests::first_hit_tracks_gate_and_lid_as_they_open ... ok
+test level::tests::reflected_parent_scales_jamb_gap_and_places_the_rotating_leaf ... ok
+test level::tests::perimeter_and_walls_block_a_lateral_detour ... ok
+test save::tests::parent_relationship_pending_timer_and_held_input_survive_load ... ok
+test save::tests::legacy_migrates_in_memory_and_future_slot_is_never_overwritten ... ok
+test save::tests::concurrent_writer_cannot_displace_the_current_revision ... ok
+test level::tests::same_walk_crosses_only_the_open_wide_gate ... FAILED
+test save::tests::interruption_and_corrupt_primary_keep_verified_backup ... ok
+test save::tests::syntactically_intact_but_invalid_state_is_rejected ... ok
+test save::tests::r10_open_gate_reload_finish_and_revisit_looted_chest ... ok
+
+failures:
+
+---- level::tests::same_walk_crosses_only_the_open_wide_gate stdout ----
+
+thread 'level::tests::same_walk_crosses_only_the_open_wide_gate' (3588147) panicked at crates/ronin-game/src/level.rs:413:13:
+assertion `left == right` failed: scene courtyard open false at [-0.0002392141, 5.9604645e-8, 0.3736991] {"ground/surface"}
+  left: false
+ right: true
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    level::tests::same_walk_crosses_only_the_open_wide_gate
+
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.15s
+
+
+   Compiling ronin-player v1.0.0-rc.1 (./engine/crates/ronin-player)
+   Compiling xtask v1.0.0-rc.1 (./engine/xtask)
+   Compiling ronin-agent v1.0.0-rc.1 (./engine/crates/ronin-agent)
+   Compiling ronin-platform v1.0.0-rc.1 (./engine/crates/ronin-platform)
+   Compiling ronin-cli v1.0.0-rc.1 (./engine/crates/ronin-cli)
+   Compiling ronin-ui v1.0.0-rc.1 (./engine/crates/ronin-ui)
+   Compiling ronin-render v1.0.0-rc.1 (./engine/crates/ronin-render)
+   Compiling ronin-testkit v1.0.0-rc.1 (./engine/crates/ronin-testkit)
+   Compiling ronin-replay v1.0.0-rc.1 (./engine/crates/ronin-replay)
+   Compiling ronin-authoring v1.0.0-rc.1 (./engine/crates/ronin-authoring)
+   Compiling ronin-game v1.0.0-rc.1 (./engine/crates/ronin-game)
+   Compiling ronin-physics v1.0.0-rc.1 (./engine/crates/ronin-physics)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.79s
+     Running unittests src/lib.rs (target/debug/deps/ronin_agent-e65931f9cb92777c)
+     Running unittests src/lib.rs (target/debug/deps/ronin_animation-6f392ee91c48d9cb)
+     Running unittests src/lib.rs (target/debug/deps/ronin_assets-527bbde3b5523ff4)
+     Running tests/cache.rs (target/debug/deps/cache-ca313b56735929e0)
+     Running unittests src/lib.rs (target/debug/deps/ronin_audio-30d17f6999ffebac)
+     Running unittests src/lib.rs (target/debug/deps/ronin_authoring-063f36045957d60c)
+     Running unittests src/main.rs (target/debug/deps/ronin-7e23cbefc3fd9e65)
+     Running tests/process.rs (target/debug/deps/process-16bcfd4313cc89d1)
+     Running tests/projects.rs (target/debug/deps/projects-0be7c09b1ae804ab)
+     Running unittests src/lib.rs (target/debug/deps/ronin_compiler-0a9833c5e7b995bc)
+     Running unittests src/lib.rs (target/debug/deps/ronin_core-f514c179d8fd0de5)
+     Running unittests src/lib.rs (target/debug/deps/ronin_forge_bridge-9bc52a7c6c5bdb29)
+     Running tests/boundary.rs (target/debug/deps/boundary-9614c2b0a4cdfe07)
+     Running tests/content.rs (target/debug/deps/content-969d7fef2e54916c)
+     Running unittests src/lib.rs (target/debug/deps/ronin_game-e90522ba8bbbe00c)
+error: test failed, to rerun pass `-p ronin-game --lib`
+
+exit status: 101 35.086544708s
+

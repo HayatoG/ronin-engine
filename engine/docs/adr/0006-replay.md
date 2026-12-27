@@ -8,7 +8,7 @@ O histórico registra inputs e digests autoritativos por tick. A identidade incl
 
 Na cena narrow_gate, recarregar um save do tick 175 dava a mesma posição até 181. Em 182 a distância em Z mudou cerca de 0,000156 m na colisão simultânea da cápsula com os pilares. A simulação desde a origem continuou coincidente. A árvore espacial incremental podia visitar os dois candidatos em ordem diferente ao reconstruir os corpos.
 
-O controlador passou a consultar uma árvore por ordem de ID construída com as formas atuais. Ela é reutilizada enquanto os colisores permanecem estáticos. Inserção, remoção, movimento cinemático ou passo com corpos dinâmicos invalidam o índice. O solver mantém sua própria árvore. A cápsula, os pilares e a margem continuam com as medidas originais.
+O controlador passou a consultar uma árvore na ordem de criação dos colisores, construída com as formas atuais. Ela é reutilizada enquanto os colisores permanecem estáticos. Inserção, remoção, movimento cinemático ou passo com corpos dinâmicos invalidam o índice. A primeira tentativa ordenou pelo nome da peça e deixou de registrar o contato com a folha fechada. A ordem dos identificadores de criação preservou a ordem natural dos colisores de cada asset, resolvendo também essa regressão. O solver mantém sua própria árvore. A cápsula, os pilares e a margem continuam com as medidas originais.
 
 ## Consequências
 

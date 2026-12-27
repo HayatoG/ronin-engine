@@ -465,7 +465,7 @@
     "expectations": "63433e50da6cf4eb0ee153f38b948176ab12ed6927643f93a0bd730f11f376a0",
     "game": "0503435eceeb0d6e2e807bd2a8837f64e5245eac0f7aaaadb228d354686c1c16",
     "input_map": "2b739fc962702f024aea72854350bda80ef968dfde749eaabcaa592d94212888",
-    "physics": "101ddc881b5bcf0aa7cba171c9cb0e350b1bb70d589a84a15624758273dabffa",
+    "physics": "191002a7959eacdf151b454a33567749a583bd474d924d204782f0e3b2a31e2f",
     "rules": "dd29fe982d1b53e13321cc4f0d59ccca854321459aa702f2f674d79d52e42d78"
   },
   "locked_gate": {
@@ -827,9 +827,9 @@
           "interaction_denied"
         ],
         "position": [
-          -0.000010858348105102777,
+          5.222405889071524e-6,
           5.960464477539063e-8,
-          0.45687171816825867
+          0.45694372057914734
         ],
         "tick": 248
       },
@@ -838,9 +838,9 @@
           "interaction_denied"
         ],
         "position": [
-          2.498344659805298,
+          2.5972506999969482,
           5.960464477539063e-8,
-          0.777126669883728
+          0.7778570652008057
         ],
         "tick": 322
       }
@@ -858,7 +858,7 @@
       ],
       "crossing": false,
       "custom_flags": {},
-      "digest": "bf095fe88145f198a20af9680c196cf9acd9a194fbf763a094fdc4f5d5e4e3fe",
+      "digest": "fc73887a2d5e8b148df307dd40b369804d92686f49e4411854e34f31bb3edec3",
       "event_data": {},
       "events": [],
       "flags": {
@@ -883,9 +883,9 @@
       "objective": null,
       "pitch": 0.0,
       "position": [
-        2.498344659805298,
+        2.5972506999969482,
         5.960464477539063e-8,
-        0.777126669883728
+        0.7778570652008057
       ],
       "revision": "82911fa49a46b7bda0604a8901d970304b99d69dc6c15eb06941061d918a2ef4",
       "scene": "narrow_gate",

@@ -605,7 +605,7 @@
   "seek": {
     "checkpoint": "origin",
     "seek_origin": 0,
-    "seek_us": 310572,
+    "seek_us": 283132,
     "stepped": 184
   },
   "session": {

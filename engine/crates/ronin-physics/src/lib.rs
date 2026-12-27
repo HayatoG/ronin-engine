@@ -113,7 +113,7 @@ pub struct Hit {
 pub struct Physics {
     world: PhysicsWorld,
     // The solver's incremental BVH has history-dependent traversal order.
-    // Rebuild the character query tree by stable body ID after pose changes,
+    // Rebuild the character query tree in stable collider allocation order,
     // so simultaneous contacts resolve in the same order after loading.
     character_index: Option<BroadPhaseBvh>,
     poses_pending: bool,
@@ -460,7 +460,8 @@ impl Physics {
         let shape = Capsule::new_y(HALF_SEGMENT, RADIUS);
         let index = self.character_index.get_or_insert_with(|| {
             let mut tree = BroadPhaseBvh::new();
-            for &(_, h) in self.ids.values() {
+            for id in self.names.values() {
+                let h = self.ids[id].1;
                 tree.set_aabb(
                     &self.world.integration_parameters,
                     h,

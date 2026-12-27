@@ -1,0 +1,52 @@
+{
+  "arch": "aarch64",
+  "blocked_checks": [],
+  "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask test-replay",
+  "commands": [
+    [
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    [
+      "check",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--locked",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    [
+      "test",
+      "--workspace",
+      "--no-default-features",
+      "--locked"
+    ],
+    [
+      "xtask",
+      "test-replay"
+    ]
+  ],
+  "error": "cargo test --workspace --locked failed",
+  "input_hash": "4eafb0ef97c1f27aeb579ff4c05fb7ef9d216ee6bdb87cd9b81af91590d83f0a",
+  "lockfile_hash": "527ec23c58709edd7a32cb26e95d1b5ab92964271b1e276f1391ef609ec7c36e",
+  "log": ".ronin/evidence/E12/run-Dns7OR/commands.log",
+  "log_hash": "a3b480246e94c8993d62a9cad3c8840322105d927efe088f004ef142a4b0cb2b",
+  "milestone": "E12",
+  "ok": false,
+  "os": "macos",
+  "schema_version": 1,
+  "source": "f7005981cb378c84634d29c804f451d5fbe2d268"
+}
