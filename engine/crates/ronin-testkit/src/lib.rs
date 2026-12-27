@@ -2,6 +2,8 @@
 //! tick, then hands back observations. No assertion can modify the simulation.
 
 mod assertions;
+mod run;
+pub use run::Run;
 
 use anyhow::{Context, Result, ensure};
 pub use assertions::Assertion;
