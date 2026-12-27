@@ -1,7 +1,7 @@
 mod view;
 use anyhow::{Context, Result};
 use clap::{Parser, Subcommand};
-use ronin_agent::{self as agent, SEED};
+use ronin_agent::{self as agent, SEED,author::{self, Mode}};
 use serde_json::Value;
 use std::{path::PathBuf, process::ExitCode};
 
@@ -20,6 +20,17 @@ struct Cli {
 enum Action {
     /// List available operations, profiles and limits
     Capabilities,
+    /// Validate a batch in a private directory and show its diff
+    Plan(BatchPath),
+    /// Apply a batch with an expected revision
+    Apply(BatchPath),
+    /// Restore the previous authored documents
+    Undo(History),
+    /// Reapply the last undone batch
+    Redo(History),
+    /// Native Forge operations in the current project
+    Forge{#[command(subcommand)]operation:Forge},
+
     /// Type-check and compile a new script revision
     Compile,
     /// Run a precompiled scenario in a restricted local process
@@ -80,8 +91,34 @@ enum Action {
     },
 }
 
+#[derive(clap::Args)]
+struct BatchPath{
+    /// Path to a JSON envelope or - for stdin
+    #[arg(long)]batch:PathBuf
+}
+#[derive(clap::Args)]
+struct History{
+    #[arg(long)]expected_revision:String,
+    #[arg(long)]request_id:String,
+}
+#[derive(Subcommand)]
+enum Forge{
+    /// Read parameters, revision and operations enabled for an asset
+    Inspect{#[arg(long)]asset:String},
+    /// Apply one or more Forge operations
+    Apply(BatchPath)
+}
+
 fn run(root: &std::path::Path, action: Action) -> Result<Value> {
     match action {
+        Action::Plan(path)=>author::apply(root,Mode::Plan,author::read(&path.batch)?,false),
+        Action::Apply(path)=>author::apply(root,Mode::Apply,author::read(&path.batch)?,false),
+        Action::Undo(h)=>author::history(root,Mode::Undo,h.expected_revision,h.request_id),
+        Action::Redo(h)=>author::history(root,Mode::Redo,h.expected_revision,h.request_id),
+        Action::Forge{operation}=>match operation{
+            Forge::Inspect{asset}=>author::inspect(root,&asset),
+            Forge::Apply(path)=>author::apply(root,Mode::Apply,author::read(&path.batch)?,true)
+        },
         Action::New { path, template } => agent::project::create(&root.join(path), &template),
         Action::Play(p) => p.run(root),
         Action::Capture(c) => c.run(root),

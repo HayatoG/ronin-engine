@@ -8,8 +8,12 @@ pub fn create(root: &Path, template: &str) -> Result<Value> {
     check(root)
 }
 pub fn inspect(root: &Path, scene: Option<&str>, entity: Option<&str>) -> Result<Value> {
+    let lock=ronin_authoring::journal::Journal::open(root)?;
     let project = ronin_project::load(root)?;
-    describe(root, &project, scene.unwrap_or(&project.scene), entity)
+    let mut view=describe(root, &project, scene.unwrap_or(&project.scene), entity)?;
+    view["scene_revision"]=view["revision"].clone();
+    view["revision"]=json!(lock.revision(&project.revision));
+    Ok(view)
 }
 fn describe(root: &Path, p: &Project, scene: &str, entity: Option<&str>) -> Result<Value> {
     ensure!(safe_id(scene), "E_INPUT: invalid scene name");
@@ -35,6 +39,7 @@ fn safe_id(id: &str) -> bool {
             .all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
 }
 pub fn check(root: &Path) -> Result<Value> {
+    let lock=ronin_authoring::journal::Journal::open(root)?;
     crate::scripts::refresh(root, false)?;
     let p = ronin_project::load(root)?;
     for (id, spec) in &p.manifest {
@@ -75,7 +80,7 @@ pub fn check(root: &Path) -> Result<Value> {
     ensure!(scenes.contains_key(&p.scene), "E_REFERENCE: entry scene");
     migrated.sort();
     migrated.dedup();
-    let revision = ronin_core::digest(&(&p.revision, &scenes))?;
+    let revision = lock.revision(&p.revision);
     Ok(
         json!({"revision":revision,"project_id":p.id,"scene":p.scene,"seed":p.seed,"scenes":scenes,"assets":p.assets.len(),"tick_hz":p.tick_hz,"migrated":migrated}),
     )

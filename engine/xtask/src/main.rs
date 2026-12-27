@@ -1,4 +1,5 @@
 //! Project-local developer commands. Never linked into the player.
+mod authoring;
 use anyhow::{Result, bail, ensure};
 use serde_json::{Value, json};
 use std::{env, path::Path};
@@ -18,6 +19,7 @@ mod swaps;
 
 fn execute(command: &str) -> Result<Value> {
     match command {
+        "test-authoring"=>authoring::verify(),
         "test-script" => scripts::verify(),
         "test-desktop" => desktop::verify(),
         "test-animation" => animation::verify(),

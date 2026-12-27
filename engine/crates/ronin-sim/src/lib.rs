@@ -412,6 +412,15 @@ impl Simulation {
             published_events: self.published_events.clone(),
         })
     }
+    /// Replace authored content between ticks. Preserve clock, RNG and future
+    /// work, discard transient presentation events and seal the new snapshot.
+    pub fn reconcile(&self,mut world:World,scripts:Value)->Result<Self>{
+        world.flush()?;
+        let mut state=self.state.clone();
+        state.scripts=scripts;
+        let digest=state_digest(&world,&payload_digest(self.tick(),&state)?)?;
+        Ok(Self{world,state,digest,clock:self.clock,counters:self.counters.clone(),published_events:Vec::new()})
+    }
     pub fn world(&self) -> &World {
         &self.world
     }
