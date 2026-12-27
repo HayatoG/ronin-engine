@@ -49,3 +49,9 @@ O novo personagem original com ciclos de repouso e caminhada foi validado no Met
 Player local de desenvolvimento em engine/dist/dev/Santuario. Jornada desktop no Apple M4 com 17 efeitos espaciais originais a 48 kHz, sem perda ou duplicação. Recarga silenciosa após o tick 130 atingiu o mesmo estado e digest. Menus e HUD em 1280×720, 1920×1080 e 1024×768, áreas de clique e foco testados. Controle com entradas sintéticas, sem hardware físico. Migração v0, rollback de save e selo único passaram. [Guia](desktop.md), [partida](../../.ronin/evidence/E07/full.json), [retomada](../../.ronin/evidence/E07/load.json) e [menu](../../.ronin/evidence/E07/Start-1280.png).
 
 [Comandos e relatório](../../.ronin/evidence/E07/run-exnafL/summary.json). Próxima ação — Integrar SDK TypeScript e VM isolada e migrar a lógica do jogo.
+
+## E08 · Resultado comprovado
+
+SDK 1, TypeScript 5.9.3, esbuild 0.25.12 e QuickJS via rquickjs 0.15.0. Paridade de flags, inventário, posição, eventos e fases nos 840 ticks de três cenários. Compilação inválida, loop, migração, sobrecarga e recompensa recusada preservaram estado. A localização no TS foi recuperada pelo mapa de origem. Player executado com ambiente vazio. Cenário completo em sandbox macOS, com sondas de leitura e escrita recusadas. [Provas](../../.ronin/evidence/E08/scripts.json), [isolamento](../../.ronin/evidence/E08/isolation.json) e [decisões](adr/0005-scripting.md).
+
+[Comandos e relatório](../../.ronin/evidence/E08/run-8dJCmj/summary.json). Próxima ação — Integrar autoria conjunta do Forge e da cena com histórico e recuperação atômica.

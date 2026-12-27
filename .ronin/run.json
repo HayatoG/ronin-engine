@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "revision": 25,
+  "revision": 26,
   "phase": "engine",
-  "milestone": "E08",
+  "milestone": "E09",
   "status": "in_progress",
   "forge_root": ".",
   "engine_root": "engine",
   "last_verified": {
-    "milestone": "E07",
-    "input_hash": "37db5dcece58fbff841f094e9ad9d4094fd32d4efd3e69495b0fb9e0d2e2c038",
-    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask test-desktop",
-    "evidence": ".ronin/evidence/E07/run-exnafL/summary.json",
-    "digest": "087b2deb94d6147d1a26f1e6d3542ca559b7f42573fcdff7230bb02ecbf2a904"
+    "milestone": "E08",
+    "input_hash": "a5ef7f9e71f6db56be7c694a6433a938008ee11b7ab010d8bebb233bce81a774",
+    "command": "cargo fmt --all -- --check && cargo check --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked && cargo test --workspace --no-default-features --locked && cargo xtask test-script",
+    "evidence": ".ronin/evidence/E08/run-8dJCmj/summary.json",
+    "digest": "ca79375cca2bbc9cb52b80b40cfd8a02f7f96544d84e2663c7ef6f13decc2365"
   },
   "handoff": {
     "milestone": "F1-F6",
@@ -20,7 +20,7 @@
     "evidence": ".ronin/evidence/forge-handoff.json",
     "digest": "8e65d2015e759eaa10b7d34a56e4e1879cd9ae549b29afaebd73e1b1ad1081d3"
   },
-  "next_action": "Integrar SDK TypeScript e VM isolada e migrar a lógica do jogo",
+  "next_action": "Integrar autoria conjunta do Forge e da cena com histórico e recuperação atômica",
   "blocked_checks": [
     "Execução nativa em Linux e Windows não verificada"
   ]
