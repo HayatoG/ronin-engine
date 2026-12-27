@@ -31,3 +31,15 @@ fn headless_capabilities_match_version() {
         assert!(compiled.contains(name), "uncompiled capability: {name}");
     }
 }
+
+#[test]
+fn bad_usage_is_one_json_document() {
+    let result = Command::new(env!("CARGO_BIN_EXE_ronin-forge"))
+        .args(["not-a-command", "--json"])
+        .output()
+        .unwrap();
+    assert_eq!(result.status.code(), Some(2));
+    let response: Value = serde_json::from_slice(&result.stdout).unwrap();
+    assert_eq!(response["code"], "E_USAGE");
+    assert_eq!(response["ok"], false);
+}
