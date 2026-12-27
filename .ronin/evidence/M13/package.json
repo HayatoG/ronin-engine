@@ -1,0 +1,66 @@
+{
+  "archive": "dist/ronin-forge-1.0.0-macos-aarch64.tar.gz",
+  "blake3": "50e59ee43b34e24f8d45f2c60630e0514d44e4a818a34efa4075c6b0f562d943",
+  "bytes": 3083143,
+  "checksum": "dist/ronin-forge-1.0.0-macos-aarch64.tar.gz.blake3",
+  "executable_blake3": "1a32689af2a1c858207d2a5acb60beb6c4a4646f1c411791c907cfc5e5ae3ea0",
+  "files": 70,
+  "inventory_blake3": "3aa00d2a2cc1507525b71e145efadb80852d4542da88252c63ce87053e9616f5",
+  "name": "ronin-forge-1.0.0-macos-aarch64",
+  "offline_build": true,
+  "ok": true,
+  "platform": "macos-aarch64",
+  "smoke": {
+    "case": "T18",
+    "chest": {
+      "built_blake3": "5e2a7bccf4b4783c6096854f254bbf92cf5a3ed20a4c145e8c96190520e78a87",
+      "manifest_blake3": "146ef73c03f1a5f29cdbf80f65140a1bdb3693b5e51aa07092969b29d851197a",
+      "metrics": {
+        "clips": 1,
+        "colliders": 29,
+        "corridor": null,
+        "glb_bytes": 61600,
+        "instances": 29,
+        "manifest_bytes": 6971,
+        "meshes": 15,
+        "triangles": 336
+      },
+      "model_blake3": "5e2a7bccf4b4783c6096854f254bbf92cf5a3ed20a4c145e8c96190520e78a87",
+      "profile": "game-static",
+      "sheet_blake3": "867861d3f561780a134de3c66d1d160c859058dd42c52fadd99d61d99ea9621e"
+    },
+    "commands": [
+      "capabilities",
+      "inspect ../install/ronin-forge-1.0.0-macos-aarch64/fixtures/generated/hero.glb",
+      "import ../install/ronin-forge-1.0.0-macos-aarch64/fixtures/generated/hero.glb --out hero.forge.json",
+      "export hero.forge.json --policy exact --out exact.glb",
+      "plan hero.forge.json --batch ../install/ronin-forge-1.0.0-macos-aarch64/examples/helmet/scale.json",
+      "apply hero.forge.json --batch ../install/ronin-forge-1.0.0-macos-aarch64/examples/helmet/scale.json",
+      "export hero.forge.json --policy strict --out hero-v2.glb",
+      "verify ../install/ronin-forge-1.0.0-macos-aarch64/fixtures/generated/hero.glb hero-v2.glb --batch ../install/ronin-forge-1.0.0-macos-aarch64/examples/helmet/scale.json",
+      "build ../install/ronin-forge-1.0.0-macos-aarch64/examples/chest/chest.forge.json --out chest.glb",
+      "preview chest.glb --backend cpu --views front,side,top,iso --size 256 --out views",
+      "bake ../install/ronin-forge-1.0.0-macos-aarch64/examples/chest/chest.forge.json --profile game-static --out game"
+    ],
+    "empty_workdir": true,
+    "env_clear": true,
+    "helmet": {
+      "changed": [
+        "/nodes/3/scale"
+      ],
+      "edited_blake3": "55801ed517f633f4736b4ae37d4ee4a4a308fb5b69a2d57cc18c9cce4e35c7f9",
+      "exact_blake3": "c043dcf468a2a538cf8a21be5cec050869c9240068677c46be5b504a41fb7b47",
+      "metrics": {
+        "elapsed_us": 985,
+        "max_component_error_m": 1.765846491252887e-8,
+        "output_bytes": 4024,
+        "sample_count": 3,
+        "vertex_checks": 48
+      },
+      "source_blake3": "c043dcf468a2a538cf8a21be5cec050869c9240068677c46be5b504a41fb7b47"
+    },
+    "ok": true,
+    "temporary_home": true
+  },
+  "version": "1.0.0"
+}
