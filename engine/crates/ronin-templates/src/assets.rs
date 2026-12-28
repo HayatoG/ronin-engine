@@ -1,7 +1,7 @@
 //! Original Forge sources and the corresponding M12 distribution pairs.
 use super::*;
 use ronin_assets::{AssetSource, runtime::RuntimeSource};
-use ronin_forge_bridge::{props, source::hero_bytes};
+use ronin_forge_bridge::source::hero_bytes;
 
 macro_rules! pair {
     ($name:literal) => {
@@ -73,7 +73,68 @@ pub(super) fn install(root: &Path) -> Result<Vec<Value>> {
             "glb":format!("{out}/model.glb"),"manifest":format!("{out}/model.ronin.json")
         }));
     }
-    entries.extend(props::install(root)?);
+    // The template is a copy of the recorded game. Regenerating the garden
+    // from platform trigonometry gives different source hashes on Linux and macOS.
+    // Use the authored bytes and the matching sealed runtime pair together.
+    macro_rules! prop {
+        ($id:literal) => {{
+            const ASSET: &[u8] = include_bytes!(concat!(
+                "../../../examples/courtyard/assets/source/",
+                $id,
+                ".forge.json"
+            ));
+            const MODEL: &[u8] = include_bytes!(concat!(
+                "../../../examples/courtyard/assets/runtime/",
+                $id,
+                "/model.glb"
+            ));
+            const MANIFEST: &[u8] = include_bytes!(concat!(
+                "../../../examples/courtyard/assets/runtime/",
+                $id,
+                "/model.ronin.json"
+            ));
+            (
+                $id,
+                ASSET,
+                RuntimeSource {
+                    glb: MODEL,
+                    manifest: MANIFEST,
+                },
+            )
+        }};
+    }
+    let inventory: Value = serde_json::from_str(include_str!(
+        "../../../examples/courtyard/assets/manifest.json"
+    ))?;
+    for (id, bytes, runtime) in [
+        prop!("key"),
+        prop!("altar"),
+        prop!("floor"),
+        prop!("wall"),
+        prop!("garden"),
+    ] {
+        let spec = inventory["assets"]
+            .as_array()
+            .context("E_MANIFEST: assets")?
+            .iter()
+            .find(|row| row["id"] == id)
+            .context("E_MANIFEST: missing prop")?;
+        let source = format!("assets/source/{id}.forge.json");
+        let out = format!("assets/runtime/{id}");
+        ensure!(
+            spec["source_hash"] == blake3::hash(bytes).to_hex().as_str()
+                && spec["source"] == source
+                && spec["glb"] == format!("{out}/model.glb")
+                && spec["manifest"] == format!("{out}/model.ronin.json"),
+            "E_INTEGRITY: {id}"
+        );
+        runtime.prepare(id.into())?;
+        fs::write(root.join(&source), bytes)?;
+        fs::create_dir(root.join(&out))?;
+        fs::write(root.join(&out).join("model.glb"), runtime.glb)?;
+        fs::write(root.join(&out).join("model.ronin.json"), runtime.manifest)?;
+        entries.push(spec.clone());
+    }
     // The generator is for new projects. Optimized builds may round its
     // trigonometry differently, invalidating the recorded asset revision.
     entries.push(ronin_forge_bridge::avatar::install_source(
