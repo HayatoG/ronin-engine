@@ -340,3 +340,44 @@ fn optional_unicode_title_is_bounded_and_part_of_the_revision() -> Result<()> {
     assert_eq!(load(root)?.revision, original.revision);
     Ok(())
 }
+
+#[test]
+fn presentation_is_optional_closed_and_part_of_the_revision() -> Result<()> {
+    let (dir, _) = setup()?;
+    let root = dir.path();
+    let old = load(root)?;
+    assert!(old.presentation.is_none());
+    let configure = |body: &str| {
+        fs::write(
+            root.join("ronin.toml"),
+            format!("{CONFIG}\n[presentation]\n{body}\n"),
+        )
+    };
+    configure("")?;
+    let empty = load(root)?;
+    assert_eq!(empty.presentation.unwrap(), Default::default());
+    configure(r#"objectives = [{text="Pontos {count}", count="points"}]"#)?;
+    let board = load_runtime(root)?;
+    assert_ne!(board.revision, empty.revision);
+    assert_eq!(board.revision, load(root)?.revision);
+    assert_eq!(
+        board.presentation.unwrap().objectives[0].count.as_deref(),
+        Some("points")
+    );
+    for body in [
+        r#"theme = "other""#,
+        r#"hints = { unknown = "text" }"#,
+        r#"messages = { unknown = "text" }"#,
+        r#"inventory = [{ text = "X", icon = "missing" }]"#,
+        r#"icons = { dot = [{shape="circle", color=[0,0,0,255], radius=0}] }"#,
+        r#"icons = { line = [{shape="polygon", color=[0,0,0,255], points=[[0,0],[1,1]]}] }"#,
+        r#"prompts = [{ text = "", target = "test" }]"#,
+        r#"objectives = [{ text = "X", typo = true }]"#,
+    ] {
+        configure(body)?;
+        assert!(load(root).is_err() && load_runtime(root).is_err(), "{body}");
+    }
+    fs::write(root.join("ronin.toml"), CONFIG)?;
+    assert_eq!(load(root)?.revision, old.revision);
+    Ok(())
+}

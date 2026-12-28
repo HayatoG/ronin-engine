@@ -1,11 +1,14 @@
 //! Runtime desktop loop shared by installed games and ronin play.
+mod presentation;
 mod recording;
 use anyhow::{Context, Result, ensure};
 use clap::Args;
+pub use presentation::{gameplay_model, presentation};
 use recording::Recording;
 use ronin_core::InputFrame;
 use ronin_game::{Game, save};
 use ronin_platform::DesktopInput;
+use ronin_project::presentation::Message;
 use ronin_render::{Camera, Extractor, Frame, camera::Chase};
 use ronin_ui::{Model, Screen};
 use serde_json::Value;
@@ -117,7 +120,7 @@ struct Runtime {
     ui: Interface,
     screen: Screen,
     focus: usize,
-    status: Option<(String, u16)>,
+    status: Option<(Message, u64, u16)>,
     previous: InputFrame,
     chase: Chase,
     extractor: Extractor,
@@ -174,13 +177,26 @@ impl Runtime {
     }
 
     fn model(&self) -> Model {
-        let mut model = Model::game(&self.session.game, self.screen);
+        let mut model = presentation(&self.session.game, self.screen);
         model.focus = self.focus;
         model.scale = self.session.options.ui_scale;
-        if let Some((s, _)) = &self.status {
-            model.status = Some(s.clone());
+        if let Some((message, tick, _)) = self.status
+            && let Some(text) = self
+                .session
+                .game
+                .project
+                .presentation
+                .as_ref()
+                .and_then(|hud| hud.messages.get(&message))
+        {
+            model.status = Some(ronin_ui::Label::plain(
+                text.replace("{tick}", &tick.to_string()),
+            ));
         }
         model
+    }
+    fn notify(&mut self, message: Message, duration: u16) {
+        self.status = Some((message, self.session.game.tick(), duration));
     }
     fn change(&mut self, screen: Screen) {
         self.screen = screen;
@@ -188,6 +204,7 @@ impl Runtime {
     }
     fn replace(&mut self, game: Game) {
         self.session.game = game;
+        self.status = None;
         self.audio.reset();
         self.extractor = Extractor::default();
         self.chase = Chase::default();
@@ -204,14 +221,14 @@ impl Runtime {
             std::fs::create_dir_all(parent)?;
         }
         self.saved = save::write(&self.session.game, &self.path)?;
-        self.status = Some(("Partida salva".into(), 140));
+        self.notify(Message::Saved, 140);
         Ok(())
     }
     fn command(&mut self, action: &str) -> Result<bool> {
         if self.recording.active() && matches!(action, "restart" | "load") {
             // A load or restart would splice a different origin into the
             // stream. Keep the session and its accumulated input untouched.
-            self.status = Some(("Encerre a gravação primeiro".into(), 150));
+            self.notify(Message::Recording, 150);
             return Ok(true);
         }
         self.audio.ui(action);
@@ -222,32 +239,30 @@ impl Runtime {
             "restart" => {
                 let old = &self.session.game;
                 self.replace(Game::open(&self.session.root, &old.scene, old.seed)?);
-                self.status = None;
             }
             "load" => match save::read_with_report(&self.session.root, &self.path) {
                 Ok((game, info)) => {
                     let recovered = info["recovered"] == true;
                     self.loaded = info;
                     self.replace(game);
-                    self.status = Some((
+                    self.notify(
                         if recovered {
-                            "Cópia recuperada"
+                            Message::Recovered
                         } else {
-                            "Partida carregada"
-                        }
-                        .into(),
+                            Message::Loaded
+                        },
                         140,
-                    ));
+                    );
                 }
                 Err(err) => {
                     eprintln!("{err:#}");
-                    self.status = Some(("Nenhuma partida válida".into(), 180));
+                    self.notify(Message::LoadFailed, 180);
                 }
             },
             "save" => {
                 if let Err(err) = self.save() {
                     eprintln!("{err:#}");
-                    self.status = Some(("Falha ao salvar a partida".into(), 180));
+                    self.notify(Message::SaveFailed, 180);
                 }
             }
             _ => {}
@@ -255,7 +270,7 @@ impl Runtime {
         Ok(true)
     }
     fn step(&mut self, sample: DesktopInput) -> Result<bool> {
-        if let Some((_, remaining)) = &mut self.status {
+        if let Some((_, _, remaining)) = &mut self.status {
             *remaining -= 1;
             if *remaining == 0 {
                 self.status = None;
@@ -267,7 +282,7 @@ impl Runtime {
         if !automated {
             if sample.mark && self.recording.active() && self.screen != Screen::Start {
                 self.recording.mark()?;
-                self.status = Some((format!("Tick {} marcado", self.session.game.tick()), 120));
+                self.notify(Message::Marked, 120);
             }
             if pressed.contains("pause") {
                 return match self.screen {
@@ -372,7 +387,8 @@ pub fn play(mut session: Session) -> Result<Value> {
     }
     let (width, height, limit) = (session.width, session.height, session.options.frames);
     let runtime = Runtime::new(session)?;
-    let title = runtime.model().title;
+    let project = &runtime.session.game.project;
+    let title = project.title.as_ref().unwrap_or(&project.id).clone();
     let rt = RefCell::new(runtime);
     let report = ronin_platform::play(
         &title,

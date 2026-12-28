@@ -269,7 +269,7 @@ pub fn desktop() -> Result<Value> {
     let mut captures = vec![];
     let frames = spec.frames()?;
     let mut previous = 0;
-    use ronin_ui::{Model, Screen};
+    use ronin_ui::Screen;
     for (tick, screen, file) in [
         (0, Screen::Start, "intro"),
         (6, Screen::Playing, "play"),
@@ -281,7 +281,7 @@ pub fn desktop() -> Result<Value> {
         }
         previous = tick;
         let (w, h) = (1280, 720);
-        let model = Model::game(&game, screen);
+        let model = ronin_player::presentation(&game, screen);
         let tree = model.tree(w, h);
         let mut frame =
             extract.extract(&game, ronin_render::Camera::game(&game, "player", w, h)?)?;

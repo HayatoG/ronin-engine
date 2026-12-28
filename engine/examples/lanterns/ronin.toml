@@ -15,3 +15,52 @@ sdk_major = 1
 
 [assets]
 manifest = "assets/manifest.json"
+
+[presentation]
+theme = "minimal"
+emblem = "light"
+inventory = [
+  { item = "lanterna", count = "lanterna", text = "lanterna × {count}", icon = "spark" },
+]
+prompts = [
+  { target = "flor", flags = { luz_flor = false }, text = "Recolher a luz de Flor" },
+  { target = "mare", flags = { luz_mare = false }, text = "Recolher a luz de Maré" },
+  { target = "lua", flags = { luz_lua = false }, text = "Recolher a luz de Lua" },
+]
+
+[presentation.hints]
+movement = { key = "WASD", text = "Mover" }
+pause = { key = "Esc", text = "Pausar" }
+interact = "E"
+navigation = "Setas para navegar · Enter para confirmar"
+
+[presentation.messages]
+saved = "Partida salva"
+loaded = "Partida carregada"
+recovered = "Cópia recuperada"
+save_failed = "Falha ao salvar a partida"
+load_failed = "Nenhuma partida válida"
+recording = "Encerre a gravação primeiro"
+marked = "Tick {tick} marcado"
+
+[presentation.icons]
+light = [
+  { shape = "polygon", color = [120, 236, 210, 255], points = [[0,0], [22,-22], [100,0]] },
+  { shape = "polygon", color = [120, 236, 210, 145], points = [[0,0], [100,0], [22,22]] },
+  { shape = "polygon", color = [120, 236, 210, 255], points = [[0,0], [22,22], [0,100]] },
+  { shape = "polygon", color = [120, 236, 210, 145], points = [[0,0], [0,100], [-22,22]] },
+  { shape = "polygon", color = [120, 236, 210, 255], points = [[0,0], [-22,22], [-100,0]] },
+  { shape = "polygon", color = [120, 236, 210, 145], points = [[0,0], [-100,0], [-22,-22]] },
+  { shape = "polygon", color = [120, 236, 210, 255], points = [[0,0], [-22,-22], [0,-100]] },
+  { shape = "polygon", color = [120, 236, 210, 145], points = [[0,0], [0,-100], [22,-22]] },
+]
+spark = [
+  { shape = "polygon", color = [255, 215, 134, 255], points = [[0,0], [22,-22], [100,0]] },
+  { shape = "polygon", color = [255, 215, 134, 145], points = [[0,0], [100,0], [22,22]] },
+  { shape = "polygon", color = [255, 215, 134, 255], points = [[0,0], [22,22], [0,100]] },
+  { shape = "polygon", color = [255, 215, 134, 145], points = [[0,0], [0,100], [-22,22]] },
+  { shape = "polygon", color = [255, 215, 134, 255], points = [[0,0], [-22,22], [-100,0]] },
+  { shape = "polygon", color = [255, 215, 134, 145], points = [[0,0], [-100,0], [-22,-22]] },
+  { shape = "polygon", color = [255, 215, 134, 255], points = [[0,0], [-22,-22], [0,-100]] },
+  { shape = "polygon", color = [255, 215, 134, 145], points = [[0,0], [0,-100], [22,-22]] },
+]

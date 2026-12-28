@@ -1,5 +1,5 @@
-//! Original gate crest, hand-lettered title, ink edges and item pictograms.
-use super::{Layout, Model, Rect, Screen, TITLE, paint::*};
+//! Illustrated theme with ink edges and optional project artwork.
+use super::{Layout, Model, Rect, Screen, paint::*};
 use anyhow::Result;
 use image::{Rgba, RgbaImage};
 
@@ -75,192 +75,6 @@ fn ribbon(c: &mut Canvas, [x, y, w, h]: Rect, tone: Color) {
     }
 }
 
-fn crest(c: &mut Canvas, x: f32, y: f32, k: f32) {
-    let at = |a: f32, b: f32| [x + k * a, y + k * b];
-    let poly = |c: &mut Canvas, points: &[Point], color| {
-        c.polygon(
-            &points.iter().map(|&[a, b]| at(a, b)).collect::<Vec<_>>(),
-            color,
-        )
-    };
-    c.disk([x, y], 56. * k, VERMILION);
-    c.ring([x, y], 61. * k, 0.85 * k, alpha(GOLD, 167));
-    c.ring([x, y], 53. * k, 1. * k, alpha(PAPER, 71));
-    // Mists passing in front of the setting sun.
-    for [a, b, h, length] in [
-        [-91., -9., 2.7, 48.],
-        [-78., -3., 1.3, 51.],
-        [37., 12., 2.8, 54.],
-        [30., 17., 1.3, 42.],
-        [-88., 24., 1.8, 37.],
-    ] {
-        c.rect([x + k * a, y + k * b, length * k, h * k], GOLD);
-        c.disk(at(a, b + h / 2.), k * h / 2., GOLD);
-        c.disk(at(a + length, b + h / 2.), k * h / 2., GOLD);
-    }
-    poly(
-        c,
-        &[
-            [-52., 23.],
-            [-30., 16.],
-            [-19., 20.],
-            [9., 4.],
-            [38., 23.],
-            [52., 22.],
-            [37., 42.],
-            [7., 56.],
-            [-18., 53.],
-            [-44., 36.],
-        ],
-        INK,
-    );
-    poly(
-        c,
-        &[
-            [-46., -27.],
-            [-28., -23.],
-            [0., -22.],
-            [28., -23.],
-            [46., -27.],
-            [38., -18.],
-            [4., -15.],
-            [-38., -18.],
-        ],
-        INK,
-    );
-    poly(
-        c,
-        &[
-            [-45., -27.],
-            [-24., -25.],
-            [0., -24.],
-            [24., -25.],
-            [45., -27.],
-            [27., -22.],
-            [0., -20.],
-            [-28., -22.],
-        ],
-        GOLD,
-    );
-    for side in [-1., 1.] {
-        poly(
-            c,
-            &[
-                [side * 23., -18.],
-                [side * 17., -18.],
-                [side * 21., 31.],
-                [side * 28., 31.],
-            ],
-            INK,
-        );
-    }
-    c.rect([x - 33. * k, y - 9. * k, 66. * k, 5. * k], INK);
-    c.rect([x - 4. * k, y - 18. * k, 8. * k, 12. * k], INK);
-    c.rect([x - 1.75 * k, y - 15. * k, 3.5 * k, 6. * k], GOLD);
-    for [a, b, w] in [[-67., -38., 12.], [-86., -30., 8.], [54., -47., 10.]] {
-        poly(
-            c,
-            &[
-                [a - w, b - 4.],
-                [a - 2., b - 2.],
-                [a, b + 1.],
-                [a + 3., b - 2.],
-                [a + w, b - 3.],
-                [a + 2., b + 1.],
-                [a, b + 4.],
-                [a - 3., b],
-            ],
-            PAPER,
-        );
-    }
-}
-
-// Five individually constructed inscriptions with broad stems and tapered
-// serifs. These coordinates are authored specifically for the title.
-fn ronin(c: &mut Canvas, center: f32, top: f32) {
-    let x = center - 166.;
-    let draw = |c: &mut Canvas, left: f32, p: &[Point], color| {
-        c.polygon(
-            &p.iter()
-                .map(|&[u, v]| [x + left + u, top + v])
-                .collect::<Vec<_>>(),
-            color,
-        )
-    };
-    let stem = [
-        [0., 0.],
-        [31., 0.],
-        [21., 4.],
-        [21., 66.],
-        [31., 70.],
-        [0., 70.],
-        [9., 66.],
-        [9., 4.],
-    ];
-    draw(c, 0., &stem, PAPER);
-    draw(
-        c,
-        0.,
-        &[
-            [16., 0.],
-            [37., 0.],
-            [47., 1.],
-            [54., 5.],
-            [59., 11.],
-            [60., 19.],
-            [57., 26.],
-            [51., 32.],
-            [40., 36.],
-            [57., 60.],
-            [63., 66.],
-            [72., 71.],
-            [56., 70.],
-            [49., 67.],
-            [42., 60.],
-            [28., 38.],
-            [16., 37.],
-            [16., 34.],
-            [34., 33.],
-            [42., 29.],
-            [46., 23.],
-            [46., 14.],
-            [43., 8.],
-            [37., 4.],
-            [16., 3.],
-        ],
-        PAPER,
-    );
-    for (w, h, tone) in [(34., 36., PAPER), (21., 32.5, INK)] {
-        let oval = (0..60)
-            .map(|i| {
-                let a = std::f32::consts::TAU * i as f32 / 60.;
-                [34. + w * a.cos() + 2. * a.sin(), 35. + h * a.sin()]
-            })
-            .collect::<Vec<_>>();
-        draw(c, 75., &oval, tone);
-    }
-    let n = [
-        [0., 0.],
-        [21., 0.],
-        [57., 49.],
-        [57., 4.],
-        [47., 0.],
-        [72., 0.],
-        [62., 4.],
-        [62., 72.],
-        [59., 72.],
-        [14., 12.],
-        [14., 66.],
-        [25., 70.],
-        [0., 70.],
-        [10., 66.],
-        [10., 6.],
-    ];
-    draw(c, 150., &n, PAPER);
-    draw(c, 226., &stem, PAPER);
-    draw(c, 261., &n, PAPER);
-}
-
 fn divider(c: &mut Canvas, x: f32, y: f32) {
     for d in [-1., 1.] {
         c.line([x + d * 12., y], [x + d * 137., y], 0.8, alpha(GOLD, 165));
@@ -277,45 +91,18 @@ fn keycap(c: &mut Canvas, [x, y, w, h]: Rect, label: &str) {
     c.text([x, y - 1., w, h], label, 17., 0.55, PAPER, Style::Strong);
 }
 
-fn item(c: &mut Canvas, x: f32, y: f32, label: &str) {
-    match label {
-        "Chave" => {
-            c.diamond([x - 4., y - 4.], 10., GOLD);
-            c.diamond([x - 4., y - 4.], 5.4, INK);
-            c.line([x, y], [x + 11., y + 11.], 3., GOLD);
-            c.line([x + 7., y + 7.], [x + 3., y + 11.], 2.8, GOLD);
-        }
-        "Selo" => {
-            c.ring([x, y], 12., 2., GOLD);
-            c.diamond([x, y], 8., VERMILION);
-            c.diamond([x, y], 3., GOLD);
-        }
-        _ => {
-            c.polygon(
-                &[
-                    [x - 6., y - 10.],
-                    [x + 6., y - 10.],
-                    [x + 4., y - 5.],
-                    [x + 11., y + 4.],
-                    [x + 9., y + 10.],
-                    [x - 9., y + 10.],
-                    [x - 11., y + 4.],
-                    [x - 4., y - 5.],
-                ],
-                GOLD,
-            );
-            c.rect([x - 7., y - 6., 14., 2.], INK);
-            c.diamond([x, y + 3.], 3., INK);
-        }
-    }
-}
-fn playing(c: &mut Canvas, l: &Layout) {
+fn playing(c: &mut Canvas, m: &Model, l: &Layout) {
     // Floor-facing controls get their own short fade instead of a full bar.
     let s = c.scale;
     let (width, height) = c.image.dimensions();
     for py in ((l.height - 87.) * s).max(0.) as u32..height {
         let v = (1. - (height - py) as f32 / (87. * s)).clamp(0., 1.);
         for px in 0..width {
+            if (px < width / 2 && m.hints.movement.is_none())
+                || (px >= width / 2 && m.hints.pause.is_none())
+            {
+                continue;
+            }
             let distance = px.min(width - px) as f32 / s;
             let side = (1. - (distance - 164.) / 143.).clamp(0., 1.);
             c.image[(px, py)] = Rgba(alpha(INK, (v * side * 222.) as u8));
@@ -327,34 +114,27 @@ fn playing(c: &mut Canvas, l: &Layout) {
         match node.id {
             "objective" => {
                 ribbon(c, node.rect, alpha(INK, 229));
-                let (u, v) = (x + 46., y + h / 2.);
-                c.diamond([u, v], 24., GOLD);
-                c.diamond([u, v], 22.4, INK);
-                c.diamond([u, v], 18., VERMILION);
-                c.polygon(
-                    &[
-                        [u - 12., v - 7.],
-                        [u, v - 5.],
-                        [u + 12., v - 7.],
-                        [u + 10., v - 3.],
-                        [u - 10., v - 3.],
-                    ],
-                    PAPER,
-                );
-                c.rect([u - 8., v, 16., 1.7], PAPER);
-                for d in [-1., 1.] {
-                    c.line([u + 4.5 * d, v - 3.], [u + 5.5 * d, v + 8.], 2., PAPER);
-                }
+                let left = if let Some(icon) = &node.icon {
+                    c.icon(icon, [x + 46., y + h / 2.], [24., 24.]);
+                    82.
+                } else {
+                    24.
+                };
+                let top = if let Some(label) = &m.objective_label {
+                    c.text(
+                        [x + left + 1., y + 10., w - left - 20., 22.],
+                        label,
+                        15.,
+                        2.7,
+                        GOLD,
+                        Style::Left,
+                    );
+                    31.
+                } else {
+                    10.
+                };
                 c.text(
-                    [x + 83., y + 10., w - 102., 22.],
-                    "OBJETIVO",
-                    15.,
-                    2.7,
-                    GOLD,
-                    Style::Left,
-                );
-                c.text(
-                    [x + 82., y + 31., w - 104., 37.],
+                    [x + left, y + top, w - left - 22., h - top - 10.],
                     text,
                     27.,
                     0.25,
@@ -364,29 +144,32 @@ fn playing(c: &mut Canvas, l: &Layout) {
             }
             "inventory" => {
                 ribbon(c, node.rect, alpha(INK, 225));
-                item(c, x + 37., y + h / 2., text);
-                c.text([x + 60., y, w - 80., h], text, 22., 0.5, PAPER, Style::Left);
+                let rect = c.with_icon(node.icon.as_ref(), [x + 25., y, w - 45., h]);
+                c.text(rect, text, 22., 0.5, PAPER, Style::Left);
             }
             "prompt" => {
                 ribbon(c, node.rect, alpha(INK, 242));
-                let k = x + 30.;
-                c.rect([k, y + 11., 35., 35.], GOLD);
-                c.text([k, y + 10., 35., 35.], "E", 24., 0., INK, Style::Strong);
-                c.text(
-                    [x + 79., y, w - 101., h],
-                    text,
-                    24.,
-                    0.2,
-                    PAPER,
-                    Style::Left,
-                );
+                let left = if let Some(key) = &node.key {
+                    c.rect([x + 30., y + 11., 35., 35.], GOLD);
+                    c.text(
+                        [x + 30., y + 10., 35., 35.],
+                        key,
+                        24.,
+                        0.,
+                        INK,
+                        Style::Strong,
+                    );
+                    79.
+                } else {
+                    24.
+                };
+                let rect = c.with_icon(node.icon.as_ref(), [x + left, y, w - left - 22., h]);
+                c.text(rect, text, 24., 0.2, PAPER, Style::Left);
             }
             "move" | "pause" => {
-                let (key, label, kw) = if node.id == "move" {
-                    ("WASD", "Mover", 61.)
-                } else {
-                    ("Esc", "Pausar", 39.)
-                };
+                let kw = if node.id == "move" { 61. } else { 39. };
+                let label = text;
+                let Some(key) = &node.key else { continue };
                 keycap(c, [x, y, kw, h], key);
                 c.text(
                     [x + kw + 10., y + 1., w - kw - 9., h],
@@ -407,14 +190,8 @@ fn playing(c: &mut Canvas, l: &Layout) {
             }
             "status" => {
                 ribbon(c, node.rect, alpha(INK, 237));
-                c.text(
-                    [x + 17., y, w - 34., h],
-                    text,
-                    21.,
-                    0.1,
-                    GOLD,
-                    Style::Strong,
-                );
+                let rect = c.with_icon(node.icon.as_ref(), [x + 17., y, w - 34., h]);
+                c.text(rect, text, 21., 0.1, GOLD, Style::Strong);
             }
             _ => {}
         }
@@ -424,25 +201,41 @@ fn playing(c: &mut Canvas, l: &Layout) {
 fn menu(c: &mut Canvas, m: &Model, l: &Layout) {
     panel(c, l);
     let (cx, cy) = (l.width - 250., l.height / 2.);
-    match m.screen {
-        Screen::Paused => crest(c, cx, cy - 245., 0.62),
-        Screen::Victory => crest(c, cx, cy - 213., 1.18),
-        _ => crest(c, cx, cy - 231., 1.),
+    if let Some(icon) = &m.emblem {
+        let (y, scale) = match m.screen {
+            Screen::Paused => (cy - 245., 0.62),
+            Screen::Victory => (cy - 213., 1.18),
+            _ => (cy - 231., 1.),
+        };
+        c.icon(icon, [cx, y], [96. * scale, 62. * scale]);
     }
     for node in &l.nodes {
         let [x, y, w, h] = node.rect;
         let label = &node.label;
         match node.role {
-            "heading" if label == TITLE => {
-                c.text(
-                    [x, y, w, 27.],
-                    "SANTUÁRIO DO",
-                    23.,
-                    6.3,
-                    GOLD,
-                    Style::Strong,
-                );
-                ronin(c, cx, y + 40.);
+            "heading" if m.screen == Screen::Start => {
+                if let Some(icon) = &node.icon {
+                    if let Some((prefix, _)) = label.rsplit_once(' ') {
+                        c.text(
+                            [x, y, w, 27.],
+                            &prefix.to_uppercase(),
+                            23.,
+                            6.3,
+                            GOLD,
+                            Style::Strong,
+                        );
+                    }
+                    c.icon(icon, [cx, y + 76.], [166., 36.]);
+                } else {
+                    super::project::lines(
+                        c,
+                        node.rect,
+                        &label.to_uppercase(),
+                        60.,
+                        PAPER,
+                        Style::Strong,
+                    );
+                }
                 divider(c, cx, y + 138.);
             }
             "heading" => {
@@ -459,7 +252,8 @@ fn menu(c: &mut Canvas, m: &Model, l: &Layout) {
                 c.text(node.rect, label, 24., 0.45, GOLD, Style::Strong);
             }
             "status" => {
-                c.text(node.rect, label, 19., 0.28, GOLD, Style::Strong);
+                let rect = c.with_icon(node.icon.as_ref(), node.rect);
+                c.text(rect, label, 19., 0.28, GOLD, Style::Strong);
             }
             "button" => {
                 let (fg, bullet) = if node.focused {
@@ -496,33 +290,7 @@ fn menu(c: &mut Canvas, m: &Model, l: &Layout) {
                     );
                 }
             }
-            "hint" => {
-                for (i, d) in [-1., 1.].into_iter().enumerate() {
-                    let (a, b) = (x + 13. + 28. * i as f32, y + h / 2.);
-                    c.rect([a - 11., b - 11., 22., 22.], alpha(PAPER, 158));
-                    c.rect([a - 10., b - 10., 20., 20.], INK);
-                    c.line([a, b - d * 6.], [a, b + d * 5.], 1.3, PAPER);
-                    c.line([a - 4., b + d], [a, b + d * 5.], 1.3, PAPER);
-                    c.line([a + 4., b + d], [a, b + d * 5.], 1.3, PAPER);
-                }
-                c.text(
-                    [x + 61., y, 79., h],
-                    "Navegar",
-                    18.5,
-                    0.2,
-                    PAPER,
-                    Style::Light,
-                );
-                keycap(c, [x + 161., y + 3., 62., h - 6.], "Enter");
-                c.text(
-                    [x + 233., y, 99., h],
-                    "Confirmar",
-                    18.5,
-                    0.2,
-                    PAPER,
-                    Style::Light,
-                );
-            }
+            "hint" => c.text(node.rect, label, 18.5, 0.2, PAPER, Style::Light),
             _ => {}
         }
     }
@@ -531,7 +299,7 @@ fn menu(c: &mut Canvas, m: &Model, l: &Layout) {
 pub(super) fn render(width: u32, height: u32, m: &Model, l: &Layout) -> Result<RgbaImage> {
     let mut c = Canvas::new(width, height, l.scale)?;
     if m.screen == Screen::Playing {
-        playing(&mut c, l);
+        playing(&mut c, m, l);
     } else {
         menu(&mut c, m, l);
     }

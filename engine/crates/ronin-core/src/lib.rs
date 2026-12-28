@@ -46,6 +46,7 @@ pub type Tick = u64;
 mod clock;
 mod digest;
 mod input;
+pub mod presentation;
 mod rng;
 pub use clock::{FixedClock, FrameAdvance};
 pub use digest::{PairPrefix, digest};

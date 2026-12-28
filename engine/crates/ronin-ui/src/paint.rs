@@ -130,9 +130,6 @@ impl Canvas {
             }
         }
     }
-    pub fn disk(&mut self, pt: Point, r: f32, color: Color) {
-        self.ring(pt, r, r, color);
-    }
     pub fn diamond(&mut self, [x, y]: Point, r: f32, color: Color) {
         self.polygon(&[[x, y - r], [x + r, y], [x, y + r], [x - r, y]], color);
     }
@@ -220,4 +217,44 @@ pub enum Style {
     Left,
     Strong,
     Light,
+}
+
+impl Canvas {
+    pub fn icon(&mut self, icon: &super::Icon, [x, y]: Point, [rx, ry]: Point) {
+        use super::Layer;
+        for layer in icon.layers.iter() {
+            match layer {
+                Layer::Polygon { points, color } => {
+                    let vertices = points
+                        .iter()
+                        .map(|&[u, v]| [x + rx * f32::from(u) / 100., y + ry * f32::from(v) / 100.])
+                        .collect::<Vec<_>>();
+                    self.polygon(&vertices, *color);
+                }
+                Layer::Circle {
+                    color,
+                    radius,
+                    stroke,
+                } => {
+                    let unit = rx.min(ry) / 100.;
+                    self.ring(
+                        [x, y],
+                        unit * f32::from(*radius),
+                        unit * f32::from(stroke.unwrap_or(*radius)),
+                        *color,
+                    );
+                }
+            }
+        }
+    }
+
+    /// Reserve space only when this label actually supplies an icon.
+    pub fn with_icon(&mut self, icon: Option<&super::Icon>, [x, y, w, h]: Rect) -> Rect {
+        if let Some(icon) = icon {
+            self.icon(icon, [x + 12., y + h / 2.], [12., 12.]);
+            [x + 34., y, w - 34., h]
+        } else {
+            [x, y, w, h]
+        }
+    }
 }
