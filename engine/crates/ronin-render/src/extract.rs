@@ -105,42 +105,19 @@ fn outside(mvp: Mat4, bounds: Bounds) -> bool {
 use ronin_animation::Pose;
 
 fn sample(game: &Game, id: &EntityId, asset: &PreparedAsset) -> Result<Option<Pose>> {
-    if let Some((clip, start)) = game.state.clips.get(&id.0)
-        && !matches!(id.0.as_str(), "reward_chest" | "gate_frame")
-    {
-        let bundle = &asset.bundle;
-        let index = bundle
-            .clips
-            .iter()
-            .position(|v| v.id == *clip)
-            .context("E_CLIP")?;
-        let t = game.tick().saturating_sub(*start) as f32 / game.project.tick_hz as f32;
-        let phase = (t / bundle.clips[index].duration().max(0.0001)).min(1.);
-        return Ok(Some(Pose::sample(bundle, index, phase)?));
-    }
-    let Some(anim) = game.world().entity(id)?.components.get("Animator") else {
-        return Ok(None);
-    };
+    let animator = game.world().entity(id)?.components.get("Animator");
     let bundle = &asset.bundle;
-    let index = bundle
-        .clips
-        .iter()
-        .position(|clip| anim["clip"] == clip.id)
-        .with_context(|| format!("E_REFERENCE: animation on {id}"))?;
-    if id.0 == "player" && anim["clip"] == "idle" && bundle.clips.iter().any(|c| c.id == "walk") {
+    if !game.state.clips.contains_key(&id.0)
+        && id.0 == "player"
+        && animator.is_some_and(|a| a["clip"] == "idle")
+        && bundle.clips.iter().any(|c| c.id == "walk")
+    {
         return Ok(Some(game.state.locomotion.pose(bundle, game.tick())?));
     }
-    let duration = bundle.clips[index].duration();
-    let phase = match id.0.as_str() {
-        "gate_frame" => game.state.gate_phase(),
-        "reward_chest" => game.state.lid_phase(),
-        _ if anim["autoplay"] == true && duration > 0. => {
-            ((game.tick() as f64 / f64::from(game.project.tick_hz)) % f64::from(duration)) as f32
-                / duration
-        }
-        _ => return Ok(None),
-    };
-    Ok(Some(Pose::sample(bundle, index, phase)?))
+    game.state
+        .clip_sample(&id.0, animator, bundle, game.tick())?
+        .map(|(index, phase)| Pose::sample(bundle, index, phase))
+        .transpose()
 }
 
 fn sunlight(game: &Game) -> Result<Vec3> {

@@ -1,11 +1,13 @@
-//! Courtyard collision. An ECS instance places the entire asset. Each rigid
+//! Scene collision. An ECS instance places the entire asset. Each rigid
 //! shape then follows its own node, including children of animated pivots.
+use crate::{GameEvent, Progress, passage::Passage};
 use anyhow::{Context, Result, ensure};
 use glam::{Mat3, Mat4, Quat, Vec3};
 use ronin_asset::{AssetBundle, collision::Shape};
 use ronin_assets::PreparedAsset;
 use ronin_physics::{Motion, Physics};
 use ronin_world::World;
+use serde_json::Value;
 use std::{collections::BTreeMap, sync::Arc};
 
 #[derive(Clone, Copy)]
@@ -45,10 +47,6 @@ impl Obb {
             rotation: Quat::from_mat3(&basis).normalize(),
         })
     }
-
-    fn radius(self, axis: Vec3) -> f32 {
-        (self.rotation.conjugate() * axis).abs().dot(self.half)
-    }
 }
 
 struct Part {
@@ -60,31 +58,68 @@ struct Part {
 }
 
 struct Animation {
-    gate: bool,
+    id: String,
     instance: Mat4,
     bundle: Arc<AssetBundle>,
-    clip: usize,
-    phase: f32,
+    animator: Option<Value>,
+    sampled: Option<(usize, f32)>,
     parts: Vec<Part>,
 }
 
-impl Animation {
-    fn pose(&self, phase: f32) -> Result<Vec<[f32; 16]>> {
-        Ok(ronin_animation::Pose::sample(&self.bundle, self.clip, phase)?.matrices)
-    }
-    fn moves(&self, node: usize) -> bool {
-        let mut next = Some(node);
-        while let Some(index) = next {
-            if self.bundle.clips[self.clip]
-                .tracks
-                .iter()
-                .any(|track| track.node == index)
-            {
-                return true;
-            }
-            next = self.bundle.nodes[index].parent;
+pub(super) fn animated(bundle: &AssetBundle, node: usize) -> bool {
+    let mut next = Some(node);
+    while let Some(index) = next {
+        if bundle
+            .clips
+            .iter()
+            .any(|clip| clip.tracks.iter().any(|track| track.node == index))
+        {
+            return true;
         }
-        false
+        next = bundle.nodes[index].parent;
+    }
+    false
+}
+
+impl Progress {
+    /// One clock for rendering, collision, save restoration and live edits.
+    /// Explicit plays override the authored default and stop at the last key.
+    pub fn clip_sample(
+        &self,
+        entity: &str,
+        animator: Option<&Value>,
+        bundle: &AssetBundle,
+        tick: u64,
+    ) -> Result<Option<(usize, f32)>> {
+        let (name, elapsed, looping) = if let Some((name, start)) = self.clips.get(entity) {
+            (
+                name.as_str(),
+                tick.checked_sub(*start).context("E_CLIP: future start")?,
+                false,
+            )
+        } else if let Some(a) = animator {
+            (
+                a["clip"].as_str().context("E_CLIP: missing clip")?,
+                if a["autoplay"] == true { tick } else { 0 },
+                true,
+            )
+        } else {
+            return Ok(None);
+        };
+        let index = bundle
+            .clips
+            .iter()
+            .position(|clip| clip.id == name)
+            .with_context(|| format!("E_CLIP: {entity}/{name}"))?;
+        let duration = f64::from(bundle.clips[index].duration()) * f64::from(ronin_sim::HZ);
+        let phase = if duration <= 0. {
+            0.
+        } else if looping {
+            (elapsed as f64 % duration) / duration
+        } else {
+            (elapsed as f64 / duration).min(1.)
+        };
+        Ok(Some((index, phase as f32)))
     }
 }
 
@@ -93,16 +128,16 @@ pub struct Level {
     physics: Physics,
     animations: Vec<Animation>,
     owners: BTreeMap<String, String>,
-    width: f32,
+    passages: BTreeMap<String, Passage>,
 }
 
 impl Level {
     /// Prepare a private collision world at an already committed pose.
     /// Rebuild the broad phase without moving the character or advancing gameplay.
-    pub fn restore_pose(&mut self, state: &super::Progress) -> Result<()> {
+    pub fn restore_pose(&mut self, state: &Progress, tick: u64) -> Result<()> {
         self.physics
             .restore_vertical_velocity(state.vertical_velocity)?;
-        self.synchronize(state.gate_phase(), state.lid_phase())
+        self.synchronize(state, tick)
     }
 
     pub fn collider_pose(&self, id: &str) -> Result<ronin_physics::BodyPose> {
@@ -114,21 +149,18 @@ impl Level {
             .ray_filtered(from, to, ronin_physics::Layers::default())
     }
 
-    fn synchronize(&mut self, gate_phase: f32, lid_phase: f32) -> Result<()> {
-        ensure!(
-            [gate_phase, lid_phase]
-                .into_iter()
-                .all(|p| (0.0..=1.).contains(&p)),
-            "E_ANIMATION: expected normalized opening phases"
-        );
-        let target = |a: &Animation| if a.gate { gate_phase } else { lid_phase };
+    pub(super) fn synchronize(&mut self, state: &Progress, tick: u64) -> Result<()> {
         let mut updates = Vec::new();
-        for a in &self.animations {
-            let phase = target(a);
-            if phase == a.phase {
+        for a in &mut self.animations {
+            let sample = state.clip_sample(&a.id, a.animator.as_ref(), &a.bundle, tick)?;
+            if sample == a.sampled {
                 continue;
             }
-            let pose = a.pose(phase)?;
+            let Some((clip, phase)) = sample else {
+                continue;
+            };
+            let pose = ronin_animation::Pose::sample(&a.bundle, clip, phase)?.matrices;
+            a.sampled = sample;
             for part in &a.parts {
                 let matrix = a.instance * Mat4::from_cols_array(&pose[part.node]);
                 let shape = Obb::place(matrix, part.center, part.half)?;
@@ -144,11 +176,7 @@ impl Level {
             self.physics
                 .set_box(id, shape.center.to_array(), shape.rotation.to_array())?;
         }
-        self.physics.step()?;
-        for a in &mut self.animations {
-            a.phase = target(a);
-        }
-        Ok(())
+        self.physics.step()
     }
 
     pub fn new(world: &World, assets: &BTreeMap<String, PreparedAsset>) -> Result<Self> {
@@ -157,10 +185,21 @@ impl Level {
             physics: Physics::default(),
             animations: vec![],
             owners: BTreeMap::new(),
-            width: 0.,
+            passages: BTreeMap::new(),
         };
+        for id in world.query("Passage")? {
+            let entity = world.entity(&id)?;
+            let asset = entity
+                .components
+                .get("Renderable")
+                .and_then(|v| v["asset"].as_str())
+                .and_then(|key| assets.get(key));
+            let volume = Passage::new(&entity.components["Passage"], world.global(&id)?, asset)
+                .with_context(|| format!("E_PASSAGE: {id}"))?;
+            level.passages.insert(id.0, volume);
+        }
         for id in world.query("Collider")? {
-            if id.0 == "player" || world.component(&id, "Collider")?["source"] != "asset" {
+            if world.component(&id, "Collider")?["source"] != "asset" {
                 continue;
             }
             let name = world.component(&id, "Renderable")?["asset"]
@@ -174,34 +213,19 @@ impl Level {
                 "E_COLLIDER: no shapes for {name}"
             );
             let instance = world.global(&id)?;
-            if id.0 == "ground" && name == "floor" {
-                level.floor(instance, asset)?;
+            let parts = &world.entity(&id)?.components;
+            if let Some(surface) = parts.get("Surface") {
+                level.floor(
+                    &id.0,
+                    surface["boundary"].as_str().context("E_SURFACE")?,
+                    instance,
+                    asset,
+                )?;
                 continue;
             }
-            let clip = if matches!(id.0.as_str(), "gate_frame" | "reward_chest") {
-                let name = world.component(&id, "Animator")?["clip"]
-                    .as_str()
-                    .context("E_REFERENCE: opening animation")?;
-                let clip = asset
-                    .bundle
-                    .clips
-                    .iter()
-                    .position(|c| c.id == name)
-                    .with_context(|| format!("E_REFERENCE: {id} clip {name}"))?;
-                Some(Animation {
-                    gate: id.0 == "gate_frame",
-                    instance,
-                    bundle: Arc::clone(&asset.bundle),
-                    clip,
-                    phase: 0.,
-                    parts: vec![],
-                })
-            } else {
-                None
-            };
-            level.add_asset(&id.0, instance, asset, clip)?;
+            level.add_asset(&id.0, instance, asset, parts.get("Animator"))?;
         }
-        if !world.contains(&"ground".into()) && world.contains(&"player".into()) {
+        if world.query("Surface")?.is_empty() && world.contains(&"player".into()) {
             level.physics.add_box(
                 "ground/default",
                 [0., -0.1, 0.],
@@ -230,11 +254,16 @@ impl Level {
         id: &str,
         instance: Mat4,
         asset: &PreparedAsset,
-        mut animation: Option<Animation>,
+        animator: Option<&Value>,
     ) -> Result<()> {
-        let initial = animation.as_ref().map(|a| a.pose(0.)).transpose()?;
-        let matrices = initial.as_deref().unwrap_or(&asset.cpu.rest_world);
-        let mut pillars = [None, None];
+        let sampled = Progress::default().clip_sample(id, animator, &asset.bundle, 0)?;
+        let initial = sampled
+            .map(|(index, phase)| ronin_animation::Pose::sample(&asset.bundle, index, phase))
+            .transpose()?;
+        let matrices = initial
+            .as_ref()
+            .map_or(&asset.cpu.rest_world, |pose| &pose.matrices);
+        let mut parts = vec![];
         for collider in &asset.bundle.colliders {
             let node = collider.node;
             let name = &asset.bundle.nodes[node].id;
@@ -254,17 +283,10 @@ impl Level {
                 half,
             )
             .with_context(|| format!("E_COLLIDER: {key}"))?;
-            let moving = animation.as_ref().is_some_and(|a| a.moves(node));
+            let moving = animated(&asset.bundle, node);
             self.insert(id, &key, shape, moving)?;
-            if id == "gate_frame" && !moving {
-                match name.as_str() {
-                    "pillar_left" => pillars[0] = Some(shape),
-                    "pillar_right" => pillars[1] = Some(shape),
-                    _ => {}
-                }
-            }
-            if let Some(controller) = animation.as_mut().filter(|_| moving) {
-                controller.parts.push(Part {
+            if moving {
+                parts.push(Part {
                     id: key,
                     node,
                     center,
@@ -273,37 +295,28 @@ impl Level {
                 });
             }
         }
-        if id == "gate_frame" {
-            let [Some(left), Some(right)] = pillars else {
-                anyhow::bail!("E_COLLIDER: both fixed gate pillars required")
-            };
-            let axis = instance
-                .transform_vector3(Vec3::X)
-                .try_normalize()
-                .context("E_TRANSFORM: gate axis")?;
-            let width = (right.center - left.center).dot(axis).abs()
-                - left.radius(axis)
-                - right.radius(axis);
-            ensure!(
-                width.is_finite() && width > 0.,
-                "E_COLLIDER: invalid gate opening"
-            );
-            self.width = width;
-        }
-        if let Some(controller) = animation {
-            ensure!(
-                !controller.parts.is_empty(),
-                "E_COLLIDER: no animated shapes on {id}"
-            );
-            self.animations.push(controller);
+        if !parts.is_empty() {
+            self.animations.push(Animation {
+                id: id.into(),
+                instance,
+                bundle: Arc::clone(&asset.bundle),
+                animator: animator.cloned(),
+                sampled,
+                parts,
+            });
         }
         Ok(())
     }
 
     /// The paved floor is a plane for the capsule. Project its base and
     /// tiles to one slab, closing only the decorative joints between tiles.
-    /// Rim inner faces coincide with the floor bounds, including X = ±6 m.
-    fn floor(&mut self, instance: Mat4, asset: &PreparedAsset) -> Result<()> {
+    fn floor(
+        &mut self,
+        id: &str,
+        boundary: &str,
+        instance: Mat4,
+        asset: &PreparedAsset,
+    ) -> Result<()> {
         let mut min = Vec3::splat(f32::INFINITY);
         let mut max = Vec3::splat(f32::NEG_INFINITY);
         for item in &asset.cpu.colliders {
@@ -313,8 +326,8 @@ impl Level {
         let center = (max + min) * 0.5;
         let half = (max - min) * 0.5;
         self.insert(
-            "ground",
-            "ground/surface",
+            id,
+            &format!("{id}/surface"),
             Obb::place(instance, center, half)?,
             false,
         )?;
@@ -330,8 +343,8 @@ impl Level {
             let mut extent = Vec3::new(half.x + thickness, 1.5, half.z + thickness);
             extent[axis] = thickness;
             self.insert(
-                "boundary",
-                &format!("boundary/{side}"),
+                boundary,
+                &format!("{boundary}/{side}"),
                 Obb::place(instance, position, extent)?,
                 false,
             )?;
@@ -339,24 +352,60 @@ impl Level {
         Ok(())
     }
 
-    /// Clear width between the two stationary jambs along the gate's own X axis.
+    /// The v1 measurement is unambiguous in a single-passage scene.
     pub fn width(&self) -> f32 {
-        self.width
+        if self.passages.len() == 1 {
+            self.passages.values().next().unwrap().width
+        } else {
+            0.
+        }
+    }
+
+    pub fn passages(&self) -> impl Iterator<Item = (&str, f32)> {
+        self.passages.iter().map(|(id, v)| (id.as_str(), v.width))
+    }
+
+    /// Legacy slots did not track the entry face. Only the declared v1
+    /// migration can resume its single forward traversal inside the volume.
+    pub(super) fn resume_traversal(&self, p: &mut Progress) {
+        for (id, volume) in &self.passages {
+            if volume.contains(p.position.into()) {
+                p.traversing.insert(id.clone(), crate::Direction::Forward);
+            }
+        }
+    }
+
+    pub(super) fn traverse(&self, p: &mut Progress, actor: &str, from: [f32; 3]) {
+        for (id, volume) in &self.passages {
+            let mut pending = p.traversing.remove(id);
+            if let Some(direction) = volume.update(from.into(), p.position.into(), &mut pending) {
+                p.event_records.push(GameEvent {
+                    name: "passage".into(),
+                    source: actor.to_owned(),
+                    target: Some(id.clone()),
+                    data: Value::Null,
+                    direction: Some(direction),
+                });
+            }
+            if let Some(direction) = pending {
+                p.traversing.insert(id.clone(), direction);
+            }
+        }
     }
 
     pub fn move_player(
         &mut self,
         feet: [f32; 3],
         delta: [f32; 3],
-        gate_phase: f32,
-        lid_phase: f32,
+        state: &Progress,
+        tick: u64,
     ) -> Result<Motion> {
         ensure!(
             feet.into_iter().all(|value| value.abs() <= 1e6)
                 && Vec3::from_array(delta).length() <= 100.,
             "E_INPUT: invalid physics position or displacement"
         );
-        self.synchronize(gate_phase, lid_phase)?;
+        self.synchronize(state, tick)?;
         self.physics.walk(feet, delta)
     }
 
@@ -388,6 +437,16 @@ mod tests {
         Ok((Level::new(&scene.world, &project.assets)?, feet))
     }
 
+    fn playing(gate: bool, lid: bool) -> Progress {
+        let mut state = Progress::default();
+        for (id, play) in [("gate_frame", gate), ("reward_chest", lid)] {
+            if play {
+                state.clips.insert(id.to_owned(), ("open".into(), 0));
+            }
+        }
+        state
+    }
+
     #[test]
     fn same_walk_crosses_only_the_open_wide_gate() -> Result<()> {
         for (scene, open, width, passes) in [
@@ -398,13 +457,9 @@ mod tests {
             let (mut level, mut feet) = load(scene)?;
             assert!((level.width() - width).abs() < 1e-5);
             let mut contacts = BTreeSet::new();
+            let state = playing(open, false);
             for tick in 1..=120 {
-                let phase = if open {
-                    (tick as f32 / 60.).min(1.)
-                } else {
-                    0.
-                };
-                let motion = level.move_player(feet, [0., 0., -0.05], phase, 0.)?;
+                let motion = level.move_player(feet, [0., 0., -0.05], &state, tick)?;
                 feet = motion.feet;
                 contacts.extend(motion.contacts);
             }
@@ -439,11 +494,13 @@ mod tests {
         assert!(level.visible(front, behind, "gate_frame")?);
         assert!(!level.visible(front, behind, "other")?);
         assert!(level.visible(above_chest, beyond_chest, "other")?);
-        level.move_player(feet, [0.; 3], 1., 1.)?;
+        level.move_player(feet, [0.; 3], &playing(true, true), 60)?;
         assert!(level.visible(front, behind, "other")?);
         assert!(!level.visible(above_chest, beyond_chest, "other")?);
         assert!(level.visible(above_chest, beyond_chest, "reward_chest")?);
-        assert!(level.move_player(feet, [0.; 3], 0., f32::NAN).is_err());
+        let mut invalid = playing(true, true);
+        invalid.clips.get_mut("reward_chest").unwrap().1 = 90;
+        assert!(level.move_player(feet, [0.; 3], &invalid, 60).is_err());
         assert_eq!(level.physics.ticks(), 1);
         assert!(level.visible(front, behind, "other")?);
         Ok(())
@@ -452,10 +509,10 @@ mod tests {
     #[test]
     fn perimeter_and_walls_block_a_lateral_detour() -> Result<()> {
         let (mut level, feet) = load("courtyard")?;
-        let lateral = level.move_player(feet, [8., 0., 0.], 1., 0.)?;
+        let lateral = level.move_player(feet, [8., 0., 0.], &playing(true, false), 60)?;
         assert!(lateral.contacts.contains(&"boundary/east".to_owned()));
         assert!(lateral.feet[0] < 6.);
-        let forward = level.move_player(lateral.feet, [0., 0., -8.], 1., 0.)?;
+        let forward = level.move_player(lateral.feet, [0., 0., -8.], &playing(true, false), 60)?;
         assert!(
             forward
                 .contacts
@@ -490,7 +547,7 @@ mod tests {
         world.flush()?;
         let mut level = Level::new(&world, &project.assets)?;
         assert!((level.width() - 1.35).abs() < 1e-5);
-        level.move_player([0., 0., 4.], [0.; 3], 1., 0.)?;
+        level.move_player([0., 0., 4.], [0.; 3], &playing(true, false), 60)?;
         // The clip rotates both the panel and its attached plate around
         // the left hinge. The independent positions use the recipe pivots.
         for (name, local) in [

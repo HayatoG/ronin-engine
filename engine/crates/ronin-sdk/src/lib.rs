@@ -4,7 +4,7 @@ use serde_json::{Value, json};
 
 /// The contract example from §6.1, kept separate from the full game.
 pub const EXAMPLE: &str = include_str!("example.ts");
-pub const COURTYARD: &str = include_str!("courtyard.ts");
+pub const COURTYARD: &str = include_str!("../../../examples/courtyard/src/main.ts");
 pub const GUIDE: &str = concat!(
     include_str!("guide.md"),
     "\n```typescript\n",
@@ -39,7 +39,7 @@ fn vector(dimension: u8) -> Value {
 macro_rules! protocol {
     (
         $(type $alias:ident = $ts:literal => $schema:expr;)*
-        $(struct $record:ident { $($field:ident: $ty:ident),+ $(,)? })+
+        $(struct $record:ident { $($field:ident: $ty:ident),+ $(,)? $(; $($opt:ident: $opt_ty:ident),+)? })+
         $(command $op:ident { $($arg:ident: $arg_ty:ident),+ $(,)? })+
     ) => {
         macro_rules! types {
@@ -49,6 +49,7 @@ macro_rules! protocol {
                     $("export type ",stringify!($alias)," = ",$ts,";\n",)*
                     $("export interface ",stringify!($record)," {\n",
                         $("  readonly ",stringify!($field),": ",stringify!($ty),";\n",)+
+                    $($("  readonly ",stringify!($opt),"?: ",stringify!($opt_ty),";\n",)+)?
                     "}\n",)+
                     "export type Command =\n",
                     $("  | { readonly op: \"",stringify!($op),"\";",
@@ -70,7 +71,9 @@ macro_rules! protocol {
             $(defs[stringify!($alias)] = $schema;)*
             $(defs[stringify!($record)] = record([
                 $((stringify!($field),reference(stringify!($ty))),)+
-            ]);)+
+            ]);
+            $($(defs[stringify!($record)]["properties"][stringify!($opt)] = reference(stringify!($opt_ty));)+)?
+            )+
             defs["Command"] = json!({"oneOf":[
                 $(record([
                     ("op",json!({"const":stringify!($op)})),
@@ -106,6 +109,8 @@ protocol! {
               {"type":"object","maxProperties":1024,"additionalProperties":reference("Json")}]});
     type Entities = "readonly Entity[]" => list("Entity",1024);
     type Interactions = "readonly Interaction[]" => list("Interaction",1024);
+    type EventRecords = "readonly GameEvent[]" => list("GameEvent",1024);
+    type Direction = "\"forward\" | \"reverse\"" => json!({"enum":["forward","reverse"]});
     type Flags = "Readonly<Record<string, boolean>>" => map(reference("Flag"));
     type Inventory = "Readonly<Record<string, number>>" => map(json!({"type":"integer","minimum":0,"maximum":1000000}));
     type State = "Readonly<Record<string, Json>>" => map(reference("Json"));
@@ -113,16 +118,18 @@ protocol! {
     type Objective = "string" => json!({"type":"string","maxLength":120,"pattern":r"^[^\u0000-\u001F\u007F-\u009F]*$"});
     struct Entity { id: EntityId, position: Vec3, tag: OptionalId }
     struct Actions { movement: Vec2, look: Vec2, pressed: Ids, held: Ids }
-    struct Interaction { actor: EntityId, target: OptionalId }
+    struct Interaction { actor: EntityId, target: OptionalId; action: OptionalId, entity: OptionalId }
+    struct GameEvent { name: Id, source: EntityId, target: OptionalId, data: Json; direction: Direction }
     struct Request {
         phase: Phase, tick: UInt, seed: UInt, actor: Actor, actions: Actions,
         entities: Entities, interactions: Interactions, events: Ids,
-        flags: Flags, inventory: Inventory, state: State,
+        flags: Flags, inventory: Inventory, state: State; event_records: EventRecords
     }
     struct Response { commands: Commands }
     command flag { key: Id, value: Flag }
     command item { entity: Actor, item: Id, delta: Delta }
     command emit { name: Id, data: Json }
+    command emit_from { name: Id, source: EntityId, target: OptionalId, data: Json }
     command play { entity: EntityId, clip: Id }
     command hide { entity: EntityId }
     command set { key: Id, value: Json }

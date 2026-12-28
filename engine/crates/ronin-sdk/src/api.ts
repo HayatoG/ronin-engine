@@ -23,8 +23,10 @@ export interface Context {
   };
   readonly events: {
     all(): Ids;
+    details(): EventRecords;
     has(name: Id): boolean;
     emit(name: Id, data?: Json): void;
+    emitFrom(source: EntityId, target: OptionalId, name: Id, data?: Json): void;
   };
   readonly animation: { play(entity: EntityId, clip: Id): void };
   readonly audio: { play(name: Id, entity: EntityId): void };

@@ -93,6 +93,24 @@
               },
               "type": "object"
             },
+            "InteractionPolicy": {
+              "additionalProperties": false,
+              "properties": {
+                "aim_height_m": {
+                  "maximum": 1000000.0,
+                  "minimum": -1000000.0,
+                  "type": "number"
+                },
+                "disabled_by": {
+                  "minLength": 1,
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "type": "object"
+            },
             "Light": {
               "additionalProperties": false,
               "properties": {
@@ -118,6 +136,55 @@
               "additionalProperties": false,
               "properties": {
                 "entity": {
+                  "minLength": 1,
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "type": "object"
+            },
+            "Passage": {
+              "additionalProperties": false,
+              "properties": {
+                "center_m": {
+                  "items": {
+                    "maximum": 1000000.0,
+                    "minimum": -1000000.0,
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                "direction": {
+                  "enum": [
+                    "forward",
+                    "reverse",
+                    "both"
+                  ],
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "half_extents_m": {
+                  "items": {
+                    "maximum": 1000000.0,
+                    "minimum": 1e-6,
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                "left_part": {
+                  "minLength": 1,
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "right_part": {
                   "minLength": 1,
                   "type": [
                     "string",
@@ -161,6 +228,16 @@
               "additionalProperties": false,
               "properties": {
                 "module": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "Surface": {
+              "additionalProperties": false,
+              "properties": {
+                "boundary": {
                   "minLength": 1,
                   "type": "string"
                 }

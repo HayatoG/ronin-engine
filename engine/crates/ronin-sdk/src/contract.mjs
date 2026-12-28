@@ -60,13 +60,17 @@ try {
 
 function verify(defineGame, chest, game) {
   const actor = "player";
-  const interact = target => ({ actor, target });
+  const interact = target => ({ actor, target, entity: target,
+    action: target === "altar" ? "offer" : target === "key" ? "pickup" : "open" });
   const req = {
     phase: "tick", tick: 60, seed: 43, actor,
     actions: { movement: [0, 1], look: [0, 0], pressed: ["jump"], held: ["jump"] },
     entities: [
       { id: actor, position: [0,0,0], tag: "hero" },
-      { id: "reward_chest", position: [0,0,1], tag: "loot" }
+      { id: "reward_chest", position: [0,0,1], tag: "chest" },
+      { id: "key", position: [0,0,2], tag: "key" },
+      { id: "gate_frame", position: [0,0,3], tag: "gate" },
+      { id: "altar", position: [0,0,4], tag: "altar" }
     ],
     interactions: [], events: [], inventory: {}, flags: {}, state: {}
   };
@@ -82,12 +86,20 @@ function verify(defineGame, chest, game) {
   const broken = { ...pair, inventory: { seal: 1000000 } };
   assert.throws(() => chest(broken), /E_SDK_ITEM/);
   assert.deepEqual(broken.flags, { gate_open: true });
-  const names = result => result.commands.filter(x => x.op === "emit").map(x => x.name);
+  const names = result => result.commands.filter(x => x.op === "emit_from").map(x => x.name);
   assert.deepEqual(names(game(pair)), ["interaction_denied", "interaction_denied"]);
   const start = game({ ...req, interactions: [null, "gate_frame", "key", "key", "gate_frame"].map(interact) });
   assert.deepEqual(names(start), ["interaction_denied","gate_denied","key_collected","interaction_denied","gate_opened"]);
   assert.deepEqual(start.commands.filter(x => x.op === "hide"), [{ op: "hide", entity: "key" }]);
   assert.deepEqual(start.commands.filter(x => x.op === "item").map(x => x.delta), [1,-1]);
+  const passage = { name: "passage", source: actor, target: "gate_frame", data: null, direction: "forward" };
+  const cross = (...event_records) => game({ ...req, flags: { gate_open: true }, event_records });
+  assert.deepEqual(names(cross({ ...passage, direction: "reverse" }, { ...passage, target: "arch" })), []);
+  assert.deepEqual(names(cross(passage, passage)), ["gate_crossed"]);
+  assert.deepEqual(names(game({ ...req, event_records: [passage] })), []);
+  assert.deepEqual(names(game({ ...req, interactions: [{...interact("key"),action:"other"}] })), ["interaction_denied"]);
+  assert.deepEqual(start.commands.filter(c => c.op === "emit_from").map(c => [c.source,c.target]),
+      [null, "gate_frame", "key", "key", "gate_frame"].map(id => [actor,id]));
   const end = game({ ...req, flags: { crossed: true, gate_open: true }, events: ["gate_crossed"],
     interactions: ["altar", "reward_chest", "reward_chest", "altar", "altar"].map(interact) });
   assert.deepEqual(names(end), ["interaction_denied", "seal_collected", "interaction_denied", "victory", "interaction_denied"]);

@@ -11,6 +11,10 @@
       "action": "open",
       "range_m": 1.25
     },
+    "InteractionPolicy": {
+      "aim_height_m": 0.42,
+      "disabled_by": "chest_open"
+    },
     "Tag": {
       "value": "chest"
     }

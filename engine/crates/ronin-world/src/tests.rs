@@ -172,7 +172,7 @@ fn snapshot_has_canonical_order_and_omits_visual_only_state_from_digest() -> Res
     a.queue(Reparent("b".into(), Some("eye".into())));
     a.flush()?;
     assert_eq!(a.authoritative()["entities"].as_array().unwrap().len(), 4);
-    assert_eq!(a.registry().as_object().unwrap().len(), 11);
+    assert_eq!(a.registry().as_object().unwrap().len(), 14);
     Ok(())
 }
 

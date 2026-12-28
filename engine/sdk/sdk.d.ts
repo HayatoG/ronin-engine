@@ -13,6 +13,8 @@ export type Vec3 = readonly [number, number, number];
 export type Json = null | boolean | number | string | readonly Json[] | { readonly [key: string]: Json };
 export type Entities = readonly Entity[];
 export type Interactions = readonly Interaction[];
+export type EventRecords = readonly GameEvent[];
+export type Direction = "forward" | "reverse";
 export type Flags = Readonly<Record<string, boolean>>;
 export type Inventory = Readonly<Record<string, number>>;
 export type State = Readonly<Record<string, Json>>;
@@ -32,6 +34,15 @@ export interface Actions {
 export interface Interaction {
   readonly actor: EntityId;
   readonly target: OptionalId;
+  readonly action?: OptionalId;
+  readonly entity?: OptionalId;
+}
+export interface GameEvent {
+  readonly name: Id;
+  readonly source: EntityId;
+  readonly target: OptionalId;
+  readonly data: Json;
+  readonly direction?: Direction;
 }
 export interface Request {
   readonly phase: Phase;
@@ -45,6 +56,7 @@ export interface Request {
   readonly flags: Flags;
   readonly inventory: Inventory;
   readonly state: State;
+  readonly event_records?: EventRecords;
 }
 export interface Response {
   readonly commands: Commands;
@@ -53,6 +65,7 @@ export type Command =
   | { readonly op: "flag"; readonly key: Id; readonly value: Flag; }
   | { readonly op: "item"; readonly entity: Actor; readonly item: Id; readonly delta: Delta; }
   | { readonly op: "emit"; readonly name: Id; readonly data: Json; }
+  | { readonly op: "emit_from"; readonly name: Id; readonly source: EntityId; readonly target: OptionalId; readonly data: Json; }
   | { readonly op: "play"; readonly entity: EntityId; readonly clip: Id; }
   | { readonly op: "hide"; readonly entity: EntityId; }
   | { readonly op: "set"; readonly key: Id; readonly value: Json; }
@@ -84,8 +97,10 @@ export interface Context {
   };
   readonly events: {
     all(): Ids;
+    details(): EventRecords;
     has(name: Id): boolean;
     emit(name: Id, data?: Json): void;
+    emitFrom(source: EntityId, target: OptionalId, name: Id, data?: Json): void;
   };
   readonly animation: { play(entity: EntityId, clip: Id): void };
   readonly audio: { play(name: Id, entity: EntityId): void };

@@ -35,14 +35,14 @@ fn fixture() -> Result<Game> {
     for (id, _) in ENTITIES {
         game.bind_part(id.into(), "hinge_left".into())?;
     }
-    // This diagnostic scene has no controller. Its two distinct poses remain
-    // stationary across the fixed tick. The game itself owns the opening phase.
-    game.state.lid_ticks = 36;
-    game.state.flags.chest_open = true;
-    game.state.inventory.seal = 1;
-    game.level.restore_pose(&game.state)?;
+    // Two instances share an asset. Only the first plays the clip.
     for _ in 0..119 {
         game.step(&InputFrame::default())?;
+        if game.tick() == 83 {
+            game.state
+                .clips
+                .insert(ENTITIES[0].0.into(), ("open".into(), 83));
+        }
     }
     Ok(game)
 }
@@ -83,7 +83,10 @@ fn inspect(game: &Game, frame: &Frame, expected_width: f32) -> Result<Value> {
         .position(|clip| clip.id == "open")
         .context("E_CLIP")?;
     let mut rows = Vec::new();
-    for ((id, x), phase) in ENTITIES.into_iter().zip([0.6, 0.]) {
+    for ((id, x), phase) in ENTITIES
+        .into_iter()
+        .zip([(game.tick() - 83) as f32 / 60., 0.])
+    {
         let origin = game.position(id)?;
         ensure!(origin == [x, 0., 0.], "E_TRANSFORM: {id}");
         let hit = game

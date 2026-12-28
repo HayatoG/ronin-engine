@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "from_project": "5087e2df69f645e5888e1f8420b12fc113afa5d2a2e912b5a842584c51c736f6",
+  "to_project": "187e9b9bf6836d650b050f65f7e573e0676b6dac38cbb0383f32fdbc72db7d5e",
+  "scenes": {
+    "courtyard": "5c5a8437f371067c423a783894d02f9764d026f9f8861ede0bfddbce7b21bd7e",
+    "locked_gate": "f87339972f0b5737f19d85265b62b5170e4cc0a59ce2c630fcc36a554ecb9054",
+    "narrow_gate": "87d44c1193f78052b0faf48dc74e3a3ee44905b0050855b7518fe5a9fa9c7833"
+  }
+}

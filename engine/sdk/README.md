@@ -34,6 +34,14 @@ export default defineGame({
 
 Para usar o exemplo, inclua uma entidade `lantern` com `Transform` e `Interaction` na cena. A Engine calcula alcance e visibilidade. Um objeto retornado por uma consulta pode estar atrás de uma parede. Use `event.target` para decidir qual interação autorizar.
 
+O campo `event.entity` identifica o objeto alcançado e `event.action` contém o identificador de `Interaction.action`. O alvo é `Interaction.target` quando configurado, ou o próprio objeto. Os três campos valem `null` quando nada está ao alcance. O componente opcional `InteractionPolicy` define a altura local da mira em `aim_height_m` e a flag `disabled_by` que desativa a seleção.
+
+## Passagens e eventos
+
+`Passage` é um volume em coordenadas locais, definido por `center_m` e `half_extents_m`. Com `left_part` e `right_part`, o vão em X vem das faces internas de dois colisores fixos do asset. A direção `forward` acompanha o deslocamento de +Z para −Z. Use `reverse` para o sentido oposto ou `both` para aceitar os dois. A origem dos pés precisa entrar por uma face e sair pela oposta, respeitando os limites laterais e de altura durante o percurso.
+
+No mesmo tick da saída, `ctx.events.details()` contém um registro `passage` com `source` igual ao ator, `target` igual ao ID do volume e `direction` igual ao sentido observado. O jogo decide quais travessias importam. O registro físico é independente dos nomes de eventos emitidos pelo jogo. Eventos com nomes iguais conservam dados e destinos individuais. A lista de nomes e o comando `emit` do SDK v1 continuam disponíveis.
+
 ## Ordem e persistência
 
 A cada tick a Engine envia uma cópia dos dados de jogo. A função síncrona executa `onTick(ctx)` uma vez e depois `onInteract(ctx, event)` para cada interação, na ordem recebida. O alvo pode ser `null`. Os callbacks opcionais terminam sem devolver valor. A função gerada devolve `{commands: []}` quando nada muda.
@@ -52,14 +60,15 @@ Use `ctx.state.set(chave, valor)` para armazenar JSON finito. A escrita copia o 
 | `entities.all()`, `entities.get(id)` | Entidades da cena com ID, posição global em metros e tag opcional. Uma entidade ausente devolve `undefined`. |
 | `query.tag(tag)`, `query.near([x,y,z], raio)` | Filtram a lista na ordem da cena. A esfera inclui o limite do raio em metros. |
 | `entities.hide(id)`, `entities.isHidden(id)` | Solicita remover apresentação e interação de um objeto sem colisor. A consulta indica pedidos no lote atual. A posição permanece disponível. |
-| `flags.get(k)`, `flags.set(k, bool)` | Uma flag ausente vale `false`. A física controla `crossed` no Santuário. |
+| `flags.get(k)`, `flags.set(k, bool)` | Uma flag ausente vale `false`. O jogo controla todas as flags. |
 | `inventory.count(ator, item)`, `inventory.add(ator, item, delta)` | O ator ativo é `ctx.actor`, atualmente `player`. Delta inteiro positivo ou negativo, saldo de 0 a 1.000.000. |
 | `events.has(nome)`, `events.all()`, `events.emit(nome, dados)` | Consulta nomes recebidos ou emitidos. Os dados opcionais são JSON e o padrão é `null`. |
-| `animation.play(entidade, clipe)` | Usa um clipe existente no asset da entidade. |
+| `events.details()`, `events.emitFrom(origem, alvo, nome, dados)` | Lê os registros ordenados ou emite um evento com origem e alvo explícitos. O alvo pode ser `null`. |
+| `animation.play(entidade, clipe)` | Inicia o clipe na entidade. Imagem e colisores seguem a duração do asset e mantêm a última pose. |
 | `audio.play(nome, entidade)` | Solicita um efeito na posição mundial da entidade. |
 | `ui.objective(texto)` | Atualiza o objetivo com até 120 caracteres sem controles. |
 
-Os comandos do protocolo são `flag`, `item`, `emit`, `play`, `hide`, `set`, `objective` e `sound`. O schema JSON descreve `Request` e `Response`. A declaração TypeScript do SDK e o schema partem da mesma lista de campos e variantes.
+Os comandos do protocolo são `flag`, `item`, `emit`, `emit_from`, `play`, `hide`, `set`, `objective` e `sound`. O schema JSON descreve `Request` e `Response`. A declaração TypeScript do SDK e o schema partem da mesma lista de campos e variantes.
 
 ## Efeitos disponíveis
 

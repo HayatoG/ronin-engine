@@ -94,6 +94,7 @@
         "Renderable": {
           "asset": "floor"
         },
+        "Surface": {},
         "Transform": {
           "translation": [
             0,
@@ -146,6 +147,24 @@
           "action": "open",
           "range_m": 1.5
         },
+        "InteractionPolicy": {
+          "disabled_by": "gate_open"
+        },
+        "Passage": {
+          "center_m": [
+            0,
+            1,
+            0
+          ],
+          "direction": "forward",
+          "half_extents_m": [
+            0.45,
+            1.05,
+            0.5
+          ],
+          "left_part": "pillar_left",
+          "right_part": "pillar_right"
+        },
         "Renderable": {
           "asset": "gate_frame"
         },
@@ -186,6 +205,9 @@
         "Interaction": {
           "action": "offer",
           "range_m": 1.5
+        },
+        "InteractionPolicy": {
+          "disabled_by": "victory"
         },
         "Renderable": {
           "asset": "altar"
