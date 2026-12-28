@@ -272,9 +272,16 @@ pub fn verify() -> Result<Value> {
         fs::copy(capture, folder.join("frame.png"))?;
     }
     let config = root.join("ronin.toml");
+    // Change exactly one existing project field. A duplicate TOML key would
+    // abort parsing before replay compatibility can be tested.
+    let original = fs::read_to_string(&config)?;
+    let title = original
+        .lines()
+        .find(|line| line.starts_with("title = "))
+        .context("E_FIXTURE: missing title")?;
     fs::write(
         &config,
-        fs::read_to_string(&config)?.replace("[project]", "[project]\ntitle = \"Alternate\""),
+        original.replacen(title, r#"title = "Alternate""#, 1),
     )?;
     let mismatch = invoke(&root, &["replay", name, "--seek", "1"], false)?;
     ensure!(

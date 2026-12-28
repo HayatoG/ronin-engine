@@ -1,0 +1,50 @@
+engine/ $ python3 ci/headless.py protocol
+status=passed
+step  status  exit  seconds  command
+rust passed 0 0.17 rustc --version --verbose
+cargo passed 0 0.2 cargo --version
+node passed 0 0.55 node --version
+npm passed 0 0.7 npm --version
+fetch passed 0 1.27 cargo fetch --locked
+npm-ci passed 0 2.86 npm ci --prefix tools/ts --include=optional --ignore-scripts --no-audit --no-fund
+cli passed 0 33.4 cargo test --locked -p ronin-cli --bin ronin
+verify-schemas passed 0 83.45 cargo xtask verify-schemas
+test-agent passed 0 67.53 cargo xtask test-agent
+not_run: GPU / display, audio / gamepad devices, packaging
+
+cli.log (excerpt)
+test ipc::unix::tests::permissions_short_paths_ownership_and_dead_socket_recovery ... ok
+test ipc::unix::tests::inactive_server_releases_its_socket_and_owner_lock ... ok
+test ipc::unix::tests::a_lost_response_never_reissues_a_write ... ok
+test mcp::tests::cancelling_a_blocking_call_does_not_block_json_rpc ... ok
+test mcp::tests::wire_preserves_catalog_and_success_and_error_envelopes ... ok
+test ipc::unix::tests::client_disconnect_cancels_the_current_call ... ok
+test ipc::unix::tests::clients_share_one_hub_and_close_the_listener_before_shutdown_reply ... ok
+test mcp::tests::line_limit_rejects_before_dispatch_and_transport_resynchronizes ... ok
+test ipc::unix::tests::malformed_and_oversize_frames_do_not_kill_the_daemon ... ok
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.88s
+
+verify-schemas ok=true entries=16
+test-agent (selected fields)
+{
+  "ok": true,
+  "protocol": "2025-11-25",
+  "cli_reconnected": true,
+  "read_only": [
+    "mcp",
+    "rpc"
+  ],
+  "stale_session_rejected": true,
+  "expired_session_rejected": true,
+  "cancellation_probe": true,
+  "concurrency": {
+    "accepted": 1,
+    "conflict": "E_REVISION_CONFLICT",
+    "consistent_read": true,
+    "writers": 2
+  },
+  "unverified": [
+    "GPU capture (set RONIN_AGENT_GPU=1)"
+  ]
+}
+parity.capture=null

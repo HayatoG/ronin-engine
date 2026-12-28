@@ -96,6 +96,7 @@ impl Solid {
 }
 
 struct Ground {
+    owner: Option<String>,
     inverse: Mat4,
     local: Bounds,
 }
@@ -139,7 +140,7 @@ fn collect(game: &Game) -> Result<Scene> {
         let mut bounds = Bounds::empty();
         work += asset.bundle.nodes.len() + asset.bundle.colliders.len();
         ensure!(work <= 100_000, "E_LIMIT: spatial node budget");
-        if physical && id.0 == "ground" && logical == "floor" {
+        if physical && world.entity(&id)?.components.contains_key("Surface") {
             // Level merges the decorative tile joints into one support slab.
             let mut local = Bounds::empty();
             for c in &asset.cpu.colliders {
@@ -148,6 +149,7 @@ fn collect(game: &Game) -> Result<Scene> {
             }
             bounds = local.place(transform);
             scene.ground = Some(Ground {
+                owner: Some(id.0.clone()),
                 inverse: transform.inverse(),
                 local,
             });
@@ -210,6 +212,7 @@ fn collect(game: &Game) -> Result<Scene> {
     }
     if scene.ground.is_none() && game.level.collider_pose("ground/default").is_ok() {
         scene.ground = Some(Ground {
+            owner: None,
             inverse: Mat4::IDENTITY,
             local: Bounds {
                 lo: Vec3::new(-25., -0.2, -25.),
@@ -259,7 +262,7 @@ fn out_of_bounds(scene: &Scene) -> (Vec<Value>, bool) {
     if let Some(ground) = &scene.ground {
         let Bounds { lo, hi } = ground.local;
         for (name, bounds) in &scene.objects {
-            if name == "ground" {
+            if ground.owner.as_ref() == Some(name) {
                 continue;
             }
             let p = ground.inverse.transform_point3(bounds.center());
@@ -334,8 +337,10 @@ fn first_object<'a>(
     let Some(hit) = game.level.cast_ray(origin.to_array(), end.to_array())? else {
         return Ok(None);
     };
-    if hit.id == "ground/surface" {
-        return Ok(Some("ground"));
+    if let Some(owner) = scene.ground.as_ref().and_then(|g| g.owner.as_deref())
+        && hit.id.strip_suffix("/surface") == Some(owner)
+    {
+        return Ok(Some(owner));
     }
     let owner = |s: &Solid| scene.objects[s.owner].0.as_str();
     if let Some(solid) = scene.solids.iter().find(|s| s.part == hit.id) {
@@ -346,14 +351,14 @@ fn first_object<'a>(
     let delta = end - origin;
     let mut first = None;
     if let Some(g) = &scene.ground
-        && game.world().contains(&"ground".into())
+        && let Some(id) = g.owner.as_deref()
     {
         first = entry(
             g.inverse.transform_point3(origin),
             g.inverse.transform_vector3(delta),
             g.local,
         )
-        .map(|f| (f, "ground"));
+        .map(|f| (f, id));
     }
     for s in &scene.solids {
         let inverse = s.axes.transpose();
@@ -532,13 +537,24 @@ pub fn analyze(
     let (intersections, checks, a) = intersections(&scene);
     let (out_of_bounds, b) = out_of_bounds(&scene);
     let (hud_offscreen, c) = offscreen(hud, w, h)?;
-    let width = game.level.width();
     let mut passages = vec![];
     let mut bottlenecks = vec![];
-    if width > 0. {
+    for (id, width) in game.level.passages() {
+        let components = &game.world().entity(&id.into())?.components;
+        let phase = if let Some(asset) = components
+            .get("Renderable")
+            .and_then(|v| v["asset"].as_str())
+            .and_then(|k| game.project.assets.get(k))
+        {
+            game.state
+                .clip_sample(id, components.get("Animator"), &asset.bundle, game.tick())?
+                .map(|(_, phase)| phase)
+        } else {
+            None
+        };
         let required = 2. * (0.35 + 0.02);
-        let passage = json!({"id":"gate_frame","clear_width_m":width,"required_width_m":required,
-            "spare_width_m":width-required,"open_fraction":game.state.gate_phase()});
+        let passage = json!({"id":id,"clear_width_m":width,"required_width_m":required,
+            "spare_width_m":width-required,"open_fraction":phase});
         if width < required - EPS {
             bottlenecks.push(passage.clone())
         }

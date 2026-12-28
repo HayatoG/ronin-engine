@@ -5,8 +5,10 @@ mod paint;
 mod project;
 use anyhow::{Result, ensure};
 use image::RgbaImage;
+pub use ronin_core::presentation::{Hint, Hints, Layer, Menu, Theme};
 use serde::Serialize;
 use serde_json::{Value, json};
+use std::sync::Arc;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -17,26 +19,54 @@ pub enum Screen {
     Victory,
 }
 
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Icon {
+    pub id: String,
+    pub layers: Arc<Vec<Layer>>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Label {
+    pub text: String,
+    pub icon: Option<Icon>,
+}
+
+impl Label {
+    pub fn plain(text: impl Into<String>) -> Self {
+        Self {
+            text: text.into(),
+            icon: None,
+        }
+    }
+}
+
+/// Complete display state. Rendering, automation and input share this value.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Model {
     pub screen: Screen,
-    pub courtyard: bool,
-    pub title: String,
-    pub objective: String,
-    pub prompt: Option<String>,
-    pub inventory: String,
-    pub status: Option<String>,
+    pub theme: Theme,
+    pub title: Option<String>,
+    pub emblem: Option<Icon>,
+    pub lettering: Option<Icon>,
+    pub menu: Menu,
+    pub hints: Hints,
+    pub objective_label: Option<String>,
+    pub objective: Option<Label>,
+    pub prompt: Option<Label>,
+    pub inventory: Option<Label>,
+    pub status: Option<Label>,
     pub focus: usize,
     pub scale: f32,
 }
 
-const TITLE: &str = "Santuário do Ronin";
 type Rect = [f32; 4];
 
 struct Node {
     id: &'static str,
     role: &'static str,
     label: String,
+    icon: Option<Icon>,
+    key: Option<String>,
     rect: Rect,
     index: Option<usize>,
     focused: bool,
@@ -52,15 +82,115 @@ impl Layout {
     fn pixels(&self, node: &Node) -> Rect {
         node.rect.map(|n| n * self.scale)
     }
-    fn label(&mut self, id: &'static str, role: &'static str, text: &str, rect: Rect) {
+    fn label(&mut self, id: &'static str, role: &'static str, text: &str, rect: Rect) -> &mut Node {
         self.nodes.push(Node {
             id,
             role,
             label: text.into(),
+            icon: None,
+            key: None,
             rect,
             index: None,
             focused: false,
         });
+        self.nodes.last_mut().unwrap()
+    }
+    fn slot(&mut self, id: &'static str, label: &Option<Label>, rect: Rect) {
+        if let Some(label) = label {
+            self.label(id, id, &label.text, rect)
+                .icon
+                .clone_from(&label.icon);
+        }
+    }
+    fn hud(&mut self, m: &Model) {
+        let (w, h) = (self.width, self.height);
+        let illustrated = m.theme == Theme::Illustrated;
+        let (inventory, prompt, status) = if illustrated {
+            self.slot("objective", &m.objective, [28., 27., 356., 78.]);
+            (
+                [w - 210., 27., 182., 58.],
+                [w / 2. - 151., h - 116., 302., 57.],
+                [w / 2. - 210., 124., 420., 45.],
+            )
+        } else {
+            let width = (w - 322.).min(490.);
+            if let Some(title) = &m.title {
+                self.label("title", "heading", title, [33., 26., width, 28.]);
+            }
+            let top = if m.title.is_some() { 56. } else { 26. };
+            self.slot("objective", &m.objective, [33., top, width, 61.]);
+            (
+                [w - 240., 26., 208., 44.],
+                [w / 2. - 181., h - 120., 362., 57.],
+                [w / 2. - 210., 136., 420., 42.],
+            )
+        };
+        self.slot("inventory", &m.inventory, inventory);
+        if let Some(label) = &m.prompt {
+            let node = self.label("prompt", "prompt", &label.text, prompt);
+            node.key.clone_from(&m.hints.interact);
+            node.icon.clone_from(&label.icon);
+        }
+        for (id, hint, rect) in [
+            ("move", &m.hints.movement, [32., h - 51., 160., 29.]),
+            ("pause", &m.hints.pause, [w - 164., h - 51., 132., 29.]),
+        ] {
+            if let Some(hint) = hint {
+                self.label(id, "hint", &hint.text, rect).key = Some(hint.key.clone());
+            }
+        }
+        self.slot("status", &m.status, status);
+    }
+    fn heading(&mut self, m: &Model, x: f32, y: f32) -> f32 {
+        let illustrated = m.theme == Theme::Illustrated;
+        if m.screen == Screen::Start {
+            if let Some(title) = &m.title {
+                let rect = if illustrated {
+                    [x - 174., y - 151., 348., 112.]
+                } else {
+                    [x - 194., y - 154., 388., 118.]
+                };
+                let node = self.label("title", "heading", title, rect);
+                if illustrated {
+                    node.icon.clone_from(&m.lettering);
+                }
+            }
+            return 16.;
+        }
+        let (title, first) = match m.screen {
+            Screen::Paused => (&m.menu.paused, -76.),
+            Screen::Victory => (&m.menu.victory, if illustrated { 59. } else { 54. }),
+            _ => unreachable!(),
+        };
+        let (heading, objective) = if !illustrated {
+            if let Some(name) = &m.title {
+                self.label(
+                    "project",
+                    "caption",
+                    name,
+                    [x - 181., y + first - 176., 362., 30.],
+                );
+            }
+            (
+                [x - 186., y + first - 143., 372., 64.],
+                [x - 185., y + first - 76., 370., 61.],
+            )
+        } else if m.screen == Screen::Paused {
+            (
+                [x - 170., y - 198., 340., 62.],
+                [x - 166., y - 128., 332., 35.],
+            )
+        } else {
+            (
+                [x - 174., y - 130., 348., 81.],
+                [x - 175., y - 29., 350., 45.],
+            )
+        };
+        self.label("title", "heading", title, heading);
+        if let Some(label) = &m.objective {
+            self.label("objective", "objective", &label.text, objective);
+        }
+        first
     }
     fn new(model: &Model, w: u32, h: u32) -> Self {
         let (w, h) = (w.max(1) as f32, h.max(1) as f32);
@@ -84,176 +214,57 @@ impl Layout {
             height,
             nodes: vec![],
         };
-        if model.screen == Screen::Playing && !model.courtyard {
-            project::hud(&mut out, model);
-            return out;
-        }
         if model.screen == Screen::Playing {
-            out.label(
-                "objective",
-                "objective",
-                &model.objective,
-                [28., 27., 356., 78.],
-            );
-            out.label(
-                "inventory",
-                "inventory",
-                &model.inventory,
-                [width - 210., 27., 182., 58.],
-            );
-            if let Some(text) = &model.prompt {
-                out.label(
-                    "prompt",
-                    "prompt",
-                    text,
-                    [width * 0.5 - 151., height - 116., 302., 57.],
-                );
-            }
-            out.label(
-                "move",
-                "hint",
-                "WASD   Mover",
-                [32., height - 51., 160., 29.],
-            );
-            out.label(
-                "pause",
-                "hint",
-                "Esc   Pausar",
-                [width - 164., height - 51., 132., 29.],
-            );
-            if let Some(text) = &model.status {
-                out.label(
-                    "status",
-                    "status",
-                    text,
-                    [width * 0.5 - 210., 124., 420., 45.],
-                );
-            }
+            out.hud(model);
             return out;
         }
         let (x, y) = (width - 250., height * 0.5);
-        let first = if !model.courtyard {
-            project::heading(&mut out, model, x, y)
-        } else {
-            match model.screen {
-                Screen::Start => {
-                    out.label(
-                        "title",
-                        "heading",
-                        &model.title,
-                        [x - 174., y - 151., 348., 112.],
-                    );
-                    16.
-                }
-                Screen::Paused => {
-                    out.label("title", "heading", "Pausa", [x - 170., y - 198., 340., 62.]);
-                    out.label(
-                        "objective",
-                        "objective",
-                        &model.objective,
-                        [x - 166., y - 128., 332., 35.],
-                    );
-                    -76.
-                }
-                Screen::Victory => {
-                    out.label(
-                        "title",
-                        "heading",
-                        "Vitória",
-                        [x - 174., y - 130., 348., 81.],
-                    );
-                    out.label(
-                        "objective",
-                        "objective",
-                        &model.objective,
-                        [x - 175., y - 29., 350., 45.],
-                    );
-                    59.
-                }
-                Screen::Playing => unreachable!(),
-            }
-        };
+        let first = out.heading(model, x, y);
         let actions = model.actions();
         let focus = model.focus.min(actions.len() - 1);
         for (index, &action) in actions.iter().enumerate() {
             let label = match action {
-                "start" if !model.courtyard => "Jogar",
-                "restart" if !model.courtyard => "Reiniciar",
-                "start" => "Iniciar jornada",
-                "load" => "Carregar partida",
-                "resume" => "Continuar",
-                "save" => "Salvar partida",
-                "restart" => "Recomeçar",
-                "quit" => "Sair",
+                "start" => &model.menu.start,
+                "load" => &model.menu.load,
+                "resume" => &model.menu.resume,
+                "save" => &model.menu.save,
+                "restart" => &model.menu.restart,
+                "quit" => &model.menu.quit,
                 _ => unreachable!(),
             };
             out.nodes.push(Node {
                 id: action,
                 role: "button",
-                label: label.into(),
+                label: label.clone(),
+                icon: None,
+                key: None,
                 rect: [x - 166., y + first + index as f32 * 57., 332., 51.],
                 index: Some(index),
                 focused: index == focus,
             });
         }
-        if let Some(text) = &model.status {
-            out.label("status", "status", text, [x - 185., y + 210., 370., 37.]);
+        out.slot("status", &model.status, [x - 185., y + 210., 370., 37.]);
+        if let Some(text) = &model.hints.navigation {
+            out.label("navigation", "hint", text, [x - 173., y + 264., 346., 32.]);
         }
-        out.label(
-            "navigation",
-            "hint",
-            "Setas para navegar · Enter para confirmar",
-            [x - 173., y + 264., 346., 32.],
-        );
         out
     }
 }
 
 impl Model {
-    pub fn game(game: &ronin_game::Game, screen: Screen) -> Self {
-        // The project's entry scene selects the legacy illustrated theme.
-        // Opening an alternate scene or copying the project keeps its theme.
-        if game.project.scene != "courtyard" {
-            return project::model(game, screen);
-        }
-        let state = &game.state;
-        let flags = &state.flags;
-        let objective = if flags.victory || screen == Screen::Victory {
-            "O selo repousa no altar"
-        } else if flags.chest_open {
-            "Leve o selo ao altar"
-        } else if flags.crossed {
-            "Abra o baú"
-        } else if flags.gate_open {
-            "Atravesse o portão"
-        } else if flags.key_taken {
-            "Destranque o portão"
-        } else {
-            "Encontre a chave"
-        };
-        let inventory = if state.inventory.seal > 0 {
-            "Selo"
-        } else if state.inventory.key > 0 {
-            "Chave"
-        } else {
-            "Sem itens"
-        };
-        let prompt = match state.target.as_deref() {
-            Some("key") if !flags.key_taken => Some("Pegar a chave"),
-            Some("gate_frame") if !flags.gate_open && state.inventory.key > 0 => {
-                Some("Destrancar o portão")
-            }
-            Some("reward_chest") if flags.crossed && !flags.chest_open => Some("Abrir o baú"),
-            Some("altar") if state.inventory.seal > 0 && !flags.victory => Some("Entregar o selo"),
-            _ => None,
-        };
+    pub fn new(screen: Screen) -> Self {
         Self {
             screen,
-            courtyard: true,
-            title: TITLE.into(),
-            objective: state.objective.clone().unwrap_or_else(|| objective.into()),
-            prompt: prompt.map(str::to_owned),
-            inventory: inventory.into(),
+            theme: Theme::default(),
+            title: None,
+            emblem: None,
+            lettering: None,
+            menu: Menu::default(),
+            hints: Hints::default(),
+            objective_label: None,
+            objective: None,
+            prompt: None,
+            inventory: None,
             status: None,
             focus: 0,
             scale: 1.,
@@ -273,7 +284,7 @@ impl Model {
             "E_RESOLUTION: invalid UI size"
         );
         let layout = Layout::new(self, w, h);
-        if self.courtyard {
+        if self.theme == Theme::Illustrated {
             art::render(w, h, self, &layout)
         } else {
             project::render(w, h, self, &layout)
@@ -285,7 +296,12 @@ impl Model {
             .nodes
             .iter()
             .map(|node| {
-                json!({"id":node.id,"role":node.role,"label":node.label,
+                let label = match (&node.key, node.role) {
+                    (Some(key), "hint") => format!("{key}   {}", node.label),
+                    _ => node.label.clone(),
+                };
+                json!({"id":node.id,"role":node.role,"label":label,
+                "key":node.key,"icon":node.icon.as_ref().map(|i|&i.id),
                 "rect":layout.pixels(node),"action":node.index.map(|_|node.id),
                 "index":node.index,"focused":node.focused})
             })
@@ -295,7 +311,11 @@ impl Model {
             .iter()
             .find(|n| n.focused)
             .and_then(|n| n.index);
-        json!({"schema_version":1,"id":"hud","role":"screen","screen":self.screen,"width":w,"height":h,
+        let emblem = self
+            .emblem
+            .as_ref()
+            .filter(|_| self.screen != Screen::Playing);
+        json!({"theme":self.theme,"emblem":emblem.map(|i|&i.id),"schema_version":1,"id":"hud","role":"screen","screen":self.screen,"width":w,"height":h,
             "units":"pixels","origin":"top_left","rect_format":"xywh","scale":layout.scale,
             "focus":focus,"actions":self.actions(),"children":children})
     }

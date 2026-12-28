@@ -1,0 +1,145 @@
+{
+  "suite": "cpu",
+  "revision": null,
+  "status": "failed",
+  "steps": [
+    {
+      "name": "rust",
+      "command": "rustc --version --verbose",
+      "status": "passed",
+      "log": "rust.log",
+      "exit_code": 0,
+      "seconds": 0.17
+    },
+    {
+      "name": "cargo",
+      "command": "cargo --version",
+      "status": "passed",
+      "log": "cargo.log",
+      "exit_code": 0,
+      "seconds": 0.11
+    },
+    {
+      "name": "node",
+      "command": "node --version",
+      "status": "passed",
+      "log": "node.log",
+      "exit_code": 0,
+      "seconds": 0.38
+    },
+    {
+      "name": "npm",
+      "command": "npm --version",
+      "status": "passed",
+      "log": "npm.log",
+      "exit_code": 0,
+      "seconds": 0.86
+    },
+    {
+      "name": "fetch",
+      "command": "cargo fetch --locked",
+      "status": "passed",
+      "log": "fetch.log",
+      "exit_code": 0,
+      "seconds": 2.08
+    },
+    {
+      "name": "npm-ci",
+      "command": "npm ci --prefix tools/ts --include=optional --ignore-scripts --no-audit --no-fund",
+      "status": "passed",
+      "log": "npm-ci.log",
+      "exit_code": 0,
+      "seconds": 3.82
+    },
+    {
+      "name": "fmt",
+      "command": "cargo fmt --all -- --check",
+      "status": "passed",
+      "log": "fmt.log",
+      "exit_code": 0,
+      "seconds": 5.61
+    },
+    {
+      "name": "check",
+      "command": "cargo check --workspace --locked",
+      "status": "passed",
+      "log": "check.log",
+      "exit_code": 0,
+      "seconds": 2.86
+    },
+    {
+      "name": "clippy",
+      "command": "cargo clippy --workspace --all-targets --locked -- -D warnings",
+      "status": "passed",
+      "log": "clippy.log",
+      "exit_code": 0,
+      "seconds": 2.67
+    },
+    {
+      "name": "verify-forge",
+      "command": "cargo xtask verify-forge",
+      "status": "passed",
+      "log": "verify-forge.log",
+      "exit_code": 0,
+      "seconds": 6.93
+    },
+    {
+      "name": "rust-tests",
+      "command": "cargo test --workspace --locked",
+      "status": "failed",
+      "log": "rust-tests.log",
+      "exit_code": 101,
+      "seconds": 15.77
+    },
+    {
+      "name": "sim",
+      "command": "cargo test --locked -p ronin-sim --no-default-features",
+      "status": "not_run"
+    },
+    {
+      "name": "typescript",
+      "command": "node tools/ts/node_modules/typescript/bin/tsc --strict --noEmit -p examples/lanterns",
+      "status": "not_run"
+    },
+    {
+      "name": "compiler-sdk",
+      "command": "cargo test --locked -p ronin-compiler -p ronin-sdk --lib -- --ignored",
+      "status": "not_run"
+    },
+    {
+      "name": "test-script",
+      "command": "cargo xtask test-script",
+      "status": "not_run"
+    },
+    {
+      "name": "verify-swap",
+      "command": "cargo xtask verify-swap",
+      "status": "not_run"
+    },
+    {
+      "name": "test-headless",
+      "command": "cargo xtask test-headless",
+      "status": "not_run"
+    },
+    {
+      "name": "test-spatial",
+      "command": "cargo xtask test-spatial",
+      "status": "not_run"
+    },
+    {
+      "name": "test-qa",
+      "command": "cargo xtask test-qa",
+      "status": "not_run"
+    },
+    {
+      "name": "test-replay",
+      "command": "cargo xtask test-replay",
+      "status": "not_run"
+    }
+  ],
+  "not_run": [
+    "GPU / display",
+    "audio / gamepad devices",
+    "packaging"
+  ]
+}

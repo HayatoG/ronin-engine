@@ -17,7 +17,7 @@ use std::{
     sync::atomic::{AtomicU64, Ordering},
 };
 
-const VERSION: u32 = 1;
+const VERSION: u32 = 2;
 const MAX_BYTES: u64 = 16 << 20;
 
 #[derive(Serialize, Deserialize)]
@@ -38,7 +38,7 @@ struct Save {
     scene_revision: String,
     assets: BTreeMap<String, RevisionId>,
     seed: u64,
-    progress: Progress,
+    progress: Value,
     entities: Vec<Spawn>,
     anchors: Anchors,
     simulation: LogicalState,
@@ -52,28 +52,25 @@ fn versions(project: &Project) -> BTreeMap<String, RevisionId> {
         .collect()
 }
 
-fn validate(world: &World, p: &Progress) -> Result<()> {
-    let f = &p.flags;
-    ensure!(
-        (!f.gate_open || f.key_taken)
-            && (!f.crossed || f.gate_open)
-            && (!f.chest_open || f.crossed)
-            && (!f.victory || f.chest_open || !world.contains(&"reward_chest".into()))
-            && (!p.crossing || f.gate_open)
-            && p.inventory.key == u32::from(f.key_taken && !f.gate_open)
-            && p.inventory.seal == u32::from(f.chest_open && !f.victory),
-        "E_SAVE: invalid progression or inventory"
-    );
+fn validate(world: &World, p: &Progress, project: &Project, tick: u64) -> Result<()> {
+    super::script::valid_state(p)?;
+    for entity in p.clips.keys() {
+        let render = world.component(&entity.as_str().into(), "Renderable")?;
+        let asset = render["asset"]
+            .as_str()
+            .and_then(|k| project.assets.get(k))
+            .context("E_SAVE: clip asset")?;
+        p.clip_sample(entity, None, &asset.bundle, tick)?;
+    }
+    for entity in p.traversing.keys() {
+        world.component(&entity.as_str().into(), "Passage")?;
+    }
     ensure!(
         p.position.iter().all(|x| x.abs() <= 1e6)
             && (-50.0..=0.0).contains(&p.vertical_velocity)
             && p.yaw.is_finite()
-            && (-0.95..=0.95).contains(&p.pitch)
-            && p.gate_ticks <= 60
-            && p.lid_ticks <= 60
-            && (f.gate_open || p.gate_ticks == 0)
-            && (f.chest_open || p.lid_ticks == 0),
-        "E_SAVE: invalid movement or clip phase"
+            && (-0.95..=0.95).contains(&p.pitch),
+        "E_SAVE: invalid movement"
     );
     let locomotion = json!(&p.locomotion);
     ensure!(
@@ -87,13 +84,6 @@ fn validate(world: &World, p: &Progress) -> Result<()> {
             "E_SAVE: player transform"
         );
     }
-    if f.key_taken && world.contains(&"key".into()) {
-        let parts = &world.entity(&"key".into())?.components;
-        ensure!(
-            !parts.contains_key("Renderable") && !parts.contains_key("Interaction"),
-            "E_SAVE: collected key still active"
-        );
-    }
     if let Some(target) = &p.target {
         ensure!(
             world.contains(&target.as_str().into()),
@@ -105,7 +95,7 @@ fn validate(world: &World, p: &Progress) -> Result<()> {
 
 impl Save {
     fn encode(game: &Game) -> Result<Envelope> {
-        validate(game.world(), &game.state)?;
+        validate(game.world(), &game.state, &game.project, game.tick())?;
         let entities = game
             .world()
             .query("Transform")?
@@ -120,7 +110,7 @@ impl Save {
             scene_revision: game.scene_revision.clone(),
             assets: versions(&game.project),
             seed: game.seed,
-            progress: game.state.clone(),
+            progress: json!(game.state),
             entities,
             anchors: game.level.anchors.clone(),
             simulation: game.sim.logical_state(),
@@ -156,18 +146,48 @@ impl Save {
         serde_json::from_value(envelope.data).context("E_SAVE: invalid document")
     }
 
-    fn restore(self, root: &Path) -> Result<Game> {
-        let project = ronin_project::load_for_save(root, &self.project_revision)?;
+    fn restore(mut self, root: &Path, version: u32) -> Result<Game> {
+        // Content changes require an exact, game-owned opt-in. A schema upgrade
+        // alone never permits another project, arbitrary edits or asset drift.
+        let migration = if version < 2 && root.join("migrations/save-v1.json").try_exists()? {
+            let data: Value = serde_json::from_slice(&ronin_project::read_local(
+                root,
+                "migrations/save-v1.json",
+                65536,
+            )?)?;
+            (data["schema_version"] == 1
+                && data["from_project"] == self.project_revision
+                && data["scenes"][&self.scene] == self.scene_revision)
+                .then_some(data)
+        } else {
+            None
+        };
+        let project = if let Some(data) = &migration {
+            let current = ronin_project::load_runtime(root)?;
+            ensure!(
+                data["to_project"] == current.revision,
+                "E_SAVE_CONTENT: changed migration destination"
+            );
+            current
+        } else {
+            ronin_project::load_for_save(root, &self.project_revision)?
+        };
         ensure!(
             self.project == project.id
-                && self.sdk_major == project.sdk_major
+                && (self.sdk_major == project.sdk_major
+                    || migration
+                        .as_ref()
+                        .is_some_and(|data| data["from_sdk_major"] == self.sdk_major
+                            && data["to_sdk_major"] == project.sdk_major))
                 && self.assets == versions(&project),
             "E_SAVE_CONTENT: incompatible project, SDK or asset revisions"
         );
         let mut scene = ronin_scene::load(root, &self.scene)?;
         let original = ronin_scene::bindings::map(&scene, &project.assets)?;
         ensure!(
-            self.scene_revision == digest(&(&self.project_revision, &self.scene, &original))?,
+            migration.is_some()
+                || self.scene_revision
+                    == digest(&(&self.project_revision, &self.scene, &original))?,
             "E_SAVE_CONTENT: incompatible scene"
         );
         let mut world = World::default();
@@ -176,38 +196,72 @@ impl Save {
             world.queue(Command::Spawn(row));
         }
         world.flush()?;
-        validate(&world, &self.progress)?;
-        if let Some(progress) = self.simulation.scripts().get("game") {
-            let mut committed: Progress = serde_json::from_value(progress.clone())?;
+        // Check the original digest before changing any component or payload.
+        let mut sim = Simulation::from_logical(self.seed, world, self.simulation)?;
+        let mut scripts = sim.logical_state().scripts().clone();
+        let active = sim.tick() != 0 || scripts != json!({});
+        if active {
+            ensure!(
+                scripts["revision"] == self.scene_revision,
+                "E_SAVE_CONTENT: incompatible simulation scene"
+            );
+            let mut committed = scripts["game"].clone();
             let mut saved = self.progress.clone();
-            committed.events.clear();
-            saved.events.clear();
-            committed.event_data.clear();
-            saved.event_data.clear();
-            ensure!(committed == saved, "E_SAVE: inconsistent gameplay state");
+            for data in [&mut committed, &mut saved] {
+                let fields = data.as_object_mut().context("E_SAVE: invalid game state")?;
+                for name in ["events", "event_data", "event_records"] {
+                    fields.remove(name);
+                }
+            }
+            ensure!(saved == committed, "E_SAVE: inconsistent gameplay state");
+        }
+        let mut world = sim.world().fork()?;
+        if migration.is_some() {
+            // v1 did not have these components. Keep transforms and removals
+            // from the save, including objects already hidden by the game.
+            for kind in ["Passage", "InteractionPolicy", "Surface"] {
+                for id in scene.world.query(kind)? {
+                    world.queue(Command::SetComponent(
+                        id.clone(),
+                        kind.into(),
+                        scene.world.component(&id, kind)?.clone(),
+                    ));
+                }
+            }
+            world.flush()?;
+        }
+        if version < 2 {
+            super::compat::upgrade(&mut self.progress, active && migration.is_some())?;
+        }
+        let mut progress: Progress =
+            serde_json::from_value(self.progress).context("E_SAVE: invalid progress")?;
+        progress.clear_events();
+        if !active {
+            let mut initial = Progress::default();
+            if world.contains(&"player".into()) {
+                initial.position = world.transform(&"player".into())?.translation;
+            }
+            ensure!(initial == progress, "E_SAVE: inconsistent initial state");
         }
         scene.world = world;
         ronin_scene::bindings::map(&scene, &project.assets)?;
         let mut level = Level::new(&scene.world, &project.assets)?;
-        level.restore_pose(&self.progress)?;
-        // Verify the saved simulation digest before updating its committed
-        // scene identity. At tick zero the script payload may still be empty.
-        let mut sim = Simulation::from_logical(self.seed, scene.world, self.simulation)?;
-        let scene_revision = if self.project_revision != project.revision {
-            let current = digest(&(&project.revision, &self.scene, &original))?;
-            let mut scripts = sim.logical_state().scripts().clone();
-            if sim.tick() != 0 || scripts != json!({}) {
-                ensure!(
-                    scripts["revision"] == self.scene_revision,
-                    "E_SAVE_CONTENT: incompatible simulation scene"
-                );
-                scripts["revision"] = json!(current);
-                sim = sim.reconcile(sim.world().fork()?, scripts)?;
+        if migration.is_some() {
+            level.resume_traversal(&mut progress);
+        }
+        validate(&scene.world, &progress, &project, sim.tick())?;
+        progress.project(&scene.world, sim.tick())?;
+        level.restore_pose(&progress, sim.tick())?;
+        let scene_revision = digest(&(&project.revision, &self.scene, &original))?;
+        if version < 2 || self.project_revision != project.revision {
+            if active {
+                scripts["revision"] = json!(scene_revision);
+                if version < 2 {
+                    scripts["game"] = json!(progress);
+                }
             }
-            current
-        } else {
-            self.scene_revision
-        };
+            sim = sim.reconcile(scene.world, scripts)?;
+        }
         let mut game = Game {
             timings: Default::default(),
             vm: super::script::load(&project)?,
@@ -215,7 +269,7 @@ impl Save {
             scene: self.scene,
             scene_revision,
             level,
-            state: self.progress,
+            state: progress,
             sim,
             seed: self.seed,
         };
@@ -224,9 +278,6 @@ impl Save {
                 game.bind_part(entity.clone(), part)?;
             }
         }
-        // One-shot UI/audio/game events belong to the completed tick.
-        game.state.events.clear();
-        game.state.event_data.clear();
         Ok(game)
     }
 }
@@ -379,7 +430,7 @@ pub fn read_with_report(root: &Path, path: &Path) -> Result<(Game, Value)> {
         },
     };
     let from = envelope.schema_version;
-    let game = Save::decode(envelope)?.restore(root)?;
+    let game = Save::decode(envelope)?.restore(root, from)?;
     let tick = game.tick();
     Ok((
         game,
@@ -468,8 +519,7 @@ mod tests {
                 write(&game, &slot)?;
                 let restored = read(&root(), &slot)?;
                 let mut expected = game.state.clone();
-                expected.events.clear();
-                expected.event_data.clear();
+                expected.clear_events();
                 assert_eq!(restored.state, expected);
                 assert_eq!(restored.world().snapshot(), game.world().snapshot());
                 assert_eq!(restored.level.anchors, game.level.anchors);
@@ -692,9 +742,9 @@ mod tests {
     fn legacy_migrates_in_memory_and_future_slot_is_never_overwritten() -> Result<()> {
         let dir = tempdir()?;
         let path = dir.path().join("save");
-        let mut game = game()?;
-        game.step(&inputs()?[0])?;
-        let mut old = Save::encode(&game)?;
+        let game = game()?;
+        let mut old: Envelope =
+            serde_json::from_slice(include_bytes!("../tests/fixtures/save-v1.json"))?;
         old.schema_version = 0;
         let root_data = old.data.as_object_mut().unwrap();
         root_data.remove("anchors");
@@ -704,11 +754,11 @@ mod tests {
         let bytes = reseal(&mut old)?;
         fs::write(&path, &bytes)?;
         let (restored, report) = read_with_report(&root(), &path)?;
-        assert_eq!(restored.state, game.state);
+        assert_eq!(restored.tick(), 152);
         assert_eq!(report["migrated_from"], 0);
         assert_eq!(fs::read(&path)?, bytes);
         write(&restored, &path)?;
-        old.schema_version = 2;
+        old.schema_version = VERSION + 1;
         let future = reseal(&mut old)?;
         fs::write(&path, &future)?;
         assert!(
@@ -738,12 +788,14 @@ mod tests {
     fn syntactically_intact_but_invalid_state_is_rejected() -> Result<()> {
         let dir = tempdir()?;
         let path = dir.path().join("save");
-        let game = game()?;
+        let mut game = game()?;
+        game.step(&inputs()?[0])?;
         for (pointer, bad) in [
             ("/progress/flags/victory", json!(true)),
             ("/progress/inventory/key", json!(2)),
             ("/progress/position/0", json!(2.)),
-            ("/progress/lid_ticks", json!(61)),
+            ("/progress/clips", json!({"missing":["unknown",1]})),
+            ("/progress/traversing", json!({"missing":"forward"})),
             ("/progress/locomotion/cursor", json!(255)),
             ("/assets/hero", json!("another")),
             ("/project_revision", json!("stale")),

@@ -1,13 +1,18 @@
 //! Headless reference game. Every path goes through the same input and
 //! fixed-step simulation, including real-time play and scenario verification.
+mod compat;
 pub mod level;
 pub mod live;
+mod passage;
 mod rules;
 pub mod save;
+mod transition;
+pub use transition::Transition;
 mod script;
 mod timings;
 
 use anyhow::{Context, Result, ensure};
+pub use compat::{Flags, Inventory};
 use glam::{Quat, Vec2, Vec3};
 use level::Level;
 use ronin_core::{EntityId, InputFrame};
@@ -15,7 +20,7 @@ use ronin_project::Project;
 pub use ronin_sim::Simulation;
 use ronin_sim::{DT_SECONDS, Phase};
 use ronin_world::{Command, World};
-pub use rules::{Flags, Inventory, Progress};
+pub use rules::{Direction, GameEvent, Progress};
 use serde_json::{Value, json};
 use std::{
     path::Path,
@@ -67,14 +72,13 @@ impl Game {
     pub fn world(&self) -> &World {
         self.sim.world()
     }
-    pub fn step(&mut self, input: &InputFrame) -> Result<()> {
+    fn step_local(&mut self, input: &InputFrame) -> Result<()> {
         let start = Instant::now();
         let mut js = Duration::ZERO;
         let level = &mut self.level;
         let player = EntityId::from("player");
         let mut next = self.state.clone();
-        next.events.clear();
-        next.event_data.clear();
+        next.clear_events();
         let mut delta = Vec3::ZERO;
         let revision = &self.scene_revision;
         let vm = &mut self.vm;
@@ -91,21 +95,11 @@ impl Game {
                         * Vec3::new(axes.x, 0., -axes.y)
                         * 3.
                         * DT_SECONDS;
-                    if next.flags.gate_open {
-                        next.gate_ticks = (next.gate_ticks + 1).min(60);
-                    }
-                    if next.flags.chest_open {
-                        next.lid_ticks = (next.lid_ticks + 1).min(60);
-                    }
                 }
                 Phase::Physics if playable => {
                     let mut t = c.world.transform(&player)?;
-                    let motion = level.move_player(
-                        t.translation,
-                        delta.to_array(),
-                        next.gate_phase(),
-                        next.lid_phase(),
-                    )?;
+                    let motion =
+                        level.move_player(t.translation, delta.to_array(), &next, c.tick)?;
                     ensure!(
                         motion.feet.iter().all(|f| f.is_finite()),
                         "E_PHYSICS: non-finite character"
@@ -129,74 +123,43 @@ impl Game {
                     }
                     t.translation = next.position;
                     c.queue(Command::SetTransform(player.clone(), t))?;
-                    *c.physics() = json!({"position":next.position,"grounded":next.grounded,"contacts":next.contacts,"gate_ticks":next.gate_ticks,"lid_ticks":next.lid_ticks});
+                    *c.physics() = json!({"position":next.position,"grounded":next.grounded,"contacts":next.contacts});
                 }
-                Phase::PostPhysics if playable => {
-                    if !next.flags.crossed
-                        && next.flags.gate_open
-                        && c.world.contains(&"gate_frame".into())
-                    {
-                        let local = c.world.global(&"gate_frame".into())?.inverse();
-                        let gate = local.transform_point3(next.position.into());
-                        let prev =
-                            local.transform_point3(c.world.transform(&player)?.translation.into());
-                        if gate.z >= 0.0 {
-                            next.crossing = false;
+                Phase::Physics => level.synchronize(&next, c.tick)?,
+                Phase::PostPhysics => {
+                    next.event_records.extend(c.events().iter().map(|event| {
+                        GameEvent {
+                            name: event.name.clone(),
+                            source: event.entity.0.clone(),
+                            target: event
+                                .data
+                                .get("target")
+                                .and_then(Value::as_str)
+                                .map(str::to_owned),
+                            data: event.data.clone(),
+                            direction: None,
                         }
-                        if prev.z >= 0.0 && gate.z < 0.0 && gate.x.abs() < level.width() * 0.5 {
-                            next.crossing = true;
+                    }));
+                    let interaction = if playable {
+                        let from = c.world.transform(&player)?.translation;
+                        let start = next.event_records.len();
+                        level.traverse(&mut next, &player.0, from);
+                        for event in &next.event_records[start..] {
+                            c.emit(0, player.clone(), &event.name, json!(event))?;
                         }
-                        if next.crossing && gate.z < -0.5 {
-                            next.flags.crossed = true;
-                            next.event("gate_crossed");
-                        }
-                    }
-                    next.target = next.find_target(c.world, level)?;
+                        let hit = next.interaction(&player.0, c.world, level)?;
+                        next.target.clone_from(&hit.target);
+                        c.edges.pressed.contains("interact").then_some(hit)
+                    } else {
+                        next.target = None;
+                        None
+                    };
                     if let Some(engine) = vm.as_mut() {
                         let bridge = Instant::now();
-                        script::run(engine, &mut next, c, seed, project)?;
-                        js += bridge.elapsed();
-                    } else if c.edges.pressed.contains("interact") {
-                        let had_key = next.flags.key_taken;
-                        next.interact();
-                        if next.flags.key_taken && !had_key && c.world.contains(&"key".into()) {
-                            c.queue(Command::RemoveComponent("key".into(), "Renderable".into()))?;
-                            c.queue(Command::RemoveComponent("key".into(), "Interaction".into()))?;
-                        }
-                    }
-                    for name in &next.events {
-                        c.emit(
-                            0,
-                            player.clone(),
-                            name,
-                            next.event_data
-                                .get(name)
-                                .cloned()
-                                .unwrap_or_else(|| json!({"target":next.target})),
-                        )?;
-                        let target = if name == "gate_crossed" {
-                            Some("gate_frame")
-                        } else {
-                            next.target.as_deref()
-                        };
-                        let position = target
-                            .and_then(|id| c.world.global(&id.into()).ok())
-                            .map(|m| m.w_axis.truncate().to_array())
-                            .unwrap_or(next.position);
-                        c.present(
-                            0,
-                            player.clone(),
-                            name,
-                            json!({"target":target,"position":position}),
-                        )?;
-                    }
-                }
-                Phase::PostPhysics if !playable => {
-                    if let Some(engine) = vm.as_mut() {
-                        let bridge = Instant::now();
-                        script::run(engine, &mut next, c, seed, project)?;
+                        script::run(engine, &mut next, c, seed, project, interaction.as_ref())?;
                         js += bridge.elapsed();
                     }
+                    next.project(c.world, c.tick)?;
                 }
                 Phase::Animation if playable => {
                     if let Some(marker) = next.locomotion.advance(next.walking && next.grounded) {
@@ -217,7 +180,7 @@ impl Game {
                 // Recover Rapier and discard any VM-local mutations from the failed call.
                 let mut restored = Level::new(self.sim.world(), &project.assets)?;
                 restored.anchors.clone_from(&level.anchors);
-                restored.restore_pose(&self.state)?;
+                restored.restore_pose(&self.state, self.sim.tick())?;
                 self.level = restored;
                 self.vm = script::load(project)?;
                 return Err(error);
@@ -232,7 +195,9 @@ impl Game {
         Ok(())
     }
     pub fn snapshot(&self) -> Value {
-        let mut snapshot = json!(self.state);
+        let mut snapshot = self
+            .state
+            .snapshot(self.vm.is_some() && self.world().contains(&"player".into()));
         snapshot["tick"] = json!(self.tick());
         snapshot["digest"] = json!(self.sim.digest());
         snapshot["scene"] = json!(&self.scene);

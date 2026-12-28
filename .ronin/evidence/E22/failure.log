@@ -1,0 +1,54 @@
+engine/ $ sh ci/cpu.sh
+status=failed
+step  status  exit  seconds  command
+rust passed 0 0.17 rustc --version --verbose
+cargo passed 0 0.11 cargo --version
+node passed 0 0.38 node --version
+npm passed 0 0.86 npm --version
+fetch passed 0 2.08 cargo fetch --locked
+npm-ci passed 0 3.82 npm ci --prefix tools/ts --include=optional --ignore-scripts --no-audit --no-fund
+fmt passed 0 5.61 cargo fmt --all -- --check
+check passed 0 2.86 cargo check --workspace --locked
+clippy passed 0 2.67 cargo clippy --workspace --all-targets --locked -- -D warnings
+verify-forge passed 0 6.93 cargo xtask verify-forge
+rust-tests failed 101 15.77 cargo test --workspace --locked
+sim not_run - - cargo test --locked -p ronin-sim --no-default-features
+typescript not_run - - node tools/ts/node_modules/typescript/bin/tsc --strict --noEmit -p examples/lanterns
+compiler-sdk not_run - - cargo test --locked -p ronin-compiler -p ronin-sdk --lib -- --ignored
+test-script not_run - - cargo xtask test-script
+verify-swap not_run - - cargo xtask verify-swap
+test-headless not_run - - cargo xtask test-headless
+test-spatial not_run - - cargo xtask test-spatial
+test-qa not_run - - cargo xtask test-qa
+test-replay not_run - - cargo xtask test-replay
+not_run: GPU / display, audio / gamepad devices, packaging
+
+Only change in the isolated copy — engine/crates/ronin-agent/tests/e22_probe.rs
+#[test]
+fn e22_incompatible_asset_contract() {
+    assert_eq!(ronin_forge_bridge::ASSET_VERSION, 0, "E22 test probe");
+}
+
+rust-tests.log (excerpt)
+Running tests/e22_probe.rs (target/debug/deps/e22_probe-fdde378b98ecc8bc)
+
+running 1 test
+test e22_incompatible_asset_contract ... FAILED
+
+failures:
+
+---- e22_incompatible_asset_contract stdout ----
+
+thread 'e22_incompatible_asset_contract' (5859897) panicked at crates/ronin-agent/tests/e22_probe.rs:3:5:
+assertion `left == right` failed: E22 test probe
+  left: 1
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    e22_incompatible_asset_contract
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p ronin-agent --test e22_probe`

@@ -82,7 +82,13 @@ pub fn create(root: &Path, template: &str) -> Result<()> {
         let config = include_str!("../templates/ronin.toml")
             .replace("@id@", &id)
             .replace("@scene@", entry);
-        let config = if template != "empty" {
+        let config = if template == "courtyard" {
+            include_str!("../../../examples/courtyard/ronin.toml").replacen(
+                r#"id = "courtyard""#,
+                &format!("id = {id:?}"),
+                1,
+            )
+        } else if template == "third-person" {
             config
                 .replace("src/main.rs", "src/main.ts")
                 .replace(r#""rust""#, r#""typescript""#)
@@ -117,7 +123,10 @@ pub fn create(root: &Path, template: &str) -> Result<()> {
                 include_str!("../templates/actions.json"),
             )?;
             if template == "courtyard" {
-                fs::write(dir.join("src/main.ts"), ronin_sdk::COURTYARD)?;
+                fs::write(
+                    dir.join("src/main.ts"),
+                    include_str!("../../../examples/courtyard/src/main.ts"),
+                )?;
                 fs::write(
                     dir.join("scripts/game.json"),
                     include_bytes!("../../../examples/courtyard/scripts/game.json"),

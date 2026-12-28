@@ -15,10 +15,14 @@ pub fn schemas() -> BTreeMap<String, Value> {
 #[derive(Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct ProjectFile {
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub routes: BTreeMap<String, SceneRoute>,
     pub project: Header,
     pub simulation: Simulation,
     pub gameplay: Gameplay,
     pub assets: Assets,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub presentation: Option<crate::presentation::Presentation>,
 }
 
 #[derive(Serialize, Deserialize, JsonSchema)]
@@ -54,7 +58,7 @@ pub(crate) struct Gameplay {
     pub language: String,
     #[schemars(regex(pattern = r"\.(rs|ts)$"))]
     pub entry: String,
-    #[schemars(range(min = 1, max = 1))]
+    #[schemars(range(min = 1, max = 2))]
     pub sdk_major: u32,
 }
 
@@ -71,6 +75,15 @@ pub(crate) struct AssetManifest {
     #[schemars(range(min = 1, max = 1))]
     pub schema_version: u32,
     pub assets: Vec<AssetSpec>,
+}
+
+/// A logical input edge selects a route from its owning scene.
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct SceneRoute {
+    pub from: String,
+    pub to: String,
+    pub spawn: [f32; 3],
 }
 
 /// Paths use slash separators and are relative to the game root.

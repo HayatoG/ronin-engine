@@ -35,7 +35,7 @@ fn environment() -> [Value; 2] {
         }}),
         json!({"id":"ground","components":{
             "Transform":{"translation":[0,0,0]},"Renderable":{"asset":"floor"},
-            "Collider":{"source":"asset"}
+            "Collider":{"source":"asset"},"Surface":{}
         }}),
     ]
 }
@@ -50,73 +50,19 @@ pub(super) fn generic(root: &Path, controller: bool) -> Result<()> {
 }
 
 pub(super) fn courtyard(root: &Path) -> Result<()> {
-    write_json(
-        root,
-        "prefabs/chest.prefab.json",
-        &json!({
-            "schema_version":1,"prefab_id":"chest","components":{
-                "Tag":{"value":"chest"},"Collider":{"source":"asset"},
-                "Animator":{"clip":"open","autoplay":false},
-                "Interaction":{"action":"open","range_m":1.25}
-            }
-        }),
-    )?;
-    write_json(
-        root,
-        "prefabs/chest_oak.prefab.json",
-        &json!({
-            "schema_version":1,"prefab_id":"chest_oak","extends":"chest","components":{
-                "Renderable":{"asset":"chest_oak"},"Interaction":{"range_m":1.5}
-            }
-        }),
-    )?;
-    write_json(
-        root,
-        "prefabs/wall.prefab.json",
-        &json!({
-            "schema_version":1,"prefab_id":"wall","components":{
-                "Tag":{"value":"wall"},"Renderable":{"asset":"wall"},"Collider":{"source":"asset"}
-            }
-        }),
-    )?;
-    for id in ["courtyard", "narrow_gate", "locked_gate"] {
-        let locked = id == "locked_gate";
-        let gate = if id == "narrow_gate" {
-            "narrow"
-        } else {
-            "gate_frame"
+    // Keep prefab inheritance and passage geometry identical to the playable example.
+    macro_rules! install {
+        ($($path:literal),+) => {
+            $(fs::write(root.join($path), include_bytes!(concat!("../../../examples/courtyard/", $path)))?;)+
         };
-        let mut entities = third_person(if locked { 1 } else { 4 });
-        if !locked {
-            entities.push(json!({"id":"key","components":{
-                "Transform":{"translation":[0,0,2]},"Tag":{"value":"key"},
-                "Renderable":{"asset":"key"},"Interaction":{"action":"pickup","range_m":1.5}
-            }}));
-        }
-        entities.extend(environment());
-        entities.extend([
-            json!({"id":"wall_left","prefab":"wall","components":{
-                "Transform":{"translation":[-3.32,0,0]}
-            }}),
-            json!({"id":"wall_right","prefab":"wall","components":{
-                "Transform":{"translation":[3.32,0,0]},"Tag":{"value":"east_wall"}
-            }}),
-            json!({"id":"gate_frame","components":{
-                "Transform":{"translation":[0,0,0]},"Tag":{"value":"gate"},
-                "Renderable":{"asset":gate},"Collider":{"source":"asset"},
-                "RigidBody":{"kind":"kinematic"},"Animator":{"clip":"open","autoplay":false},
-                "Interaction":{"action":"open","range_m":1.5}
-            }}),
-            json!({"id":"reward_chest","prefab":"chest_oak","components":{
-                "Transform":{"translation":[0,0,-6]}
-            }}),
-            json!({"id":"altar","components":{
-                "Transform":{"translation":[3,0,-6]},"Tag":{"value":"altar"},
-                "Renderable":{"asset":"altar"},"Collider":{"source":"asset"},
-                "Interaction":{"action":"offer","range_m":1.5}
-            }}),
-        ]);
-        scene(root, id, entities)?;
     }
+    install!(
+        "prefabs/chest.prefab.json",
+        "prefabs/chest_oak.prefab.json",
+        "prefabs/wall.prefab.json",
+        "scenes/courtyard.scene.json",
+        "scenes/narrow_gate.scene.json",
+        "scenes/locked_gate.scene.json"
+    );
     Ok(())
 }

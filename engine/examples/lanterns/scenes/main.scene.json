@@ -91,6 +91,7 @@
     {
       "id": "ground",
       "components": {
+        "Surface": {},
         "Collider": {
           "source": "asset"
         },

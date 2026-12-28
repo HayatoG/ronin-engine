@@ -13,6 +13,60 @@
       ],
       "type": "object"
     },
+    "Caption": {
+      "additionalProperties": false,
+      "description": "First match wins. All specified conditions must hold.",
+      "properties": {
+        "count": {
+          "description": "Replace {count} with an item count, including zero.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "event": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "flags": {
+          "additionalProperties": {
+            "type": "boolean"
+          },
+          "default": {},
+          "type": "object"
+        },
+        "icon": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "item": {
+          "description": "Require a positive item count.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    },
     "Gameplay": {
       "additionalProperties": false,
       "properties": {
@@ -26,7 +80,7 @@
         },
         "sdk_major": {
           "format": "uint32",
-          "maximum": 1,
+          "maximum": 2,
           "minimum": 1,
           "type": "integer"
         }
@@ -73,6 +127,342 @@
       ],
       "type": "object"
     },
+    "Hint": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "text"
+      ],
+      "type": "object"
+    },
+    "Hints": {
+      "additionalProperties": false,
+      "properties": {
+        "interact": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "movement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Hint"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "navigation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pause": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Hint"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Layer": {
+      "description": "Ordered RGBA layers in a centered, normalized box (-100..100 on each axis).\nInteger coordinates bound the painter's work even for untrusted projects.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "color": {
+              "items": {
+                "format": "uint8",
+                "maximum": 255,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "type": "array"
+            },
+            "points": {
+              "items": {
+                "items": {
+                  "format": "int8",
+                  "maximum": 127,
+                  "minimum": -128,
+                  "type": "integer"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "maxItems": 96,
+              "minItems": 3,
+              "type": "array"
+            },
+            "shape": {
+              "const": "polygon",
+              "type": "string"
+            }
+          },
+          "required": [
+            "shape",
+            "color",
+            "points"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "color": {
+              "items": {
+                "format": "uint8",
+                "maximum": 255,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "type": "array"
+            },
+            "radius": {
+              "format": "uint8",
+              "maximum": 255,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "shape": {
+              "const": "circle",
+              "type": "string"
+            },
+            "stroke": {
+              "description": "Omit to fill the disk.",
+              "format": "uint8",
+              "maximum": 255,
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "shape",
+            "color",
+            "radius"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Menu": {
+      "additionalProperties": false,
+      "description": "Button captions can change independently of the semantic action IDs.",
+      "properties": {
+        "load": {
+          "default": "Carregar partida",
+          "type": "string"
+        },
+        "paused": {
+          "default": "Pausa",
+          "type": "string"
+        },
+        "quit": {
+          "default": "Sair",
+          "type": "string"
+        },
+        "restart": {
+          "default": "Reiniciar",
+          "type": "string"
+        },
+        "resume": {
+          "default": "Continuar",
+          "type": "string"
+        },
+        "save": {
+          "default": "Salvar partida",
+          "type": "string"
+        },
+        "start": {
+          "default": "Jogar",
+          "type": "string"
+        },
+        "victory": {
+          "default": "Vitória",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "Presentation": {
+      "additionalProperties": false,
+      "properties": {
+        "emblem": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hints": {
+          "$ref": "#/$defs/Hints",
+          "default": {
+            "interact": null,
+            "movement": null,
+            "navigation": null,
+            "pause": null
+          }
+        },
+        "icons": {
+          "additionalProperties": {
+            "items": {
+              "$ref": "#/$defs/Layer"
+            },
+            "type": "array"
+          },
+          "default": {},
+          "type": "object"
+        },
+        "inventory": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Caption"
+          },
+          "type": "array"
+        },
+        "lettering": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "description": "Optional artwork for the last word of a title, indexed by that word.",
+          "type": "object"
+        },
+        "menu": {
+          "$ref": "#/$defs/Menu",
+          "default": {
+            "load": "Carregar partida",
+            "paused": "Pausa",
+            "quit": "Sair",
+            "restart": "Reiniciar",
+            "resume": "Continuar",
+            "save": "Salvar partida",
+            "start": "Jogar",
+            "victory": "Vitória"
+          }
+        },
+        "messages": {
+          "additionalProperties": false,
+          "default": {},
+          "properties": {
+            "load_failed": {
+              "type": "string"
+            },
+            "loaded": {
+              "type": "string"
+            },
+            "marked": {
+              "type": "string"
+            },
+            "recording": {
+              "type": "string"
+            },
+            "recovered": {
+              "type": "string"
+            },
+            "save_failed": {
+              "type": "string"
+            },
+            "saved": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "notices": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Caption"
+          },
+          "type": "array"
+        },
+        "objective_icon": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "objective_label": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "objectives": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Caption"
+          },
+          "type": "array"
+        },
+        "prompts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Caption"
+          },
+          "type": "array"
+        },
+        "theme": {
+          "$ref": "#/$defs/Theme",
+          "default": "minimal"
+        }
+      },
+      "type": "object"
+    },
+    "SceneRoute": {
+      "additionalProperties": false,
+      "description": "A logical input edge selects a route from its owning scene.",
+      "properties": {
+        "from": {
+          "type": "string"
+        },
+        "spawn": {
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "to": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "spawn"
+      ],
+      "type": "object"
+    },
     "Simulation": {
       "additionalProperties": false,
       "properties": {
@@ -93,6 +483,13 @@
         "seed"
       ],
       "type": "object"
+    },
+    "Theme": {
+      "enum": [
+        "minimal",
+        "illustrated"
+      ],
+      "type": "string"
     }
   },
   "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -104,8 +501,24 @@
     "gameplay": {
       "$ref": "#/$defs/Gameplay"
     },
+    "presentation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Presentation"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
     "project": {
       "$ref": "#/$defs/Header"
+    },
+    "routes": {
+      "additionalProperties": {
+        "$ref": "#/$defs/SceneRoute"
+      },
+      "type": "object"
     },
     "simulation": {
       "$ref": "#/$defs/Simulation"

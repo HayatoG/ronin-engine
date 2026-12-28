@@ -1,0 +1,49 @@
+{
+  "host": "macOS arm64",
+  "sdk": 2,
+  "commands": [
+    "ronin --root examples/courtyard compile --json",
+    "ronin --root examples/lanterns compile --json",
+    "cargo test --locked -p ronin-sdk -- --include-ignored",
+    "cargo test --locked -p ronin-game --test gameplay"
+  ],
+  "compiled": {
+    "courtyard": {
+      "bytes": 13462,
+      "compiled": true,
+      "hash": "db38226ce84bc58cfccfd985c406f7303c16c75ed072b7c482385beb3cdc4344",
+      "language": "typescript",
+      "map_bytes": 29104
+    },
+    "lanterns": {
+      "bytes": 13853,
+      "compiled": true,
+      "hash": "1eda300853f16dac3cad6e4c07e564937c67aaf8b7bac7ea28c412bda7aafdd3",
+      "language": "typescript",
+      "map_bytes": 29842
+    }
+  },
+  "v1": {
+    "source": "70184fa:engine/examples/lanterns",
+    "compile": {
+      "bytes": 10604,
+      "compiled": true,
+      "hash": "466f88af01e8e8043ad0422747229a715fced73de37c235028a9e334b3f14d1c",
+      "language": "typescript",
+      "map_bytes": 21773
+    },
+    "tick": 10,
+    "digest": "f740d0e7d3f1b89590b14511bbe1e640f67a3a033611bd38cd70e27f7751e79c"
+  },
+  "incompatible_project": [
+    {
+      "code": "E_SDK",
+      "message": "E_SDK: project requires SDK 99, installed 2"
+    }
+  ],
+  "incompatible_response": {
+    "test": "incompatible_vm_response_rolls_back_the_tick",
+    "code": "E_SDK_VERSION",
+    "snapshot_unchanged": true
+  }
+}

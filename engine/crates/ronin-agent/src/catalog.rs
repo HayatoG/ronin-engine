@@ -135,6 +135,9 @@ pub fn tools(read_only: bool) -> Vec<Value> {
         .collect()
 }
 pub fn schema(name: &str) -> Result<Value> {
+    if name == "sdk.v1" {
+        return Ok(ronin_sdk::legacy_schema());
+    }
     Ok(match name.strip_suffix(".v1").unwrap_or(name) {
         "distribution" => ronin_project::distribution::schema(),
         "job" => crate::jobs::schema(),
@@ -142,7 +145,7 @@ pub fn schema(name: &str) -> Result<Value> {
         "batch" => ronin_authoring::schema(),
         "input" => json!(schemars::schema_for!(ronin_core::InputFrame)),
         "scenario" => json!(schemars::schema_for!(ronin_testkit::Scenario)),
-        "sdk" => ronin_sdk::schema(),
+        "sdk" | "sdk.v2" => ronin_sdk::schema(),
         "tools" => {
             json!({"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","x-ronin-tools":tools(false)})
         }

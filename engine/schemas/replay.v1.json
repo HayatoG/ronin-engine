@@ -200,6 +200,16 @@
       },
       "type": "array"
     },
+    "routed": {
+      "additionalProperties": false,
+      "description": "Scene entries caused by input. Unlike explicit change(), these keep the global clock.",
+      "patternProperties": {
+        "^\\d+$": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "scenes": {
       "additionalProperties": false,
       "description": "Enter the named scene immediately before the given global tick.",

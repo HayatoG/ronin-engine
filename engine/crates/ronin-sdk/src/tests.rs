@@ -17,6 +17,8 @@ fn closed_discriminated_messages_and_types() {
     assert_eq!(
         defs["Request"]["required"],
         json!([
+            "sdk_major",
+            "resources",
             "phase",
             "tick",
             "seed",
@@ -30,15 +32,31 @@ fn closed_discriminated_messages_and_types() {
             "state"
         ])
     );
+    assert_eq!(
+        defs["Request"]["properties"]["event_records"],
+        reference("EventRecords")
+    );
+    assert_eq!(
+        defs["Interaction"]["properties"]["action"],
+        reference("OptionalId")
+    );
+    assert_eq!(
+        defs["GameEvent"]["required"],
+        json!(["name", "source", "target", "data"])
+    );
     let ops = [
         "flag",
         "item",
         "emit",
+        "emit_from",
         "play",
         "hide",
         "set",
         "objective",
         "sound",
+        "spawn",
+        "remove",
+        "transition",
     ];
     let variants = defs["Command"]["oneOf"].as_array().unwrap();
     assert_eq!(variants.len(), ops.len());
@@ -53,9 +71,11 @@ fn closed_discriminated_messages_and_types() {
         assert_eq!(record["additionalProperties"], false);
         let fields = record["properties"].as_object().unwrap();
         let required = record["required"].as_array().unwrap();
-        assert_eq!(required.len(), fields.len());
-        for name in fields.keys() {
-            assert!(required.iter().any(|key| key == name));
+        for key in required {
+            assert!(fields.contains_key(key.as_str().unwrap()));
+        }
+        if record["properties"]["op"].is_object() {
+            assert_eq!(required.len(), fields.len());
         }
     }
     let public_types = DECLARATIONS

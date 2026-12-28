@@ -46,6 +46,14 @@ pub fn map(scene: &Resolved, assets: &BTreeMap<String, PreparedAsset>) -> Result
                     .with_context(|| format!("E_REFERENCE: {id}.Renderable.asset {k}"))
             })
             .transpose()?;
+        if e.components.contains_key("Surface") {
+            ensure!(
+                e.components
+                    .get("Collider")
+                    .is_some_and(|c| c["source"] == "asset"),
+                "E_COMPONENT: {id}.Surface needs baked shapes"
+            );
+        }
         if let Some(a) = e.components.get("Animator") {
             let clip = a["clip"].as_str().context("E_REFERENCE: clip")?;
             ensure!(

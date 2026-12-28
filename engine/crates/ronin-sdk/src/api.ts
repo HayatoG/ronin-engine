@@ -1,5 +1,13 @@
 /** Typed, per-call snapshot. All coordinates are in metres. */
+export type Lookup<T> =
+  | { readonly ok: true; readonly value: T }
+  | { readonly ok: false; readonly error: { readonly code: "E_ENTITY_EXPIRED" | "E_RESOURCE_MISSING"; readonly id: string } };
+
 export interface Context {
+  readonly resources: {
+    all(): Resources;
+    resolve(id: Id): Lookup<Resource>;
+  };
   readonly actor: Actor;
   readonly tick: number;
   readonly time: { readonly tick: number; readonly seconds: number; readonly dt: number };
@@ -11,8 +19,15 @@ export interface Context {
     next(): number;
     int(exclusiveMax: number): number;
   };
+  readonly machines: {
+    get(entity: EntityId): Machine | undefined;
+    transition(entity: EntityId, from: Id, to: Id, guard: boolean): boolean;
+  };
   readonly entities: {
+    spawn(entity: Id, position: Vec3, state: Id, listen?: Id): void;
+    remove(entity: EntityId): void;
     all(): Entities;
+    resolve(id: EntityId): Lookup<Entity>;
     get(id: EntityId): Entity | undefined;
     hide(id: EntityId): void;
     isHidden(id: EntityId): boolean;
@@ -23,8 +38,10 @@ export interface Context {
   };
   readonly events: {
     all(): Ids;
+    details(): EventRecords;
     has(name: Id): boolean;
     emit(name: Id, data?: Json): void;
+    emitFrom(source: EntityId, target: OptionalId, name: Id, data?: Json): void;
   };
   readonly animation: { play(entity: EntityId, clip: Id): void };
   readonly audio: { play(name: Id, entity: EntityId): void };
@@ -45,6 +62,7 @@ export interface Context {
 
 export interface Game {
   onTick?(ctx: Context): undefined;
+  onEvent?(ctx: Context, listener: EntityId, event: GameEvent): undefined;
   onInteract?(ctx: Context, event: Interaction): undefined;
   migrate?(ctx: Context): undefined;
 }

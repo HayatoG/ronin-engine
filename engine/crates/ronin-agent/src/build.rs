@@ -139,6 +139,13 @@ fn configure(content: &Path, p: &Project, scene: &Scene) -> Result<()> {
     if let Some(title) = &p.title {
         conf["project"]["title"] = json!(title);
     }
+    let mut conf = toml::Table::try_from(conf)?;
+    if let Some(hud) = &p.presentation {
+        conf.insert("presentation".into(), toml::Value::try_from(hud)?);
+    }
+    if !p.routes.is_empty() {
+        conf.insert("routes".into(), toml::Value::try_from(&p.routes)?);
+    }
     put(content, "ronin.toml", toml::to_string(&conf)?)?;
     put(content, &entry, serde_json::to_vec(scene)?)
 }
@@ -165,11 +172,7 @@ fn support(stage: &Path, p: &Project, version: &str, mut licenses: String) -> Re
     licenses.push('\n');
     licenses.push_str(ronin_templates::RONIN_LICENSES);
     put(stage, "LICENCAS.txt", licenses)?;
-    let title = p.title.as_deref().unwrap_or(if p.id == "courtyard" {
-        "Santuário do Ronin"
-    } else {
-        &p.id
-    });
+    let title = p.title.as_deref().unwrap_or(&p.id);
     let saves = match std::env::consts::OS {
         "macos" => "~/Library/Application Support",
         "windows" => "%LOCALAPPDATA%",
@@ -285,14 +288,38 @@ pub fn package(
     let (to, existing) = destination(root, out, expected.is_some())?;
     let scene = ronin_scene::load(root, &p.scene)?;
     ronin_scene::bindings::map(&scene, &p.assets)?;
-    let (resolved, used) = resolve(&scene)?;
+    let (resolved, mut used) = resolve(&scene)?;
+    let mut destinations = BTreeMap::new();
+    for route in p.routes.values() {
+        if route.to == p.scene || destinations.contains_key(&route.to) {
+            continue;
+        }
+        check()?;
+        let target = ronin_scene::load(root, &route.to)?;
+        ronin_scene::bindings::map(&target, &p.assets)?;
+        ensure!(
+            target.world.contains(&"player".into()),
+            "E_ROUTE: missing player in {}",
+            route.to
+        );
+        let (doc, resources) = resolve(&target)?;
+        used.extend(resources);
+        destinations.insert(route.to.clone(), doc);
+    }
     check()?;
-    let js = ronin_compiler::for_player(root, &p.entry, ronin_sdk::SDK)?;
+    let js = ronin_compiler::for_player(root, &p.entry, ronin_sdk::implementation(p.sdk_major)?)?;
     check()?;
     let mut reply = None;
     let mut stage = |dir: &Path| -> Result<()> {
         let content = dir.join("Content");
         configure(&content, &p, &resolved)?;
+        for (name, doc) in &destinations {
+            put(
+                &content,
+                &format!("scenes/{name}.scene.json"),
+                serde_json::to_vec(doc)?,
+            )?;
+        }
         put(&content, "scripts/game.js", js.as_bytes())?;
         let notices = bake(root, &content, &p, &used, &check)?;
         support(dir, &p, version, notices)?;
@@ -311,6 +338,18 @@ pub fn package(
             ronin_scene::load(&content, &p.scene)?.world.snapshot() == scene.world.snapshot(),
             "E_INTEGRITY: packaged scene differs from resolved scene"
         );
+        ensure!(
+            runtime.title == p.title && runtime.presentation == p.presentation,
+            "E_INTEGRITY: packaged presentation differs from project"
+        );
+        for name in destinations.keys() {
+            let installed = ronin_scene::load(&content, name)?;
+            ronin_scene::bindings::map(&installed, &runtime.assets)?;
+            ensure!(
+                installed.world.snapshot() == ronin_scene::load(root, name)?.world.snapshot(),
+                "E_INTEGRITY: packaged destination differs: {name}"
+            );
+        }
         let runtime_revision = runtime.revision.clone();
         let mut game = ronin_game::Game::from_project(&content, runtime, &p.scene, p.seed)?;
         game.step(&Default::default())?;
@@ -350,6 +389,31 @@ pub fn package(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn packaged_configuration_preserves_title_and_presentation() -> Result<()> {
+        let examples = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../examples");
+        for id in ["courtyard", "lanterns"] {
+            let root = examples.join(id);
+            let project = ronin_project::load(&root)?;
+            let (scene, used) = resolve(&ronin_scene::load(&root, &project.scene)?)?;
+            let dir = tempfile::tempdir()?;
+            let content = dir.path();
+            configure(content, &project, &scene)?;
+            put(
+                content,
+                distribution::SCRIPT,
+                &project.program.as_ref().unwrap().js,
+            )?;
+            bake(&root, content, &project, &used, &|| Ok(()))?;
+            let installed = ronin_project::load_runtime(content)?;
+            assert_eq!(installed.language, "javascript");
+            assert!(installed.title.is_some() && installed.presentation.is_some());
+            assert_eq!(installed.title, project.title);
+            assert_eq!(installed.presentation, project.presentation);
+        }
+        Ok(())
+    }
+
     #[test]
     fn confines_outputs_and_preserves_existing_files() -> Result<()> {
         let root = tempfile::tempdir()?;

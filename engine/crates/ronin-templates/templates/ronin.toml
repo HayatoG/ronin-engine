@@ -10,7 +10,7 @@ seed = 48291
 [gameplay]
 language = "rust"
 entry = "src/main.rs"
-sdk_major = 1
+sdk_major = 2
 
 [assets]
 manifest = "assets/manifest.json"

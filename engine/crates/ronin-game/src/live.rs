@@ -79,10 +79,13 @@ impl Game {
                 continue;
             }
             let mut anchors = self.level.anchors.get(&entity).cloned().unwrap_or_default();
-            if let Some(animator) = components.get("Animator") {
-                let name = animator["clip"]
-                    .as_str()
-                    .context("E_REFERENCE: Animator.clip")?;
+            let authored = components.get("Animator").and_then(|a| a["clip"].as_str());
+            let playing = self
+                .state
+                .clips
+                .get(&entity.0)
+                .map(|(clip, _)| clip.as_str());
+            for name in authored.into_iter().chain(playing) {
                 let previous = current
                     .bundle
                     .clips
@@ -113,7 +116,7 @@ impl Game {
         let scene_revision = digest(&(&self.scene_revision, &project.revision))?;
         let mut level = Level::new(self.world(), &project.assets)?;
         level.anchors.clone_from(&self.level.anchors);
-        level.restore_pose(&self.state)?;
+        level.restore_pose(&self.state, self.tick())?;
         diff.validations
             .extend(["ecs_instances", "active_clips", "physics_pose"]);
         Ok(LiveSwap {
@@ -180,8 +183,7 @@ impl Game {
         let mut next = Game::from_project(root, project, &self.scene, self.seed)?;
         let mut world = next.world().fork()?;
         let mut progress = self.state.clone();
-        progress.events.clear();
-        progress.event_data.clear();
+        progress.clear_events();
         let player = EntityId::from("player");
         ensure!(
             self.tick() == 0 || world.contains(&player) == self.world().contains(&player),
@@ -197,7 +199,7 @@ impl Game {
             if id == player && self.tick() > 0 && before.transform == fresh.transform {
                 world.queue(Command::SetTransform(id.clone(), active.transform));
             }
-            for key in ["Renderable", "Interaction"] {
+            for key in ["Renderable", "Animator", "Interaction", "InteractionPolicy"] {
                 if before.components.contains_key(key)
                     && !active.components.contains_key(key)
                     && fresh.components.contains_key(key)
@@ -236,7 +238,13 @@ impl Game {
         }
         let mut level = Level::new(&world, &next.project.assets)?;
         level.anchors = next.level.anchors;
-        level.restore_pose(&progress)?;
+        progress.traversing.retain(|id, _| {
+            let id = EntityId(id.clone());
+            world.component(&id, "Passage").is_ok()
+                && world.global(&id).ok() == self.world().global(&id).ok()
+        });
+        progress.project(&world, self.tick())?;
+        level.restore_pose(&progress, self.tick())?;
         next.level = level;
         next.state = progress;
         next.sim = self.sim.reconcile(

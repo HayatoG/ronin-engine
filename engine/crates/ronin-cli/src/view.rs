@@ -254,16 +254,6 @@ impl Observe {
     }
 }
 
-fn model(game: &Game) -> ronin_ui::Model {
-    ronin_ui::Model::game(
-        game,
-        if game.state.flags.victory {
-            ronin_ui::Screen::Victory
-        } else {
-            ronin_ui::Screen::Playing
-        },
-    )
-}
 impl Lens {
     fn observe(
         &self,
@@ -274,8 +264,14 @@ impl Lens {
         limit: u64,
     ) -> Result<Value> {
         let Self { camera, w, h, .. } = *self;
-        let mut report =
-            ronin_render::spatial::analyze(game, camera, w, h, &model(game).tree(w, h), entity)?;
+        let mut report = ronin_render::spatial::analyze(
+            game,
+            camera,
+            w,
+            h,
+            &ronin_player::gameplay_model(game).tree(w, h),
+            entity,
+        )?;
         report["revision"] = json!(game.scene_revision);
         report["camera"] = json!({"eye":camera.eye.to_array(),"target":camera.target.to_array(),"view_projection_columns":camera.view_proj.to_cols_array(),"orthographic":camera.orthographic,"width":w,"height":h});
         if gpu {
@@ -311,7 +307,7 @@ impl Lens {
         } = *self;
         let mut frame = Extractor::default().extract(game, camera)?;
         frame.shadows = shadows;
-        let model = model(game);
+        let model = ronin_player::gameplay_model(game);
         if ui {
             ronin_player::Interface::default().paint(model.clone(), w, h, &mut frame)?;
         }

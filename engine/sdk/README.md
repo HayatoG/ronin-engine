@@ -1,6 +1,48 @@
-# Ronin SDK 1 para gameplay
+# Ronin SDK 2 para gameplay
 
-Defina `language = "typescript"`, `entry = "src/main.ts"` e `sdk_major = 1` na configuração do jogo. Exporte o resultado de `defineGame` em `src/main.ts`. A autoria usa TypeScript estrito e gera um único script ES2020 e um mapa de origem. O player executa o script em QuickJS. Mantenha os imports estáticos em `@ronin/sdk` e em módulos TypeScript relativos dentro de `src/`.
+Cada requisição e resposta identifica `sdk_major = 2`. Uma versão divergente produz `E_SDK_VERSION` antes de publicar comandos. O esquema do protocolo fica em `schemas/sdk.v2.json`. As declarações, o código TypeScript e o exemplo são gerados por `cargo xtask schemas` a partir do contrato de `ronin-sdk`.
+
+| Área | Leitura ou operação |
+|---|---|
+| Tempo e entrada | `time.tick`, `time.dt`, `time.seconds`, `actions.movement`, `actions.look`, `isHeld`, `isPressed` e gerador `rng` |
+| Mundo | `entities.all/get/resolve/spawn/remove`, `entities.hide/isHidden`, `query.tag/near` e `resources.all/resolve` |
+| Eventos | `events.all/details/has/emit/emitFrom`, `onTick`, `onInteract`, `onEvent`, `migrate` |
+| Estado | `machines.get/transition`, `flags.get/set`, `state.get/set`, `inventory.count/add` |
+| Apresentação | `animation.play`, `audio.play`, `ui.objective` |
+
+`entities.resolve(id)` consulta o snapshot deste tick. Leia `value` quando `ok` for verdadeiro. Se o ID já saiu do mundo, trate `error.code` igual a `E_ENTITY_EXPIRED`. Para uma referência ausente no catálogo, `resources.resolve(id)` retorna `E_RESOURCE_MISSING`. O catálogo informa ID, perfil e revisão. Nenhuma das consultas publica comandos.
+
+O agente pode consultar `ronin capabilities --json` para obter as versões aceitas e os componentes disponíveis. `ronin schema sdk --json` descreve o protocolo atual. Use `ronin schema sdk.v1 --json` ou `ronin schema sdk.v2 --json` para fixar a versão. `ronin schema tools --json` lista as operações de autoria e simulação disponíveis via MCP.
+
+## Migração da versão 1
+
+Projetos com `sdk_major = 1` continuam usando o contrato anterior. Para migrar, altere o campo para 2, atualize as declarações locais e execute `ronin compile`. Scripts que constroem mensagens manualmente precisam incluir a versão na requisição e na resposta e o catálogo `resources` na requisição. O wrapper `defineGame` monta a resposta. Regrave os replays estritos após recompilar. Saves de outra versão principal exigem migração explícita.
+
+## Componentes e estados
+
+O par ID da entidade e nome do componente identifica cada instância. A versão 1 de `StateMachine` guarda `state`, `pending`, `listen` e `owned` no mundo serializado. O carregador converte `version: 0` com `mode` em `state` e rejeita versões desconhecidas ou campos ambíguos. O script pode ler o estado da máquina e seu evento de interesse pelo snapshot imutável.
+
+```typescript
+import { defineGame } from "@ronin/sdk";
+
+export default defineGame({
+  onTick(ctx) {
+    if (ctx.tick === 1) ctx.entities.spawn("watcher", [1, 0, 0], "idle", "state_changed");
+    ctx.machines.transition("watcher", "idle", "alert", ctx.actions.isPressed("warn"));
+  },
+  onEvent(ctx, listener, event) {
+    if (event.source === listener) ctx.entities.remove(listener);
+  }
+});
+```
+
+Uma entidade criada fica visível no tick seguinte. A primeira transição com estado de origem correto e guarda verdadeira grava o destino pendente. A função retorna `false` se a guarda falhar, se já houver pedido ou se a origem divergir. O próximo tick aplica os destinos por ID e emite `state_changed` com `from` e `to`. Um save entre os dois ticks conserva esse pedido.
+
+Após `onTick` e `onInteract`, os eventos chegam na ordem de produção e, para cada evento, os ouvintes seguem a ordem dos IDs do ECS. Eventos novos entram no fim da fila dentro do limite de comandos. A remoção de uma entidade criada pelo script retira imediatamente o ouvinte das próximas chamadas e a entidade das consultas. A barreira do tick publica o lote inteiro. Em caso de erro, o mundo e as inscrições mantêm o estado anterior.
+
+## Configuração
+
+Defina `language = "typescript"`, `entry = "src/main.ts"` e `sdk_major = 2` na configuração do jogo. Exporte o resultado de `defineGame` em `src/main.ts`. A autoria usa TypeScript estrito e gera um único script ES2020 e um mapa de origem. O player executa o script em QuickJS. Mantenha os imports estáticos em `@ronin/sdk` e em módulos TypeScript relativos dentro de `src/`.
 
 ## Um objetivo com tempo de simulação
 
@@ -34,9 +76,17 @@ export default defineGame({
 
 Para usar o exemplo, inclua uma entidade `lantern` com `Transform` e `Interaction` na cena. A Engine calcula alcance e visibilidade. Um objeto retornado por uma consulta pode estar atrás de uma parede. Use `event.target` para decidir qual interação autorizar.
 
+O campo `event.entity` identifica o objeto alcançado e `event.action` contém o identificador de `Interaction.action`. O alvo é `Interaction.target` quando configurado, ou o próprio objeto. Os três campos valem `null` quando nada está ao alcance. O componente opcional `InteractionPolicy` define a altura local da mira em `aim_height_m` e a flag `disabled_by` que desativa a seleção.
+
+## Passagens e eventos
+
+`Passage` é um volume em coordenadas locais, definido por `center_m` e `half_extents_m`. Com `left_part` e `right_part`, o vão em X vem das faces internas de dois colisores fixos do asset. A direção `forward` acompanha o deslocamento de +Z para −Z. Use `reverse` para o sentido oposto ou `both` para aceitar os dois. A origem dos pés precisa entrar por uma face e sair pela oposta, respeitando os limites laterais e de altura durante o percurso.
+
+No mesmo tick da saída, `ctx.events.details()` contém um registro `passage` com `source` igual ao ator, `target` igual ao ID do volume e `direction` igual ao sentido observado. O jogo decide quais travessias importam. O registro físico é independente dos nomes de eventos emitidos pelo jogo. Eventos com nomes iguais conservam dados e destinos individuais. A lista de nomes e o comando `emit` do SDK v2 continuam disponíveis.
+
 ## Ordem e persistência
 
-A cada tick a Engine envia uma cópia dos dados de jogo. A função síncrona executa `onTick(ctx)` uma vez e depois `onInteract(ctx, event)` para cada interação, na ordem recebida. O alvo pode ser `null`. Os callbacks opcionais terminam sem devolver valor. A função gerada devolve `{commands: []}` quando nada muda.
+A cada tick a Engine envia uma cópia dos dados de jogo. A função síncrona executa `onTick(ctx)` uma vez e depois `onInteract(ctx, event)` para cada interação, na ordem recebida. O alvo pode ser `null`. Os callbacks opcionais terminam sem devolver valor. A função gerada devolve `{sdk_major: 2, commands: []}` quando nada muda.
 
 Flags, saldos, eventos e estado escritos ficam visíveis aos callbacks seguintes do mesmo tick. A Engine valida o lote antes de confirmar a simulação. Se a concessão de um item falhar, o lote inteiro falha, inclusive as flags anteriores. Uma escrita inválida no SDK invalida o lote mesmo quando o jogo captura a exceção.
 
@@ -52,14 +102,15 @@ Use `ctx.state.set(chave, valor)` para armazenar JSON finito. A escrita copia o 
 | `entities.all()`, `entities.get(id)` | Entidades da cena com ID, posição global em metros e tag opcional. Uma entidade ausente devolve `undefined`. |
 | `query.tag(tag)`, `query.near([x,y,z], raio)` | Filtram a lista na ordem da cena. A esfera inclui o limite do raio em metros. |
 | `entities.hide(id)`, `entities.isHidden(id)` | Solicita remover apresentação e interação de um objeto sem colisor. A consulta indica pedidos no lote atual. A posição permanece disponível. |
-| `flags.get(k)`, `flags.set(k, bool)` | Uma flag ausente vale `false`. A física controla `crossed` no Santuário. |
+| `flags.get(k)`, `flags.set(k, bool)` | Uma flag ausente vale `false`. O jogo controla todas as flags. |
 | `inventory.count(ator, item)`, `inventory.add(ator, item, delta)` | O ator ativo é `ctx.actor`, atualmente `player`. Delta inteiro positivo ou negativo, saldo de 0 a 1.000.000. |
 | `events.has(nome)`, `events.all()`, `events.emit(nome, dados)` | Consulta nomes recebidos ou emitidos. Os dados opcionais são JSON e o padrão é `null`. |
-| `animation.play(entidade, clipe)` | Usa um clipe existente no asset da entidade. |
+| `events.details()`, `events.emitFrom(origem, alvo, nome, dados)` | Lê os registros ordenados ou emite um evento com origem e alvo explícitos. O alvo pode ser `null`. |
+| `animation.play(entidade, clipe)` | Inicia o clipe na entidade. Imagem e colisores seguem a duração do asset e mantêm a última pose. |
 | `audio.play(nome, entidade)` | Solicita um efeito na posição mundial da entidade. |
 | `ui.objective(texto)` | Atualiza o objetivo com até 120 caracteres sem controles. |
 
-Os comandos do protocolo são `flag`, `item`, `emit`, `play`, `hide`, `set`, `objective` e `sound`. O schema JSON descreve `Request` e `Response`. A declaração TypeScript do SDK e o schema partem da mesma lista de campos e variantes.
+Os comandos do protocolo são `flag`, `item`, `emit`, `emit_from`, `play`, `hide`, `set`, `objective`, `sound`, `spawn`, `remove` e `transition`. O schema JSON descreve `Request` e `Response`. A declaração TypeScript do SDK e o schema partem da mesma lista de campos e variantes.
 
 ## Efeitos disponíveis
 
