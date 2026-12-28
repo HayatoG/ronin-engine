@@ -86,12 +86,14 @@ fn culls_behind_camera_batches_repeated_parts_and_keeps_entity_ids() -> Result<(
 fn opening_rotates_real_pivots_without_rebuilding_buffers() -> Result<()> {
     let mut game = courtyard()?;
     let mut extractor = Extractor::default();
+    // Keep the skinned player's locomotion pose identical in both samples.
+    // Only the two rigid clips change between the closed and half-open frames.
+    for _ in 0..30 {
+        game.step(&Default::default())?;
+    }
     let frame = extractor.extract(&game, camera(false))?;
     for id in ["gate_frame", "reward_chest"] {
         game.state.clips.insert(id.into(), ("open".into(), 0));
-    }
-    for _ in 0..30 {
-        game.step(&Default::default())?;
     }
     let half = extractor.extract(&game, camera(false))?;
     assert_eq!(frame.batches.len(), half.batches.len());
