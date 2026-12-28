@@ -1,0 +1,36 @@
+PyYAML 6.0.3 / .github/workflows/engine-headless.yml
+Unfiltered push + pull_request, independent jobs cpu + protocol, cwd=engine, fail-fast=false, permissions=contents:read
+Rust and Node pins match. All uses are SHA pins. Shell syntax OK. Artifact collection always().
+cargo metadata --locked --offline --all-features (engine/Cargo.lock)
+push + pull_request  .ronin/evidence/M13/consumer/parity.json
+push + pull_request  .ronin/evidence/M13/package.json
+push + pull_request  .ronin/evidence/forge-handoff.json
+push + pull_request  .ronin/run.json
+push + pull_request  Cargo.lock
+push + pull_request  Cargo.toml
+push + pull_request  crates/ronin-asset/src/lib.rs
+push + pull_request  crates/ronin-asset-io/src/lib.rs
+push + pull_request  crates/ronin-bake/src/lib.rs
+push + pull_request  crates/ronin-document/src/lib.rs
+push + pull_request  crates/ronin-fixtures/src/lib.rs
+push + pull_request  crates/ronin-forge/src/lib.rs
+push + pull_request  crates/ronin-geometry/src/lib.rs
+push + pull_request  crates/ronin-gltf/src/lib.rs
+push + pull_request  crates/ronin-preview/src/lib.rs
+push + pull_request  crates/ronin-verify/src/lib.rs
+push + pull_request  docs/engine-handoff.md
+push + pull_request  docs/format-matrix.md
+push + pull_request  docs/release.md
+push + pull_request  engine/Cargo.lock
+push + pull_request  engine/Cargo.toml
+push + pull_request  engine/ci/headless.py
+push + pull_request  engine/crates/ronin-forge-bridge/src/lib.rs
+push + pull_request  engine/xtask/src/contract.rs
+push + pull_request  examples/chest/chest.forge.json
+push + pull_request  examples/door/narrow.forge.json
+push + pull_request  examples/game/checksums.json
+push + pull_request  examples/game/hero/model.glb
+push + pull_request  fixtures/manifest.json
+push + pull_request  integrations/consumer-rust/Cargo.lock
+push + pull_request  schemas/manifest.v1.json
+31 paths x 2 events (static coverage, no GitHub execution)

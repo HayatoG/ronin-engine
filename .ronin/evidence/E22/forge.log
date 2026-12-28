@@ -1,0 +1,28 @@
+engine/ $ target/debug/xtask verify-forge -> exit 0
+OK — F1-F6, 4 models x 3 samples, swapped manifest rejected
+probe: Cargo.lock — b'' -> b'\n'
+engine/ $ target/debug/xtask verify-forge -> exit 1
+Error: E_HANDOFF: hash mismatch for Cargo.lock
+restored Cargo.lock
+probe: schemas/manifest.v1.json — b'' -> b'\n'
+engine/ $ target/debug/xtask verify-forge -> exit 1
+Error: E_HANDOFF: hash mismatch for schemas/manifest.v1.json
+restored schemas/manifest.v1.json
+probe: integrations/consumer-rust/Cargo.lock — b'' -> b'\n'
+engine/ $ target/debug/xtask verify-forge -> exit 1
+Error: E_HANDOFF: hash mismatch for integrations/consumer-rust/Cargo.lock
+restored integrations/consumer-rust/Cargo.lock
+probe: fixtures/manifest.json — b'' -> b'\n'
+engine/ $ target/debug/xtask verify-forge -> exit 1
+Error: E_HANDOFF: hash mismatch for fixtures/manifest.json
+restored fixtures/manifest.json
+engine/ $ target/debug/xtask verify-forge -> exit 0
+OK — F1-F6, 4 models x 3 samples, swapped manifest rejected
+git status --porcelain: clean
+probe: engine/crates/ronin-forge-bridge/src/lib.rs — b'pub const ASSET_VERSION: u32 = ronin_asset::VERSION;' -> b'pub const ASSET_VERSION: u32 = ronin_asset::VERSION + 1;'
+engine/ $ cargo xtask verify-forge -> exit 1
+Error: E_CONTRACT: F2 asset version or source
+restored engine/crates/ronin-forge-bridge/src/lib.rs
+engine/ $ cargo xtask verify-forge -> exit 0
+OK — F1-F6, 4 models x 3 samples, swapped manifest rejected
+git status --porcelain: clean
