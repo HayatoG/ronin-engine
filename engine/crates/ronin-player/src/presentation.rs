@@ -2,7 +2,6 @@
 use ronin_game::Game;
 use ronin_project::presentation::{Caption, Presentation};
 use ronin_ui::{Icon, Label, Model, Screen};
-use serde_json::json;
 
 pub fn gameplay_model(game: &Game) -> Model {
     presentation(
@@ -56,21 +55,8 @@ pub fn presentation(game: &Game, screen: Screen) -> Model {
     }
     model.objective_label.clone_from(&hud.objective_label);
 
-    // E18 exposes some flags and counts as records, others as maps. Read
-    // both by logical ID, without coupling the adapter to any game's fields.
-    let data = json!(state);
-    let flag = |id: &str| {
-        data["custom_flags"][id]
-            .as_bool()
-            .or_else(|| data["flags"][id].as_bool())
-            .unwrap_or_default()
-    };
-    let count = |id: &str| {
-        data["items"][id]
-            .as_u64()
-            .or_else(|| data["inventory"][id].as_u64())
-            .unwrap_or_default()
-    };
+    let flag = |id: &str| state.custom_flags.get(id).copied().unwrap_or_default();
+    let count = |id: &str| state.items.get(id).copied().unwrap_or_default();
     let select = |rows: &[Caption]| {
         let row = rows.iter().find(|row| {
             row.target
