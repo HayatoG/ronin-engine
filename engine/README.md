@@ -1,16 +1,24 @@
 # Ronin Engine 1.0.0-rc.1
 
-A versão local para macOS em Apple Silicon inclui dois jogos independentes e um kit de criação. Comece pelo [relatório da entrega](docs/release.md) para conferir os pacotes, hashes, testes e limites. O [Ronin Forge 1.0.0](../README.md) fornece a autoria de modelos e o leitor dos recursos de jogo.
+A Ronin Engine combina um player em Rust com um SDK para escrever a lógica do jogo em TypeScript. A versão local para macOS em Apple Silicon inclui dois jogos independentes e um kit de criação. O [Ronin Forge 1.0.0](../README.md) cria e verifica os modelos que a Engine carrega.
 
-## Licença
+[Jogar](#jogar) · [Criar seu primeiro jogo](docs/quickstart.md) · [Compilar a Engine](#desenvolver-a-engine) · [♥ Apoiar no GitHub Sponsors](https://github.com/sponsors/HayatoG)
 
-Para o material original do Ronin, escolha [MIT](../LICENSE-MIT) ou [Apache-2.0](../LICENSE-APACHE). Você pode desenvolver e vender um jogo de código fechado. Preserve os avisos aplicáveis ao player e às partes do SDK ou dos exemplos distribuídas com o jogo. Consulte o [escopo](../LICENSE-STATUS.md), as [dependências](docs/dependencies.md) e a [preparação da abertura](../docs/open-source.md).
+## Interface do player
 
-[Plano da versão 2.0](../docs/ronin-2/README.md) · [Como contribuir](../CONTRIBUTING.md) · [Segurança](../SECURITY.md)
+Estas capturas mostram os dois jogos em execução. O [`ronin-ui`](crates/ronin-ui/) desenha os menus, os objetivos e o inventário de cada jogo.
+
+| Santuário do Ronin | A Vigília das Lanternas |
+|:---:|:---:|
+| ![Menu inicial com Iniciar jornada selecionado diante do portão](../docs/images/courtyard-menu.webp) | ![Menu inicial com Jogar selecionado no jardim ao entardecer](docs/screenshots/lanterns-menu.webp) |
+| ![Chave no inventário e indicação de pressionar E para destrancar o portão](docs/screenshots/courtyard-hud.webp) | ![Uma lanterna no inventário e indicação de recolher a lanterna de Maré](../docs/images/lanterns-hud.webp) |
+| ![Menu de pausa com o objetivo de levar o selo ao altar e opções para salvar e carregar a partida](docs/screenshots/courtyard-pause.webp) | ![Tela de vitória após recolher as três lanternas, com opções de reiniciar e sair](docs/screenshots/lanterns-victory.webp) |
+
+Para editar cenas, use a [linha de comando](docs/cli.md) ou o [MCP](docs/agents.md). O editor gráfico [Ronin Studio](../docs/ronin-2/S00.md) está previsto para a versão 2.0.
 
 ## Jogar
 
-Abra o Terminal na pasta `engine/` e escolha um comando. Quem recebeu um arquivo compactado pode extrair a pasta inteira e executar `./ronin-player` nela.
+Se você clonou o repositório, [compile os jogos](#desenvolver-a-engine) para criar a pasta `dist/`. Abra o Terminal na pasta `engine/` e escolha um comando. Quem recebeu um arquivo compactado pode extrair a pasta inteira e executar `./ronin-player` nela.
 
 | Jogo | Comando | Objetivo |
 |---|---|---|
@@ -18,10 +26,6 @@ Abra o Terminal na pasta `engine/` e escolha um comando. Quem recebeu um arquivo
 | [A Vigília das Lanternas](examples/lanterns/game-spec.md) | `./dist/Lanternas/ronin-player` | Percorra o jardim ao entardecer e recolha as três lanternas. |
 
 Pressione **Enter** para começar. Mova-se com **WASD**, oriente a câmera com o mouse e interaja com **E**. **Esc** abre o menu, **R** reinicia. Se o dispositivo de áudio estiver indisponível, acrescente `--silent`. Cada pasta inclui um `LEIA-ME.txt` com a localização do save e instruções de remoção.
-
-| Santuário | Vigília |
-|---|---|
-| ![Portão do Santuário](../.ronin/evidence/E17/courtyard/play.png) | ![Jardim da Vigília](../.ronin/evidence/E17/lanterns/play.png) |
 
 ## Criar e testar
 
@@ -52,3 +56,9 @@ O [job CPU](ci/cpu.sh) verifica inclusive o contrato do Forge. Os testes de rend
 - [Contrato do Forge](docs/forge-contract.md), [decisões de arquitetura](docs/adr/), [migrações](docs/migrations.md) e [limitações](docs/limitations.md).
 - [Como medir](docs/profiling.md), [resultados](docs/performance-results.md) e [trabalhos isolados](docs/jobs.md).
 - [Registro da Engine](docs/progress.md), [registro do Forge](../docs/progress.md) e [retomada pelo cursor](../docs/ronin-run.md).
+
+## Licença
+
+Para o material original do Ronin, escolha [MIT](../LICENSE-MIT) ou [Apache-2.0](../LICENSE-APACHE). Você pode desenvolver e vender um jogo de código fechado. Preserve os avisos aplicáveis ao player e às partes do SDK ou dos exemplos distribuídas com o jogo. Consulte o [escopo](../LICENSE-STATUS.md), as [dependências](docs/dependencies.md) e a [preparação da abertura](../docs/open-source.md).
+
+[Relatório da entrega](docs/release.md) · [Plano da versão 2.0](../docs/ronin-2/README.md) · [Como contribuir](../CONTRIBUTING.md) · [Segurança](../SECURITY.md)

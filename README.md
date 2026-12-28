@@ -1,10 +1,23 @@
-# Ronin Engine and Ronin Forge
+# ![Ronin Engine and Ronin Forge](docs/images/ronin-engine-forge.webp)
 
-[Ronin Engine](https://github.com/HayatoG/ronin-engine/tree/main/engine) is a Rust game engine with a standalone player, a TypeScript gameplay SDK and two playable 3D examples. Ronin Forge creates, edits and verifies the models the engine loads. Both tools support the command line and MCP.
+<p align="center">
+  <a href="https://github.com/HayatoG/ronin-engine/blob/main/engine/README.md">Engine guide</a> ·
+  <a href="#build-a-chest-and-inspect-its-animation">Forge walkthrough</a> ·
+  <a href="docs/ronin-2/README.md">Roadmap</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a> ·
+  <a href="https://github.com/sponsors/HayatoG">♥ Sponsor</a>
+</p>
 
-- **Build or play a game** with the [Engine guide](https://github.com/HayatoG/ronin-engine/blob/main/engine/README.md). The independent Engine workspace lives in `engine/`.
-- **Edit a model** using the Forge walkthrough below. The root Cargo workspace builds Forge.
-- **Contribute** using the [development guide](CONTRIBUTING.md), [security policy](SECURITY.md) and [2.0 roadmap](docs/ronin-2/README.md).
+**Ronin Engine** runs 3D games in a standalone Rust player. Write gameplay with the TypeScript SDK and use **Ronin Forge** to build, animate and verify the models in your scenes. Both tools support the command line and MCP.
+
+| Santuário do Ronin | A Vigília das Lanternas |
+|:---:|:---:|
+| ![Ronin at the temple gate with Iniciar jornada selected in the main menu](docs/images/courtyard-menu.webp) | ![The player approaching the second lantern with the objective, inventory and interaction prompt visible](docs/images/lanterns-hud.webp) |
+| Unlock the gate and bring the seal to the altar. | Collect three lanterns in the garden at dusk. |
+
+The [player gallery](https://github.com/HayatoG/ronin-engine/blob/main/engine/README.md#interface-do-player) shows six screenshots from the two playable examples. The [Ronin Studio](docs/ronin-2/S00.md) visual editor is planned for 2.0.
+
+The root Cargo workspace [builds Forge](#build-from-a-source-checkout). The [Engine workspace](https://github.com/HayatoG/ronin-engine/tree/main/engine) lives in `engine/`. See the [security policy](SECURITY.md) to report a vulnerability.
 
 Original Ronin components are licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option. You may create commercial games with proprietary code. Check [scope and third-party terms](LICENSE-STATUS.md) and the [release checklist](docs/open-source.md) before distributing a build.
 
@@ -34,6 +47,12 @@ b3sum --check CHECKSUMS.blake3
 The versioned directory is the installation. Keep your assets elsewhere. If the target directory already exists, use a fresh installation directory. The package includes the executable, example inputs, schemas and documentation. The Rust workspace, independent consumer, Unity project and external model validator are separate development tools.
 
 ## Build a chest and inspect its animation
+
+The [chest recipe](examples/chest/chest.forge.json) defines a hinged lid. These Forge previews show it opening over one second.
+
+| 0 s · Closed | 0.5 s · Halfway | 1 s · Open |
+|:---:|:---:|:---:|
+| ![Wooden chest with the lid shut](docs/images/chest-0.webp) | ![Lid rotating around the rear hinge](docs/images/chest-0.5.webp) | ![Lid open to 100 degrees](docs/images/chest-1.webp) |
 
 Run from the installed directory in a POSIX shell. Each run uses a new output directory. Leave this shell open for the next example.
 
