@@ -79,13 +79,8 @@ impl Scene {
         self.current["culled"] = json!(frame.culled);
         if !self.bench.synthetic {
             let start = Instant::now();
-            let screen = if game.state.flags.victory {
-                ronin_ui::Screen::Victory
-            } else {
-                ronin_ui::Screen::Playing
-            };
             self.ui
-                .paint(ronin_ui::Model::game(game, screen), w, h, &mut frame)?;
+                .paint(ronin_player::gameplay_model(game), w, h, &mut frame)?;
             self.current["ui_ms"] = json!(ms(start));
         }
         Ok(frame)

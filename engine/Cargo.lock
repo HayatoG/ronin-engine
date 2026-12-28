@@ -2962,7 +2962,6 @@ dependencies = [
  "ronin-render",
  "ronin-replay",
  "ronin-testkit",
- "ronin-ui",
  "serde",
  "serde_json",
  "tempfile",
@@ -3303,7 +3302,7 @@ dependencies = [
  "anyhow",
  "epaint_default_fonts",
  "image",
- "ronin-game",
+ "ronin-core",
  "serde",
  "serde_json",
 ]

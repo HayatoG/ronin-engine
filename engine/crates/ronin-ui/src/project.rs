@@ -1,4 +1,4 @@
-//! Project-neutral HUD. The game selects a target and supplies its objective.
+//! Minimal theme with clipped corners and a high-contrast accent.
 //! Keep the same automation and click bounds as the illustrated theme.
 use super::{Layout, Model, Rect, Screen, paint::*};
 use anyhow::Result;
@@ -10,122 +10,16 @@ const MUTED: Color = [195, 212, 222, 255];
 const MINT: Color = [120, 236, 210, 255];
 const SUN: Color = [255, 215, 134, 255];
 
-pub(super) fn model(game: &ronin_game::Game, screen: Screen) -> Model {
-    let state = &game.state;
-    let prompt = state.target.as_deref().and_then(|id| {
-        let interaction = game.world().component(&id.into(), "Interaction").ok()?;
-        Some(interaction["action"].as_str()?.to_owned())
-    });
-    let mut items = state.items.iter().filter(|(_, n)| **n > 0);
-    let inventory = if let Some((item, count)) = items.next() {
-        let mut text = format!("{} × {count}", item.replace('_', " "));
-        let extra = items.count();
-        if extra != 0 {
-            text.push_str(&format!("   +{extra}"));
-        }
-        text
-    } else {
-        String::new()
-    };
-    Model {
-        screen,
-        courtyard: false,
-        title: game
-            .project
-            .title
-            .as_ref()
-            .unwrap_or(&game.project.id)
-            .clone(),
-        objective: state.objective.clone().unwrap_or_default(),
-        prompt,
-        inventory,
-        status: None,
-        focus: 0,
-        scale: 1.,
-    }
-}
-
-pub(super) fn hud(l: &mut Layout, m: &Model) {
-    let (w, h) = (l.width, l.height);
-    let width = (w - 322.).min(490.);
-    l.label("title", "heading", &m.title, [33., 26., width, 28.]);
-    if !m.objective.is_empty() {
-        l.label(
-            "objective",
-            "objective",
-            &m.objective,
-            [33., 56., width, 61.],
-        );
-    }
-    if !m.inventory.is_empty() {
-        l.label(
-            "inventory",
-            "inventory",
-            &m.inventory,
-            [w - 240., 26., 208., 44.],
-        );
-    }
-    if let Some(text) = &m.prompt {
-        l.label(
-            "prompt",
-            "prompt",
-            text,
-            [w / 2. - 181., h - 120., 362., 57.],
-        );
-    }
-    l.label("move", "hint", "WASD   Mover", [32., h - 51., 160., 29.]);
-    l.label(
-        "pause",
-        "hint",
-        "Esc   Pausar",
-        [w - 164., h - 51., 132., 29.],
-    );
-    if let Some(text) = &m.status {
-        l.label("status", "status", text, [w / 2. - 210., 136., 420., 42.]);
-    }
-}
-
-pub(super) fn heading(l: &mut Layout, m: &Model, x: f32, y: f32) -> f32 {
-    let (heading, first) = match m.screen {
-        Screen::Start => {
-            l.label(
-                "title",
-                "heading",
-                &m.title,
-                [x - 194., y - 154., 388., 118.],
-            );
-            return 16.;
-        }
-        Screen::Victory => ("Vitória", 54.),
-        Screen::Paused => ("Pausa", -76.),
-        Screen::Playing => unreachable!(),
-    };
-    l.label(
-        "project",
-        "caption",
-        &m.title,
-        [x - 181., y + first - 176., 362., 30.],
-    );
-    l.label(
-        "title",
-        "heading",
-        heading,
-        [x - 186., y + first - 143., 372., 64.],
-    );
-    if !m.objective.is_empty() {
-        l.label(
-            "objective",
-            "objective",
-            &m.objective,
-            [x - 185., y + first - 76., 370., 61.],
-        );
-    }
-    first
-}
-
 // Balance long titles and objectives around word boundaries. The last fit
 // uses the actual glyph advances so Unicode labels and long IDs also fit.
-fn lines(c: &mut Canvas, [x, y, w, h]: Rect, label: &str, size: f32, color: Color, style: Style) {
+pub(super) fn lines(
+    c: &mut Canvas,
+    [x, y, w, h]: Rect,
+    label: &str,
+    size: f32,
+    color: Color,
+    style: Style,
+) {
     if label.is_empty() {
         return;
     }
@@ -165,14 +59,6 @@ fn lines(c: &mut Canvas, [x, y, w, h]: Rect, label: &str, size: f32, color: Colo
     }
 }
 
-fn star(c: &mut Canvas, x: f32, y: f32, r: f32, tone: Color) {
-    for (a, b) in [(1., 0.), (0., 1.), (-1., 0.), (0., -1.)] {
-        let at = |u: f32, v: f32| [x + (a * u - b * v) * r, y + (b * u + a * v) * r];
-        c.polygon(&[at(0., 0.), at(0.22, -0.22), at(1., 0.)], tone);
-        c.polygon(&[at(0., 0.), at(1., 0.), at(0.22, 0.22)], alpha(tone, 145));
-    }
-}
-
 fn strip(c: &mut Canvas, [x, y, w, h]: Rect, fill: Color) {
     let d = 7.;
     c.polygon(
@@ -189,44 +75,68 @@ fn strip(c: &mut Canvas, [x, y, w, h]: Rect, fill: Color) {
 }
 
 fn gameplay(c: &mut Canvas, m: &Model, l: &Layout) {
+    let mut header = l
+        .nodes
+        .iter()
+        .filter(|n| matches!(n.id, "title" | "objective"));
+    if let Some(first) = header.next() {
+        let [x, y, w, h] = first.rect;
+        let bottom = header.next().map_or(y + h, |row| row.rect[1] + row.rect[3]);
+        let height = bottom - y + 20.;
+        strip(c, [x - 15., y - 9., w + 27., height], alpha(NIGHT, 222));
+        c.rect([x - 15., y + 1., 3., height - 20.], MINT);
+    }
     for node in &l.nodes {
         let [x, y, w, h] = node.rect;
         let text = &node.label;
         match node.id {
-            "title" => {
-                let height = if m.objective.is_empty() { 48. } else { 111. };
-                strip(c, [x - 15., y - 9., w + 27., height], alpha(NIGHT, 222));
-                c.rect([x - 15., y + 1., 3., height - 20.], MINT);
-                c.text(node.rect, text, 20., 0.9, MINT, Style::Left);
+            "title" => c.text(node.rect, text, 20., 0.9, MINT, Style::Left),
+            "objective" => {
+                let mut rect = c.with_icon(node.icon.as_ref(), node.rect);
+                if let Some(label) = &m.objective_label {
+                    c.text(
+                        [rect[0], y, rect[2], 18.],
+                        label,
+                        15.,
+                        1.,
+                        MINT,
+                        Style::Left,
+                    );
+                    rect[1] += 18.;
+                    rect[3] -= 18.;
+                }
+                lines(c, rect, text, 25., WHITE, Style::Left);
             }
-            "objective" => lines(c, node.rect, text, 25., WHITE, Style::Left),
             "inventory" => {
                 strip(c, node.rect, alpha(NIGHT, 227));
-                star(c, x + 23., y + h / 2., 12., SUN);
-                c.text([x + 44., y, w - 58., h], text, 21., 0.1, WHITE, Style::Left);
+                let rect = c.with_icon(node.icon.as_ref(), [x + 11., y, w - 25., h]);
+                c.text(rect, text, 21., 0.1, WHITE, Style::Left);
             }
             "prompt" => {
                 strip(c, node.rect, alpha(NIGHT, 244));
-                strip(c, [x + 12., y + 10., 37., 37.], MINT);
-                c.text(
-                    [x + 12., y + 9., 37., 37.],
-                    "E",
-                    24.,
-                    0.,
-                    NIGHT,
-                    Style::Strong,
+                let left = if let Some(key) = &node.key {
+                    strip(c, [x + 12., y + 10., 37., 37.], MINT);
+                    c.text(
+                        [x + 12., y + 9., 37., 37.],
+                        key,
+                        24.,
+                        0.,
+                        NIGHT,
+                        Style::Strong,
+                    );
+                    63.
+                } else {
+                    15.
+                };
+                let rect = c.with_icon(
+                    node.icon.as_ref(),
+                    [x + left, y + 5., w - left - 15., h - 10.],
                 );
-                lines(
-                    c,
-                    [x + 63., y + 5., w - 78., h - 10.],
-                    text,
-                    24.,
-                    WHITE,
-                    Style::Left,
-                );
+                lines(c, rect, text, 24., WHITE, Style::Left);
             }
             "move" | "pause" => {
-                let (key, label) = text.split_once("   ").unwrap();
+                let Some(key) = &node.key else { continue };
+                let label = text;
                 let kw = if node.id == "move" { 60. } else { 40. };
                 strip(c, [x - 6., y - 5., w, h + 10.], alpha(NIGHT, 214));
                 c.rect([x + 3., y + 2., kw, h - 4.], alpha(MUTED, 40));
@@ -242,7 +152,8 @@ fn gameplay(c: &mut Canvas, m: &Model, l: &Layout) {
             }
             "status" => {
                 strip(c, node.rect, alpha(NIGHT, 240));
-                c.text(node.rect, text, 20., 0., SUN, Style::Strong);
+                let rect = c.with_icon(node.icon.as_ref(), [x + 12., y, w - 24., h]);
+                c.text(rect, text, 20., 0., SUN, Style::Strong);
             }
             _ => {}
         }
@@ -277,17 +188,19 @@ fn menu(c: &mut Canvas, m: &Model, l: &Layout) {
         Screen::Victory => (cy - 200., 43.),
         _ => (cy - 220., 36.),
     };
-    c.ring([cx, y], r * 1.26, 1., alpha(tone, 135));
-    c.ring([cx, y], r * 1.42, 0.7, alpha(tone, 62));
-    star(c, cx, y, r, tone);
-    for sign in [-1., 1.] {
-        c.line(
-            [cx + sign * r * 1.53, y],
-            [cx + sign * (r * 1.53 + 49.), y],
-            1.,
-            alpha(tone, 155),
-        );
-        c.diamond([cx + sign * (r * 1.53 + 52.), y], 2.6, tone);
+    if let Some(icon) = &m.emblem {
+        c.ring([cx, y], r * 1.26, 1., alpha(tone, 135));
+        c.ring([cx, y], r * 1.42, 0.7, alpha(tone, 62));
+        c.icon(icon, [cx, y], [r, r]);
+        for sign in [-1., 1.] {
+            c.line(
+                [cx + sign * r * 1.53, y],
+                [cx + sign * (r * 1.53 + 49.), y],
+                1.,
+                alpha(tone, 155),
+            );
+            c.diamond([cx + sign * (r * 1.53 + 52.), y], 2.6, tone);
+        }
     }
     for node in &l.nodes {
         let [x, y, w, h] = node.rect;
@@ -296,7 +209,10 @@ fn menu(c: &mut Canvas, m: &Model, l: &Layout) {
             "heading" => lines(c, node.rect, label, 60., WHITE, Style::Strong),
             "caption" => c.text(node.rect, label, 20., 1.1, tone, Style::Strong),
             "objective" => lines(c, node.rect, label, 22., MUTED, Style::Light),
-            "status" => c.text(node.rect, label, 19., 0.2, tone, Style::Strong),
+            "status" => {
+                let rect = c.with_icon(node.icon.as_ref(), node.rect);
+                c.text(rect, label, 19., 0.2, tone, Style::Strong);
+            }
             "button" => {
                 let fg = if node.focused { tone } else { alpha(WHITE, 17) };
                 let text = if node.focused { NIGHT } else { WHITE };

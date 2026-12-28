@@ -3,7 +3,7 @@
 use anyhow::{Context, Result, ensure};
 use ronin_game::Game;
 use ronin_render::{Camera, Extractor, Renderer};
-use ronin_ui::{Model, Screen};
+use ronin_ui::Screen;
 use serde_json::{Value, json};
 use std::{
     fs,
@@ -27,7 +27,7 @@ fn hud(game: &Game) -> Result<Value> {
             Screen::Paused,
             Screen::Victory,
         ] {
-            let model = Model::game(game, screen);
+            let model = ronin_player::presentation(game, screen);
             let tree = model.tree(w, h);
             let controls = tree["children"].as_array().context("E_HUD: no tree")?;
             let mut buttons = 0;

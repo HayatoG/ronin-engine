@@ -16,5 +16,5 @@ image.workspace = true
 ab_glyph.workspace = true
 epaint_default_fonts.workspace = true
 anyhow.workspace = true
-ronin-game.workspace = true
+ronin-core.workspace = true
 

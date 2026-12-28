@@ -1,6 +1,7 @@
 [project]
 schema_version = 1
 id = "courtyard"
+title = "Santuário do Ronin"
 entry_scene = "scenes/courtyard.scene.json"
 
 [simulation]
@@ -14,3 +15,108 @@ sdk_major = 1
 
 [assets]
 manifest = "assets/manifest.json"
+
+[presentation]
+theme = "illustrated"
+emblem = "shrine"
+lettering = { Ronin = "inscription" }
+objective_label = "OBJETIVO"
+objective_icon = "gate"
+objectives = [
+  { flags = { victory = true }, text = "O selo repousa no altar" },
+  { flags = { chest_open = true }, text = "Leve o selo ao altar" },
+  { flags = { crossed = true }, text = "Abra o baú" },
+  { flags = { gate_open = true }, text = "Atravesse o portão" },
+  { flags = { key_taken = true }, text = "Destranque o portão" },
+  { text = "Encontre a chave" },
+]
+prompts = [
+  { target = "key", flags = { key_taken = false }, text = "Pegar a chave" },
+  { target = "gate_frame", flags = { gate_open = false }, item = "key", text = "Destrancar o portão" },
+  { target = "reward_chest", flags = { crossed = true, chest_open = false }, text = "Abrir o baú" },
+  { target = "altar", flags = { victory = false }, item = "seal", text = "Entregar o selo" },
+]
+inventory = [
+  { item = "seal", text = "Selo", icon = "seal" },
+  { item = "key", text = "Chave", icon = "key" },
+  { text = "Sem itens", icon = "pouch" },
+]
+notices = [
+  { event = "gate_denied", text = "O portão está trancado" },
+]
+
+[presentation.menu]
+start = "Iniciar jornada"
+restart = "Recomeçar"
+
+[presentation.hints]
+movement = { key = "WASD", text = "Mover" }
+pause = { key = "Esc", text = "Pausar" }
+interact = "E"
+navigation = "Setas para navegar · Enter para confirmar"
+
+[presentation.messages]
+saved = "Partida salva"
+loaded = "Partida carregada"
+recovered = "Cópia recuperada"
+save_failed = "Falha ao salvar a partida"
+load_failed = "Nenhuma partida válida"
+recording = "Encerre a gravação primeiro"
+marked = "Tick {tick} marcado"
+
+[presentation.icons]
+gate = [
+  { shape = "polygon", color = [242, 197, 113, 255], points = [[-100,0], [0,-100], [100,0], [0,100]] },
+  { shape = "polygon", color = [13, 24, 31, 255], points = [[-93,0], [0,-93], [93,0], [0,93]] },
+  { shape = "polygon", color = [208, 56, 41, 255], points = [[-75,0], [0,-75], [75,0], [0,75]] },
+  { shape = "polygon", color = [255, 245, 220, 255], points = [[-50,-29], [0,-21], [50,-29], [42,-12], [-42,-12]] },
+  { shape = "polygon", color = [255, 245, 220, 255], points = [[-33,0], [33,0], [33,7], [-33,7]] },
+  { shape = "polygon", color = [255, 245, 220, 255], points = [[-15,-12], [-23,-12], [-27,33], [-19,33]] },
+  { shape = "polygon", color = [255, 245, 220, 255], points = [[15,-12], [23,-12], [27,33], [19,33]] },
+]
+pouch = [
+  { shape = "polygon", color = [242, 197, 113, 255], points = [[-50,-83], [50,-83], [33,-42], [92,33], [75,83], [-75,83], [-92,33], [-33,-42]] },
+  { shape = "polygon", color = [13, 24, 31, 255], points = [[-58,-50], [58,-50], [58,-33], [-58,-33]] },
+  { shape = "polygon", color = [13, 24, 31, 255], points = [[-25,25], [0,0], [25,25], [0,50]] },
+]
+key = [
+  { shape = "polygon", color = [242, 197, 113, 255], points = [[-100,-29], [-29,-100], [43,-29], [-29,43]] },
+  { shape = "polygon", color = [13, 24, 31, 255], points = [[-67,-29], [-29,-67], [10,-29], [-29,10]] },
+  { shape = "polygon", color = [242, 197, 113, 255], points = [[-7,7], [7,-7], [86,71], [71,86]] },
+  { shape = "polygon", color = [242, 197, 113, 255], points = [[43,43], [57,57], [29,86], [14,71]] },
+]
+seal = [
+  { shape = "circle", color = [242, 197, 113, 255], radius = 100, stroke = 16 },
+  { shape = "polygon", color = [208, 56, 41, 255], points = [[-67,0], [0,-67], [67,0], [0,67]] },
+  { shape = "polygon", color = [242, 197, 113, 255], points = [[-25,0], [0,-25], [25,0], [0,25]] },
+]
+shrine = [
+  { shape = "circle", color = [208, 56, 41, 255], radius = 90 },
+  { shape = "circle", color = [242, 197, 113, 167], radius = 98, stroke = 2 },
+  { shape = "circle", color = [255, 245, 220, 71], radius = 86, stroke = 2 },
+  { shape = "polygon", color = [242, 197, 113, 255], points = [[-95,-15], [-45,-15], [-45,-10], [-95,-10]] },
+  { shape = "polygon", color = [242, 197, 113, 255], points = [[-81,-5], [-28,-5], [-28,-3], [-81,-3]] },
+  { shape = "polygon", color = [242, 197, 113, 255], points = [[39,19], [95,19], [95,24], [39,24]] },
+  { shape = "polygon", color = [242, 197, 113, 255], points = [[31,27], [75,27], [75,30], [31,30]] },
+  { shape = "polygon", color = [242, 197, 113, 255], points = [[-92,39], [-53,39], [-53,42], [-92,42]] },
+  { shape = "polygon", color = [13, 24, 31, 255], points = [[-54,37], [-31,26], [-20,32], [9,6], [40,37], [54,35], [39,68], [7,90], [-19,85], [-46,58]] },
+  { shape = "polygon", color = [13, 24, 31, 255], points = [[-48,-44], [-29,-37], [0,-35], [29,-37], [48,-44], [40,-29], [4,-24], [-40,-29]] },
+  { shape = "polygon", color = [242, 197, 113, 255], points = [[-47,-44], [-25,-40], [0,-39], [25,-40], [47,-44], [28,-35], [0,-32], [-29,-35]] },
+  { shape = "polygon", color = [13, 24, 31, 255], points = [[-24,-29], [-18,-29], [-22,50], [-29,50]] },
+  { shape = "polygon", color = [13, 24, 31, 255], points = [[24,-29], [18,-29], [22,50], [29,50]] },
+  { shape = "polygon", color = [13, 24, 31, 255], points = [[-34,-15], [34,-15], [34,-6], [-34,-6]] },
+  { shape = "polygon", color = [13, 24, 31, 255], points = [[-4,-29], [4,-29], [4,-10], [-4,-10]] },
+  { shape = "polygon", color = [242, 197, 113, 255], points = [[-2,-24], [2,-24], [2,-15], [-2,-15]] },
+  { shape = "polygon", color = [255, 245, 220, 255], points = [[-82,-68], [-72,-65], [-70,-60], [-67,-65], [-57,-66], [-68,-60], [-70,-55], [-73,-61]] },
+  { shape = "polygon", color = [255, 245, 220, 255], points = [[-98,-55], [-92,-52], [-90,-47], [-86,-52], [-81,-53], [-87,-47], [-90,-42], [-93,-48]] },
+  { shape = "polygon", color = [255, 245, 220, 255], points = [[46,-82], [54,-79], [56,-74], [59,-79], [67,-81], [58,-74], [56,-69], [53,-76]] },
+]
+inscription = [
+  { shape = "polygon", color = [255, 245, 220, 255], points = [[-100,-97], [-81,-97], [-87,-86], [-87,84], [-81,95], [-100,95], [-95,84], [-95,-86]] },
+  { shape = "polygon", color = [255, 245, 220, 255], points = [[-90,-97], [-78,-97], [-72,-95], [-68,-84], [-65,-67], [-64,-45], [-66,-26], [-69,-10], [-76,1], [-66,67], [-62,84], [-57,97], [-66,95], [-71,86], [-75,67], [-83,7], [-90,4], [-90,-4], [-80,-7], [-75,-18], [-72,-34], [-72,-59], [-74,-75], [-78,-86], [-90,-89]] },
+  { shape = "polygon", color = [255, 245, 220, 255], points = [[-14,-1], [-14,18], [-15,36], [-17,53], [-19,68], [-22,81], [-26,90], [-29,95], [-33,97], [-37,95], [-41,90], [-45,81], [-48,68], [-51,53], [-53,36], [-54,18], [-55,-1], [-55,-21], [-54,-39], [-52,-56], [-50,-71], [-47,-83], [-43,-92], [-40,-98], [-36,-100], [-32,-98], [-28,-92], [-24,-83], [-21,-71], [-18,-56], [-16,-39], [-15,-21]] },
+  { shape = "polygon", color = [13, 24, 31, 255], points = [[-22,-1], [-22,16], [-22,33], [-23,48], [-25,62], [-27,73], [-29,81], [-31,86], [-33,88], [-36,86], [-38,81], [-41,73], [-43,62], [-44,48], [-46,33], [-47,16], [-47,-1], [-47,-19], [-47,-35], [-46,-51], [-44,-64], [-43,-75], [-40,-84], [-38,-89], [-36,-90], [-33,-89], [-31,-84], [-29,-75], [-26,-64], [-25,-51], [-23,-35], [-22,-19]] },
+  { shape = "polygon", color = [255, 245, 220, 255], points = [[-10,-97], [3,-97], [24,37], [24,-86], [18,-97], [33,-97], [27,-86], [27,100], [26,100], [-2,-64], [-2,84], [5,95], [-10,95], [-4,84], [-4,-81]] },
+  { shape = "polygon", color = [255, 245, 220, 255], points = [[36,-97], [54,-97], [48,-86], [48,84], [54,95], [36,95], [41,84], [41,-86]] },
+  { shape = "polygon", color = [255, 245, 220, 255], points = [[57,-97], [69,-97], [91,37], [91,-86], [85,-97], [100,-97], [94,-86], [94,100], [92,100], [65,-64], [65,84], [72,95], [57,95], [63,84], [63,-81]] },
+]

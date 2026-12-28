@@ -2,6 +2,7 @@
 //! code or publishing any partially prepared assets to the active world.
 pub mod distribution;
 mod format;
+pub mod presentation;
 
 use anyhow::{Context, Result, bail, ensure};
 use format::{AssetManifest, ProjectFile};
@@ -58,6 +59,7 @@ pub const BUNDLE: &str = "scripts/game.json";
 pub struct Project {
     pub id: String,
     pub title: Option<String>,
+    pub presentation: Option<presentation::Presentation>,
     /// Logical ID of the initial scene.
     pub scene: String,
     /// Project-relative path, including the .scene.json suffix.
@@ -315,6 +317,9 @@ fn open_project(
             "E_TITLE: expected 1..64 characters without control characters"
         );
     }
+    if let Some(hud) = &config.presentation {
+        hud.validate()?;
+    }
     let scene = header
         .entry_scene
         .rsplit('/')
@@ -455,6 +460,7 @@ fn open_project(
         program,
         id: header.id.clone(),
         title: header.title.clone(),
+        presentation: config.presentation,
         scene: scene.to_owned(),
         entry_scene: header.entry_scene.clone(),
         seed: config.simulation.seed,

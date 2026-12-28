@@ -19,6 +19,8 @@ pub(crate) struct ProjectFile {
     pub simulation: Simulation,
     pub gameplay: Gameplay,
     pub assets: Assets,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub presentation: Option<crate::presentation::Presentation>,
 }
 
 #[derive(Serialize, Deserialize, JsonSchema)]

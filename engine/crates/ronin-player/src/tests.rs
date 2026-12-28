@@ -1,4 +1,5 @@
 use super::*;
+mod hud;
 
 fn sample(button: &str) -> DesktopInput {
     let mut frame = InputFrame::default();
@@ -77,7 +78,8 @@ fn desktop_navigation_freezes_ticks_and_reuses_cached_hud() -> Result<()> {
     rt.session.game.state.flags.victory = true;
     rt.step(sample(""))?;
     assert_eq!(rt.screen, Screen::Victory);
-    assert_eq!(rt.model().title, "Ilhas de âmbar");
+    assert_eq!(rt.model().title.as_deref(), Some("Ilhas de âmbar"));
+    assert_eq!(rt.model().theme, ronin_ui::Theme::Illustrated);
     let menu = rt.model().tree(1280, 720);
     let restart = menu["children"]
         .as_array()
