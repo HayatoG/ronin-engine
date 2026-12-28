@@ -1,5 +1,6 @@
 //! Fixed-step simulation. Hooks read the committed ECS and stage commands in
 //! TickContext. Only a successful tick publishes its queues, RNG and effects.
+pub mod modules;
 mod reference;
 pub use reference::{divergence, verify_determinism};
 
