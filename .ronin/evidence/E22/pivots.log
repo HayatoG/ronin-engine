@@ -1,0 +1,20 @@
+macOS arm64, rustc 1.98.1, profile test, headless, RUST_TEST_THREADS=1
+base ed1aebd, correction dcbf957
+Workflow on ed1aebd https://github.com/HayatoG/ronin-engine/actions/runs/52326704622/job/161834960452
+
+engine/ $ cargo test --locked -p ronin-render --lib opening_rotates_real_pivots_without_rebuilding_buffers
+running 1 test
+test extract::tests::opening_rotates_real_pivots_without_rebuilding_buffers ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.21s
+
+engine/ $ cargo test --locked -p xtask --bin xtask
+running 8 tests
+test contract::tests::rejects_duplicate_asset_or_aliased_facade_outside_bridge ... ok
+test contract::tests::rejects_stale_or_changed_contract_without_editing_evidence ... ok
+test kit::installed_schemas_match_the_public_commands ... ok
+test live_swap::tests::live_swap_is_atomic_across_the_game_tick ... ok
+test package_smoke::audit::tests::inventory_requires_every_declared_asset_and_nothing_private ... ok
+test regression_c::post_delivery_round_trip_has_one_reward_across_cadences ... ok
+test scripts::e18_input_tapes_match_events_collisions_and_final_state ... ok
+test swaps::two_chests_keep_state ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.97s

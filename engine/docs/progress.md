@@ -1,5 +1,11 @@
 # Progresso da Ronin Engine
 
+## Ronin 2.0 · E18–E25 em revisão
+
+[Resultados e comandos headless](ronin-2-headless.md) · [PR #63](https://github.com/HayatoG/ronin-engine/pull/63) · [Plano](../../docs/ronin-2/README.md). A validação é independente da entrega local E17.
+
+## Histórico da série 1.0
+
 [F1–F6](../../.ronin/evidence/forge-handoff.json) aprovadas na revisão 7e8f58c. M12 repetido ao abrir E00. Verificação nativa em macOS arm64.
 
 ## E00 · Resultado comprovado

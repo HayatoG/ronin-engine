@@ -1,1 +1,16 @@
-{"round_trips": 10, "resume_tick": 20, "visits": 20, "save_matches": true, "player_path_empty": true, "digest": "d99eab49ecee5d339935da10b334db523b1838bfee96e972e0ae59567b8a0c27"}
+{
+  "round_trips": 10,
+  "resume_tick": 20,
+  "visits": 20,
+  "save_matches": true,
+  "player_path_empty": true,
+  "digest": "179329d92b858a5fcce555539bfa3cc2be365db5daae5fa3af329d3470233703",
+  "checks": [
+    "installed_game_prepares_atomically",
+    "strict_replay",
+    "cancel",
+    "missing_scene",
+    "missing_asset",
+    "released_cpu_and_asset_bundles"
+  ]
+}

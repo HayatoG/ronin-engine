@@ -4,6 +4,10 @@
 
 O objetivo é permitir que uma pessoa descreva um jogo, acompanhe a produção por agentes e receba uma build jogável, os fontes e os assets editáveis. Os mesmos contratos atendem à criação manual, ao futuro Ronin Studio e à automação.
 
+## Revisão de E18 a E25
+
+O [PR #63](https://github.com/HayatoG/ronin-engine/pull/63) reúne a primeira etapa da versão 2.0. Consulte os [resultados headless e os comandos para repetir](../../engine/docs/ronin-2-headless.md). As oito issues continuam abertas durante a revisão. O quadro e os checklists das issues registram o andamento.
+
 ## Estado inicial e próximas ações
 
 A [revisão 3933617](https://github.com/HayatoG/ronin-engine/commit/39336174582ca49827930a2bd8f53a2edd7af099) encerrou o [plano anterior](../../RONIN_FORGE_ENGINE.md). O [Forge 1.0.0](../release.md) completou M00–M13 e a [transferência F1–F6](../../.ronin/evidence/forge-handoff.json). A [Engine 1.0.0-rc.1](../../engine/docs/release.md) chegou a E17 com dois jogos e um SDK testados em macOS arm64. Foram 230 testes por configuração do workspace, 12 testes nativos e 300 casos de regressão. Essas evidências são históricas. Consulte a [rotina de verificação](../ronin-run.md) e execute `cargo xtask ronin status --json` na raiz para ler o último checkpoint.
