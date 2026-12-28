@@ -1,5 +1,6 @@
 //! The VM sees a JSON snapshot and returns a bounded batch. No host objects
 //! or live ECS handles cross the boundary. Commit happens in the tick barrier.
+mod machines;
 use super::{Game, GameEvent, Level, Progress, rules::Interaction};
 use anyhow::{Context, Result, bail, ensure};
 use ronin_core::{EntityId, InputFrame};
@@ -29,6 +30,21 @@ pub(super) fn load(p: &Project) -> Result<Option<Vm>> {
 #[derive(Deserialize)]
 #[serde(tag = "op", rename_all = "snake_case", deny_unknown_fields)]
 enum Effect {
+    Spawn {
+        entity: String,
+        position: [f32; 3],
+        state: String,
+        listen: Option<String>,
+    },
+    Remove {
+        entity: String,
+    },
+    Transition {
+        entity: String,
+        from: String,
+        to: String,
+        guard: bool,
+    },
     Flag {
         key: String,
         value: bool,
@@ -119,7 +135,7 @@ fn identifier(id: &str) -> Result<()> {
     Ok(())
 }
 
-fn snapshot(world: &World, p: &Progress, seed: u64) -> Result<Value> {
+fn snapshot(world: &World, p: &Progress, seed: u64, machines: &machines::Batch) -> Result<Value> {
     let entities = world
         .query("Transform")?
         .into_iter()
@@ -134,7 +150,11 @@ fn snapshot(world: &World, p: &Progress, seed: u64) -> Result<Value> {
             } else {
                 world.global(&id)?.w_axis.truncate().to_array()
             };
-            Ok(json!({"id":id,"position":position,"tag":tag}))
+            let mut row = json!({"id":id,"position":position,"tag":tag});
+            if let Some(machine) = machines.view(&id) {
+                row["machine"] = machine;
+            }
+            Ok(row)
         })
         .collect::<Result<Vec<_>>>()?;
     Ok(
@@ -236,7 +256,8 @@ pub(super) fn run(
     project: &Project,
     interaction: Option<&Interaction>,
 ) -> Result<()> {
-    let mut req = snapshot(c.world, p, seed)?;
+    let mut machines = machines::Batch::begin(project.sdk_major, p, c)?;
+    let mut req = snapshot(c.world, p, seed, &machines)?;
     req["tick"] = json!(c.tick);
     req["actions"] = json!({"movement":c.input.movement,"look":c.input.look,"pressed":c.edges.pressed,"held":c.edges.held});
     req["events"] = json!(p.event_records.iter().map(|e| &e.name).collect::<Vec<_>>());
@@ -248,6 +269,19 @@ pub(super) fn run(
     let mut hidden = BTreeSet::new();
     for effect in reply.commands {
         match effect {
+            Effect::Spawn {
+                entity,
+                position,
+                state,
+                listen,
+            } => machines.spawn(c, entity, position, state, listen)?,
+            Effect::Remove { entity } => machines.remove(c, entity)?,
+            Effect::Transition {
+                entity,
+                from,
+                to,
+                guard,
+            } => machines.request(entity, from, to, guard)?,
             Effect::Flag { key, value } => {
                 identifier(&key)?;
                 p.custom_flags.insert(key, value);
@@ -331,6 +365,7 @@ pub(super) fn run(
             }
         }
     }
+    machines.commit(c)?;
     valid_state(p)
 }
 
@@ -358,7 +393,8 @@ impl Game {
         project.program = Some(Arc::new(program));
         let mut state = self.state.clone();
         let mut vm = load(&project)?.context("E_SCRIPT_STALE")?;
-        let mut request = snapshot(self.world(), &state, self.seed)?;
+        let machines = machines::Batch::read(project.sdk_major, self.world())?;
+        let mut request = snapshot(self.world(), &state, self.seed, &machines)?;
         request["phase"] = json!("migrate");
         request["tick"] = json!(self.tick());
         let response = call(&mut vm, request, &project).context("E_MIGRATION")?;

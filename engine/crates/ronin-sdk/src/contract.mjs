@@ -20,9 +20,9 @@ try {
   write("src/courtyard.ts", courtyard);
   write("src/api.d.ts", declarations);
   const snippets = [...guide.matchAll(/```typescript\n([\s\S]+?)```/g)].map(match => match[1]);
-  assert.equal(snippets.length, 2);
-  assert.equal(snippets[1], example);
-  write("src/guide.ts", snippets[0]);
+  assert.equal(snippets.length, 3);
+  assert.equal(snippets.at(-1), example);
+  snippets.slice(0, -1).forEach((code, index) => write(`src/guide${index}.ts`, code));
   write("src/negative.ts", [
     'import {defineGame} from "@ronin/sdk";',
     'defineGame({onInteract(ctx, event){',
@@ -36,6 +36,10 @@ try {
     '  const seconds: string = ctx.time.seconds;',
     '  // @ts-expect-error Input is a pair of numbers',
     '  const movement: number = ctx.actions.movement;',
+    '  // @ts-expect-error A transition requires an explicit boolean guard',
+    '  ctx.machines.transition("guard", "idle", "alert", 1);',
+    '  // @ts-expect-error Entity positions require three coordinates',
+    '  ctx.entities.spawn("guard", [0, 0], "idle");',
     '  // @ts-expect-error Flags require booleans',
     '  ctx.flags.set("bad", 1);',
     '  // @ts-expect-error Entity data is immutable',

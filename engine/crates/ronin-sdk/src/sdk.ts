@@ -69,7 +69,12 @@ export const defineGame: DefineGame = game => request => {
   const inventory = new Map(Object.entries(request.inventory));
   const state = new Map(Object.entries(request.state));
   const entities = Object.freeze(request.entities.map(e =>
-    Object.freeze({ ...e, position: Object.freeze([...e.position] as [number, number, number]) })));
+    Object.freeze({ ...e, ...(e.machine && { machine: Object.freeze({ ...e.machine }) }), position: Object.freeze([...e.position] as [number, number, number]) })));
+  const removed = new Set<EntityId>();
+  const spawned = new Set<EntityId>();
+  const pending = new Set<EntityId>();
+  const visible = () => removed.size ? entities.filter(e => !removed.has(e.id)) : entities;
+  const find = (id: EntityId) => removed.has(id) ? undefined : entities.find(e => e.id === id);
   const hidden = new Set<EntityId>();
   const events = [...request.events];
   const records: GameEvent[] = (request.event_records ?? []).map(e =>
@@ -109,10 +114,33 @@ export const defineGame: DefineGame = game => request => {
       all: () => resources,
       resolve: id => lookup(resources, id, "E_RESOURCE_MISSING")
     },
+    machines: {
+      get: id => find(id)?.machine,
+      transition(entity, from, to, guard) {
+        if (typeof guard !== "boolean") throw new Error("E_SDK_GUARD");
+        if (!guard || from === to || find(entity)?.machine?.state !== from || pending.has(entity)) return false;
+        write(() => ({ op: "transition", entity, from: identifier(from), to: identifier(to), guard }));
+        pending.add(entity);
+        return true;
+      }
+    },
     entities: {
-      resolve: id => lookup(entities, id, "E_ENTITY_EXPIRED"),
-      all: () => entities,
-      get: id => entities.find(entity => entity.id === id),
+      spawn: (entity, position, state, listen) => write(() => {
+        if (entity === actor || entities.some(e => e.id === entity) || spawned.has(entity))
+          throw new Error("E_SDK_DUPLICATE");
+        if (position.length !== 3 || !position.every(Number.isFinite)) throw new Error("E_SDK_POSITION");
+        spawned.add(entity);
+        return { op: "spawn", entity: identifier(entity), position: [...position] as [number, number, number],
+                 state: identifier(state), listen: listen === undefined ? null : identifier(listen) };
+      }),
+      remove: entity => write(() => {
+        if (!find(entity)?.machine?.owned || entity === actor) throw new Error("E_SDK_OWNER");
+        removed.add(entity);
+        return { op: "remove", entity };
+      }),
+      resolve: id => lookup(visible(), id, "E_ENTITY_EXPIRED"),
+      all: visible,
+      get: find,
       hide: entity => write(() => {
         hidden.add(entityId(entity));
         return { op: "hide", entity };
@@ -120,11 +148,11 @@ export const defineGame: DefineGame = game => request => {
       isHidden: id => hidden.has(id)
     },
     query: {
-      tag: tag => entities.filter(entity => entity.tag === tag),
+      tag: tag => visible().filter(entity => entity.tag === tag),
       near([x, y, z], radius) {
         if (!Number.isFinite(radius) || radius < 0 || ![x, y, z].every(Number.isFinite))
           throw new Error("E_SDK_QUERY: invalid centre or radius");
-        return entities.filter(({ position: [a, b, c] }) =>
+        return visible().filter(({ position: [a, b, c] }) =>
           (a-x)**2 + (b-y)**2 + (c-z)**2 <= radius**2);
       }
     },
@@ -204,6 +232,16 @@ export const defineGame: DefineGame = game => request => {
     for (const event of request.interactions) {
       currentTarget = event.target;
       completed(game.onInteract?.(ctx, Object.freeze({ ...event })));
+    }
+    currentTarget = null;
+    // The ECS supplies stable ID order. New events append to the bounded command batch.
+    if (game.onEvent) {
+      for (const event of records) {
+        for (const listener of entities) {
+          if (!removed.has(listener.id) && listener.machine?.listen === event.name)
+            completed(game.onEvent(ctx, listener.id, event));
+        }
+      }
     }
   } else {
     throw new Error("E_SDK_PHASE: expected tick or migrate");

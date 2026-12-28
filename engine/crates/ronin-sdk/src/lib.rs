@@ -131,7 +131,8 @@ protocol! {
     type Commands = "readonly Command[]" => list("Command",128);
     type Objective = "string" => json!({"type":"string","maxLength":120,"pattern":r"^[^\u0000-\u001F\u007F-\u009F]*$"});
     struct Resource { id: Id, profile: ResourceProfile, revision: Revision }
-    struct Entity { id: EntityId, position: Vec3, tag: OptionalId }
+    struct Machine { state: Id, listen: OptionalId, owned: Flag }
+    struct Entity { id: EntityId, position: Vec3, tag: OptionalId; machine: Machine }
     struct Actions { movement: Vec2, look: Vec2, pressed: Ids, held: Ids }
     struct Interaction { actor: EntityId, target: OptionalId; action: OptionalId, entity: OptionalId }
     struct GameEvent { name: Id, source: EntityId, target: OptionalId, data: Json; direction: Direction }
@@ -151,6 +152,9 @@ protocol! {
     command set { key: Id, value: Json }
     command objective { text: Objective }
     command sound { name: Id, entity: EntityId }
+    command spawn { entity: Id, position: Vec3, state: Id, listen: OptionalId }
+    command remove { entity: EntityId }
+    command transition { entity: EntityId, from: Id, to: Id, guard: Flag }
 }
 
 #[cfg(test)]

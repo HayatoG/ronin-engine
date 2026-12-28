@@ -19,7 +19,13 @@ export interface Context {
     next(): number;
     int(exclusiveMax: number): number;
   };
+  readonly machines: {
+    get(entity: EntityId): Machine | undefined;
+    transition(entity: EntityId, from: Id, to: Id, guard: boolean): boolean;
+  };
   readonly entities: {
+    spawn(entity: Id, position: Vec3, state: Id, listen?: Id): void;
+    remove(entity: EntityId): void;
     all(): Entities;
     resolve(id: EntityId): Lookup<Entity>;
     get(id: EntityId): Entity | undefined;
@@ -56,6 +62,7 @@ export interface Context {
 
 export interface Game {
   onTick?(ctx: Context): undefined;
+  onEvent?(ctx: Context, listener: EntityId, event: GameEvent): undefined;
   onInteract?(ctx: Context, event: Interaction): undefined;
   migrate?(ctx: Context): undefined;
 }

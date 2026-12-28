@@ -30,6 +30,7 @@ pub fn registry() -> &'static Value {
                 "ranges":{"center_m":[-1e6,1e6],"half_extents_m":[0.000001,1e6]},
                 "units":{"center_m":"m","half_extents_m":"m"}},
             "Surface":{"defaults":{"boundary":"boundary"}},
+            "StateMachine":{"version":1,"defaults":{"version":1,"state":"idle","pending":null,"listen":null,"owned":false}},
             "Script":{"defaults":{"module":""},"references":{"module":"module"}},
             "Tag":{"defaults":{"value":""}}
         });
@@ -66,6 +67,23 @@ pub(super) fn prepare(name: &str, value: &mut Value) -> Result<()> {
     let input = value
         .as_object_mut()
         .context("E_COMPONENT: expected object")?;
+    if name == "StateMachine" {
+        match input.get("version").map(Value::as_u64) {
+            Some(Some(0)) => {
+                ensure!(
+                    !input.contains_key("state"),
+                    "E_COMPONENT_VERSION: ambiguous state"
+                );
+                let state = input
+                    .remove("mode")
+                    .context("E_COMPONENT_VERSION: missing mode")?;
+                input.insert("state".into(), state);
+                input.insert("version".into(), json!(1));
+            }
+            None | Some(Some(1)) => {}
+            _ => anyhow::bail!("E_COMPONENT_VERSION: unsupported StateMachine"),
+        }
+    }
     ensure!(
         input.keys().all(|key| fields.contains_key(key)),
         "E_COMPONENT: unknown field in {name}"
@@ -76,6 +94,7 @@ pub(super) fn prepare(name: &str, value: &mut Value) -> Result<()> {
             Value::String(_) => item.as_str().is_some_and(valid),
             Value::Null => item.is_null() || item.as_str().is_some_and(valid),
             Value::Bool(_) => item.is_boolean(),
+            Value::Number(_) if name == "StateMachine" && key == "version" => item == 1,
             Value::Number(_) => {
                 *item = number(item, &ty["ranges"][key])?;
                 true
@@ -97,6 +116,20 @@ pub(super) fn prepare(name: &str, value: &mut Value) -> Result<()> {
                 .is_none_or(|v| v.contains(item)),
             "E_COMPONENT: invalid {name}.{key}"
         );
+    }
+    if name == "StateMachine" {
+        for field in ["state", "pending", "listen"] {
+            if let Some(value) = input[field].as_str() {
+                ensure!(
+                    value.len() <= 64
+                        && value
+                            .bytes()
+                            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'-'))
+                        && !matches!(value, "__proto__" | "prototype" | "constructor"),
+                    "E_COMPONENT: invalid StateMachine.{field}"
+                );
+            }
+        }
     }
     if name == "Passage" {
         ensure!(

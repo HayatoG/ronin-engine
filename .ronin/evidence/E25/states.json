@@ -1,0 +1,60 @@
+{
+  "replays": 2,
+  "resume_tick": 3,
+  "saved_components": {
+    "bot_a": {
+      "listen": "state_changed",
+      "owned": true,
+      "pending": "alert",
+      "state": "idle",
+      "version": 1
+    },
+    "bot_b": {
+      "listen": "state_changed",
+      "owned": true,
+      "pending": "alert",
+      "state": "idle",
+      "version": 1
+    }
+  },
+  "state": {
+    "history": [
+      [
+        4,
+        "bot_a",
+        "bot_a",
+        "alert"
+      ],
+      [
+        4,
+        "bot_a",
+        "bot_b",
+        "alert"
+      ],
+      [
+        4,
+        "bot_b",
+        "bot_b",
+        "alert"
+      ],
+      [
+        6,
+        "bot_b",
+        "bot_b",
+        "attack"
+      ]
+    ],
+    "initial": "idle",
+    "last": "attack"
+  },
+  "digests": {
+    "1": "20f81fabf34212f739cd8178d0a54c303a3076fbd1a769a9268e6e9561bd4e53",
+    "2": "edd4ffdeee00cc6ba31c89ba3f5e85544c3772a687c2a8fdaa877ffff1d37bdc",
+    "3": "4abe44ec2302807225d30e3652dbbebb0a9cc0aa1e9c16fee3a498fadbff534e",
+    "4": "f76425d476ab2589510b8aa9721cc15da47b47aeeab283b69b80b6517b76b394",
+    "5": "fd7b92904821e71482307f87c69f4c73d795c21a732197c7af5cd7adb9eef668",
+    "6": "4209f5d855216d8a9abe7b23b24421cb187494ed7380ab57bfcd570781b3a234",
+    "7": "a003cbdd5cfbbfae4c46b328bdeb7a601eb7b32d635d6b302395f63b89d588e8",
+    "8": "e7afac04abf1ee06e5b6625b2d9f83f62e6c7ae30cea24fb4e34eabe06aef918"
+  }
+}

@@ -29,10 +29,16 @@ export interface Resource {
   readonly profile: ResourceProfile;
   readonly revision: Revision;
 }
+export interface Machine {
+  readonly state: Id;
+  readonly listen: OptionalId;
+  readonly owned: Flag;
+}
 export interface Entity {
   readonly id: EntityId;
   readonly position: Vec3;
   readonly tag: OptionalId;
+  readonly machine?: Machine;
 }
 export interface Actions {
   readonly movement: Vec2;
@@ -83,6 +89,9 @@ export type Command =
   | { readonly op: "set"; readonly key: Id; readonly value: Json; }
   | { readonly op: "objective"; readonly text: Objective; }
   | { readonly op: "sound"; readonly name: Id; readonly entity: EntityId; }
+  | { readonly op: "spawn"; readonly entity: Id; readonly position: Vec3; readonly state: Id; readonly listen: OptionalId; }
+  | { readonly op: "remove"; readonly entity: EntityId; }
+  | { readonly op: "transition"; readonly entity: EntityId; readonly from: Id; readonly to: Id; readonly guard: Flag; }
 ;
 /** Typed, per-call snapshot. All coordinates are in metres. */
 export type Lookup<T> =
@@ -105,7 +114,13 @@ export interface Context {
     next(): number;
     int(exclusiveMax: number): number;
   };
+  readonly machines: {
+    get(entity: EntityId): Machine | undefined;
+    transition(entity: EntityId, from: Id, to: Id, guard: boolean): boolean;
+  };
   readonly entities: {
+    spawn(entity: Id, position: Vec3, state: Id, listen?: Id): void;
+    remove(entity: EntityId): void;
     all(): Entities;
     resolve(id: EntityId): Lookup<Entity>;
     get(id: EntityId): Entity | undefined;
@@ -142,6 +157,7 @@ export interface Context {
 
 export interface Game {
   onTick?(ctx: Context): undefined;
+  onEvent?(ctx: Context, listener: EntityId, event: GameEvent): undefined;
   onInteract?(ctx: Context, event: Interaction): undefined;
   migrate?(ctx: Context): undefined;
 }

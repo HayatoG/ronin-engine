@@ -54,6 +54,9 @@ fn closed_discriminated_messages_and_types() {
         "set",
         "objective",
         "sound",
+        "spawn",
+        "remove",
+        "transition",
     ];
     let variants = defs["Command"]["oneOf"].as_array().unwrap();
     assert_eq!(variants.len(), ops.len());

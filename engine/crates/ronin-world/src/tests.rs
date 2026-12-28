@@ -172,7 +172,7 @@ fn snapshot_has_canonical_order_and_omits_visual_only_state_from_digest() -> Res
     a.queue(Reparent("b".into(), Some("eye".into())));
     a.flush()?;
     assert_eq!(a.authoritative()["entities"].as_array().unwrap().len(), 4);
-    assert_eq!(a.registry().as_object().unwrap().len(), 14);
+    assert_eq!(a.registry().as_object().unwrap().len(), 15);
     Ok(())
 }
 
@@ -246,5 +246,29 @@ fn digest_cache_tracks_only_committed_mutations() -> anyhow::Result<()> {
     assert_eq!(verify(&world)?, moved);
     world.flush()?;
     assert_eq!(verify(&world)?, moved);
+    Ok(())
+}
+
+#[test]
+fn machines_migrate_by_version_and_reject_ambiguous_or_unknown_payloads() -> Result<()> {
+    let mut world = World::default();
+    world.queue(spawn("watcher", None));
+    let set = |data| SetComponent("watcher".into(), "StateMachine".into(), data);
+    world.queue(set(json!({"version":0,"mode":"alert","listen":"alarm"})));
+    world.flush()?;
+    assert_eq!(
+        world.component(&"watcher".into(), "StateMachine")?,
+        &json!({"version":1,"state":"alert","listen":"alarm","pending":null,"owned":false})
+    );
+    let before = world.snapshot();
+    for bad in [
+        json!({"version":2}),
+        json!({"version":0,"mode":"a","state":"b"}),
+        json!({"state":"bad id"}),
+    ] {
+        world.queue(set(bad));
+        assert!(world.flush().is_err());
+        assert_eq!(world.snapshot(), before);
+    }
     Ok(())
 }

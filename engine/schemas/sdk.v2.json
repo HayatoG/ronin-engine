@@ -212,6 +212,78 @@
             "entity"
           ],
           "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "entity": {
+              "$ref": "#/$defs/Id"
+            },
+            "listen": {
+              "$ref": "#/$defs/OptionalId"
+            },
+            "op": {
+              "const": "spawn"
+            },
+            "position": {
+              "$ref": "#/$defs/Vec3"
+            },
+            "state": {
+              "$ref": "#/$defs/Id"
+            }
+          },
+          "required": [
+            "op",
+            "entity",
+            "position",
+            "state",
+            "listen"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "entity": {
+              "$ref": "#/$defs/EntityId"
+            },
+            "op": {
+              "const": "remove"
+            }
+          },
+          "required": [
+            "op",
+            "entity"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "entity": {
+              "$ref": "#/$defs/EntityId"
+            },
+            "from": {
+              "$ref": "#/$defs/Id"
+            },
+            "guard": {
+              "$ref": "#/$defs/Flag"
+            },
+            "op": {
+              "const": "transition"
+            },
+            "to": {
+              "$ref": "#/$defs/Id"
+            }
+          },
+          "required": [
+            "op",
+            "entity",
+            "from",
+            "to",
+            "guard"
+          ],
+          "type": "object"
         }
       ]
     },
@@ -245,6 +317,9 @@
       "properties": {
         "id": {
           "$ref": "#/$defs/EntityId"
+        },
+        "machine": {
+          "$ref": "#/$defs/Machine"
         },
         "position": {
           "$ref": "#/$defs/Vec3"
@@ -396,6 +471,26 @@
           "type": "object"
         }
       ]
+    },
+    "Machine": {
+      "additionalProperties": false,
+      "properties": {
+        "listen": {
+          "$ref": "#/$defs/OptionalId"
+        },
+        "owned": {
+          "$ref": "#/$defs/Flag"
+        },
+        "state": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "state",
+        "listen",
+        "owned"
+      ],
+      "type": "object"
     },
     "Objective": {
       "maxLength": 120,

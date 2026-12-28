@@ -31,6 +31,8 @@ SUITES = {
         ("typescript", "node tools/ts/node_modules/typescript/bin/tsc --strict --noEmit -p examples/lanterns"),
         ("compiler-sdk", "cargo test --locked -p ronin-compiler -p ronin-sdk --lib -- --ignored"),
         ("test-script", "cargo xtask test-script"),
+        ("host-binaries", "cargo build --locked -p ronin-cli -p ronin-player"),
+        ("state-machines", "python3 -B ci/states.py"),
         ("verify-swap", "cargo xtask verify-swap"),
         ("test-headless", "cargo xtask test-headless"),
         ("test-spatial", "cargo xtask test-spatial"),
@@ -50,6 +52,7 @@ def main(suite):
     # Cargo and the xtasks must look for binaries in the same place. Allow
     # a separate build volume without moving the small reports out of CI.
     os.environ.setdefault("CARGO_TARGET_DIR", str(ENGINE / "target"))
+    os.environ.setdefault("RUST_TEST_THREADS", "1")
     os.environ.update(
         CARGO_TERM_COLOR="never",
         RONIN_TS_TOOLS=str(ENGINE / "tools/ts"),
