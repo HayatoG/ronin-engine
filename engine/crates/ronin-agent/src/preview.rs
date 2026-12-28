@@ -78,7 +78,18 @@ pub fn build(root: &Path, out: &Path, scenario: &str) -> Result<Value> {
         .parent()
         .context("E_PATH")?
         .join(&name);
-    fs::copy(exe, stage.join(&name)).context("E_PLAYER: install ronin-player next to ronin")?;
+    fs::copy(&exe, stage.join(&name)).context("E_PLAYER: install ronin-player next to ronin")?;
+    fs::write(
+        stage.join("RONIN-LICENSES.txt"),
+        ronin_templates::RONIN_LICENSES,
+    )?;
+    // Installed SDKs carry the player inventory. An unbundled development
+    // build can create local previews before the host notices are generated.
+    let bin = exe.parent().context("E_PATH")?;
+    if bin.join("ronin-notices/player.txt").try_exists()? {
+        let notices = ronin_project::read_local(bin, "ronin-notices/player.txt", 32 << 20)?;
+        fs::write(stage.join("THIRD_PARTY_NOTICES.txt"), notices)?;
+    }
     let frames = spec.frames()?;
     let report = json!({"schema_version":1,"revision":base.revision,"scenario":spec.id,
         "scene":spec.fixture,"seed":spec.seed,"frames":"inputs.json","ticks":frames.len(),

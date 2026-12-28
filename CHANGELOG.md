@@ -1,5 +1,10 @@
 # Ronin Forge changelog
 
+## Unreleased
+
+- Adopted [MIT OR Apache-2.0](LICENSE-STATUS.md) for original Ronin Forge and Engine components. Newly assembled packages include both licenses. See the [release checklist](docs/open-source.md) for third-party checks.
+- Added optional asset license declarations to `forge.create` and displayed the declared terms in `forge inspect`. New user assets default to local use pending a declaration.
+
 ## 1.0.0 · Local release
 
 This is the first local Forge 1.0 package. It is unpublished and has no distribution signature or notarization. The [release record](docs/release.md) identifies the tested host and checks. Read the [license status](LICENSE-STATUS.md) before redistribution.

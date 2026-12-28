@@ -190,6 +190,11 @@ impl Kit<'_> {
     fn example(&mut self, name: &str, extra: &[&str]) -> Result<()> {
         let prefix = format!("examples/{name}");
         let source = engine().join(&prefix);
+        self.put(
+            &format!("{prefix}/RONIN-LICENSES.txt"),
+            ronin_templates::RONIN_LICENSES.as_bytes(),
+            false,
+        )?;
         let project = ronin_project::load(&source)?;
         for path in [
             "ronin.toml",
@@ -244,9 +249,12 @@ impl Kit<'_> {
             }
         }
         let repo = engine().parent().unwrap();
-        self.copy(repo, "LICENSE-STATUS.md", "LICENSE-STATUS.md")?;
-        self.put("docs/licenses.md", "# Avisos do kit local\n\nConsulte [a situação da licença do projeto](../LICENSE-STATUS.md), [as dependências da CLI](../THIRD_PARTY_NOTICES.txt), [as dependências do player](../bin/ronin-notices/player.txt), [a fonte Ubuntu](../Ubuntu-Font.txt), [TypeScript](../tools/ts/node_modules/typescript/LICENSE.txt), [os avisos do TypeScript](../tools/ts/node_modules/typescript/ThirdPartyNoticeText.txt) e [esbuild](../tools/ts/node_modules/esbuild/LICENSE.md). O [inventário](../manifest.json) identifica os arquivos desta instalação.\n".as_bytes(),false)?;
+        for name in ["LICENSE-MIT", "LICENSE-APACHE", "LICENSE-STATUS.md"] {
+            self.copy(repo, name, name)?;
+        }
+        self.put("docs/licenses.md", "# Avisos do kit local\n\nConsulte [a licença do Ronin](../LICENSE-STATUS.md), [as dependências da CLI](../THIRD_PARTY_NOTICES.txt), [as dependências do player](../bin/ronin-notices/player.txt), [a fonte Ubuntu](../Ubuntu-Font.txt), [TypeScript](../tools/ts/node_modules/typescript/LICENSE.txt), [os avisos do TypeScript](../tools/ts/node_modules/typescript/ThirdPartyNoticeText.txt), [esbuild](../tools/ts/node_modules/esbuild/LICENSE.md) e [componentes do esbuild](../notices/esbuild-runtime.txt). O [inventário](../manifest.json) identifica os arquivos desta instalação.\n".as_bytes(),false)?;
         self.copy(engine(), "notices/Ubuntu-Font.txt", "Ubuntu-Font.txt")?;
+        self.include("notices/esbuild-runtime.txt")?;
         for name in [
             "kit",
             "agents",
@@ -415,6 +423,12 @@ pub(crate) fn audit(dir: &Path) -> Result<()> {
         "bin/ronin-notices/player.txt",
         "bin/ronin-notices/sdk.txt",
         "README.md",
+        "LICENSE-MIT",
+        "LICENSE-APACHE",
+        "LICENSE-STATUS.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "Ubuntu-Font.txt",
+        "docs/licenses.md",
         "docs/quickstart.md",
         "docs/agent-start.md",
         "docs/cli.md",
@@ -426,6 +440,10 @@ pub(crate) fn audit(dir: &Path) -> Result<()> {
         "schemas/distribution.v1.json",
         "examples/courtyard/ronin.toml",
         "examples/lanterns/ronin.toml",
+        "examples/courtyard/RONIN-LICENSES.txt",
+        "examples/lanterns/RONIN-LICENSES.txt",
+        "notices/esbuild-runtime.txt",
+        "tools/ts/node_modules/typescript/ThirdPartyNoticeText.txt",
         "tools/ts/node_modules/typescript/LICENSE.txt",
         "tools/ts/node_modules/esbuild/LICENSE.md",
     ] {

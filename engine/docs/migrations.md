@@ -46,6 +46,8 @@ A leitura confere o selo e converte o save v0 em memória. O antigo `progress.pl
 
 A retomada exige o mesmo ID de projeto, revisão de projeto, SDK principal, revisões de assets e revisão da cena. Em `E_SAVE_CONTENT`, volte à entrega correspondente e preserve o slot. O teste em macOS retomou o tick 130 nos dois jogos de exemplo após atualizar de 1.0.0 para 1.0.1 com `Content/` idêntico. Mudanças de gameplay exigem uma nova prova de compatibilidade. Consulte a [montagem do jogo](package.md).
 
+Há uma migração específica para saves anteriores à mudança de licença dos exemplos. Todas as entradas do inventário precisam ter passado de `LicenseRef-Ronin-Local` para `MIT OR Apache-2.0`. O leitor recalcula a revisão com o rótulo anterior, exige correspondência exata e verifica a cena e o estado da simulação antes de atualizar as revisões em memória. A leitura preserva o arquivo original. A próxima gravação usa a revisão atual. Um inventário misto ou qualquer outra divergência de conteúdo impede a migração. Os replays continuam a exigir a revisão e a compilação originais para reprodução estrita.
+
 ## Replays
 
 O formato v1 admite até 360.000 ticks e 128 MiB. A reprodução estrita compara o cabeçalho com o ambiente original, incluindo a identificação da simulação, plataforma, perfil, cena, seed, controles, scripts e assets. Uma gravação de desenvolvimento em TypeScript pode diferir da instalação com JavaScript compilado.

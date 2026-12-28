@@ -94,7 +94,7 @@ fn bake(
     check: &impl Fn() -> Result<()>,
 ) -> Result<String> {
     let mut inventory = Vec::new();
-    let mut licenses = String::from("Dados da cena e recursos preparados para uso local.\n");
+    let mut licenses = String::from("Licenças declaradas dos recursos da cena\n");
     for id in used {
         check()?;
         let mut spec = p.manifest.get(id).context("E_REFERENCE: asset")?.clone();
@@ -161,7 +161,9 @@ fn support(stage: &Path, p: &Project, version: &str, mut licenses: String) -> Re
         "Ubuntu-Font.txt",
         include_bytes!("../../../notices/Ubuntu-Font.txt"),
     )?;
-    licenses.push_str("\nO identificador LicenseRef-Ronin-Local é de uso local. Consulte o titular antes de qualquer redistribuição. Os avisos das bibliotecas estão em THIRD_PARTY_NOTICES.txt e os da fonte em Ubuntu-Font.txt.\n");
+    licenses.push_str("\nLicenseRef-Ronin-Local indica que não foi declarada licença de redistribuição. Consulte o titular. Os avisos das bibliotecas estão em THIRD_PARTY_NOTICES.txt e os da fonte em Ubuntu-Font.txt.\n");
+    licenses.push('\n');
+    licenses.push_str(ronin_templates::RONIN_LICENSES);
     put(stage, "LICENCAS.txt", licenses)?;
     let title = p.title.as_deref().unwrap_or(if p.id == "courtyard" {
         "Santuário do Ronin"

@@ -1,10 +1,20 @@
-# Ronin Forge 1.0.0
+# Ronin Engine and Ronin Forge
+
+[Ronin Engine](https://github.com/HayatoG/ronin-engine/tree/main/engine) is a Rust game engine with a standalone player, a TypeScript gameplay SDK and two playable 3D examples. Ronin Forge creates, edits and verifies the models the engine loads. Both tools support the command line and MCP.
+
+- **Build or play a game** with the [Engine guide](https://github.com/HayatoG/ronin-engine/blob/main/engine/README.md). The independent Engine workspace lives in `engine/`.
+- **Edit a model** using the Forge walkthrough below. The root Cargo workspace builds Forge.
+- **Contribute** using the [development guide](CONTRIBUTING.md), [security policy](SECURITY.md) and [2.0 roadmap](docs/ronin-2/README.md).
+
+Original Ronin components are licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option. You may create commercial games with proprietary code. Check [scope and third-party terms](LICENSE-STATUS.md) and the [release checklist](docs/open-source.md) before distributing a build.
+
+## Ronin Forge 1.0.0
 
 **Local build for macOS on Apple silicon.** [Guia em português](docs/guia.md) · [Compatibility](docs/compatibility.md) · [Changelog](CHANGELOG.md)
 
 Ronin Forge builds and edits 3D game assets from the command line. Start from a JSON recipe to make a hinged chest or a doorway. Import a GLB to resize one rigid attachment while preserving the original source. Bake the result into a GLB, a versioned game manifest and a report. CPU previews and the local MCP server work without a display or an online account.
 
-This build is unpublished. It carries no distribution signature or notarization. Check the [release record](docs/release.md), [license status](LICENSE-STATUS.md) and [third-party notices](THIRD_PARTY_NOTICES.txt) before sharing it.
+The local Forge 1.0.0 binary has no distribution signature or notarization. Check the [release record](docs/release.md), [license terms](LICENSE-STATUS.md) and [third-party notices](THIRD_PARTY_NOTICES.txt) before sharing it.
 
 ## Install the local package
 

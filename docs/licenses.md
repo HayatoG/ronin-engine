@@ -1,6 +1,6 @@
 # Inventário de licenças do Ronin Forge
 
-A [decisão sobre a licença do projeto](../LICENSE-STATUS.md) permanece com o titular. Esta revisão técnica cobre a instalação local do executável de CPU `ronin-forge` para `aarch64-apple-darwin`. O pacote inclui o [arquivo de avisos](../THIRD_PARTY_NOTICES.txt). As cenas de teste são originais e constam no [manifesto de fixtures](../fixtures/manifest.json). A entrega de desenvolvimento preserva essas fontes e não publica pacotes.
+O material original do Ronin adota [MIT ou Apache-2.0](../LICENSE-STATUS.md), à escolha do destinatário. Esta revisão técnica cobre a instalação local do executável de CPU `ronin-forge` para `aarch64-apple-darwin`. O pacote inclui o [arquivo de avisos](../THIRD_PARTY_NOTICES.txt). As cenas de teste são originais e constam no [manifesto de fixtures](../fixtures/manifest.json). A entrega de desenvolvimento preserva essas fontes e não publica pacotes.
 
 ## Procedimento reproduzível
 
@@ -46,7 +46,7 @@ A opção gráfica ativa `wgpu` e bindings de APIs nativas. Para um novo pacote 
 - **glTF Validator 2.0.0-dev.3.10** é ferramenta de teste externa. Seu [lock npm](../tools/validator/package-lock.json) declara Apache-2.0. O gerador executa `npm ci` offline em diretório temporário com scripts desativados. Preserva `LICENSE` e `NOTICES`, inclusive atribuições do Dart, no arquivo de avisos.
 - **Node.js 26.15.1** declara MIT para o núcleo e separa as dependências em seu arquivo `LICENSE`. O `LICENSE` local do **npm 11.21.3** declara Artistic License 2.0 para o aplicativo. O **Python 3.14.3** usado na geração traz PSF License Version 2 e avisos adicionais no `LICENSE.txt` da biblioteca padrão. Essas ferramentas são externas ao pacote.
 - **Unity** usa o projeto de integração isolado. O [lock de pacotes](../integrations/unity/Packages/packages-lock.json) fixa o importador glTFast 6.21.0, Newtonsoft JSON 3.2.2, Test Framework 1.9.0 e suas dependências para o editor 6000.7.1f1. Os termos do editor e os arquivos de licença e avisos de cada pacote precisam de revisão separada em qualquer redistribuição desse ambiente. O pacote local do Forge não inclui o editor nem o conteúdo do registro Unity.
-- **Consumidor Rust** mantém seu [lockfile independente](../integrations/consumer-rust/Cargo.lock). O gerador exige correspondência dos pacotes externos por nome, versão e checksum no inventário do Forge. A classificação abaixo segue a árvore da CLI. O projeto da Engine terá inventário próprio.
+- **Consumidor Rust** mantém seu [lockfile independente](../integrations/consumer-rust/Cargo.lock). O gerador exige correspondência dos pacotes externos por nome, versão e checksum no inventário do Forge. A classificação abaixo segue a árvore da CLI. A Engine gera inventários separados para o player e o SDK.
 
 ## Dados extraídos
 

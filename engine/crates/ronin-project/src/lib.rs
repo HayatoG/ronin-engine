@@ -269,16 +269,27 @@ impl AssetSpec {
 
 /// Development load. Verify every editable source before using baked assets.
 pub fn load(root: &Path) -> Result<Project> {
-    open_project(root, true)
+    open_project(root, true, None)
 }
 
 /// Player load. The editable assets can be absent. The rule, initial scene and
 /// every runtime pair remain mandatory and use the same validation as load().
 pub fn load_runtime(root: &Path) -> Result<Project> {
-    open_project(root, false)
+    open_project(root, false, None)
 }
 
-fn open_project(root: &Path, verify_sources: bool) -> Result<Project> {
+/// Validate an existing save against this exact runtime snapshot. Only saves
+/// may use the original bundled assets' pre-licensing revision. A successful
+/// load always returns the current project, including its actual revision.
+pub fn load_for_save(root: &Path, saved_revision: &str) -> Result<Project> {
+    open_project(root, false, Some(saved_revision))
+}
+
+fn open_project(
+    root: &Path,
+    verify_sources: bool,
+    saved_revision: Option<&str>,
+) -> Result<Project> {
     let bytes = read_local(root, "ronin.toml", 1 << 20)?;
     let config: ProjectFile =
         toml::from_str(std::str::from_utf8(&bytes)?).context("E_PROJECT: invalid ronin.toml")?;
@@ -417,7 +428,28 @@ fn open_project(root: &Path, verify_sources: bool) -> Result<Project> {
         "E_SCRIPT_STALE: run ronin check to compile the current sources"
     );
     let identity = program.as_ref().map(|p| &p.hash);
-    let revision = ronin_core::digest(&(&config, documents, &manifest, seals, identity))?;
+    let revision_of = |inventory: &BTreeMap<String, AssetSpec>| {
+        ronin_core::digest(&(&config, &documents, inventory, &seals, identity))
+    };
+    let revision = revision_of(&manifest)?;
+    if let Some(saved) = saved_revision
+        && saved != revision
+    {
+        // The two labels are historical constants. Never infer compatibility
+        // from a future package license or normalize a mixed user inventory.
+        ensure!(
+            !manifest.is_empty() && manifest.values().all(|a| a.license == "MIT OR Apache-2.0"),
+            "E_SAVE_CONTENT: incompatible project revision"
+        );
+        let mut original = manifest.clone();
+        for asset in original.values_mut() {
+            asset.license = "LicenseRef-Ronin-Local".into();
+        }
+        ensure!(
+            saved == revision_of(&original)?,
+            "E_SAVE_CONTENT: incompatible project revision"
+        );
+    }
     Ok(Project {
         script_source_hash,
         program,

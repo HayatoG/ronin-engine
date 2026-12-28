@@ -49,7 +49,7 @@ Manter o agendamento da simulação independente de um executor assíncrono. Os 
 
 ## Licenças registradas no Cargo
 
-Os 12 pacotes por caminho local não declaram licença pública nos manifestos desta resolução. A [decisão do titular](../../../LICENSE-STATUS.md) continua pendente para Forge e Engine. A tabela preserva as expressões de licença declaradas pelos 61 pacotes externos da seleção macOS, contando versões distintas separadamente.
+Os 12 pacotes por caminho local ainda não declaravam licença nos manifestos desta resolução histórica. Forge e Engine adotaram depois [MIT ou Apache-2.0](../../../LICENSE-STATUS.md). A tabela preserva as expressões de licença declaradas pelos 61 pacotes externos da seleção macOS, contando versões distintas separadamente.
 
 | Expressão declarada | Quantidade | Pacotes e versões |
 | --- | ---: | --- |

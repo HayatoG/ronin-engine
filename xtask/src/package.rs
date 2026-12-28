@@ -152,7 +152,14 @@ fn stage(root: &Path, bin: &Path) -> Result<Files> {
             "not a regular input: {}",
             source.display()
         );
-        let bytes = fs::read(source)?;
+        let mut bytes = fs::read(source)?;
+        if source == Path::new("fixtures/manifest.json") {
+            // Preserve the sealed F4 inventory in the checkout. Newly packaged
+            // procedural fixtures carry the license of this revision.
+            let mut catalog: Value = serde_json::from_slice(&bytes)?;
+            catalog["license"] = json!(env!("CARGO_PKG_LICENSE"));
+            bytes = serde_json::to_vec_pretty(&catalog)?;
+        }
         ensure!(
             !bytes.is_empty(),
             "empty package input: {}",
@@ -170,6 +177,8 @@ fn stage(root: &Path, bin: &Path) -> Result<Files> {
         "SECURITY.md",
         "CHANGELOG.md",
         "THIRD_PARTY_NOTICES.txt",
+        "LICENSE-MIT",
+        "LICENSE-APACHE",
         "LICENSE-STATUS.md",
         "fixtures/manifest.json",
     ] {

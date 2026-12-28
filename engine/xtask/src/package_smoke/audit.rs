@@ -210,6 +210,12 @@ pub(super) fn inspect(
             row["blake3"] == digest,
             "E_PACKAGE_INTEGRITY: digest of {name}"
         );
+        if name == "LICENCAS.txt" {
+            ensure!(
+                fs::read_to_string(&path)?.ends_with(ronin_templates::RONIN_LICENSES),
+                "E_LICENSE: missing Ronin terms"
+            );
+        }
         if name == "ronin-player" {
             ensure!(
                 digest == player_hash,
@@ -295,6 +301,8 @@ mod tests {
             fs::create_dir_all(p.parent().unwrap())?;
             if name == "Content/assets/manifest.json" {
                 fs::write(&p, serde_json::to_vec(&sealed)?)?;
+            } else if name == "LICENCAS.txt" {
+                fs::write(&p, ronin_templates::RONIN_LICENSES)?;
             } else {
                 fs::write(&p, b"x")?;
             }

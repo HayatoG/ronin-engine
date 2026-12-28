@@ -2,7 +2,7 @@
 
 Com o Forge, você pode construir modelos a partir de receitas JSON, editar um acessório em um GLB e gerar arquivos para um jogo. Os exemplos abaixo usam a CPU e funcionam sem janela, conta ou serviço de rede.
 
-Esta é uma versão local para Mac com Apple silicon. Não houve publicação, assinatura de distribuição nem notarização. Confira a [compatibilidade](compatibility.md), o [estado da licença](../LICENSE-STATUS.md) e os [avisos de terceiros](../THIRD_PARTY_NOTICES.txt).
+Esta é uma versão local para Mac com Apple silicon. Não houve publicação, assinatura de distribuição nem notarização. Confira a [compatibilidade](compatibility.md), o [licença MIT ou Apache-2.0](../LICENSE-STATUS.md) e os [avisos de terceiros](../THIRD_PARTY_NOTICES.txt).
 
 ## Instalar e conferir
 

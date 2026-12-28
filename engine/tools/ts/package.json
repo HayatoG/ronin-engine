@@ -1,6 +1,7 @@
 {
   "name": "ronin-ts-tools",
   "version": "1.0.0",
+  "license": "(MIT OR Apache-2.0)",
   "private": true,
   "description": "Local authoring compiler for Ronin TypeScript gameplay",
   "dependencies": {

@@ -1,6 +1,6 @@
 # Ronin SDK para macOS em Apple Silicon
 
-O kit reúne o compilador de jogos, o player, a biblioteca de autoria do Forge integrada à CLI Rust e o transporte MCP por entrada e saída padrão. Este pacote local destina-se a desenvolvimento e teste. A licença do projeto continua pendente. O pacote não foi publicado, notarizado ou assinado para distribuição.
+O kit reúne o compilador de jogos, o player, a biblioteca de autoria do Forge integrada à CLI Rust e o transporte MCP por entrada e saída padrão. Este pacote local destina-se a desenvolvimento e teste. O material original do Ronin está sob MIT ou Apache-2.0, à sua escolha. As cópias dos exemplos e os novos projetos incluem `RONIN-LICENSES.txt`. O kit binário local não foi publicado, notarizado ou assinado para distribuição.
 
 ## Instalação local
 
@@ -54,7 +54,7 @@ Para MCP, configure o cliente local para executar o caminho absoluto de `bin/ron
 
 ## Integridade, atualização e remoção
 
-`manifest.json` contém a lista ordenada dos arquivos, tamanhos, condição de executável e hashes BLAKE3. `checksums.blake3` contém o hash desse manifesto. Para conferir a origem, compare o hash com o relatório externo da montagem. A verificação local detecta alterações de bytes e arquivos extras. Ela não autentica o autor. Consulte `LICENSE-STATUS.md`, `THIRD_PARTY_NOTICES.txt`, `bin/ronin-notices/`, `Ubuntu-Font.txt` e as licenças em `tools/ts/node_modules/typescript` e `tools/ts/node_modules/esbuild` antes de considerar redistribuição.
+`manifest.json` contém a lista ordenada dos arquivos, tamanhos, condição de executável e hashes BLAKE3. `checksums.blake3` contém o hash desse manifesto. Para conferir a origem, compare o hash com o relatório externo da montagem. A verificação local detecta alterações de bytes e arquivos extras. Ela não autentica o autor. Consulte `LICENSE-STATUS.md`, `THIRD_PARTY_NOTICES.txt`, `bin/ronin-notices/`, `Ubuntu-Font.txt`, `notices/esbuild-runtime.txt` e as licenças em `tools/ts/node_modules/typescript` e `tools/ts/node_modules/esbuild` antes de considerar redistribuição.
 
 Instale atualizações em uma nova pasta, altere o PATH da sessão e confira seus projetos. Para remover o kit, feche os processos do kit, encerre a sessão do Terminal e exclua somente a pasta da instalação. Jogos, fontes de trabalho e saves ficam separados.
 

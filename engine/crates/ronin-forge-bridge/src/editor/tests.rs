@@ -87,10 +87,37 @@ fn lantern() -> Result<Operation> {
 }
 
 #[test]
+fn new_recipe_validates_explicit_terms_and_preserves_them_on_fork() -> Result<()> {
+    let dir = fixture(&[])?;
+    let root = dir.path();
+    let mut request = serde_json::to_value(lantern()?)?;
+    for invalid in ["  ", "CC0-1.0\nMIT", &"x".repeat(513)] {
+        request["license"] = json!(invalid);
+        let err = apply(root, &op(request.clone())?).unwrap_err();
+        assert!(err.to_string().contains("E_LICENSE"));
+        assert!(!root.join("assets/source/lantern.forge.json").exists());
+    }
+    request["license"] = json!("CC0-1.0");
+    let created = apply(root, &op(request)?)?;
+    assert_eq!(inspect(root, "lantern")?["license"], "CC0-1.0");
+    let fork = op(
+        json!({"op":"asset.fork","asset_id":"lantern","new_id":"second",
+        "expected_asset_revision":created["asset_revision"]}),
+    )?;
+    apply(root, &fork)?;
+    assert_eq!(inspect(root, "second")?["license"], "CC0-1.0");
+    Ok(())
+}
+
+#[test]
 fn new_fork_changes_material_and_piece_only_in_new_asset() -> Result<()> {
     let dir = fixture(&[])?;
     let root = dir.path();
     let source = apply(root, &lantern()?)?;
+    assert_eq!(
+        inspect(root, "lantern")?["license"],
+        "LicenseRef-Ronin-Local"
+    );
     assert_eq!(source["collider_count"], 1);
     assert!(apply(root, &lantern()?).is_err());
     let fork = op(

@@ -8,6 +8,20 @@ use ronin_forge_bridge::source::install_project;
 use serde_json::{Value, json};
 use std::{fs, path::Path};
 
+/// Terms for the Ronin components copied into a project or exported game.
+/// Embed the full texts so installed, offline tools need no source checkout.
+pub const RONIN_LICENSES: &str = concat!(
+    "Ronin Forge / Ronin Engine · ",
+    env!("CARGO_PKG_LICENSE"),
+    "\n",
+    "Choose either license for the original Ronin components, including the player, ",
+    "template code and bundled example assets. Your own work and third-party ",
+    "components retain their respective terms.\n\n",
+    include_str!("../../../../LICENSE-MIT"),
+    "\n",
+    include_str!("../../../../LICENSE-APACHE"),
+);
+
 fn write_json(root: &Path, name: &str, data: &Value) -> Result<()> {
     let mut bytes = serde_json::to_vec_pretty(data)?;
     bytes.push(b'\n');
@@ -76,6 +90,7 @@ pub fn create(root: &Path, template: &str) -> Result<()> {
             config
         };
         fs::write(dir.join("ronin.toml"), config)?;
+        fs::write(dir.join("RONIN-LICENSES.txt"), RONIN_LICENSES)?;
         fs::write(
             dir.join("AGENTS.md"),
             include_str!("../templates/AGENTS.md"),
@@ -151,6 +166,11 @@ pub fn create(root: &Path, template: &str) -> Result<()> {
                 assets.push(ronin_forge_bridge::avatar::install(dir)?);
             }
             scene::generic(dir, template == "third-person")?;
+        }
+        // Only the built-in template assets originate here. Imported or newly
+        // authored resources retain their own license in the Forge catalog.
+        for asset in &mut assets {
+            asset["license"] = json!(env!("CARGO_PKG_LICENSE"));
         }
         write_json(
             dir,

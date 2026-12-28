@@ -34,6 +34,10 @@ fn generic_projects_compile_in_isolation_and_have_no_demo_rules() -> Result<()> 
         ] {
             assert!(root.join(sub).is_dir());
         }
+        assert_eq!(
+            fs::read_to_string(root.join("RONIN-LICENSES.txt"))?,
+            RONIN_LICENSES
+        );
         let config = fs::read_to_string(root.join("ronin.toml"))?;
         assert!(config.contains("scenes/main.scene.json"));
         assert!(config.contains("id = \"P_tio__"));
@@ -60,6 +64,7 @@ fn generic_projects_compile_in_isolation_and_have_no_demo_rules() -> Result<()> 
             assert!(bindings["actions"]["move_x"].is_object());
             assert_eq!(assets["assets"].as_array().unwrap().len(), 3);
             for spec in assets["assets"].as_array().unwrap() {
+                assert_eq!(spec["license"], env!("CARGO_PKG_LICENSE"));
                 let id = spec["id"].as_str().unwrap();
                 assert!(matches!(id, "floor" | "garden" | "ronin"));
                 let runtime = RuntimeSource {

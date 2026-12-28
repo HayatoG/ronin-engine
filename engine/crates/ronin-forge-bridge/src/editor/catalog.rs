@@ -27,7 +27,7 @@ pub(super) struct Entry {
     pub source: String,
     pub source_hash: String,
     pub profile: String,
-    license: String,
+    pub(super) license: String,
     pub glb: String,
     pub manifest: String,
 }

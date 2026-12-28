@@ -6,7 +6,7 @@
       "source": "assets/source/floor.forge.json",
       "source_hash": "b08c6f78a83bf06d0993bbd3093246c6aa5ddeddc36eb1f3fe094e02a9cb0d67",
       "profile": "game-static",
-      "license": "LicenseRef-Ronin-Local",
+      "license": "MIT OR Apache-2.0",
       "glb": "assets/runtime/floor/model.glb",
       "manifest": "assets/runtime/floor/model.ronin.json"
     },
@@ -15,7 +15,7 @@
       "source": "assets/source/garden.forge.json",
       "source_hash": "238a529d13ab537f41e61b0fe8083c3b978a47652520de11823a6d3b856cf78e",
       "profile": "game-static",
-      "license": "LicenseRef-Ronin-Local",
+      "license": "MIT OR Apache-2.0",
       "glb": "assets/runtime/garden/model.glb",
       "manifest": "assets/runtime/garden/model.ronin.json"
     },
@@ -24,7 +24,7 @@
       "source": "assets/source/ronin.glb",
       "source_hash": "7c4248ef04c045f85b42c9bcf56adc718320f38569bd377d77be9abc90add1ae",
       "profile": "game-character",
-      "license": "LicenseRef-Ronin-Local",
+      "license": "MIT OR Apache-2.0",
       "glb": "assets/runtime/ronin/model.glb",
       "manifest": "assets/runtime/ronin/model.ronin.json"
     },
@@ -33,7 +33,7 @@
       "source": "assets/source/lanterna_de_seda.forge.json",
       "source_hash": "92c04e42ba86067092b121cda53492084198e6ec70fcf04cc953f5fa62585b0f",
       "profile": "game-static",
-      "license": "LicenseRef-Ronin-Local",
+      "license": "MIT OR Apache-2.0",
       "glb": "assets/runtime/lanterna_de_seda/model.glb",
       "manifest": "assets/runtime/lanterna_de_seda/model.ronin.json"
     },
@@ -42,7 +42,7 @@
       "source": "assets/source/loto.forge.json",
       "source_hash": "73666fe8ab458a3c5e65831639fed46e8fc81eea69df84a35956dbc99c4422a2",
       "profile": "game-static",
-      "license": "LicenseRef-Ronin-Local",
+      "license": "MIT OR Apache-2.0",
       "glb": "assets/runtime/loto/model.glb",
       "manifest": "assets/runtime/loto/model.ronin.json"
     },
@@ -51,7 +51,7 @@
       "source": "assets/source/portico.forge.json",
       "source_hash": "fd43009eaeed334d042b0e18c6db2774e68dc8c8716ace5efb14049d3508b5d9",
       "profile": "game-static",
-      "license": "LicenseRef-Ronin-Local",
+      "license": "MIT OR Apache-2.0",
       "glb": "assets/runtime/portico/model.glb",
       "manifest": "assets/runtime/portico/model.ronin.json"
     },
@@ -60,7 +60,7 @@
       "source": "assets/source/tampa.forge.json",
       "source_hash": "c2a0656f34edb1d427d72513e4085fb2d7089a38b8d615554375a6c2c26b9662",
       "profile": "game-static",
-      "license": "LicenseRef-Ronin-Local",
+      "license": "MIT OR Apache-2.0",
       "glb": "assets/runtime/tampa/model.glb",
       "manifest": "assets/runtime/tampa/model.ronin.json"
     },
@@ -69,7 +69,7 @@
       "source": "assets/source/poente.forge.json",
       "source_hash": "a30e23ebe37fb59b830f397120903a523ab97e30a6f33317627a5e75837fb299",
       "profile": "game-static",
-      "license": "LicenseRef-Ronin-Local",
+      "license": "MIT OR Apache-2.0",
       "glb": "assets/runtime/poente/model.glb",
       "manifest": "assets/runtime/poente/model.ronin.json"
     },
@@ -78,7 +78,7 @@
       "source": "assets/source/arandela.forge.json",
       "source_hash": "44d955fd8e74cfa594df09de31071c8ad4e694f10d4621008f597ec9c0298b8a",
       "profile": "game-static",
-      "license": "LicenseRef-Ronin-Local",
+      "license": "MIT OR Apache-2.0",
       "glb": "assets/runtime/arandela/model.glb",
       "manifest": "assets/runtime/arandela/model.ronin.json"
     },
@@ -87,7 +87,7 @@
       "source": "assets/source/canteiro.forge.json",
       "source_hash": "9139e369451ef6966a826dc3b8784e7947d8ee5f072858113f34522983e08f2f",
       "profile": "game-static",
-      "license": "LicenseRef-Ronin-Local",
+      "license": "MIT OR Apache-2.0",
       "glb": "assets/runtime/canteiro/model.glb",
       "manifest": "assets/runtime/canteiro/model.ronin.json"
     },
@@ -96,7 +96,7 @@
       "source": "assets/source/petalas.forge.json",
       "source_hash": "5be836947e296b39f16fabf5c31af77cbc29e573bb2de35ab1b9eff0e32f34ee",
       "profile": "game-static",
-      "license": "LicenseRef-Ronin-Local",
+      "license": "MIT OR Apache-2.0",
       "glb": "assets/runtime/petalas/model.glb",
       "manifest": "assets/runtime/petalas/model.ronin.json"
     }

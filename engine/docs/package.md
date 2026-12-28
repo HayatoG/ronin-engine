@@ -22,6 +22,12 @@ A compilação estrita valida os imports e gera um script JS para a VM, sem mapa
 
 A publicação ocorre em uma pasta temporária no volume de destino. Antes de expor o pacote, o processo verifica os arquivos, recarrega a cena, compara as entidades e executa um tick com a VM. O manifesto externo lista versão, host e caminhos com tamanhos e hashes BLAKE3. A linha em `checksums.blake3` confere os bytes do manifesto. O player confere o conjunto antes de carregar o script. Um arquivo em falta produz `E_PACKAGE_MISSING` e uma alteração incorreta de bytes produz `E_PACKAGE_INTEGRITY`. Os hashes locais detectam alterações acidentais. Para conferir a origem, use também um hash externo obtido de quem entregou o arquivo.
 
+## Avisos que acompanham o jogo
+
+`LICENCAS.txt` reúne as declarações de cada recurso usado e os textos MIT e Apache-2.0 do Ronin. A escolha entre essas duas licenças cobre os componentes originais da engine e dos exemplos. O autor do jogo define os termos das próprias criações. Confira os direitos e as atribuições dos recursos importados antes de distribuir. Uma entrada `LicenseRef-Ronin-Local` indica que falta declarar os termos de redistribuição.
+
+Mantenha `THIRD_PARTY_NOTICES.txt` e `Ubuntu-Font.txt` junto ao player. Confira também os avisos exigidos pelo conteúdo adicionado ao jogo. A geração de uma pasta íntegra não comprova a titularidade dos recursos. Evite editar os arquivos depois de selar o pacote. Para mudar o conteúdo, gere uma nova entrega.
+
 ## Agentes
 
 Consulte `ronin schema ronin_build --json` e `ronin schema distribution --json`. No MCP, leia a revisão atual com `ronin_project`, depois envie `ronin_build` com `request_id`, `project_id`, `expected_revision` e, se desejar, `game_version`. O servidor grava em `dist/<request_id>`. O cliente não escolhe outro caminho. Uma repetição idêntica na sessão devolve o recibo enquanto ele estiver disponível. Mesmo após expirar o recibo, a pasta ocupada impede sobrescrita. O servidor em leitura não oferece a operação.

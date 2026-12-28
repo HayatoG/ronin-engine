@@ -36,8 +36,8 @@ Antes de montar uma entrega, execute `cargo xtask host-tools` para recompilar co
 
 ## Direitos e avisos
 
-A licença pública do código e dos exemplos Ronin continua pendente de decisão do proprietário. `MIT OR Apache-2.0` é uma proposta. Os workspaces usam `publish = false`. A entrega é local. Preserve a identificação e a licença de cada asset e confira direitos de uso e distribuição separadamente para código, fontes tipográficas, arte, efeitos e jogos derivados.
+A expressão `MIT OR Apache-2.0` permite escolher uma das licenças para o código, os modelos de projeto e os exemplos originais do Ronin. Os workspaces usam `publish = false`. Os pacotes binários permanecem locais. Preserve a identificação e a licença de cada asset e confira direitos de uso e distribuição separadamente para código, fontes tipográficas, arte, efeitos e jogos derivados.
 
-No SDK, consulte `LICENSE-STATUS.md`, `THIRD_PARTY_NOTICES.txt`, `bin/ronin-notices/`, `Ubuntu-Font.txt` e os avisos em `tools/ts/node_modules/`. Nos jogos, mantenha `LICENCAS.txt`, `THIRD_PARTY_NOTICES.txt` e `Ubuntu-Font.txt` ao lado do executável.
+No SDK, consulte `LICENSE-STATUS.md`, `THIRD_PARTY_NOTICES.txt`, `bin/ronin-notices/`, `Ubuntu-Font.txt`, `notices/esbuild-runtime.txt` e os avisos em `tools/ts/node_modules/`. Nos jogos, mantenha `LICENCAS.txt`, `THIRD_PARTY_NOTICES.txt` e `Ubuntu-Font.txt` ao lado do executável.
 
 O gerador de avisos confere arquivos do Cargo com os checksums do lock, seleciona dependências normais do alvo sem macros procedurais e acrescenta textos aninhados e suplementos identificados por revisão e SHA-256. No ensaio E16 para macOS arm64, a lista do player teve 226 entradas e a da CLI do SDK, 245. As duas ainda tinham 16 atribuições suplementares para revisão nas famílias block2, dispatch, gilrs e objc2. A contagem cobre a seleção Cargo daquela montagem. Revise também componentes nativos, ferramentas incluídas, atribuições e permissões dos titulares antes de propor qualquer distribuição pública.

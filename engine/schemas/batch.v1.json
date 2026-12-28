@@ -693,6 +693,15 @@
             "asset_id": {
               "type": "string"
             },
+            "license": {
+              "description": "Declaration supplied by the asset author. No rights are inferred.",
+              "maxLength": 512,
+              "minLength": 1,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "op": {
               "const": "forge.create",
               "type": "string"

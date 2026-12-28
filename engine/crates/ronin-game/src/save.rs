@@ -157,10 +157,9 @@ impl Save {
     }
 
     fn restore(self, root: &Path) -> Result<Game> {
-        let project = ronin_project::load_runtime(root)?;
+        let project = ronin_project::load_for_save(root, &self.project_revision)?;
         ensure!(
             self.project == project.id
-                && self.project_revision == project.revision
                 && self.sdk_major == project.sdk_major
                 && self.assets == versions(&project),
             "E_SAVE_CONTENT: incompatible project, SDK or asset revisions"
@@ -168,7 +167,7 @@ impl Save {
         let mut scene = ronin_scene::load(root, &self.scene)?;
         let original = ronin_scene::bindings::map(&scene, &project.assets)?;
         ensure!(
-            self.scene_revision == digest(&(&project.revision, &self.scene, &original))?,
+            self.scene_revision == digest(&(&self.project_revision, &self.scene, &original))?,
             "E_SAVE_CONTENT: incompatible scene"
         );
         let mut world = World::default();
@@ -191,13 +190,30 @@ impl Save {
         ronin_scene::bindings::map(&scene, &project.assets)?;
         let mut level = Level::new(&scene.world, &project.assets)?;
         level.restore_pose(&self.progress)?;
-        let sim = Simulation::from_logical(self.seed, scene.world, self.simulation)?;
+        // Verify the saved simulation digest before updating its committed
+        // scene identity. At tick zero the script payload may still be empty.
+        let mut sim = Simulation::from_logical(self.seed, scene.world, self.simulation)?;
+        let scene_revision = if self.project_revision != project.revision {
+            let current = digest(&(&project.revision, &self.scene, &original))?;
+            let mut scripts = sim.logical_state().scripts().clone();
+            if sim.tick() != 0 || scripts != json!({}) {
+                ensure!(
+                    scripts["revision"] == self.scene_revision,
+                    "E_SAVE_CONTENT: incompatible simulation scene"
+                );
+                scripts["revision"] = json!(current);
+                sim = sim.reconcile(sim.world().fork()?, scripts)?;
+            }
+            current
+        } else {
+            self.scene_revision
+        };
         let mut game = Game {
             timings: Default::default(),
             vm: super::script::load(&project)?,
             project,
             scene: self.scene,
-            scene_revision: self.scene_revision,
+            scene_revision,
             level,
             state: self.progress,
             sim,
@@ -600,6 +616,76 @@ mod tests {
     fn reseal(envelope: &mut Envelope) -> Result<Vec<u8>> {
         envelope.blake3 = digest(&(envelope.schema_version, &envelope.data))?;
         Ok(serde_json::to_vec(envelope)?)
+    }
+
+    #[test]
+    fn only_the_complete_ronin_license_transition_can_migrate_a_save() -> Result<()> {
+        let work = tempdir()?;
+        let dir = work.path();
+        let copy = |name: &Path| -> Result<()> {
+            let dest = dir.join(name);
+            fs::create_dir_all(dest.parent().unwrap())?;
+            fs::copy(root().join(name), dest)?;
+            Ok(())
+        };
+        copy(Path::new("ronin.toml"))?;
+        for folder in ["scenes", "prefabs", "input", "scripts", "src"] {
+            for file in fs::read_dir(root().join(folder))? {
+                copy(&Path::new(folder).join(file?.file_name()))?;
+            }
+        }
+        let index = "assets/manifest.json";
+        let current: Value = serde_json::from_slice(&fs::read(root().join(index))?)?;
+        let mut old = current.clone();
+        for asset in old["assets"].as_array_mut().unwrap() {
+            assert_eq!(asset["license"], "MIT OR Apache-2.0");
+            asset["license"] = json!("LicenseRef-Ronin-Local");
+            for file in ["glb", "manifest"] {
+                copy(Path::new(asset[file].as_str().unwrap()))?;
+            }
+        }
+        let path = dir.join("old.json");
+        fs::write(dir.join(index), serde_json::to_vec(&old)?)?;
+        let mut legacy = Game::open(dir, "courtyard", 48291)?;
+        let mut active = game()?;
+        assert_ne!(legacy.project.revision, active.project.revision);
+        for tick in [0, 91] {
+            for input in inputs()?.iter().take(tick) {
+                legacy.step(input)?;
+                active.step(input)?;
+            }
+            write(&legacy, &path)?;
+            let bytes = fs::read(&path)?;
+            let restored = read(&root(), &path)?;
+            assert_eq!(restored.project.revision, active.project.revision);
+            assert_eq!(restored.scene_revision, active.scene_revision);
+            assert_eq!(restored.sim.digest(), active.sim.digest());
+            assert_eq!(fs::read(&path)?, bytes);
+            let new = dir.join("new.json");
+            write(&restored, &new)?;
+            assert_eq!(read(&root(), &new)?.sim.digest(), active.sim.digest());
+            assert!(read(dir, &new).is_err(), "reverse migration");
+        }
+
+        // Even a correctly sealed envelope must carry the old scene digest
+        // and the original logical state until both have been checked.
+        for ptr in ["/scene_revision", "/simulation/digest"] {
+            let mut tampered = Save::encode(&legacy)?;
+            *tampered.data.pointer_mut(ptr).unwrap() = json!(active.scene_revision);
+            let bad = dir.join("bad.json");
+            fs::write(&bad, reseal(&mut tampered)?)?;
+            assert!(read(&root(), &bad).is_err(), "{ptr}");
+        }
+        let mut mixed = current.clone();
+        mixed["assets"][0]["license"] = json!("LicenseRef-User");
+        fs::write(dir.join(index), serde_json::to_vec(&mixed)?)?;
+        assert!(read(dir, &path).is_err(), "mixed licenses");
+        fs::write(dir.join(index), serde_json::to_vec(&current)?)?;
+        assert_eq!(read(dir, &path)?.sim.digest(), active.sim.digest());
+        fs::write(dir.join("input/actions.json"), b"{}")?;
+        let error = read(dir, &path).err().unwrap();
+        assert!(error.to_string().contains("E_SAVE_CONTENT"));
+        Ok(())
     }
 
     #[test]

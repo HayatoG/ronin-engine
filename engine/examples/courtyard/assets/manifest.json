@@ -3,7 +3,7 @@
     {
       "glb": "assets/runtime/hero/model.glb",
       "id": "hero",
-      "license": "LicenseRef-Ronin-Local",
+      "license": "MIT OR Apache-2.0",
       "manifest": "assets/runtime/hero/model.ronin.json",
       "profile": "game-character",
       "source": "assets/source/hero.glb",
@@ -12,7 +12,7 @@
     {
       "glb": "assets/runtime/gate_frame/model.glb",
       "id": "gate_frame",
-      "license": "LicenseRef-Ronin-Local",
+      "license": "MIT OR Apache-2.0",
       "manifest": "assets/runtime/gate_frame/model.ronin.json",
       "profile": "game-static",
       "source": "assets/source/gate_frame.forge.json",
@@ -21,7 +21,7 @@
     {
       "glb": "assets/runtime/narrow/model.glb",
       "id": "narrow",
-      "license": "LicenseRef-Ronin-Local",
+      "license": "MIT OR Apache-2.0",
       "manifest": "assets/runtime/narrow/model.ronin.json",
       "profile": "game-static",
       "source": "assets/source/narrow.forge.json",
@@ -30,7 +30,7 @@
     {
       "glb": "assets/runtime/chest_oak/model.glb",
       "id": "chest_oak",
-      "license": "LicenseRef-Ronin-Local",
+      "license": "MIT OR Apache-2.0",
       "manifest": "assets/runtime/chest_oak/model.ronin.json",
       "profile": "game-static",
       "source": "assets/source/chest_oak.forge.json",
@@ -39,7 +39,7 @@
     {
       "glb": "assets/runtime/key/model.glb",
       "id": "key",
-      "license": "LicenseRef-Ronin-Local",
+      "license": "MIT OR Apache-2.0",
       "manifest": "assets/runtime/key/model.ronin.json",
       "profile": "game-static",
       "source": "assets/source/key.forge.json",
@@ -48,7 +48,7 @@
     {
       "glb": "assets/runtime/altar/model.glb",
       "id": "altar",
-      "license": "LicenseRef-Ronin-Local",
+      "license": "MIT OR Apache-2.0",
       "manifest": "assets/runtime/altar/model.ronin.json",
       "profile": "game-static",
       "source": "assets/source/altar.forge.json",
@@ -57,7 +57,7 @@
     {
       "glb": "assets/runtime/floor/model.glb",
       "id": "floor",
-      "license": "LicenseRef-Ronin-Local",
+      "license": "MIT OR Apache-2.0",
       "manifest": "assets/runtime/floor/model.ronin.json",
       "profile": "game-static",
       "source": "assets/source/floor.forge.json",
@@ -66,7 +66,7 @@
     {
       "glb": "assets/runtime/wall/model.glb",
       "id": "wall",
-      "license": "LicenseRef-Ronin-Local",
+      "license": "MIT OR Apache-2.0",
       "manifest": "assets/runtime/wall/model.ronin.json",
       "profile": "game-static",
       "source": "assets/source/wall.forge.json",
@@ -75,7 +75,7 @@
     {
       "glb": "assets/runtime/garden/model.glb",
       "id": "garden",
-      "license": "LicenseRef-Ronin-Local",
+      "license": "MIT OR Apache-2.0",
       "manifest": "assets/runtime/garden/model.ronin.json",
       "profile": "game-static",
       "source": "assets/source/garden.forge.json",
@@ -84,7 +84,7 @@
     {
       "glb": "assets/runtime/ronin/model.glb",
       "id": "ronin",
-      "license": "LicenseRef-Ronin-Local",
+      "license": "MIT OR Apache-2.0",
       "manifest": "assets/runtime/ronin/model.ronin.json",
       "profile": "game-character",
       "source": "assets/source/ronin.glb",

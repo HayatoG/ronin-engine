@@ -40,6 +40,10 @@ pub enum Operation {
     #[serde(rename = "forge.create")]
     Create {
         asset_id: String,
+        /// Declaration supplied by the asset author. No rights are inferred.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        #[schemars(length(min = 1, max = 512))]
+        license: Option<String>,
         #[schemars(with = "Recipe")]
         recipe: Value,
     },
@@ -176,6 +180,7 @@ pub fn inspect(root: &Path, id: &str) -> Result<Value> {
     info["asset_revision"] = json!(source.revision);
     info["runtime_revision"] = json!(source.bundle.revision);
     info["profile"] = json!(entry.profile);
+    info["license"] = json!(entry.license);
     info["collider_count"] = json!(source.bundle.colliders.len());
     Ok(info)
 }
@@ -187,8 +192,19 @@ pub fn apply(root: &Path, op: &Operation) -> Result<Value> {
     let destination = op.asset_id();
     let create = matches!(op, Operation::Create { .. } | Operation::Fork { .. });
     let (mut entry, bytes) = match op {
-        Operation::Create { recipe, .. } => {
-            let entry = catalog.new_entry(root, destination, None)?;
+        Operation::Create {
+            recipe, license, ..
+        } => {
+            let mut entry = catalog.new_entry(root, destination, None)?;
+            if let Some(value) = license {
+                ensure!(
+                    !value.trim().is_empty()
+                        && value.len() <= 512
+                        && !value.chars().any(char::is_control),
+                    "E_LICENSE: {destination}"
+                );
+                entry.license.clone_from(value);
+            }
             let scratch = tempfile::tempdir_in(root)?;
             let candidate = scratch.path().join("new.forge.json");
             forge::create_recipe(recipe.clone(), &candidate)?;

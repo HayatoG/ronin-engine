@@ -2,6 +2,12 @@
 
 A versão local para macOS em Apple Silicon inclui dois jogos independentes e um kit de criação. Comece pelo [relatório da entrega](docs/release.md) para conferir os pacotes, hashes, testes e limites. O [Ronin Forge 1.0.0](../README.md) fornece a autoria de modelos e o leitor dos recursos de jogo.
 
+## Licença
+
+Para o material original do Ronin, escolha [MIT](../LICENSE-MIT) ou [Apache-2.0](../LICENSE-APACHE). Você pode desenvolver e vender um jogo de código fechado. Preserve os avisos aplicáveis ao player e às partes do SDK ou dos exemplos distribuídas com o jogo. Consulte o [escopo](../LICENSE-STATUS.md), as [dependências](docs/dependencies.md) e a [preparação da abertura](../docs/open-source.md).
+
+[Plano da versão 2.0](../docs/ronin-2/README.md) · [Como contribuir](../CONTRIBUTING.md) · [Segurança](../SECURITY.md)
+
 ## Jogar
 
 Abra o Terminal na pasta `engine/` e escolha um comando. Quem recebeu um arquivo compactado pode extrair a pasta inteira e executar `./ronin-player` nela.

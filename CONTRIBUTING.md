@@ -1,6 +1,10 @@
-# Contributing to Ronin Forge
+# Contributing to Ronin Forge and Ronin Engine
 
-Work from a full source checkout. The local binary package contains examples and documentation. It omits Cargo workspaces, development tools and integration projects. Read [license status](LICENSE-STATUS.md) before bringing in assets or dependencies. For a possible security issue, use the [private reporting procedure](SECURITY.md).
+Work from a full source checkout. The local binary package contains examples and documentation. It omits Cargo workspaces, development tools and integration projects. Read [the license terms](LICENSE-STATUS.md) before bringing in assets or dependencies. For a possible security issue, use the [private reporting procedure](SECURITY.md).
+
+## Permission to contribute
+
+By submitting an original contribution for inclusion, you agree to offer it under both [MIT](LICENSE-MIT) and [Apache-2.0](LICENSE-APACHE) so recipients may choose either. You retain your rights. Submit only work you are authorized to contribute. Identify third-party code, data, fonts or assets separately with the source, exact revision, license, notices and redistribution conditions. Flag any different terms before review.
 
 ## Set up a development checkout
 
@@ -47,6 +51,23 @@ For graphics work, build with `cargo build --locked -p ronin-cli --features gpu`
 
 The helmet demo checks a strict edit and negative cases. The chest demo drives a local MCP process. The asset check validates positive examples and expects the deliberately broken example to fail. The consumer check builds the two independent dependency graphs and compares their results.
 
+## Engine changes
+
+From a full checkout, install the toolchain above, Python 3.11 or later and Node. Run the following commands. Use the [Engine guide](https://github.com/HayatoG/ronin-engine/tree/main/engine) for host-specific checks.
+
+```sh
+cd engine
+npm ci --prefix tools/ts --ignore-scripts --no-audit
+cargo fetch --locked
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets --locked -- -D warnings
+cargo test --workspace --locked
+cargo xtask verify-forge
+cargo xtask verify-schemas
+```
+
+For a new asset, record the license that applies to it in its manifest. Do not apply the project's license to external work by default. Regenerate and inspect the affected inventories when updating a dependency. The [release checklist](docs/open-source.md) explains which files ship with each artifact.
+
 ## Prepare the review
 
-Describe the observable change, list the checks you ran and call out any platform or adapter left unverified. Include the smallest reproduction and the previous and new results. Update [compatibility](docs/compatibility.md) and the [changelog](CHANGELOG.md) when behavior changes. Keep distribution archives and build output out of the patch. This checkout has no public release or package registry workflow.
+Describe the observable change, list the checks you ran and call out any platform or adapter left unverified. Include the smallest reproduction and the previous and new results. Update [compatibility](docs/compatibility.md) and the [changelog](CHANGELOG.md) when behavior changes. Keep distribution archives and build output out of the patch. Binary and registry releases are separate from publishing the source.
