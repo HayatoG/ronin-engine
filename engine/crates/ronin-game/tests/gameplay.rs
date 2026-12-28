@@ -156,12 +156,12 @@ fn independent_animations_and_duplicate_event_names_keep_their_own_endpoints() -
         {"id":"b","prefab":"chest_oak","components":{"Transform":{"translation":[2,0,0]}}}
     ]);
     let code = r#"
-        if(req.tick===1) return {commands:[
+        if(req.tick===1) return {sdk_major:req.sdk_major,commands:[
             {op:"play",entity:"a",clip:"open"},
             {op:"emit_from",source:"a",target:"b",name:"signal",data:1},
             {op:"emit_from",source:"b",target:"a",name:"signal",data:2}
         ]};
-        return {commands:req.tick===31?[{op:"play",entity:"b",clip:"open"}]:[]};
+        return {sdk_major:req.sdk_major,commands:req.tick===31?[{op:"play",entity:"b",clip:"open"}]:[]};
     "#;
     let mut g = variant(
         ronin_project::load_runtime(&example())?,
@@ -296,5 +296,19 @@ fn old_slot_mid_passage_resumes_once_and_is_not_rewritten() -> Result<()> {
         ])
     );
     assert_eq!(fs::read(slot)?, bytes);
+    Ok(())
+}
+
+#[test]
+fn incompatible_vm_response_rolls_back_the_tick() -> Result<()> {
+    let mut game = variant(
+        ronin_project::load_runtime(&example())?,
+        json!([]),
+        Some(r#"return {sdk_major:99,commands:[{op:"flag",key:"changed",value:true}]};"#),
+    )?;
+    let before = game.snapshot();
+    let error = game.step(&InputFrame::default()).unwrap_err();
+    assert!(format!("{error:#}").contains("E_SDK_VERSION"), "{error:#}");
+    assert_eq!(game.snapshot(), before);
     Ok(())
 }

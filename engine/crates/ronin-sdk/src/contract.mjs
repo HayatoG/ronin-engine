@@ -28,6 +28,14 @@ try {
     'defineGame({onInteract(ctx, event){',
     '  // @ts-expect-error Interaction may have no target',
     '  ctx.animation.play(event.target, "oops");',
+    '  // @ts-expect-error Resources are immutable',
+    '  ctx.resources.all()[0].profile = "game-static";',
+    '  // @ts-expect-error Failed lookups must be handled',
+    '  ctx.entities.resolve("missing").value.position;',
+    '  // @ts-expect-error Time is measured in seconds',
+    '  const seconds: string = ctx.time.seconds;',
+    '  // @ts-expect-error Input is a pair of numbers',
+    '  const movement: number = ctx.actions.movement;',
     '  // @ts-expect-error Flags require booleans',
     '  ctx.flags.set("bad", 1);',
     '  // @ts-expect-error Entity data is immutable',
@@ -63,6 +71,8 @@ function verify(defineGame, chest, game) {
   const interact = target => ({ actor, target, entity: target,
     action: target === "altar" ? "offer" : target === "key" ? "pickup" : "open" });
   const req = {
+    sdk_major: 2,
+    resources: [{ id: "oak", profile: "game-static", revision: "rev_test" }],
     phase: "tick", tick: 60, seed: 43, actor,
     actions: { movement: [0, 1], look: [0, 0], pressed: ["jump"], held: ["jump"] },
     entities: [
@@ -74,7 +84,19 @@ function verify(defineGame, chest, game) {
     ],
     interactions: [], events: [], inventory: {}, flags: {}, state: {}
   };
-  assert.deepEqual(game(req), { commands: [] });
+  assert.deepEqual(game(req), { sdk_major: 2, commands: [] });
+  const lookup = defineGame({
+    onTick(ctx) {
+      assert.equal(ctx.resources.resolve("oak").value.profile, "game-static");
+      assert.equal(ctx.resources.resolve("invalid").error.code, "E_RESOURCE_MISSING");
+      const selected = ctx.entities.resolve("reward_chest");
+      if (!selected.ok) ctx.state.set("error", selected.error.code);
+    }
+  });
+  assert.equal(lookup(req).commands.length, 0);
+  const expired = lookup({ ...req, entities: [req.entities[0]] });
+  assert.equal(expired.commands[0].value, "E_ENTITY_EXPIRED");
+  assert.throws(() => lookup({ ...req, sdk_major: 99 }), /E_SDK_VERSION/);
   const pair = { ...req, flags: { gate_open: true },
     interactions: [interact("reward_chest"), interact("reward_chest")] };
   assert.deepEqual(JSON.parse(JSON.stringify(chest(pair))).commands, [
@@ -125,7 +147,7 @@ function verify(defineGame, chest, game) {
       ctx.ui.objective("Descubra a saída");
     }
   });
-  assert.deepEqual(sample({ ...pair, phase: "migrate" }), { commands: [{ op: "set", key: "version", value: 2 }] });
+  assert.deepEqual(sample({ ...pair, phase: "migrate" }), { sdk_major: 2, commands: [{ op: "set", key: "version", value: 2 }] });
   assert.deepEqual(sample(pair), sample(pair));
   assert.notDeepEqual(sample(pair), sample({ ...pair, seed: 44 }));
   assert.notDeepEqual(sample(pair), sample({ ...pair, tick: 61 }));

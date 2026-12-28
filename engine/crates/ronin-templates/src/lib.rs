@@ -123,7 +123,10 @@ pub fn create(root: &Path, template: &str) -> Result<()> {
                 include_str!("../templates/actions.json"),
             )?;
             if template == "courtyard" {
-                fs::write(dir.join("src/main.ts"), ronin_sdk::COURTYARD)?;
+                fs::write(
+                    dir.join("src/main.ts"),
+                    include_str!("../../../examples/courtyard/src/main.ts"),
+                )?;
                 fs::write(
                     dir.join("scripts/game.json"),
                     include_bytes!("../../../examples/courtyard/scripts/game.json"),

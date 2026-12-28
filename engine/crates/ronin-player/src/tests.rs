@@ -73,9 +73,14 @@ fn desktop_navigation_freezes_ticks_and_reuses_cached_hud() -> Result<()> {
     assert_eq!(rt.session.game.tick(), 0);
     assert_eq!(rt.audio.metrics()["backend"], "silent");
 
+    rt.step(sample(""))?; // The game initializes its own flags on tick one.
     rt.session.game.project.scene = "islands".into();
     rt.session.game.project.title = Some("Ilhas de âmbar".into());
-    rt.session.game.state.flags.victory = true;
+    rt.session
+        .game
+        .state
+        .custom_flags
+        .insert("victory".into(), true);
     rt.step(sample(""))?;
     assert_eq!(rt.screen, Screen::Victory);
     assert_eq!(rt.model().title.as_deref(), Some("Ilhas de âmbar"));

@@ -11,7 +11,7 @@ seed = 48291
 [gameplay]
 language = "typescript"
 entry = "src/main.ts"
-sdk_major = 1
+sdk_major = 2
 
 [assets]
 manifest = "assets/manifest.json"

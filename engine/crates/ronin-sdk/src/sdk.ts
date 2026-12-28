@@ -55,6 +55,14 @@ function generator(seed: number, tick: number): Context["rng"] {
 }
 
 export const defineGame: DefineGame = game => request => {
+  if (request.sdk_major !== 2) throw new Error("E_SDK_VERSION: expected SDK 2");
+  const resources = Object.freeze(request.resources.map(r => Object.freeze({ ...r })));
+  function lookup<T extends { readonly id: string }>(
+    values: readonly T[], id: string, code: "E_ENTITY_EXPIRED" | "E_RESOURCE_MISSING"
+  ): Lookup<T> {
+    const value = values.find(v => v.id === id);
+    return value === undefined ? { ok: false, error: { code, id } } : { ok: true, value };
+  }
   const { tick, seed, actor, actions } = request;
   const commands: Command[] = [];
   const flags = new Map(Object.entries(request.flags));
@@ -97,7 +105,12 @@ export const defineGame: DefineGame = game => request => {
       isPressed: name => actions.pressed.includes(name),
       isHeld: name => actions.held.includes(name)
     },
+    resources: {
+      all: () => resources,
+      resolve: id => lookup(resources, id, "E_RESOURCE_MISSING")
+    },
     entities: {
+      resolve: id => lookup(entities, id, "E_ENTITY_EXPIRED"),
       all: () => entities,
       get: id => entities.find(entity => entity.id === id),
       hide: entity => write(() => {
@@ -195,5 +208,5 @@ export const defineGame: DefineGame = game => request => {
   } else {
     throw new Error("E_SDK_PHASE: expected tick or migrate");
   }
-  return { commands };
+  return { sdk_major: 2, commands };
 };

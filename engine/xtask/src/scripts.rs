@@ -113,15 +113,15 @@ fn reload(root: &Path) -> Result<Value> {
     for (source, code) in [
         ("while(true){}", "E_SCRIPT_TIMEOUT"),
         (
-            "return {commands:Array(129).fill({op:'flag',key:'a',value:true})}",
+            "return {sdk_major:2,commands:Array(129).fill({op:'flag',key:'a',value:true})}",
             "E_SCRIPT_LIMIT",
         ),
         (
-            "return {commands:[{op:'hide',entity:'key'}]}",
+            "return {sdk_major:2,commands:[{op:'hide',entity:'key'}]}",
             "E_MIGRATION",
         ),
         (
-            "return {commands:req.phase==='migrate'?[]:[{op:'flag',key:'chest_open',value:true},{op:'item',item:'seal',entity:'player',delta:-1}]}",
+            "return {sdk_major:2,commands:req.phase==='migrate'?[]:[{op:'flag',key:'chest_open',value:true},{op:'item',item:'seal',entity:'player',delta:-1}]}",
             "E_SCRIPT_INVENTORY",
         ),
     ] {
@@ -139,14 +139,14 @@ fn reload(root: &Path) -> Result<Value> {
         game.state.inventory.key == 1 && game.state.events == ["key_collected"],
         "E_PREVIOUS_VM"
     );
-    let install=game.reload_script(command("return {commands:req.phase==='migrate'?[{op:'set',key:'bonus',value:7}]:[{op:'objective',text:'Bônus '+req.state.bonus}]}"),&frames[24])?;
+    let install=game.reload_script(command("return {sdk_major:2,commands:req.phase==='migrate'?[{op:'set',key:'bonus',value:7}]:[{op:'objective',text:'Bônus '+req.state.bonus}]}"),&frames[24])?;
     ensure!(
         game.state.objective.as_deref() == Some("Bônus 7") && game.tick() == 25,
         "E_MIGRATION: {install}"
     );
     // Fail on a later moving tick after a successful activation.
     let delayed = command(
-        "return {commands:req.phase==='migrate'||req.tick===26?[]:[{op:'flag',key:'chest_open',value:true},{op:'item',entity:'player',item:'seal',delta:-1}]}",
+        "return {sdk_major:2,commands:req.phase==='migrate'||req.tick===26?[]:[{op:'flag',key:'chest_open',value:true},{op:'item',entity:'player',item:'seal',delta:-1}]}",
     );
     game.reload_script(delayed, &frames[25])?;
     let active = game.snapshot();
@@ -167,7 +167,7 @@ fn compile_cases(root: &Path) -> Result<Value> {
     let example = compile()?;
     let mut vm = ronin_script::Vm::new(&example.js, &example.map)?;
     let collect = json!({"actor":"player","target":"reward_chest"});
-    let req = json!({"phase":"tick","tick":1,"seed":48291,"actor":"player",
+    let req = json!({"sdk_major":2,"resources":[],"phase":"tick","tick":1,"seed":48291,"actor":"player",
         "actions":{"pressed":["interact"],"held":["interact"],"movement":[0,0],"look":[0,0]},
         "events":[],"state":{},"inventory":{},"flags":{"gate_open":true},
         "entities":[{"id":"player","tag":"player","position":[0,0,0]},{"id":"reward_chest","tag":"chest","position":[0,0,1]}],

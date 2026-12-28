@@ -1,10 +1,12 @@
 {
   "schema_version": 1,
   "from_project": "5087e2df69f645e5888e1f8420b12fc113afa5d2a2e912b5a842584c51c736f6",
-  "to_project": "55439961a9426cbbc7c2f06eac0c17be40541a1c6efdecc6263cccd1c8eec45c",
+  "to_project": "7e08b9bc7a07fd7ff78c7a16f6ae3f3d4209fc200191d5e0502fd4fc7cd2a781",
   "scenes": {
     "courtyard": "5c5a8437f371067c423a783894d02f9764d026f9f8861ede0bfddbce7b21bd7e",
     "locked_gate": "f87339972f0b5737f19d85265b62b5170e4cc0a59ce2c630fcc36a554ecb9054",
     "narrow_gate": "87d44c1193f78052b0faf48dc74e3a3ee44905b0050855b7518fe5a9fa9c7833"
-  }
+  },
+  "from_sdk_major": 1,
+  "to_sdk_major": 2
 }

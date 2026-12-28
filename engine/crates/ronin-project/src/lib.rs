@@ -13,7 +13,7 @@ use std::{collections::BTreeMap, fs, io::Read, path::Path};
 
 const DOCUMENT_LIMIT: u64 = 16 << 20;
 const ASSET_LIMIT: u64 = 256 << 20;
-pub const SDK_MAJOR: u32 = 1;
+pub const SDK_MAJOR: u32 = 2;
 
 /// Executable content is separate from the TypeScript toolchain. The source
 /// map is optional in installed games.
@@ -303,7 +303,7 @@ fn open_project(
         header.schema_version
     );
     ensure!(
-        gameplay.sdk_major == SDK_MAJOR,
+        (1..=SDK_MAJOR).contains(&gameplay.sdk_major),
         "E_SDK: project requires SDK {}, installed {SDK_MAJOR}",
         gameplay.sdk_major
     );

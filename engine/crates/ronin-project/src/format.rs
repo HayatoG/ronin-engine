@@ -56,7 +56,7 @@ pub(crate) struct Gameplay {
     pub language: String,
     #[schemars(regex(pattern = r"\.(rs|ts)$"))]
     pub entry: String,
-    #[schemars(range(min = 1, max = 1))]
+    #[schemars(range(min = 1, max = 2))]
     pub sdk_major: u32,
 }
 

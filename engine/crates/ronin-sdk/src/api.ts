@@ -1,5 +1,13 @@
 /** Typed, per-call snapshot. All coordinates are in metres. */
+export type Lookup<T> =
+  | { readonly ok: true; readonly value: T }
+  | { readonly ok: false; readonly error: { readonly code: "E_ENTITY_EXPIRED" | "E_RESOURCE_MISSING"; readonly id: string } };
+
 export interface Context {
+  readonly resources: {
+    all(): Resources;
+    resolve(id: Id): Lookup<Resource>;
+  };
   readonly actor: Actor;
   readonly tick: number;
   readonly time: { readonly tick: number; readonly seconds: number; readonly dt: number };
@@ -13,6 +21,7 @@ export interface Context {
   };
   readonly entities: {
     all(): Entities;
+    resolve(id: EntityId): Lookup<Entity>;
     get(id: EntityId): Entity | undefined;
     hide(id: EntityId): void;
     isHidden(id: EntityId): boolean;

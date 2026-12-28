@@ -70,7 +70,41 @@ enum Effect {
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Response {
+    #[serde(default)]
+    sdk_major: Option<u32>,
     commands: Vec<Effect>,
+}
+
+// The v1 protocol predates a version field. Check the envelope before applying
+// any effects, including effects from a hot-reload migration.
+fn call(vm: &mut Vm, mut request: Value, project: &Project) -> Result<Response> {
+    if project.sdk_major == 2 {
+        ensure!(project.manifest.len() <= 1024, "E_SDK_LIMIT: resources");
+        request["sdk_major"] = json!(project.sdk_major);
+        request["resources"] = Value::Array(
+            project
+                .manifest
+                .iter()
+                .map(|(id, spec)| {
+                    let asset = project
+                        .assets
+                        .get(id)
+                        .context("E_RESOURCE_MISSING: manifest entry")?;
+                    Ok(json!({"id":id,"profile":spec.profile,"revision":asset.revision}))
+                })
+                .collect::<Result<_>>()?,
+        );
+    }
+    let raw = vm.call(&request)?;
+    let expected = (project.sdk_major == 2).then_some(project.sdk_major);
+    let response: Response =
+        serde_json::from_value(raw).context("E_SCRIPT_RESPONSE: invalid command")?;
+    ensure!(
+        response.sdk_major == expected,
+        "E_SDK_VERSION: expected SDK {} response",
+        project.sdk_major
+    );
+    Ok(response)
 }
 
 fn identifier(id: &str) -> Result<()> {
@@ -210,8 +244,7 @@ pub(super) fn run(
     if let Some(hit) = interaction {
         req["interactions"] = json!([hit]);
     }
-    let reply: Response =
-        serde_json::from_value(vm.call(&req)?).context("E_SCRIPT_RESPONSE: invalid command")?;
+    let reply = call(vm, req, project)?;
     let mut hidden = BTreeSet::new();
     for effect in reply.commands {
         match effect {
@@ -328,8 +361,7 @@ impl Game {
         let mut request = snapshot(self.world(), &state, self.seed)?;
         request["phase"] = json!("migrate");
         request["tick"] = json!(self.tick());
-        let response: Response =
-            serde_json::from_value(vm.call(&request)?).context("E_MIGRATION")?;
+        let response = call(&mut vm, request, &project).context("E_MIGRATION")?;
         for op in response.commands {
             let Effect::Set { key, value } = op else {
                 bail!("E_MIGRATION: only declared state may change")

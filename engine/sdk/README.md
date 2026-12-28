@@ -1,6 +1,24 @@
-# Ronin SDK 1 para gameplay
+# Ronin SDK 2 para gameplay
 
-Defina `language = "typescript"`, `entry = "src/main.ts"` e `sdk_major = 1` na configuração do jogo. Exporte o resultado de `defineGame` em `src/main.ts`. A autoria usa TypeScript estrito e gera um único script ES2020 e um mapa de origem. O player executa o script em QuickJS. Mantenha os imports estáticos em `@ronin/sdk` e em módulos TypeScript relativos dentro de `src/`.
+Cada requisição e resposta identifica `sdk_major = 2`. Uma versão divergente produz `E_SDK_VERSION` antes de publicar comandos. O esquema do protocolo fica em `schemas/sdk.v2.json`. As declarações, o código TypeScript e o exemplo são gerados por `cargo xtask schemas` a partir do contrato de `ronin-sdk`.
+
+| Área | Leitura ou operação |
+|---|---|
+| Tempo e entrada | `time.tick`, `time.dt`, `time.seconds`, `actions.movement`, `actions.look`, `isHeld`, `isPressed` e gerador `rng` |
+| Mundo | `entities.all/get/resolve`, `entities.hide/isHidden`, `query.tag/near` e `resources.all/resolve` |
+| Eventos | `events.all/details/has/emit/emitFrom`, `onTick`, `onInteract`, `migrate` |
+| Estado | `flags.get/set`, `state.get/set`, `inventory.count/add` |
+| Apresentação | `animation.play`, `audio.play`, `ui.objective` |
+
+`entities.resolve(id)` consulta o snapshot deste tick. Leia `value` quando `ok` for verdadeiro. Se o ID já saiu do mundo, trate `error.code` igual a `E_ENTITY_EXPIRED`. Para uma referência ausente no catálogo, `resources.resolve(id)` retorna `E_RESOURCE_MISSING`. O catálogo informa ID, perfil e revisão. Nenhuma das consultas publica comandos.
+
+## Migração da versão 1
+
+Projetos com `sdk_major = 1` continuam usando o contrato anterior. Para migrar, altere o campo para 2, atualize as declarações locais e execute `ronin compile`. Scripts que constroem mensagens manualmente precisam incluir a versão na requisição e na resposta e o catálogo `resources` na requisição. O wrapper `defineGame` monta a resposta. Regrave os replays estritos após recompilar. Saves de outra versão principal exigem migração explícita.
+
+## Configuração
+
+Defina `language = "typescript"`, `entry = "src/main.ts"` e `sdk_major = 2` na configuração do jogo. Exporte o resultado de `defineGame` em `src/main.ts`. A autoria usa TypeScript estrito e gera um único script ES2020 e um mapa de origem. O player executa o script em QuickJS. Mantenha os imports estáticos em `@ronin/sdk` e em módulos TypeScript relativos dentro de `src/`.
 
 ## Um objetivo com tempo de simulação
 
@@ -40,7 +58,7 @@ O campo `event.entity` identifica o objeto alcançado e `event.action` contém o
 
 `Passage` é um volume em coordenadas locais, definido por `center_m` e `half_extents_m`. Com `left_part` e `right_part`, o vão em X vem das faces internas de dois colisores fixos do asset. A direção `forward` acompanha o deslocamento de +Z para −Z. Use `reverse` para o sentido oposto ou `both` para aceitar os dois. A origem dos pés precisa entrar por uma face e sair pela oposta, respeitando os limites laterais e de altura durante o percurso.
 
-No mesmo tick da saída, `ctx.events.details()` contém um registro `passage` com `source` igual ao ator, `target` igual ao ID do volume e `direction` igual ao sentido observado. O jogo decide quais travessias importam. O registro físico é independente dos nomes de eventos emitidos pelo jogo. Eventos com nomes iguais conservam dados e destinos individuais. A lista de nomes e o comando `emit` do SDK v1 continuam disponíveis.
+No mesmo tick da saída, `ctx.events.details()` contém um registro `passage` com `source` igual ao ator, `target` igual ao ID do volume e `direction` igual ao sentido observado. O jogo decide quais travessias importam. O registro físico é independente dos nomes de eventos emitidos pelo jogo. Eventos com nomes iguais conservam dados e destinos individuais. A lista de nomes e o comando `emit` do SDK v2 continuam disponíveis.
 
 ## Ordem e persistência
 

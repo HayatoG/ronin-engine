@@ -17,6 +17,8 @@ fn closed_discriminated_messages_and_types() {
     assert_eq!(
         defs["Request"]["required"],
         json!([
+            "sdk_major",
+            "resources",
             "phase",
             "tick",
             "seed",

@@ -168,7 +168,7 @@ fn project_checks_schema_sdk_rule_and_paths() -> Result<()> {
     for (old, new, code) in [
         ("schema_version = 1", "schema_version = 0", "E_VERSION"),
         ("schema_version = 1", "schema_version = 2", "E_VERSION"),
-        ("sdk_major = 1", "sdk_major = 2", "E_SDK"),
+        ("sdk_major = 1", "sdk_major = 3", "E_SDK"),
         ("shrine", "shrine/child", "E_ID"),
         ("tick_hz = 60", "tick_hz = 0", "E_TICK_HZ"),
         ("rust", "unsupported", "E_LANGUAGE"),
@@ -231,7 +231,7 @@ fn schemas_are_closed_and_versioned() {
     );
     assert_eq!(
         docs["project.v1"]["$defs"]["Gameplay"]["properties"]["sdk_major"]["maximum"],
-        1
+        2
     );
 }
 

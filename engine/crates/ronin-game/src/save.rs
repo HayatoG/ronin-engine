@@ -174,7 +174,11 @@ impl Save {
         };
         ensure!(
             self.project == project.id
-                && self.sdk_major == project.sdk_major
+                && (self.sdk_major == project.sdk_major
+                    || migration
+                        .as_ref()
+                        .is_some_and(|data| data["from_sdk_major"] == self.sdk_major
+                            && data["to_sdk_major"] == project.sdk_major))
                 && self.assets == versions(&project),
             "E_SAVE_CONTENT: incompatible project, SDK or asset revisions"
         );

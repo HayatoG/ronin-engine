@@ -23,7 +23,12 @@ fn definitions() -> BTreeMap<String, Value> {
         json!(schemars::schema_for!(ronin_testkit::Scenario)),
     );
     table.extend(ronin_scene::schemas());
-    table.insert("sdk.v1".into(), ronin_sdk::schema());
+    // The previous major is a frozen release artifact.
+    table.insert(
+        "sdk.v1".into(),
+        serde_json::from_str(include_str!("../../schemas/sdk.v1.json")).unwrap(),
+    );
+    table.insert("sdk.v2".into(), ronin_sdk::schema());
     table.insert(
         "input.v1".into(),
         json!(schemars::schema_for!(ronin_core::InputFrame)),
@@ -56,6 +61,7 @@ pub fn run(write: bool) -> Result<Value> {
     }
     for (name, data) in [
         ("sdk/sdk.d.ts", ronin_sdk::DECLARATIONS),
+        ("examples/lanterns/sdk.d.ts", ronin_sdk::DECLARATIONS),
         ("sdk/index.ts", ronin_sdk::SDK),
         ("sdk/example.ts", ronin_sdk::EXAMPLE),
         ("sdk/README.md", ronin_sdk::GUIDE),

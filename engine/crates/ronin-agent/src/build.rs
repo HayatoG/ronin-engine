@@ -287,7 +287,7 @@ pub fn package(
     ronin_scene::bindings::map(&scene, &p.assets)?;
     let (resolved, used) = resolve(&scene)?;
     check()?;
-    let js = ronin_compiler::for_player(root, &p.entry, ronin_sdk::SDK)?;
+    let js = ronin_compiler::for_player(root, &p.entry, ronin_sdk::implementation(p.sdk_major)?)?;
     check()?;
     let mut reply = None;
     let mut stage = |dir: &Path| -> Result<()> {

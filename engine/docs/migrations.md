@@ -13,7 +13,7 @@ ronin schema prefab --json
 ronin check --json
 ```
 
-O projeto e o inventário de assets exigem `schema_version = 1`. O SDK de gameplay exige `sdk_major = 1` e a simulação usa 60 Hz. O campo `result.migrated` de `check` lista cenas e prefabs v0 convertidos em memória. A leitura preserva os arquivos originais. Para concluir a conversão em disco, edite os arquivos indicados na cópia de trabalho e use estas regras, inclusive nos filhos.
+O projeto e o inventário de assets exigem `schema_version = 1`. O SDK de gameplay aceita `sdk_major = 1` ou [`sdk_major = 2`](../sdk/README.md) e a simulação usa 60 Hz. O campo `result.migrated` de `check` lista cenas e prefabs v0 convertidos em memória. A leitura preserva os arquivos originais. Para concluir a conversão em disco, edite os arquivos indicados na cópia de trabalho e use estas regras, inclusive nos filhos.
 
 | Campo na versão 0 | Campo na versão 1 |
 |---|---|

@@ -6,15 +6,21 @@ use ronin_project::{BUNDLE, Program, Project};
 use serde_json::{Value, json};
 use std::{fs, io::Write, path::Path, sync::Arc};
 
-fn sdk_hash() -> String {
-    blake3::hash(ronin_sdk::SDK.as_bytes()).to_hex().to_string()
+fn sdk_hash(major: u32) -> Result<String> {
+    Ok(blake3::hash(ronin_sdk::implementation(major)?.as_bytes())
+        .to_hex()
+        .to_string())
 }
 
 pub fn prepare(root: &Path, project: &Project) -> Result<Program> {
-    let bundle = ronin_compiler::compile(root, &project.entry, ronin_sdk::SDK)?;
+    let bundle = ronin_compiler::compile(
+        root,
+        &project.entry,
+        ronin_sdk::implementation(project.sdk_major)?,
+    )?;
     let candidate = Program::new(
         project.script_source_hash.clone(),
-        sdk_hash(),
+        sdk_hash(project.sdk_major)?,
         bundle.js,
         bundle.map,
     );
@@ -33,7 +39,7 @@ pub fn refresh(root: &Path, force: bool) -> Result<Value> {
     }
     if !force
         && let Some(code) = &project.program
-        && code.sdk_hash == sdk_hash()
+        && code.sdk_hash == sdk_hash(project.sdk_major)?
     {
         return Ok(json!({"language":"typescript","compiled":false,"hash":code.hash}));
     }
