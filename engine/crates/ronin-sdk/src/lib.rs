@@ -11,6 +11,11 @@ pub fn implementation(major: u32) -> anyhow::Result<&'static str> {
     }
 }
 
+/// Frozen schema for projects that still compile with the v1 implementation.
+pub fn legacy_schema() -> Value {
+    serde_json::from_str(include_str!("v1.schema.json")).expect("invalid embedded SDK v1 schema")
+}
+
 /// The contract example from §6.1, kept separate from the full game.
 pub const EXAMPLE: &str = include_str!("example.ts");
 #[cfg(test)]

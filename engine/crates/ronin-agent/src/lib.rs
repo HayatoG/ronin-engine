@@ -25,6 +25,7 @@ pub const SEED: u64 = 48291;
 pub fn capabilities() -> Value {
     json!({"name":"ronin","version":env!("CARGO_PKG_VERSION"),"profiles":["sim","capture","desktop"],
         "commands":["capabilities","new","check","inspect","simulate","build","profile","job","test","capture","observe","sheet","diff","play","compile","sandbox","forge","plan","apply","reconcile","undo","redo","mcp","rpc","schema","completions","codex-config","example","preview","record","replay"],"templates":["empty","third-person","courtyard"],"tick_hz":60,"max_ticks":MAX_TICKS,
+        "gameplay_sdk":{"current":ronin_project::SDK_MAJOR,"supported":[1,2],"schemas":["sdk.v1","sdk.v2"]},
         "components":ronin_world::registry().as_object().unwrap().keys().collect::<Vec<_>>(),"max_input_bytes":MAX_INPUT_BYTES,"input_ticks":"one_based","headless":true})
 }
 

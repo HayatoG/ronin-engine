@@ -24,10 +24,7 @@ fn definitions() -> BTreeMap<String, Value> {
     );
     table.extend(ronin_scene::schemas());
     // The previous major is a frozen release artifact.
-    table.insert(
-        "sdk.v1".into(),
-        serde_json::from_str(include_str!("../../schemas/sdk.v1.json")).unwrap(),
-    );
+    table.insert("sdk.v1".into(), ronin_sdk::legacy_schema());
     table.insert("sdk.v2".into(), ronin_sdk::schema());
     table.insert(
         "input.v1".into(),

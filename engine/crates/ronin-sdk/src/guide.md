@@ -12,6 +12,8 @@ Cada requisição e resposta identifica `sdk_major = 2`. Uma versão divergente 
 
 `entities.resolve(id)` consulta o snapshot deste tick. Leia `value` quando `ok` for verdadeiro. Se o ID já saiu do mundo, trate `error.code` igual a `E_ENTITY_EXPIRED`. Para uma referência ausente no catálogo, `resources.resolve(id)` retorna `E_RESOURCE_MISSING`. O catálogo informa ID, perfil e revisão. Nenhuma das consultas publica comandos.
 
+O agente pode consultar `ronin capabilities --json` para obter as versões aceitas e os componentes disponíveis. `ronin schema sdk --json` descreve o protocolo atual. Use `ronin schema sdk.v1 --json` ou `ronin schema sdk.v2 --json` para fixar a versão. `ronin schema tools --json` lista as operações de autoria e simulação disponíveis via MCP.
+
 ## Migração da versão 1
 
 Projetos com `sdk_major = 1` continuam usando o contrato anterior. Para migrar, altere o campo para 2, atualize as declarações locais e execute `ronin compile`. Scripts que constroem mensagens manualmente precisam incluir a versão na requisição e na resposta e o catálogo `resources` na requisição. O wrapper `defineGame` monta a resposta. Regrave os replays estritos após recompilar. Saves de outra versão principal exigem migração explícita.

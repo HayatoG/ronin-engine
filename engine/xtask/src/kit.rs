@@ -30,6 +30,15 @@ const SCHEMAS: &[&str] = &[
 ];
 const HOST: &str = "aarch64-apple-darwin";
 
+fn schema_path(name: &str) -> String {
+    let version = if name == "sdk" {
+        ronin_project::SDK_MAJOR
+    } else {
+        1
+    };
+    format!("schemas/{name}.v{version}.json")
+}
+
 fn engine() -> &'static Path {
     Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap()
 }
@@ -285,7 +294,7 @@ impl Kit<'_> {
 
 - [Crie um jogo em cinco minutos](docs/quickstart.md) ou siga o [guia para agentes](docs/agent-start.md).
 - [Instale o kit e copie os exemplos](docs/kit.md).
-- Consulte os [comandos](docs/cli.md), a [API TypeScript](sdk/README.md) e os [schemas v1](schemas/).
+- Consulte os [comandos](docs/cli.md), a [API TypeScript](sdk/README.md) e os [schemas](schemas/).
 - [Gere uma pasta independente do jogo](docs/package.md).
 - Confira [limitações](docs/limitations.md), [migrações](docs/migrations.md), [dependências](docs/dependencies.md) e [licenças](docs/licenses.md).
 "#.as_bytes(),
@@ -299,8 +308,9 @@ impl Kit<'_> {
         ] {
             self.put(&format!("sdk/{file}"), source.as_bytes(), false)?;
         }
+        self.include("schemas/sdk.v1.json")?;
         for name in SCHEMAS {
-            let file = format!("schemas/{name}.v1.json");
+            let file = schema_path(name);
             ensure!(
                 read_json(engine(), &file)?["$schema"].is_string(),
                 "E_SDK: invalid schema {file}"
@@ -328,6 +338,7 @@ impl Kit<'_> {
         self.example(
             "courtyard",
             &[
+                "migrations/save-v1.json",
                 "scenes/courtyard.scene.json",
                 "scenes/locked_gate.scene.json",
                 "scenes/narrow_gate.scene.json",
@@ -438,6 +449,8 @@ pub(crate) fn audit(dir: &Path) -> Result<()> {
         "docs/adr/0007-release.md",
         "sdk/index.ts",
         "schemas/distribution.v1.json",
+        "schemas/sdk.v1.json",
+        "schemas/sdk.v2.json",
         "examples/courtyard/ronin.toml",
         "examples/lanterns/ronin.toml",
         "examples/courtyard/RONIN-LICENSES.txt",
@@ -718,7 +731,7 @@ pub fn verify() -> Result<Value> {
     for name in SCHEMAS {
         let actual = installed.run(work, &["schema", name])?;
         ensure!(
-            actual["result"] == read_json(&installed.kit, &format!("schemas/{name}.v1.json"))?,
+            actual["result"] == read_json(&installed.kit, &schema_path(name))?,
             "E_SDK: installed schema {name} differs"
         );
     }
@@ -786,4 +799,23 @@ pub fn verify() -> Result<Value> {
         "schemas":SCHEMAS.len(),"mcp_tools":tools,"examples":digests,"forge":forge["result"]["asset_revision"],
         "third_person":checked["revision"],"walk":walk["result"]["final"]["digest"],"build_blake3":hash(&game)}),
     )
+}
+
+#[test]
+fn installed_schemas_match_the_public_commands() -> Result<()> {
+    for name in ["sdk.v1", "sdk.v2"] {
+        let disk = read_json(engine(), &format!("schemas/{name}.json"))?;
+        ensure!(
+            disk == ronin_agent::catalog::schema(name)?,
+            "E_SDK: schema {name}"
+        );
+    }
+    for name in SCHEMAS {
+        let disk = read_json(engine(), &schema_path(name))?;
+        ensure!(
+            disk == ronin_agent::catalog::schema(name)?,
+            "E_SDK: schema {name}"
+        );
+    }
+    Ok(())
 }

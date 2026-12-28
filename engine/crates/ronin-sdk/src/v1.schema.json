@@ -1,0 +1,453 @@
+{
+  "$defs": {
+    "Actions": {
+      "additionalProperties": false,
+      "properties": {
+        "held": {
+          "$ref": "#/$defs/Ids"
+        },
+        "look": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "movement": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "pressed": {
+          "$ref": "#/$defs/Ids"
+        }
+      },
+      "required": [
+        "movement",
+        "look",
+        "pressed",
+        "held"
+      ],
+      "type": "object"
+    },
+    "Actor": {
+      "const": "player"
+    },
+    "Command": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "key": {
+              "$ref": "#/$defs/Id"
+            },
+            "op": {
+              "const": "flag"
+            },
+            "value": {
+              "$ref": "#/$defs/Flag"
+            }
+          },
+          "required": [
+            "op",
+            "key",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "delta": {
+              "$ref": "#/$defs/Delta"
+            },
+            "entity": {
+              "$ref": "#/$defs/Actor"
+            },
+            "item": {
+              "$ref": "#/$defs/Id"
+            },
+            "op": {
+              "const": "item"
+            }
+          },
+          "required": [
+            "op",
+            "entity",
+            "item",
+            "delta"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Json"
+            },
+            "name": {
+              "$ref": "#/$defs/Id"
+            },
+            "op": {
+              "const": "emit"
+            }
+          },
+          "required": [
+            "op",
+            "name",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "clip": {
+              "$ref": "#/$defs/Id"
+            },
+            "entity": {
+              "$ref": "#/$defs/EntityId"
+            },
+            "op": {
+              "const": "play"
+            }
+          },
+          "required": [
+            "op",
+            "entity",
+            "clip"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "entity": {
+              "$ref": "#/$defs/EntityId"
+            },
+            "op": {
+              "const": "hide"
+            }
+          },
+          "required": [
+            "op",
+            "entity"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "key": {
+              "$ref": "#/$defs/Id"
+            },
+            "op": {
+              "const": "set"
+            },
+            "value": {
+              "$ref": "#/$defs/Json"
+            }
+          },
+          "required": [
+            "op",
+            "key",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "objective"
+            },
+            "text": {
+              "$ref": "#/$defs/Objective"
+            }
+          },
+          "required": [
+            "op",
+            "text"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "entity": {
+              "$ref": "#/$defs/EntityId"
+            },
+            "name": {
+              "$ref": "#/$defs/Id"
+            },
+            "op": {
+              "const": "sound"
+            }
+          },
+          "required": [
+            "op",
+            "name",
+            "entity"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Commands": {
+      "items": {
+        "$ref": "#/$defs/Command"
+      },
+      "maxItems": 128,
+      "type": "array"
+    },
+    "Delta": {
+      "maximum": 2147483647,
+      "minimum": -2147483648,
+      "type": "integer"
+    },
+    "Entities": {
+      "items": {
+        "$ref": "#/$defs/Entity"
+      },
+      "maxItems": 1024,
+      "type": "array"
+    },
+    "Entity": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/EntityId"
+        },
+        "position": {
+          "$ref": "#/$defs/Vec3"
+        },
+        "tag": {
+          "$ref": "#/$defs/OptionalId"
+        }
+      },
+      "required": [
+        "id",
+        "position",
+        "tag"
+      ],
+      "type": "object"
+    },
+    "EntityId": {
+      "minLength": 1,
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F]+$",
+      "type": "string"
+    },
+    "Flag": {
+      "type": "boolean"
+    },
+    "Flags": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Flag"
+      },
+      "maxProperties": 1024,
+      "propertyNames": {
+        "$ref": "#/$defs/Id"
+      },
+      "type": "object"
+    },
+    "Id": {
+      "not": {
+        "enum": [
+          "prototype",
+          "__proto__",
+          "constructor"
+        ]
+      },
+      "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+      "type": "string"
+    },
+    "Ids": {
+      "items": {
+        "$ref": "#/$defs/Id"
+      },
+      "maxItems": 1024,
+      "type": "array"
+    },
+    "Interaction": {
+      "additionalProperties": false,
+      "properties": {
+        "actor": {
+          "$ref": "#/$defs/EntityId"
+        },
+        "target": {
+          "$ref": "#/$defs/OptionalId"
+        }
+      },
+      "required": [
+        "actor",
+        "target"
+      ],
+      "type": "object"
+    },
+    "Interactions": {
+      "items": {
+        "$ref": "#/$defs/Interaction"
+      },
+      "maxItems": 1024,
+      "type": "array"
+    },
+    "Inventory": {
+      "additionalProperties": {
+        "maximum": 1000000,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "maxProperties": 1024,
+      "propertyNames": {
+        "$ref": "#/$defs/Id"
+      },
+      "type": "object"
+    },
+    "Json": {
+      "anyOf": [
+        {
+          "type": [
+            "null",
+            "boolean",
+            "number",
+            "string"
+          ]
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/Json"
+          },
+          "maxItems": 1024,
+          "type": "array"
+        },
+        {
+          "additionalProperties": {
+            "$ref": "#/$defs/Json"
+          },
+          "maxProperties": 1024,
+          "type": "object"
+        }
+      ]
+    },
+    "Objective": {
+      "maxLength": 120,
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F]*$",
+      "type": "string"
+    },
+    "OptionalId": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EntityId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "Phase": {
+      "enum": [
+        "tick",
+        "migrate"
+      ]
+    },
+    "Request": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "$ref": "#/$defs/Actions"
+        },
+        "actor": {
+          "$ref": "#/$defs/Actor"
+        },
+        "entities": {
+          "$ref": "#/$defs/Entities"
+        },
+        "events": {
+          "$ref": "#/$defs/Ids"
+        },
+        "flags": {
+          "$ref": "#/$defs/Flags"
+        },
+        "interactions": {
+          "$ref": "#/$defs/Interactions"
+        },
+        "inventory": {
+          "$ref": "#/$defs/Inventory"
+        },
+        "phase": {
+          "$ref": "#/$defs/Phase"
+        },
+        "seed": {
+          "$ref": "#/$defs/UInt"
+        },
+        "state": {
+          "$ref": "#/$defs/State"
+        },
+        "tick": {
+          "$ref": "#/$defs/UInt"
+        }
+      },
+      "required": [
+        "phase",
+        "tick",
+        "seed",
+        "actor",
+        "actions",
+        "entities",
+        "interactions",
+        "events",
+        "flags",
+        "inventory",
+        "state"
+      ],
+      "type": "object"
+    },
+    "Response": {
+      "additionalProperties": false,
+      "properties": {
+        "commands": {
+          "$ref": "#/$defs/Commands"
+        }
+      },
+      "required": [
+        "commands"
+      ],
+      "type": "object"
+    },
+    "State": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Json"
+      },
+      "maxProperties": 1024,
+      "propertyNames": {
+        "$ref": "#/$defs/Id"
+      },
+      "type": "object"
+    },
+    "UInt": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "Vec2": {
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "Vec3": {
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    }
+  },
+  "$id": "ronin://schemas/sdk.v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Request"
+    },
+    {
+      "$ref": "#/$defs/Response"
+    }
+  ],
+  "title": "Ronin SDK v1"
+}
