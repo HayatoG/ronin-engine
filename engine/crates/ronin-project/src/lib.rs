@@ -2,6 +2,7 @@
 //! code or publishing any partially prepared assets to the active world.
 pub mod distribution;
 mod format;
+pub use format::SceneRoute;
 pub mod presentation;
 
 use anyhow::{Context, Result, bail, ensure};
@@ -57,6 +58,8 @@ pub const BUNDLE: &str = "scripts/game.json";
 
 #[derive(Debug, Clone)]
 pub struct Project {
+    pub routes: BTreeMap<String, SceneRoute>,
+    pub root: std::path::PathBuf,
     pub id: String,
     pub title: Option<String>,
     pub presentation: Option<presentation::Presentation>,
@@ -327,6 +330,35 @@ fn open_project(
         .and_then(|s| s.strip_suffix(".scene.json"))
         .context("E_SCENE: expected .scene.json")?;
     check_id(scene)?;
+    ensure!(config.routes.len() <= 256, "E_LIMIT: scene routes");
+    for (action, route) in &config.routes {
+        check_id(action)?;
+        check_id(&route.from)?;
+        check_id(&route.to)?;
+        ensure!(
+            route.spawn.iter().all(|v| v.is_finite() && v.abs() <= 1e6),
+            "E_ROUTE: invalid spawn for {action}"
+        );
+    }
+    let mut reachable = std::collections::BTreeSet::from([scene]);
+    loop {
+        let before = reachable.len();
+        for route in config.routes.values() {
+            if reachable.contains(route.from.as_str()) {
+                reachable.insert(&route.to);
+            }
+        }
+        if reachable.len() == before {
+            break;
+        }
+    }
+    ensure!(
+        config
+            .routes
+            .values()
+            .all(|r| reachable.contains(r.from.as_str())),
+        "E_ROUTE: scene unreachable from entry"
+    );
     let extension = match gameplay.language.as_str() {
         "rust" => ".rs",
         "typescript" => ".ts",
@@ -456,6 +488,8 @@ fn open_project(
         );
     }
     Ok(Project {
+        routes: config.routes.clone(),
+        root: root.canonicalize()?,
         script_source_hash,
         program,
         id: header.id.clone(),

@@ -436,6 +436,33 @@
       },
       "type": "object"
     },
+    "SceneRoute": {
+      "additionalProperties": false,
+      "description": "A logical input edge selects a route from its owning scene.",
+      "properties": {
+        "from": {
+          "type": "string"
+        },
+        "spawn": {
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "to": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "spawn"
+      ],
+      "type": "object"
+    },
     "Simulation": {
       "additionalProperties": false,
       "properties": {
@@ -486,6 +513,12 @@
     },
     "project": {
       "$ref": "#/$defs/Header"
+    },
+    "routes": {
+      "additionalProperties": {
+        "$ref": "#/$defs/SceneRoute"
+      },
+      "type": "object"
     },
     "simulation": {
       "$ref": "#/$defs/Simulation"

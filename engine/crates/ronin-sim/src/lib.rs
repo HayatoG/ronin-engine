@@ -434,6 +434,23 @@ impl Simulation {
             published_events: self.published_events.clone(),
         })
     }
+    /// Keep global input edges, time and random streams across scene boundaries.
+    /// Timers, physics, pending entity work and presentation belong to the old world.
+    pub fn enter_scene(&self, world: World, scripts: Value) -> Result<Self> {
+        let mut next = Self::from_world(self.state.seed, world)?;
+        next.clock = self.clock;
+        next.state.previous_input = self.state.previous_input.clone();
+        next.state.rng.clone_from(&self.state.rng);
+        next.state.sequence = self.state.sequence;
+        next.state.scripts = scripts;
+        next.digest = state_digest(&next.world, &payload_digest(next.tick(), &next.state)?)?;
+        Ok(next)
+    }
+
+    pub fn pressed(&self, input: &InputFrame, action: &str) -> bool {
+        input.held.contains(action) && !self.state.previous_input.held.contains(action)
+    }
+
     /// Replace authored content between ticks. Preserve clock, RNG and future
     /// work, discard transient presentation events and seal the new snapshot.
     pub fn reconcile(&self, mut world: World, scripts: Value) -> Result<Self> {

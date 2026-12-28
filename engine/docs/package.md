@@ -14,13 +14,33 @@ O nome lógico do projeto identifica o local do save. A versão de entrega tem t
 
 Compartilhe internamente a pasta completa. O executável usa o conteúdo ao lado dele. Um jogador não precisa instalar o SDK nem a cadeia de compilação. O arquivo `LEIA-ME.txt` explica os controles, a atualização e a remoção. A distribuição não tem instalador, assinatura de distribuição ou notarização. Os recursos de exemplo estão identificados para uso local. A revisão das atribuições e dos direitos de distribuição permanece pendente antes de qualquer lançamento público.
 
+## Rotas entre cenas
+
+Cada chave em `routes` nomeia uma ação de entrada. A primeira pressão ativa a rota da cena atual. Solte a ação antes de usá-la novamente. Duas rotas simultâneas da mesma cena geram `E_ROUTE`. O ponto de chegada usa metros nas coordenadas locais de `player`.
+
+```toml
+[routes.enter]
+from = "village"
+to = "house"
+spawn = [1.0, 0.0, 2.0]
+
+[routes.leave]
+from = "house"
+to = "village"
+spawn = [-1.0, 0.0, 3.0]
+```
+
+No código nativo, `game.prepare_transition("enter")?` carrega o destino e suspende o acesso mutável à origem. Use `activate()` para trocar de mundo e liberar o anterior. Use `cancel()` ou descarte o objeto para manter a origem. Em `Game::step` a troca só é publicada se o primeiro tick do destino também funcionar. A preparação jamais grava o slot.
+
+O inventário, as flags, os valores de `ctx.state`, o relógio, as sequências aleatórias e as bordas de entrada acompanham o jogador. Cada cena recria suas entidades, física, temporizadores, clipes e eventos locais. Replays registram chegadas em `routed` sem reiniciar o relógio. A gravação comum em `scenes` mantém o reinício explícito do jogo.
+
 ## Conteúdo e verificação
 
-A operação de build valida o projeto e os pares de GLB e manifesto, resolve a cena de entrada e os prefabs e seleciona as dependências de cada componente Renderable. Para cada recurso selecionado, refaz o bake pelo Forge e compara com o par de runtime. Publica apenas as cópias verificadas, com os mesmos IDs de parte e colisores. O campo source do inventário instalado passa a indicar o próprio GLB. Cenários de teste, cenas alternativas, receitas, cache, histórico, ferramentas e fontes TypeScript ficam fora do jogo.
+A operação de build valida o projeto e os pares de GLB e manifesto, resolve a cena inicial, os destinos alcançáveis e os prefabs e seleciona as dependências de cada componente Renderable. Para cada recurso selecionado, refaz o bake pelo Forge e compara com o par de runtime. Publica apenas as cópias verificadas, com os mesmos IDs de parte e colisores. O campo source do inventário instalado passa a indicar o próprio GLB. Cenários de teste, cenas sem rota, receitas, cache, histórico, ferramentas e fontes TypeScript ficam fora do jogo.
 
 A compilação estrita valida os imports e gera um script JS para a VM, sem mapa de origem. Qualquer dado inserido diretamente na lógica distribuída pode ser lido pelo destinatário. Nunca inclua segredos no código, nos recursos ou nos textos. O pacote suporta os projetos TypeScript do SDK. Extensões Rust exigem trabalho nativo separado.
 
-A publicação ocorre em uma pasta temporária no volume de destino. Antes de expor o pacote, o processo verifica os arquivos, recarrega a cena, compara as entidades e executa um tick com a VM. O manifesto externo lista versão, host e caminhos com tamanhos e hashes BLAKE3. A linha em `checksums.blake3` confere os bytes do manifesto. O player confere o conjunto antes de carregar o script. Um arquivo em falta produz `E_PACKAGE_MISSING` e uma alteração incorreta de bytes produz `E_PACKAGE_INTEGRITY`. Os hashes locais detectam alterações acidentais. Para conferir a origem, use também um hash externo obtido de quem entregou o arquivo.
+A publicação ocorre em uma pasta temporária no volume de destino. Antes de expor o pacote, o processo verifica os arquivos, recarrega as cenas, compara as entidades e executa um tick com a VM. O manifesto externo lista versão, host e caminhos com tamanhos e hashes BLAKE3. A linha em `checksums.blake3` confere os bytes do manifesto. O player confere o conjunto antes de carregar o script. Um arquivo em falta produz `E_PACKAGE_MISSING` e uma alteração incorreta de bytes produz `E_PACKAGE_INTEGRITY`. Os hashes locais detectam alterações acidentais. Para conferir a origem, use também um hash externo obtido de quem entregou o arquivo.
 
 ## Avisos que acompanham o jogo
 

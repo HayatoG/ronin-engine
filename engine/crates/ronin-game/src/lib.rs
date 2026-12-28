@@ -6,6 +6,8 @@ pub mod live;
 mod passage;
 mod rules;
 pub mod save;
+mod transition;
+pub use transition::Transition;
 mod script;
 mod timings;
 
@@ -70,7 +72,7 @@ impl Game {
     pub fn world(&self) -> &World {
         self.sim.world()
     }
-    pub fn step(&mut self, input: &InputFrame) -> Result<()> {
+    fn step_local(&mut self, input: &InputFrame) -> Result<()> {
         let start = Instant::now();
         let mut js = Duration::ZERO;
         let level = &mut self.level;

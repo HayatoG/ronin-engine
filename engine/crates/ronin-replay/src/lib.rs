@@ -43,6 +43,9 @@ pub struct Replay {
     pub markers: Vec<Value>,
     /// Enter the named scene immediately before the given global tick.
     pub scenes: BTreeMap<u64, String>,
+    /// Scene entries caused by input. Unlike explicit change(), these keep the global clock.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub routed: BTreeMap<u64, String>,
     /// Authoritative simulation digest after each tick, starting at one.
     pub digests: BTreeMap<u64, String>,
 }
@@ -72,12 +75,23 @@ impl Replay {
             inputs: Vec::new(),
             markers: Vec::new(),
             scenes: BTreeMap::new(),
+            routed: BTreeMap::new(),
             digests: BTreeMap::new(),
         })
     }
 
     /// Return the scene and local tick reached *after* this global tick.
     fn cursor(&self, tick: u64) -> Result<(&str, u64)> {
+        let (scene, local) = self.origin(tick)?;
+        let route = self
+            .routed
+            .range(..=tick)
+            .next_back()
+            .filter(|(start, _)| **start > tick - local);
+        Ok((route.map_or(scene, |(_, name)| name.as_str()), local))
+    }
+
+    fn origin(&self, tick: u64) -> Result<(&str, u64)> {
         if let Some((&start, scene)) = self.scenes.range(..=tick).next_back() {
             Ok((scene, tick - start + 1))
         } else {
@@ -113,7 +127,27 @@ impl Replay {
         let tick = self.inputs.len() as u64 + 1;
         ensure!(tick <= MAX_TICKS, "E_LIMIT: replay tick cap {MAX_TICKS}");
         input.validate()?;
-        self.position(game, tick, false)?;
+        let before = self.cursor(tick)?.0;
+        if before != game.scene {
+            ensure!(
+                !self.scenes.contains_key(&tick)
+                    && game.project.routes.iter().any(|(name, route)| {
+                        route.from == before
+                            && route.to == game.scene
+                            && input.held.contains(name)
+                            && self
+                                .inputs
+                                .last()
+                                .is_none_or(|last| !last.held.contains(name))
+                    }),
+                "E_REPLAY_SEQUENCE: unexpected transition"
+            );
+            self.routed.insert(tick, game.scene.clone());
+        }
+        if let Err(error) = self.position(game, tick, false) {
+            self.routed.remove(&tick);
+            return Err(error);
+        }
         self.inputs.push(input.clone());
         self.digests.insert(tick, game.sim.digest().to_owned());
         Ok(())
@@ -160,6 +194,13 @@ impl Replay {
         }
         for input in &self.inputs {
             input.validate()?;
+        }
+        for (&tick, scene) in &self.routed {
+            ensure!(
+                (1..=len).contains(&tick) && !self.scenes.contains_key(&tick),
+                "E_REPLAY: invalid route tick {tick}"
+            );
+            scene_id(scene)?;
         }
         for (&tick, scene) in &self.scenes {
             ensure!(
@@ -256,6 +297,7 @@ impl Replay {
         } else {
             game.step(input)?;
         }
+        self.position(game, tick, cross)?;
         if !cross {
             let expected = self
                 .digests
@@ -296,6 +338,7 @@ impl Replay {
             .markers
             .retain(|m| m["tick"].as_u64().is_some_and(|t| t <= tick));
         prefix.scenes.retain(|&t, _| t <= tick);
+        prefix.routed.retain(|&t, _| t <= tick);
         prefix.digests.retain(|&t, _| t <= tick);
         prefix.validate()?;
         Ok(prefix)

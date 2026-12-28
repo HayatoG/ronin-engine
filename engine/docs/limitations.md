@@ -31,7 +31,7 @@ A simulação do Pátio sem imagem ou áudio alcançou mediana de 9.904 ticks/s 
 
 ## Scripts e confiança
 
-A autoria normal, incluindo `check`, compilação e build, pressupõe projetos confiáveis. O perfil TypeScript estrito admite imports estáticos do SDK e de módulos locais sob `src/`. O player usa um programa ES2020 compilado. A pasta de prévia pode incluir fontes e mapas de origem. A [distribuição de release](package.md) aceita projetos TypeScript, resolve a cena de entrada e inclui os recursos usados por ela. Projetos Rust exigem uma montagem nativa separada. O JavaScript e os dados instalados permanecem legíveis. Mantenha credenciais fora do conteúdo.
+A autoria normal, incluindo `check`, compilação e build, pressupõe projetos confiáveis. O perfil TypeScript estrito admite imports estáticos do SDK e de módulos locais sob `src/`. O player usa um programa ES2020 compilado. A pasta de prévia pode incluir fontes e mapas de origem. A [distribuição de release](package.md) aceita projetos TypeScript, resolve a cena inicial e os destinos alcançáveis e inclui a união dos recursos usados. Projetos Rust exigem uma montagem nativa separada. O JavaScript e os dados instalados permanecem legíveis. Mantenha credenciais fora do conteúdo.
 
 Se o player indicar `E_PACKAGE_MISSING` ou `E_PACKAGE_INTEGRITY`, restaure a pasta completa a partir de uma entrega confiável. Preserve o save fora dela. O player aceita `--root` para projetos de desenvolvimento. Em uma instalação verificada, o caminho precisa corresponder ao próprio `Content/`.
 
