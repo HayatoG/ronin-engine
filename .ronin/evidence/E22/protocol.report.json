@@ -1,0 +1,84 @@
+{
+  "suite": "protocol",
+  "revision": null,
+  "status": "passed",
+  "steps": [
+    {
+      "name": "rust",
+      "command": "rustc --version --verbose",
+      "status": "passed",
+      "log": "rust.log",
+      "exit_code": 0,
+      "seconds": 0.17
+    },
+    {
+      "name": "cargo",
+      "command": "cargo --version",
+      "status": "passed",
+      "log": "cargo.log",
+      "exit_code": 0,
+      "seconds": 0.2
+    },
+    {
+      "name": "node",
+      "command": "node --version",
+      "status": "passed",
+      "log": "node.log",
+      "exit_code": 0,
+      "seconds": 0.55
+    },
+    {
+      "name": "npm",
+      "command": "npm --version",
+      "status": "passed",
+      "log": "npm.log",
+      "exit_code": 0,
+      "seconds": 0.7
+    },
+    {
+      "name": "fetch",
+      "command": "cargo fetch --locked",
+      "status": "passed",
+      "log": "fetch.log",
+      "exit_code": 0,
+      "seconds": 1.27
+    },
+    {
+      "name": "npm-ci",
+      "command": "npm ci --prefix tools/ts --include=optional --ignore-scripts --no-audit --no-fund",
+      "status": "passed",
+      "log": "npm-ci.log",
+      "exit_code": 0,
+      "seconds": 2.86
+    },
+    {
+      "name": "cli",
+      "command": "cargo test --locked -p ronin-cli --bin ronin",
+      "status": "passed",
+      "log": "cli.log",
+      "exit_code": 0,
+      "seconds": 33.4
+    },
+    {
+      "name": "verify-schemas",
+      "command": "cargo xtask verify-schemas",
+      "status": "passed",
+      "log": "verify-schemas.log",
+      "exit_code": 0,
+      "seconds": 83.45
+    },
+    {
+      "name": "test-agent",
+      "command": "cargo xtask test-agent",
+      "status": "passed",
+      "log": "test-agent.log",
+      "exit_code": 0,
+      "seconds": 67.53
+    }
+  ],
+  "not_run": [
+    "GPU / display",
+    "audio / gamepad devices",
+    "packaging"
+  ]
+}

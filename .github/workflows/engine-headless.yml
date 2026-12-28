@@ -1,0 +1,51 @@
+name: Engine headless
+
+# Forge's path dependencies, fixtures and handoff live outside engine/.
+# Run on every change so that neither side of the bridge can bypass CI.
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  headless:
+    name: Engine / ${{ matrix.suite }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [cpu, protocol]
+    defaults:
+      run:
+        working-directory: engine
+        shell: bash
+    env:
+      RUSTUP_TOOLCHAIN: '1.98.1'
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '26.15.1'
+      - name: Prepare Rust and native build dependencies
+        run: |
+          mkdir -p out/ci
+          exec > >(tee out/ci/setup.log) 2>&1
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component rustfmt,clippy --no-self-update
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential pkg-config libasound2-dev libudev-dev libwayland-dev libxkbcommon-dev
+      - name: Run ${{ matrix.suite }} without a display
+        run: python3 ci/headless.py ${{ matrix.suite }}
+      - name: Preserve logs and report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: engine-${{ matrix.suite }}-${{ github.run_attempt }}
+          path: engine/out/ci/
+          if-no-files-found: error
+          retention-days: 14
